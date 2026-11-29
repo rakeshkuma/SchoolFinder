@@ -118,6 +118,7 @@ public class SeoBodyService {
     private final ReferenceDataService referenceData;
     private final MentalAbilityPage mentalAbilityPage;
     private final JnvstAnswerKeyPage jnvstAnswerKeyPage;
+    private final JnvstAnswerKeySets jnvstAnswerKeySets;
 
     public SeoBodyService(SeoHeadService seoHeadService, SchoolService schoolService, LocationService locationService,
                           SchoolFaqService faqService, UpdateFeedService updateFeed, RankingCatalogService rankings,
@@ -125,9 +126,11 @@ public class SeoBodyService {
                           com.indiaschoolfinder.repository.PracticeSetRepository practiceSets, PlaceSummaryService placeSummary,
                           BestPlacesService bestPlaces, SchoolListService schoolLists, OlympiadPages olympiadPages,
                           AdmissionService admissions, NoticeService notices, ReferenceDataService referenceData,
-                          MentalAbilityPage mentalAbilityPage, JnvstAnswerKeyPage jnvstAnswerKeyPage) {
+                          MentalAbilityPage mentalAbilityPage, JnvstAnswerKeyPage jnvstAnswerKeyPage,
+                          JnvstAnswerKeySets jnvstAnswerKeySets) {
         this.mentalAbilityPage = mentalAbilityPage;
         this.jnvstAnswerKeyPage = jnvstAnswerKeyPage;
+        this.jnvstAnswerKeySets = jnvstAnswerKeySets;
         this.referenceData = referenceData;
         this.notices = notices;
         this.admissions = admissions;
@@ -188,6 +191,8 @@ public class SeoBodyService {
                 main = mentalAbility();
             } else if (p.equals(JnvstAnswerKeyPage.PATH)) {
                 main = jnvstAnswerKey();
+            } else if (p.equals(JnvstAnswerKeySets.PATH)) {
+                main = jnvstAnswerKeySets();
             } else if ((m = EXAM_GUIDE.matcher(p)).matches()) {
                 main = exam(examService.get(m.group(1)), heading, description, false);
             } else if ((m = EXAM.matcher(p)).matches() && !EXAM_PAGES.contains(m.group(1))) {
@@ -2004,17 +2009,23 @@ public class SeoBodyService {
                 .append(esc(c.originality().en())).append("</p><ul class=\"pr-grid\">")
                 .append(link("/exams/jnvst", "JNVST preparation: every section, full mock tests and a study plan"))
                 .append(link("/exams/jnvst/guide", "JNVST eligibility, dates, syllabus and result"))
+                .append(link(JnvstAnswerKeySets.PATH, ANSWER_KEY_SETS_LINK))
+                .append(link(JnvstAnswerKeyPage.PATH, ANSWER_KEY_LINK))
                 .append("</ul>");
         return h.toString();
     }
 
-    /** On the JNVST pages only: the links to the Mental Ability page and to the 2027 answer key. */
+    /** On the JNVST pages only: the links to the Mental Ability page and to the 2027 answer keys. */
     private static void mentalAbilityLink(StringBuilder h, String examSlug) {
         if ("jnvst".equals(examSlug)) {
             h.append("<p><a href=\"").append(MentalAbilityPage.PATH).append("\">").append(esc(MENTAL_ABILITY_LINK)).append("</a></p>");
+            h.append("<p><a href=\"").append(JnvstAnswerKeySets.PATH).append("\">").append(esc(ANSWER_KEY_SETS_LINK)).append("</a></p>");
             h.append("<p><a href=\"").append(JnvstAnswerKeyPage.PATH).append("\">").append(esc(ANSWER_KEY_LINK)).append("</a></p>");
         }
     }
+
+    /** The link to the JNVST 2027 answer keys for every booklet set from the other JNVST pages (the app words it the same way). */
+    static final String ANSWER_KEY_SETS_LINK = "JNVST 2027 answer key: sets A to J (28 November 2026), with solutions and a marks calculator";
 
     /** The link to the JNVST 2027 answer key from the other JNVST pages (the app words it the same way). */
     static final String ANSWER_KEY_LINK = "JNVST 2027 answer key: Class 6, Set F (28 November 2026), with solutions and a marks calculator";
@@ -2097,6 +2108,100 @@ public class SeoBodyService {
                 .append(link("/exams/jnvst", "JNVST preparation: every section, full mock tests and a study plan"))
                 .append(link("/exams/jnvst/guide", "JNVST eligibility, dates, syllabus and result"))
                 .append(link(MentalAbilityPage.PATH, MENTAL_ABILITY_LINK))
+                .append("</ul>");
+        return h.toString();
+    }
+
+    /**
+     * The JNVST 2027 answer keys for sets A to J as the app shows them (pages/JnvstAnswerKeySetsPage.tsx), in English
+     * with the Hindi alongside: every set's key in its own order, then each question once, with its number in every
+     * set, the answer and why. Choosing a set and the marks calculator need the app.
+     */
+    String jnvstAnswerKeySets() {
+        JnvstAnswerKeySets.Content c = jnvstAnswerKeySets.content();
+        JnvstAnswerKeyPage.Content f = jnvstAnswerKeyPage.content();
+        StringBuilder h = new StringBuilder();
+        crumbs(h, "/exams", "Exams", "/exams/jnvst", "JNVST");
+        heading(h, esc(c.heading().en()), esc(c.intro().en()));
+        h.append("<p lang=\"hi\"><strong>").append(esc(c.heading().hi())).append("</strong> ").append(esc(c.intro().hi()))
+                .append("</p><dl class=\"pr-facts\">");
+        c.facts().forEach(x -> fact(h, esc(x.label().en()), x.value().en()));
+        h.append("</dl><p>").append(esc(c.matchNote().en())).append("</p><p lang=\"hi\">").append(esc(c.matchNote().hi()))
+                .append("</p><p>Last updated ").append(time(c.updatedOn())).append(". Keys checked on ")
+                .append(time(c.verifiedOn())).append(".</p><p><a href=\"").append(esc(c.pdf().path()))
+                .append("\">Download the answer keys and explanations as a PDF</a> (").append(c.pdf().pages())
+                .append(" pages, ").append(c.pdf().kb()).append(" KB, Hindi and English).</p>");
+
+        h.append("<h2>Answer key for each set</h2><p>The letters are in each booklet’s own question order, in fives. ")
+                .append("A dash is a question that is still pending.</p>");
+        for (JnvstAnswerKeySets.BookletSet set : c.sets()) {
+            List<JnvstAnswerKeySets.Row> rows = jnvstAnswerKeySets.rows(set);
+            h.append("<h3>JNVST 2027 Set ").append(set.set()).append(" answer key</h3><p>Booklet we read: ")
+                    .append(esc(set.language().en())).append(" (").append(esc(set.code())).append("). ")
+                    .append(80 - set.pending()).append(" of 80 questions matched to the booklet. ").append(esc(set.check().en()))
+                    .append("</p><ul class=\"pr-list\">");
+            for (JnvstAnswerKeyPage.Section s : jnvstAnswerKeySets.sections()) {
+                StringBuilder key = new StringBuilder();
+                rows.subList(s.first() - 1, s.last()).forEach(r -> key.append(r.isPending() ? "–" : r.answer()));
+                h.append("<li>").append(esc(s.name().en())).append(" (").append(s.first()).append("–").append(s.last())
+                        .append("): ").append(key.toString().replaceAll("(.{5})(?!$)", "$1 ")).append("</li>");
+            }
+            h.append("</ul>");
+        }
+
+        h.append("<h2>Subject-wise paper analysis</h2>");
+        for (JnvstAnswerKeySets.Part part : c.analysis()) {
+            JnvstAnswerKeyPage.Section s = jnvstAnswerKeySets.sections().stream().filter(x -> x.id().equals(part.id()))
+                    .findFirst().orElseThrow();
+            h.append("<h3>").append(esc(s.name().en())).append(" · ").append(esc(s.name().hi())).append("</h3><ul class=\"pr-list\">");
+            part.topics().forEach(x -> h.append("<li>").append(esc(x.name().en())).append(" · <span lang=\"hi\">")
+                    .append(esc(x.name().hi())).append("</span>: ").append(x.questions().size())
+                    .append(x.questions().size() == 1 ? " question" : " questions").append("</li>"));
+            h.append("</ul>");
+        }
+
+        h.append("<h2>Answers with explanations</h2><p>Every booklet we read has the same 80 questions. Each is given once, ")
+                .append("with its number in each set where we have seen it.</p>");
+        List<JnvstAnswerKeySets.Row> questions = jnvstAnswerKeySets.questions();
+        for (JnvstAnswerKeyPage.Section s : jnvstAnswerKeySets.sections()) {
+            h.append("<h3>").append(esc(s.name().en())).append(" · ").append(esc(s.name().hi())).append("</h3>");
+            for (JnvstAnswerKeySets.Row q : questions.subList(s.first() - 1, s.last())) {
+                h.append("<p><strong>").append(esc(q.asks().en())).append("</strong> <strong>Correct answer: (").append(q.answer())
+                        .append(") ").append(esc(q.answerText().en())).append(".</strong> ").append(esc(q.why().en()))
+                        .append(" Question number by set: ").append(jnvstAnswerKeySets.numbers(q.setF())).append(".</p>")
+                        .append("<p lang=\"hi\"><strong>").append(esc(q.asks().hi())).append("</strong> <strong>सही उत्तर: (")
+                        .append(q.answer()).append(") ").append(esc(q.answerText().hi())).append("।</strong> ")
+                        .append(esc(q.why().hi())).append("</p>");
+            }
+        }
+
+        h.append("<h2>Marks and qualifying marks</h2><p>").append(esc(f.scoring().note().en())).append("</p><ul class=\"pr-list\">");
+        f.scoring().qualifying().forEach(r -> h.append("<li>").append(esc(r.label().en())).append(": at least ").append(r.min())
+                .append(" marks</li>"));
+        h.append("</ul><p>").append(esc(f.scoring().disclaimer().en())).append("</p><p>The marks calculator on this page works ")
+                .append("in the browser for every complete set.</p><h2>What NVS has published</h2><dl class=\"pr-faq\">");
+        c.official().forEach(o -> h.append("<dt>").append(esc(o.label().en())).append("</dt><dd>").append(esc(o.value().en()))
+                .append("</dd>"));
+        h.append("</dl><h2>How these keys were prepared</h2><p>").append(esc(c.method().en())).append("</p><p lang=\"hi\">")
+                .append(esc(c.method().hi())).append("</p><p>").append(esc(c.paperNote().en())).append("</p><p lang=\"hi\">")
+                .append(esc(c.paperNote().hi())).append("</p><h2>Questions parents ask</h2><dl class=\"pr-faq\">");
+        c.faq().forEach(x -> h.append("<dt>").append(esc(x.q().en())).append("</dt><dd>").append(esc(x.a().en())).append("</dd>")
+                .append("<dt lang=\"hi\">").append(esc(x.q().hi())).append("</dt><dd lang=\"hi\">").append(esc(x.a().hi())).append("</dd>"));
+        h.append("</dl>");
+        if (!c.changes().isEmpty()) {
+            h.append("<h2>Corrections</h2><ul class=\"pr-list\">");
+            c.changes().forEach(ch -> h.append("<li>").append(time(ch.date())).append(": ").append(esc(ch.text().en())).append("</li>"));
+            h.append("</ul>");
+        }
+        h.append("<h2>Sources</h2><ul class=\"pr-list\">");
+        c.sources().forEach(s -> h.append("<li><a href=\"").append(esc(s.url())).append("\" rel=\"noopener\">").append(esc(s.label()))
+                .append("</a></li>"));
+        h.append("</ul><p>Found a mistake? <a href=\"/contact?topic=CORRECTION\" rel=\"nofollow\">Tell us the set and the question ")
+                .append("number</a>.</p><ul class=\"pr-grid\">")
+                .append(link("/exams/jnvst", "JNVST preparation: every section, full mock tests and a study plan"))
+                .append(link("/exams/jnvst/guide", "JNVST eligibility, dates, syllabus and result"))
+                .append(link(MentalAbilityPage.PATH, MENTAL_ABILITY_LINK))
+                .append(link(JnvstAnswerKeyPage.PATH, ANSWER_KEY_LINK))
                 .append("</ul>");
         return h.toString();
     }

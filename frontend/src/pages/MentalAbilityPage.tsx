@@ -4,7 +4,7 @@ import { Icon } from '../components/common/Icon';
 import { FigureRow, FigureView } from '../components/exam/FigureView';
 import type { Bi, Lang } from '../content/examPrep';
 import { MA_T as T, MENTAL_ABILITY as c, type MentalAbilityExample, type MentalAbilityPart } from '../content/jnvstMentalAbility';
-import { ANSWER_KEY_LINK, ANSWER_KEY_PATH } from '../content/jnvstLinks';
+import { ANSWER_KEY_LINK, ANSWER_KEY_PATH, ANSWER_KEY_SETS_LINK, ANSWER_KEY_SETS_PATH } from '../content/jnvstLinks';
 import { useApi } from '../hooks/useApi';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { practiceService } from '../services/publicApi';
@@ -169,6 +169,7 @@ export function MentalAbilityPage() {
           <div className="flex flex-wrap gap-3 pt-1">
             <Link to="/exams/jnvst" className="link font-semibold">{t(T.prep)}</Link>
             <Link to="/exams/jnvst/guide" className="link font-semibold">{t(T.guide)}</Link>
+            <Link to={ANSWER_KEY_SETS_PATH} className="link font-semibold">{t(ANSWER_KEY_SETS_LINK)}</Link>
             <Link to={ANSWER_KEY_PATH} className="link font-semibold">{t(ANSWER_KEY_LINK)}</Link>
           </div>
         </section>

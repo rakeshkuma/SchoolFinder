@@ -314,6 +314,7 @@ public class SeoHeadService {
     private final OlympiadPages olympiadPages;
     private final MentalAbilityPage mentalAbilityPage;
     private final JnvstAnswerKeyPage jnvstAnswerKeyPage;
+    private final JnvstAnswerKeySets jnvstAnswerKeySets;
 
     public SeoHeadService(SchoolService schoolService, LocationService locationService,
                           EducationBoardRepository boardRepository, SchoolRepository schoolRepository,
@@ -323,9 +324,10 @@ public class SeoHeadService {
                           SchoolFaqService faqService, FeeService feeService, AdmissionService admissionService,
                           com.indiaschoolfinder.repository.SchoolFacilityRepository facilityRepository,
                           OlympiadPages olympiadPages, NoticeService notices, MentalAbilityPage mentalAbilityPage,
-                          JnvstAnswerKeyPage jnvstAnswerKeyPage) {
+                          JnvstAnswerKeyPage jnvstAnswerKeyPage, JnvstAnswerKeySets jnvstAnswerKeySets) {
         this.mentalAbilityPage = mentalAbilityPage;
         this.jnvstAnswerKeyPage = jnvstAnswerKeyPage;
+        this.jnvstAnswerKeySets = jnvstAnswerKeySets;
         this.notices = notices;
         this.olympiadPages = olympiadPages;
         this.faqService = faqService;
@@ -414,6 +416,9 @@ public class SeoHeadService {
             }
             if (p.equals(JnvstAnswerKeyPage.PATH)) {
                 return jnvstAnswerKey(baseUrl);
+            }
+            if (p.equals(JnvstAnswerKeySets.PATH)) {
+                return jnvstAnswerKeySets(baseUrl);
             }
             if ((m = EXAM.matcher(p)).matches()) {
                 return PREP_PAGES.contains(m.group(1)) ? prepPage(examService.get(m.group(1)), baseUrl) : exam(examService.get(m.group(1)), baseUrl);
@@ -1419,6 +1424,41 @@ public class SeoHeadService {
         // The link preview WhatsApp and other apps show: the 1200 × 630 picture (frontend/public), its size and what it says.
         return head + meta("property", "og:image:width", "1200") + meta("property", "og:image:height", "630")
                 + meta("property", "og:image:alt", "JNVST 2027 answer key, Class 6 Set F: all 80 answers explained in Hindi and English")
+                + meta("property", "article:published_time", c.publishedOn().toString())
+                + meta("property", "article:modified_time", c.updatedInIndia().toString())
+                + meta("name", "twitter:card", "summary_large_image") + meta("name", "twitter:title", c.title())
+                + meta("name", "twitter:description", c.description()) + meta("name", "twitter:image", image);
+    }
+
+    /** The JNVST 2027 answer keys for sets A to J on one page (JnvstAnswerKeySets): an unofficial key, as Set F's page. */
+    private String jnvstAnswerKeySets(String baseUrl) {
+        JnvstAnswerKeySets.Content c = jnvstAnswerKeySets.content();
+        String url = baseUrl + JnvstAnswerKeySets.PATH;
+        String image = baseUrl + JnvstAnswerKeySets.SHARE_IMAGE;
+        Map<String, Object> article = new LinkedHashMap<>();
+        article.put("@context", "https://schema.org");
+        article.put("@type", "Article");
+        article.put("headline", c.heading().en());
+        article.put("alternativeHeadline", c.heading().hi());
+        article.put("description", c.description());
+        article.put("url", url);
+        article.put("mainEntityOfPage", Map.of("@type", "WebPage", "@id", url));
+        article.put("inLanguage", List.of("en-IN", "hi-IN"));
+        article.put("about", Map.of("@type", "Thing", "name", "JNVST 2027 (Jawahar Navodaya Vidyalaya Selection Test, Class VI)"));
+        article.put("datePublished", c.publishedOn().toString());
+        article.put("dateModified", c.updatedInIndia().toString());
+        article.put("citation", c.sources().stream().map(JnvstAnswerKeyPage.Source::url).toList());
+        article.put("image", image);
+        article.put("author", publisher(baseUrl));
+        article.put("publisher", publisher(baseUrl));
+        String head = tags(c.title(), c.description(), url, image, false, List.of(
+                crumbs(listItem(1, "Home", baseUrl + "/"), listItem(2, "Entrance exams", baseUrl + "/exams"),
+                        listItem(3, "JNVST preparation", baseUrl + "/exams/jnvst"), listItem(4, "2027 answer keys", url)),
+                article,
+                faqPage(c.faq().stream().map(f -> new SchoolFaqService.Faq(f.q().en(), f.a().en())).toList())))
+                .replace(meta("property", "og:type", "website"), meta("property", "og:type", "article"));
+        return head + meta("property", "og:image:width", "1200") + meta("property", "og:image:height", "630")
+                + meta("property", "og:image:alt", "JNVST 2027 answer key, Class 6: choose your set, A to J")
                 + meta("property", "article:published_time", c.publishedOn().toString())
                 + meta("property", "article:modified_time", c.updatedInIndia().toString())
                 + meta("name", "twitter:card", "summary_large_image") + meta("name", "twitter:title", c.title())

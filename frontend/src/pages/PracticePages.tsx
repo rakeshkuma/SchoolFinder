@@ -29,7 +29,7 @@ import { NotFoundPage } from './InfoPages';
 import { classFromSlug, OLYMPIAD_DESCRIPTION, OLYMPIAD_DOC_TITLE, OLYMPIAD_PATH, olympiadClassHeading, olympiadClassPath } from '../content/olympiad';
 import { classOf, OlympiadPractice, olympiadSessionText } from './OlympiadPractice';
 import { examGuideSection } from '../utils/sectionAddress';
-import { ANSWER_KEY_PATH } from '../content/jnvstLinks';
+import { ANSWER_KEY_SETS_PATH } from '../content/jnvstLinks';
 
 /** Shown wherever practice questions appear: they are this site's own, never the exam body's. */
 export const PRACTICE_LABEL = 'SchoolDhundo Practice Questions';
@@ -1358,7 +1358,7 @@ function Results({ sitting, result, answers, marked, onRestart, headingRef }: {
           <Link to={(sitting.home ?? PRACTICE_HOME).to} className="btn-secondary">{sitting.home ? `More ${sitting.home.label}` : 'Start another practice'}</Link>
           {sitting.home && <Link to="/exams/practice/progress" className="btn-ghost"><Icon name="chart" className="h-4 w-4" /> View My Practice Progress</Link>}
           {sitting.examSlug && <Link to={`/exams/${sitting.examSlug}`} className="btn-ghost">Exam guide</Link>}
-          {sitting.examSlug === 'jnvst' && <Link to={ANSWER_KEY_PATH} className="btn-ghost">JNVST 2027 answer key</Link>}
+          {sitting.examSlug === 'jnvst' && <Link to={ANSWER_KEY_SETS_PATH} className="btn-ghost">JNVST 2027 answer key</Link>}
         </div>
       </section>
 

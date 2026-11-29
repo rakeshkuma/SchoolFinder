@@ -4,7 +4,7 @@
  * `section` matches the section name of the questions in the practice bank (tools/practice/jnvst).
  */
 import type { Bi, PrepConfig, PrepTexts, RoadmapStage } from './examPrep';
-import { ANSWER_KEY_PATH, MENTAL_ABILITY_LINK, MENTAL_ABILITY_PATH } from './jnvstLinks';
+import { ANSWER_KEY_PATH, ANSWER_KEY_SETS_PATH, MENTAL_ABILITY_LINK, MENTAL_ABILITY_PATH } from './jnvstLinks';
 
 export type { Bi, Lang } from './examPrep';
 
@@ -247,11 +247,12 @@ export const JNVST_PREP: PrepConfig = {
   links: [[JNVST_PROSPECTUS_URL, T.prospectus], [JNVST_PORTAL_URL, T.portal], [JNVST_PREVIOUS_PAPER_URL, T.previousPaper]],
   findSchools: { to: '/schools?network=JAWAHAR_NAVODAYA_VIDYALAYA', label: { en: 'Find the JNV in your district', hi: 'अपने ज़िले का जवाहर नवोदय विद्यालय खोजें' } },
   answerKey: {
-    to: ANSWER_KEY_PATH,
+    to: ANSWER_KEY_SETS_PATH,
     tag: { en: 'Test held on 28 Nov 2026', hi: 'परीक्षा 28 नवंबर 2026 को हुई' },
-    label: { en: 'JNVST 2027 answer key (Set F)', hi: 'JNVST 2027 उत्तर-कुंजी (सेट F)' },
-    note: { en: 'All 80 answers explained, with a marks calculator', hi: 'सभी 80 उत्तरों की व्याख्या, अंक कैलकुलेटर के साथ' },
+    label: { en: 'JNVST 2027 answer key (Sets A to J)', hi: 'JNVST 2027 उत्तर-कुंजी (सेट A से J)' },
+    note: { en: 'Choose your set: explanations, marks calculator and PDF', hi: 'अपना सेट चुनें: व्याख्या, अंक कैलकुलेटर और PDF' },
   },
+  answerKeyMore: { to: ANSWER_KEY_PATH, label: { en: 'Set F page with its own PDF', hi: 'सेट F का पेज, अपनी PDF के साथ' } },
   pattern: {
     year: { en: JNVST_PATTERN_YEAR, hi: JNVST_PATTERN_YEAR },
     sourceLabel: 'NVS Prospectus cum Notification, JNVST 2027, sections 5–7',

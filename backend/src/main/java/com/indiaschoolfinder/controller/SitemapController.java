@@ -64,6 +64,7 @@ public class SitemapController {
     private final com.indiaschoolfinder.service.NoticeService notices;
     private final com.indiaschoolfinder.service.MentalAbilityPage mentalAbilityPage;
     private final com.indiaschoolfinder.service.JnvstAnswerKeyPage jnvstAnswerKeyPage;
+    private final com.indiaschoolfinder.service.JnvstAnswerKeySets jnvstAnswerKeySets;
 
     public SitemapController(SchoolRepository schoolRepository, ExamRepository examRepository, LocationService locationService,
                              AppProperties properties, com.indiaschoolfinder.repository.PracticeSetRepository practiceSetRepository,
@@ -74,9 +75,11 @@ public class SitemapController {
                              com.indiaschoolfinder.repository.SiteUpdateRepository siteUpdates,
                              com.indiaschoolfinder.service.NoticeService notices,
                              com.indiaschoolfinder.service.MentalAbilityPage mentalAbilityPage,
-                             com.indiaschoolfinder.service.JnvstAnswerKeyPage jnvstAnswerKeyPage) {
+                             com.indiaschoolfinder.service.JnvstAnswerKeyPage jnvstAnswerKeyPage,
+                             com.indiaschoolfinder.service.JnvstAnswerKeySets jnvstAnswerKeySets) {
         this.mentalAbilityPage = mentalAbilityPage;
         this.jnvstAnswerKeyPage = jnvstAnswerKeyPage;
+        this.jnvstAnswerKeySets = jnvstAnswerKeySets;
         this.siteUpdates = siteUpdates;
         this.notices = notices;
         this.olympiadPages = olympiadPages;
@@ -263,6 +266,9 @@ public class SitemapController {
                 // Dated by when its text last changed (a corrected answer), the time the page shows.
                 url(xml, base + com.indiaschoolfinder.service.JnvstAnswerKeyPage.PATH,
                         jnvstAnswerKeyPage.content().updatedOn().atStartOfDay(ZoneOffset.UTC).toInstant());
+                // Sets A to J on one page, dated the same way.
+                url(xml, base + com.indiaschoolfinder.service.JnvstAnswerKeySets.PATH,
+                        jnvstAnswerKeySets.content().updatedOn().atStartOfDay(ZoneOffset.UTC).toInstant());
             }
         }
         // Class pages only for classes with an entrance test; state pages only for states with their own exam

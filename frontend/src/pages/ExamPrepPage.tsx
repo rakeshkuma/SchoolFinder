@@ -137,6 +137,11 @@ export function ExamPrepPage({ config: c }: { config: PrepConfig }) {
                 <p className="mt-1 text-sm text-brand-100">{t(c.answerKey.note)} →</p>
               </Link>
             )}
+            {c.answerKeyMore && (
+              <Link to={c.answerKeyMore.to} className="rounded-2xl bg-white/10 px-5 py-3 text-sm font-semibold text-white ring-1 ring-white/20 transition hover:bg-white/20">
+                {t(c.answerKeyMore.label)} →
+              </Link>
+            )}
             <div className="grid grid-cols-3 gap-3 text-center">
               {c.heroStats.map(([v, l]) => (
                 <div key={l.en} className="rounded-2xl bg-white/10 p-3 ring-1 ring-white/15">

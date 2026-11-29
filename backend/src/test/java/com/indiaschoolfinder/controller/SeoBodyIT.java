@@ -26,6 +26,9 @@ class SeoBodyIT extends AbstractIntegrationTest {
     @org.springframework.beans.factory.annotation.Autowired
     private com.indiaschoolfinder.service.JnvstAnswerKeyPage jnvstAnswerKeyPage;
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.indiaschoolfinder.service.JnvstAnswerKeySets jnvstAnswerKeySets;
+
     private String fetch(String url) throws Exception {
         MvcResult result = mockMvc.perform(get(url)).andExpect(status().isOk()).andReturn();
         return result.getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
@@ -221,6 +224,55 @@ class SeoBodyIT extends AbstractIntegrationTest {
         assertThat(fetch("/api/v1/seo/body/exams/aissee")).doesNotContain("/exams/jnvst/answer-key-2027");
         assertThat(fetch("/sitemaps/exams.xml"))
                 .contains("<loc>http://localhost/exams/jnvst/answer-key-2027</loc><lastmod>" + page.updatedOn() + "</lastmod>");
+    }
+
+    /** /exams/jnvst/2027-answer-keys: one page with every set's key, each question once, its head, links and sitemap. */
+    @Test
+    void theJnvstAnswerKeysForEverySetAreOnePage() throws Exception {
+        mockMvc.perform(post("/api/v1/admin/exams/import").header("Authorization", editorToken())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(new org.springframework.core.io.ClassPathResource("seed/exams.json").getContentAsString(java.nio.charset.StandardCharsets.UTF_8)))
+                .andExpect(status().isOk());
+        var content = jnvstAnswerKeySets.content();
+        String page = "/exams/jnvst/2027-answer-keys";
+        assertThat(fetch("/api/v1/seo/head" + page)).contains("<title>" + content.title() + "</title>")
+                .contains("<link rel=\"canonical\" href=\"http://localhost" + page + "\" />").doesNotContain("noindex")
+                .contains("\"@type\":\"Article\"").contains("\"@type\":\"FAQPage\"").contains("\"@type\":\"BreadcrumbList\"")
+                .contains("\"dateModified\":\"" + content.updatedInIndia() + "\"")
+                .contains("<meta property=\"og:type\" content=\"article\"").doesNotContain("content=\"website\"")
+                .contains("<meta property=\"og:image\" content=\"http://localhost/images/og/jnvst-2027-answer-keys-all-sets.png\"")
+                .contains("<meta name=\"twitter:card\" content=\"summary_large_image\"");
+
+        String body = fetch("/api/v1/seo/body" + page);
+        assertThat(body).contains("<h1>" + content.heading().en() + "</h1>").contains("<p lang=\"hi\"><strong>" + content.heading().hi())
+                .contains("<a href=\"" + content.pdf().path() + "\">").contains("<h2>Subject-wise paper analysis</h2>")
+                .contains("<h2>Marks and qualifying marks</h2>").contains("at least 14 marks")
+                .contains("<dt>Are these official NVS answer keys?</dt>").contains("<dt lang=\"hi\">")
+                .contains("63 of 80 questions matched to the booklet").contains("href=\"/exams/jnvst/answer-key-2027\"");
+        for (var set : content.sets()) {
+            StringBuilder key = new StringBuilder();
+            jnvstAnswerKeySets.rows(set).forEach(r -> key.append(r.isPending() ? "–" : r.answer()));
+            String fives = key.substring(40, 60).replaceAll("(.{5})(?!$)", "$1 ");
+            assertThat(body).as("set " + set.set()).contains("<h3>JNVST 2027 Set " + set.set() + " answer key</h3>")
+                    .contains(set.code()).contains("<li>Arithmetic (41–60): " + fives + "</li>");
+        }
+        assertThat(body.split("Correct answer: \\(", -1)).hasSize(81);
+        assertThat(body.split("सही उत्तर: \\(", -1)).hasSize(81);
+        assertThat(body).contains("Question number by set: " + jnvstAnswerKeySets.numbers(80) + ".").doesNotContain("Passage 1");
+
+        // One address for every set: nothing under it is a page, and the sitemap lists it once.
+        for (String other : List.of("/set-a", "/set-f", "/set-z")) {
+            assertThat(fetch("/api/v1/seo/head" + page + other)).as(other).contains("noindex");
+            assertThat(fetch("/api/v1/seo/body" + page + other)).as(other).isEmpty();
+        }
+        assertThat(fetch("/sitemaps/exams.xml")).contains("<loc>http://localhost" + page + "</loc><lastmod>" + content.updatedOn() + "</lastmod>")
+                .doesNotContain(page + "/");
+        // Linked from the JNVST pages, beside the Set F page, and not from other exams.
+        for (String from : List.of("/exams/jnvst", "/exams/jnvst/guide", "/exams/jnvst/mental-ability")) {
+            assertThat(fetch("/api/v1/seo/body" + from)).as(from).contains("href=\"" + page + "\"")
+                    .contains("href=\"/exams/jnvst/answer-key-2027\"");
+        }
+        assertThat(fetch("/api/v1/seo/body/exams/aissee")).doesNotContain(page);
     }
 
     /** The admission guide's text, readable without the app (28 Nov 2026: 55 words, the heading and one line, before). */

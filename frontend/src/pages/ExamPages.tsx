@@ -12,7 +12,7 @@ import { Pagination } from '../components/common/Pagination';
 import { AsyncContent, EmptyState, ErrorState, Spinner } from '../components/common/States';
 import { Tabs } from '../components/common/Tabs';
 import { BOARDING_SCHOOLS } from '../content/boarding';
-import { ANSWER_KEY_LINK, ANSWER_KEY_PATH, MENTAL_ABILITY_LINK, MENTAL_ABILITY_PATH } from '../content/jnvstLinks';
+import { ANSWER_KEY_LINK, ANSWER_KEY_PATH, ANSWER_KEY_SETS_LINK, ANSWER_KEY_SETS_PATH, MENTAL_ABILITY_LINK, MENTAL_ABILITY_PATH } from '../content/jnvstLinks';
 import { useApi } from '../hooks/useApi';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { savedExams, useLocalList } from '../hooks/usePersonal';
@@ -557,10 +557,13 @@ export function ExamGuidePage() {
           </Link>
         )}
         {exam.slug === 'jnvst' && (
-          <Link to={ANSWER_KEY_PATH} className="card mb-6 flex flex-wrap items-center justify-between gap-3 border-accent-200 bg-accent-50/60 p-4 text-sm hover:shadow-lift">
-            <span><span className="font-semibold text-ink">Test held on 28 Nov 2026:</span> {ANSWER_KEY_LINK.en}.</span>
-            <span className="font-semibold text-brand-700">Check the answers →</span>
-          </Link>
+          <div className="mb-6">
+            <Link to={ANSWER_KEY_SETS_PATH} className="card flex flex-wrap items-center justify-between gap-3 border-accent-200 bg-accent-50/60 p-4 text-sm hover:shadow-lift">
+              <span><span className="font-semibold text-ink">Test held on 28 Nov 2026:</span> {ANSWER_KEY_SETS_LINK.en}.</span>
+              <span className="font-semibold text-brand-700">Choose your set →</span>
+            </Link>
+            <p className="mt-2 text-sm"><Link to={ANSWER_KEY_PATH} className="link">{ANSWER_KEY_LINK.en}</Link></p>
+          </div>
         )}
 
         <section aria-label="Current status" className="card mb-6 flex flex-wrap items-center gap-x-6 gap-y-3 p-4 text-sm">
