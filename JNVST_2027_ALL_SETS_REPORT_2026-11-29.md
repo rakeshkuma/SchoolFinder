@@ -1,6 +1,7 @@
 # JNVST 2027 answer keys for all booklet sets: what was found, built and tested (29 Nov 2026)
 
-For the site owner. **Nothing here is live yet:** it is built and tested locally, not committed, pushed or deployed.
+For the site owner. **Live since 29 Nov 2026** at https://schooldhundo.in/exams/jnvst/2027-answer-keys, deployed at the
+owner's "push and deploy" (commit 1a6fd13). The page is **not indexed yet** (see section 10).
 
 ## 1. Summary
 
@@ -90,7 +91,7 @@ is shown and clearly labelled.
 
 - **Data:** a set is only its question order, so no question is repeated. There are no new tables, packages or paid
   services. V54 adds one row and has never been released.
-- **nginx:** one new rule, so the PDF names this page as its canonical page. The rule was not tested on an nginx server.
+- **nginx:** one new rule, so the PDF names this page as its canonical page. The rule was checked on the live site.
 - **6 a.m. check:** not changed.
 
 ## 6. SEO, AEO and GEO
@@ -105,7 +106,7 @@ is shown and clearly labelled.
 - **hreflang is not used:** both languages are at the same address.
 - **Analytics:** the existing JNVST events are reused, now with the set letter or page name. Marks and chosen answers are
   never sent. Whether the events reach GA4 was not tested.
-- **Not done:** keyword research. Indexing and IndexNow must wait until the page is live.
+- **Not done:** keyword research. For indexing and IndexNow, see section 10.
 
 ## 7. Tests
 
@@ -128,7 +129,7 @@ is shown and clearly labelled.
 - **Page weight:** 56 KB of page code (16 KB compressed), plus the 90 KB Set F content file (25 KB compressed).
 - **Local database only:** the old V54 row and its history entry were removed so that the new V54 could run. Nothing on
   the live site was touched.
-- **Not tested:** the live site, signing in, GA4, Tag Manager and the admin screens in a browser. Printing was not tried.
+- **Not tested:** signing in, GA4, Tag Manager and the admin screens in a browser. Printing was not tried.
 
 ## 8. Sources
 
@@ -144,8 +145,8 @@ Read on 29 November 2026; all except NVS are third parties and unofficial.
 
 ## 9. What to do next
 
-1. **Deploy:** say "push and deploy". After it, the live pages will be checked, then indexing will be requested once for
-   the page, and IndexNow will be used.
+1. **Search Console:** in a few days, check whether the page is indexed, and which of this page and the Set F page Google
+   shows. Do not request indexing again while the page is unchanged.
 2. **Set I:** needs a clear copy of the pages with questions 21–25, 34 and 55–65. Once they are checked, add them to the
    builder and update the text. If the order is the same as Set A's, also mark it `sameAs: 'A'`; the builder will ask
    for it. Set I's calculator will then appear.
@@ -155,3 +156,35 @@ Read on 29 November 2026; all except NVS are third parties and unofficial.
 6. **Check one Set F statement (owner to decide):** the Set F page says no official key was found for the 2026 test.
    Careers360 says one was released, but its dates contradict each other, so this is not confirmed. Set F was not
    changed.
+
+## 10. Deployment and live checks (29 Nov 2026, evening)
+
+- **Deployed:** `develop` was pushed (ea1eee5 → 1a6fd13) and `deploy/oracle-micro-deploy.ps1` finished with exit code 0.
+  The site answered HTTP 200.
+- **New page:** it has its own title and canonical, no `noindex`, valid structured data and 80 answers in each language.
+  **All ten live keys match the tested ones**, in both the crawler HTML and Chrome. Set I has no calculator.
+- **Files:** the live PDF and share picture are byte-for-byte the tested files. The PDF's canonical link works.
+- **Other pages:** the sitemap lists the page once. The all-sets update is first in the updates feed. The crawler HTML for
+  the home, JNVST preparation, guide, Mental Ability and updates pages links to the new page. All 17 other addresses
+  checked answered HTTP 200.
+- **Set F page:** its title, description, canonical and all 80 questions and answers are the same, and its PDF is
+  unchanged. Apart from the app's file names, the only difference in its HTML is the order of two labels in the
+  structured data, which means the same thing. Existing code (`Map.of`) can change that order when the server restarts.
+
+| Indexing step | Result |
+|---|---|
+| Search Console, URL inspection | "URL is not on Google": "URL is unknown to Google" |
+| Search Console, live test (6:49 pm) | "URL is available to Google"; the page can be indexed; breadcrumbs valid |
+| Search Console, request indexing | "Indexing requested", **once**. This is a queue, not a promise |
+| IndexNow | One address sent; **HTTP 200**. Received, not indexed |
+
+**Found and fixed before release:** the page said "Last updated 7:30 pm" when it was only 6:30 pm. It now gives the time the
+content was last edited (5:16 pm), and the builder refuses a future time. Only the JNVST, crawler-page and updates tests
+were run again after this change (25 frontend and 32 backend tests, all pass).
+
+**A short delay after the deploy:** until nginx's 10-minute copy was replaced, the new address still sent the old "unknown
+page" version with `noindex`. It had been opened just before the deploy, so nginx had saved it. Indexing was requested
+only after the correct version was live. Next time, do not open a new address before the deploy.
+
+**Hidden text on the NVS portal:** its source has a link named "Class VI JNVST Result 2027 (Summer Bound)" inside an HTML
+comment, which visitors cannot see. It is not a published result. The hidden link was not opened or used.
