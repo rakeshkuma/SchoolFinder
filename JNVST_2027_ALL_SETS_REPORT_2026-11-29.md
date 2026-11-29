@@ -2,7 +2,7 @@
 
 For the site owner. **Live since 29 Nov 2026** at https://schooldhundo.in/exams/jnvst/2027-answer-keys, deployed at the
 owner's "push and deploy" (commit 1a6fd13). The page was **not indexed** when last checked (see section 10). **Set I was
-completed later that evening. That change is tested but not deployed** (see section 11). Sections 5, 6, 7 and 10 describe
+completed later that evening, and that change is also live** (commit c85628f, see section 11). Sections 5, 6, 7 and 10 describe
 the first release.
 
 ## 1. Summary
@@ -193,7 +193,8 @@ comment, which visitors cannot see. It is not a published result. The hidden lin
 
 ## 11. Update: Set I completed (29 Nov 2026, evening)
 
-**Status: tested on this PC. Not pushed, deployed or sent for indexing.** These steps need the owner's approval.
+**Status: live since 29 Nov 2026, about 7:40 pm,** at the owner's second "push and deploy" (commit c85628f). Google was not
+asked to index the page again, and IndexNow was not used again: both need the owner's approval.
 
 **How the 17 questions were read:** they are in two YouTube videos from Akanksha Junior Classes, the channel used for the
 first 63. Each was matched with its Set F question, and the options were visible in Set F's order. Every page has the code
@@ -238,5 +239,18 @@ first 63. Each was matched with its Set F question, and the options were visible
 
 - **Fixed in a new test:** it first expected four choices for each question in the calculator. There are five, because
   "not answered" is also a choice.
-- **Not tested:** the live site, because this change is not deployed. Printing and whether events reach GA4 are still
-  untested.
+- **CI:** passed for c85628f.
+- **Not tested:** printing, and whether events reach GA4.
+
+**Live checks after the deployment** (about 7:45 pm):
+
+- **Deployment:** `deploy/oracle-micro-deploy.ps1` finished with exit code 0, and the site answered HTTP 200.
+- **The page:** the new description and edit time are live. The canonical address is right, there is no `noindex`, and the
+  structured data parses. All ten keys match the tested ones, every set shows 80 of 80, and there are 80 answers in each
+  language. The old text about Set I is gone.
+- **Chrome:** `#set-i` opens Set I with nothing pending. With one right and one wrong answer, the calculator gives 1.25
+  and shows which answer was wrong. The choices saved in that browser were put back afterwards.
+- **Other parts:** the live PDF is byte-for-byte the tested file. The home page update has the new sentence (V55), and the
+  sitemap lists the page once. All 16 other addresses checked answered HTTP 200.
+- **Set F:** the app's file names aside, its HTML is identical to a copy saved just before the deployment. Its PDF and home
+  page update are also unchanged.
