@@ -4,6 +4,7 @@ import { Icon } from '../components/common/Icon';
 import { FigureRow, FigureView } from '../components/exam/FigureView';
 import type { Bi, Lang } from '../content/examPrep';
 import { MA_T as T, MENTAL_ABILITY as c, type MentalAbilityExample, type MentalAbilityPart } from '../content/jnvstMentalAbility';
+import { ANSWER_KEY_LINK, ANSWER_KEY_PATH } from '../content/jnvstLinks';
 import { useApi } from '../hooks/useApi';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { practiceService } from '../services/publicApi';
@@ -50,7 +51,7 @@ export function MentalAbilityPage() {
             {' / '}<Link to="/exams/jnvst" className="hover:text-white">JNVST</Link> / <span className="text-white">Mental Ability</span>
           </nav>
           <p className="text-sm font-semibold uppercase tracking-wide text-accent-300">{t(T.eyebrow)}</p>
-          <h1 className="mt-2 max-w-3xl font-display text-3xl font-extrabold leading-tight sm:text-4xl">{t(c.heading)}</h1>
+          <h1 className="mt-2 max-w-3xl font-display text-3xl font-extrabold leading-tight text-white sm:text-4xl">{t(c.heading)}</h1>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-brand-100">{t(c.intro)}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/exams/practice/jnvst-mat-1" className="btn-accent">{t(T.start)}</Link>
@@ -168,6 +169,7 @@ export function MentalAbilityPage() {
           <div className="flex flex-wrap gap-3 pt-1">
             <Link to="/exams/jnvst" className="link font-semibold">{t(T.prep)}</Link>
             <Link to="/exams/jnvst/guide" className="link font-semibold">{t(T.guide)}</Link>
+            <Link to={ANSWER_KEY_PATH} className="link font-semibold">{t(ANSWER_KEY_LINK)}</Link>
           </div>
         </section>
       </div>

@@ -87,6 +87,14 @@ public class UpdateFeedService {
 
     /** Current updates, most relevant first; {@code category} null means all. */
     public PageResponse<UpdateItem> feed(SiteUpdate.Category category, int page, int size) {
+        return feed(category, null, page, size);
+    }
+
+    /**
+     * The same, only those about one exam or scheme ({@code topic}: an exam slug such as "jnvst", as the daily check of
+     * an official site and the exam catalogue record it); null means every topic.
+     */
+    public PageResponse<UpdateItem> feed(SiteUpdate.Category category, String topic, int page, int size) {
         LocalDate today = LocalDate.now(clock.withZone(INDIA));
         List<Ranked> all = new ArrayList<>(editorial(today));
         Map<String, ExamSummaryDto> examsBySlug = exams.list(
@@ -117,6 +125,7 @@ public class UpdateFeedService {
         boolean opportunities = category == SiteUpdate.Category.ADMISSION || category == SiteUpdate.Category.JOB;
         List<UpdateItem> matching = all.stream()
                 .filter(r -> category == null || r.item().category() == category)
+                .filter(r -> topic == null || topic.equals(r.item().topic()))
                 .sorted(opportunities ? OPPORTUNITY_ORDER : ORDER)
                 .map(Ranked::item)
                 .toList();

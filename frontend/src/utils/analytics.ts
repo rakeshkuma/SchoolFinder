@@ -35,7 +35,14 @@ export type AnalyticsEvent =
   | 'quiz_complete'
   | 'paper_print'
   | 'google_sign_in'
-  | 'user_registration';
+  | 'user_registration'
+  // The JNVST 2027 answer key page: opened, an explanation read, marks estimated, printed, PDF downloaded, shared.
+  | 'jnvst_answer_key_view'
+  | 'jnvst_solution_view'
+  | 'jnvst_score_calculated'
+  | 'jnvst_answer_key_print'
+  | 'jnvst_pdf_download'
+  | 'jnvst_whatsapp_share';
 
 type Params = Record<string, string | number | boolean | undefined>;
 

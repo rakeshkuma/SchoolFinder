@@ -65,6 +65,8 @@ export interface PrepConfig {
   mockLine: (m: PracticeSetSummary, t: (b: Bi) => string) => string;
   links: [string, Bi][];
   findSchools: { to: string; label: Bi };
+  /** once a test has been held: SchoolDhundo's answer key for it, shown in the page's header */
+  answerKey?: { to: string; tag: Bi; label: Bi; note: Bi };
   pattern: {
     year: Bi;
     sourceLabel: string;

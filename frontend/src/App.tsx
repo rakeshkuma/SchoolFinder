@@ -41,6 +41,7 @@ const ExamsPage = page(() => import('./pages/ExamPages'), 'ExamsPage');
 const ExamGuidePage = page(() => import('./pages/ExamPages'), 'ExamGuidePage');
 const JnvstPrepPage = page(() => import('./pages/JnvstPrepPage'), 'JnvstPrepPage');
 const MentalAbilityPage = page(() => import('./pages/MentalAbilityPage'), 'MentalAbilityPage');
+const JnvstAnswerKeyPage = page(() => import('./pages/JnvstAnswerKeyPage'), 'JnvstAnswerKeyPage');
 const AisseePrepPage = page(() => import('./pages/AisseePrepPage'), 'AisseePrepPage');
 const NetarhatPrepPage = page(() => import('./pages/NetarhatPrepPage'), 'NetarhatPrepPage');
 const ExamFinderPage = page(() => import('./pages/ExamToolsPages'), 'ExamFinderPage');
@@ -226,6 +227,7 @@ export default function App() {
               <Route path="exams/practice/:slug/paper" element={<PracticePaperPage />} />
               <Route path="exams/jnvst" element={<JnvstPrepPage />} />
               <Route path="exams/jnvst/mental-ability" element={<MentalAbilityPage />} />
+              <Route path="exams/jnvst/answer-key-2027" element={<JnvstAnswerKeyPage />} />
               <Route path="exams/aissee" element={<AisseePrepPage />} />
               <Route path="exams/netarhat" element={<NetarhatPrepPage />} />
               <Route path="exams/:slug/guide" element={<ExamGuidePage />} />

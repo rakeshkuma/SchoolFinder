@@ -23,6 +23,9 @@ class SeoBodyIT extends AbstractIntegrationTest {
     @org.springframework.beans.factory.annotation.Autowired
     private com.indiaschoolfinder.service.MentalAbilityPage mentalAbilityPage;
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.indiaschoolfinder.service.JnvstAnswerKeyPage jnvstAnswerKeyPage;
+
     private String fetch(String url) throws Exception {
         MvcResult result = mockMvc.perform(get(url)).andExpect(status().isOk()).andReturn();
         return result.getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
@@ -171,6 +174,53 @@ class SeoBodyIT extends AbstractIntegrationTest {
                 .contains("Rankings and scores cannot be bought").contains("href=\"/rankings/methodology\"");
         assertThat(fetch("/api/v1/seo/body/corrections-policy")).contains("<h2>How we check it</h2>")
                 .contains("href=\"/contact?topic=CORRECTION\"");
+    }
+
+    /** /exams/jnvst/answer-key-2027: its head, every answer for crawlers in English and Hindi, its links and sitemap entry. */
+    @Test
+    void theJnvstAnswerKeyIsSentInFullAndLinkedFromTheJnvstPages() throws Exception {
+        mockMvc.perform(post("/api/v1/admin/exams/import").header("Authorization", editorToken())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(new org.springframework.core.io.ClassPathResource("seed/exams.json").getContentAsString(java.nio.charset.StandardCharsets.UTF_8)))
+                .andExpect(status().isOk());
+        var page = jnvstAnswerKeyPage.content();
+        String head = fetch("/api/v1/seo/head/exams/jnvst/answer-key-2027");
+        assertThat(head).contains("<title>JNVST Answer Key 2027: Navodaya Class 6 Set F (28 Nov)</title>")
+                .contains("<link rel=\"canonical\" href=\"http://localhost/exams/jnvst/answer-key-2027\" />").doesNotContain("noindex")
+                .contains("\"@type\":\"BreadcrumbList\"").contains("\"name\":\"Answer key 2027\"")
+                .contains("\"@type\":\"Article\"").contains("\"datePublished\":\"" + page.publishedOn() + "\"")
+                .contains("\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"http://localhost/exams/jnvst/answer-key-2027\"}")
+                .contains("\"publisher\":{\"@type\":\"Organization\"")
+                // The link preview: its picture, an article's dates and a large card.
+                .contains("<meta property=\"og:image\" content=\"http://localhost/images/og/jnvst-answer-key-2027.png\"")
+                .contains("<meta property=\"og:type\" content=\"article\"").doesNotContain("content=\"website\"")
+                .contains("<meta property=\"og:image:width\" content=\"1200\"")
+                .contains("<meta name=\"twitter:card\" content=\"summary_large_image\"")
+                .contains("\"dateModified\":\"" + page.updatedInIndia() + "\"")
+                .contains("\"@type\":\"FAQPage\"").contains("\"name\":\"Is this the official NVS answer key?\"")
+                .doesNotContain("Official answer key 2027");
+        String body = fetch("/api/v1/seo/body/exams/jnvst/answer-key-2027");
+        assertThat(body).contains("<h1>JNVST 2027 answer key: Class 6, Set F (28 November 2026)</h1>")
+                .contains("<p lang=\"hi\"><strong>नवोदय (JNVST) 2027 उत्तर-कुंजी")
+                // The key at a glance, part by part, and every question with its answer in both languages.
+                .contains("<ol class=\"pr-list\" start=\"61\">")
+                .contains("<p id=\"q1\"><strong>Question 1.</strong>").contains("<strong>Answer: (B) 20.</strong>")
+                .contains("<p id=\"q80\"><strong>Question 80.</strong>").contains("<strong>प्रश्न 80.</strong>")
+                .contains("<h2>Marks and qualifying marks</h2>").contains("at least 14 marks")
+                .contains("<dt>Official answer key</dt>").contains("<dt>Is this the official NVS answer key?</dt>")
+                .contains("Last updated <time datetime=\"" + page.updatedOn() + "\">")
+                .contains("<a href=\"/downloads/jnvst-2027-class-6-answer-key-set-f.pdf\">")
+                .contains("<h2>Subject-wise paper analysis</h2>").contains("embedded figures (17–20)");
+        for (var q : page.questions()) {
+            assertThat(body).as("question " + q.n()).contains("<p id=\"q" + q.n() + "\">")
+                    .contains("<strong>Answer: (" + q.answer() + ") ");
+        }
+        // Linked from the JNVST preparation page and guide (not from other exams), and listed in the exams sitemap.
+        assertThat(fetch("/api/v1/seo/body/exams/jnvst")).contains("<a href=\"/exams/jnvst/answer-key-2027\">");
+        assertThat(fetch("/api/v1/seo/body/exams/jnvst/guide")).contains("<a href=\"/exams/jnvst/answer-key-2027\">");
+        assertThat(fetch("/api/v1/seo/body/exams/aissee")).doesNotContain("/exams/jnvst/answer-key-2027");
+        assertThat(fetch("/sitemaps/exams.xml"))
+                .contains("<loc>http://localhost/exams/jnvst/answer-key-2027</loc><lastmod>" + page.updatedOn() + "</lastmod>");
     }
 
     /** The admission guide's text, readable without the app (28 Nov 2026: 55 words, the heading and one line, before). */

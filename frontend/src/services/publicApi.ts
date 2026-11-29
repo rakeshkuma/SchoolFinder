@@ -627,7 +627,8 @@ export interface UpdateSyncStatus {
 }
 
 export const updateService = {
-  list: (params: { category?: UpdateCategory; page?: number; size?: number }) =>
+  /** `topic`: only updates about one exam or scheme, e.g. "jnvst" (as the daily check of official sites records it). */
+  list: (params: { category?: UpdateCategory; topic?: string; page?: number; size?: number }) =>
     http.get<PageResponse<UpdateItem>>('/updates', { params: cleanParams(params) }).then((r) => r.data),
   /** Updates that expired in the last 90 days. */
   past: (params: { category?: UpdateCategory; page?: number; size?: number }) =>

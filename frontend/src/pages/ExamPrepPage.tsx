@@ -82,7 +82,7 @@ export function ExamPrepPage({ config: c }: { config: PrepConfig }) {
               <Link to="/" className="hover:text-white">Home</Link> / <Link to="/exams" className="hover:text-white">Exams</Link> / <span className="text-white">{c.breadcrumb}</span>
             </nav>
             <p className="text-sm font-semibold uppercase tracking-wide text-accent-300">{t(T.eyebrow)}</p>
-            <h1 className="mt-2 font-display text-3xl font-extrabold leading-tight sm:text-4xl">{t(T.title)}</h1>
+            <h1 className="mt-2 font-display text-3xl font-extrabold leading-tight text-white sm:text-4xl">{t(T.title)}</h1>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-brand-100">{t(T.subtitle)}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link to={`/exams/practice/${c.firstMock}`} className="btn-accent">{t(T.startMock)}</Link>
@@ -130,6 +130,13 @@ export function ExamPrepPage({ config: c }: { config: PrepConfig }) {
                 </>
               )}
             </div>
+            {c.answerKey && (
+              <Link to={c.answerKey.to} className="rounded-2xl bg-accent-400/20 p-5 ring-1 ring-accent-300/60 transition hover:bg-accent-400/30">
+                <p className="text-xs font-semibold uppercase tracking-wide text-accent-200">{t(c.answerKey.tag)}</p>
+                <p className="mt-1 font-display text-xl font-bold leading-snug">{t(c.answerKey.label)}</p>
+                <p className="mt-1 text-sm text-brand-100">{t(c.answerKey.note)} →</p>
+              </Link>
+            )}
             <div className="grid grid-cols-3 gap-3 text-center">
               {c.heroStats.map(([v, l]) => (
                 <div key={l.en} className="rounded-2xl bg-white/10 p-3 ring-1 ring-white/15">

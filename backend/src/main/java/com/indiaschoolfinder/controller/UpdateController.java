@@ -6,9 +6,11 @@ import com.indiaschoolfinder.entity.SiteUpdate;
 import com.indiaschoolfinder.notifications.NotificationSyncStatusService;
 import com.indiaschoolfinder.service.UpdateFeedService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Pattern;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -31,9 +33,11 @@ public class UpdateController {
             + "published editorial notices, most relevant first. Badges (NEW, UPDATED, OPEN, UPCOMING, CLOSING_SOON) follow the dates.")
     @GetMapping("/api/v1/updates")
     public PageResponse<UpdateDtos.UpdateItem> list(@RequestParam(required = false) SiteUpdate.Category category,
+                                                    @Parameter(description = "Only updates about this exam or scheme, e.g. jnvst")
+                                                    @RequestParam(required = false) @Pattern(regexp = "[a-z0-9-]{1,40}") String topic,
                                                     @RequestParam(defaultValue = "0") @Min(0) int page,
                                                     @RequestParam(defaultValue = "12") @Min(1) @Max(50) int size) {
-        return feed.feed(category, page, size);
+        return feed.feed(category, topic, page, size);
     }
 
     @Operation(summary = "Updates that expired in the last 90 days (badge EXPIRED), newest first: notices kept for reference")

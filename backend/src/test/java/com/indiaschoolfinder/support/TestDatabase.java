@@ -6,6 +6,7 @@ import org.testcontainers.containers.PostgreSQLContainer;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.time.Duration;
 
 /**
  * One real PostgreSQL per test JVM. Uses Testcontainers when Docker is available (as in CI);
@@ -39,7 +40,11 @@ public final class TestDatabase {
             return new Connection(container.getJdbcUrl(), container.getUsername(), container.getPassword(), "testcontainers");
         }
         try {
-            EmbeddedPostgres pg = EmbeddedPostgres.builder().start();
+            // The library waits 10s for the server; on a busy or memory-starved machine (OneDrive, antivirus,
+            // an IDE) the first start takes longer, and every integration test then fails at once. Same as LocalDevApplication.
+            EmbeddedPostgres pg = EmbeddedPostgres.builder()
+                    .setPGStartupWait(Duration.ofSeconds(Integer.getInteger("isf.test.pg.startup-wait", 60)))
+                    .start();
             Runtime.getRuntime().addShutdownHook(new Thread(() -> {
                 try {
                     pg.close();

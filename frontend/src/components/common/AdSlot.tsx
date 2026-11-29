@@ -57,8 +57,12 @@ export function AdSlot({ slot, className = '' }: { slot: string; className?: str
 /**
  * Ad unit IDs per placement, filled in after AdSense approval (AdSense → Ads → By ad unit). Empty: no ad there.
  * schoolProfile: below a school's tabs, above its FAQ. blogPost: after an article, before the "Search schools" box.
+ * answerKeyMiddle / answerKeyEnd (JNVST answer key): after the marks calculator, and after the FAQ. Never between
+ * questions, answers or explanations, and never next to the calculator's buttons.
  */
-export const AD_SLOTS: Record<'schoolProfile' | 'blogPost', string> = {
+export const AD_SLOTS: Record<'schoolProfile' | 'blogPost' | 'answerKeyMiddle' | 'answerKeyEnd', string> = {
   schoolProfile: '',
   blogPost: '',
+  answerKeyMiddle: '',
+  answerKeyEnd: '',
 };

@@ -12,7 +12,7 @@ import { Pagination } from '../components/common/Pagination';
 import { AsyncContent, EmptyState, ErrorState, Spinner } from '../components/common/States';
 import { Tabs } from '../components/common/Tabs';
 import { BOARDING_SCHOOLS } from '../content/boarding';
-import { MENTAL_ABILITY_LINK, MENTAL_ABILITY_PATH } from '../content/jnvstLinks';
+import { ANSWER_KEY_LINK, ANSWER_KEY_PATH, MENTAL_ABILITY_LINK, MENTAL_ABILITY_PATH } from '../content/jnvstLinks';
 import { useApi } from '../hooks/useApi';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { savedExams, useLocalList } from '../hooks/usePersonal';
@@ -554,6 +554,12 @@ export function ExamGuidePage() {
           <Link to={`/exams/${exam.slug}`} className="card mb-6 flex flex-wrap items-center justify-between gap-3 border-brand-100 bg-brand-50/60 p-4 text-sm hover:shadow-lift">
             <span><span className="font-semibold text-ink">{PREP_PAGES[exam.slug]}:</span> full mock tests, section quizzes and a study plan, in English and <span lang="hi">हिन्दी</span>.</span>
             <span className="font-semibold text-brand-700">Open the dashboard →</span>
+          </Link>
+        )}
+        {exam.slug === 'jnvst' && (
+          <Link to={ANSWER_KEY_PATH} className="card mb-6 flex flex-wrap items-center justify-between gap-3 border-accent-200 bg-accent-50/60 p-4 text-sm hover:shadow-lift">
+            <span><span className="font-semibold text-ink">Test held on 28 Nov 2026:</span> {ANSWER_KEY_LINK.en}.</span>
+            <span className="font-semibold text-brand-700">Check the answers →</span>
           </Link>
         )}
 

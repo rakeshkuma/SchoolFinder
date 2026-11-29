@@ -90,6 +90,33 @@ class UpdatesIT extends AbstractIntegrationTest {
         assertThat(titles("?category=JOB")).isEmpty();
     }
 
+    /** ?topic=jnvst: only the updates about that exam (the JNVST answer key page lists them), in the usual order. */
+    @Test
+    void theFeedCanBeNarrowedToOneExam() throws Exception {
+        Map<String, Object> jnvst = job();
+        jnvst.put("category", "EXAM");
+        jnvst.put("title", "Fixture JNVST notice");
+        jnvst.put("deadline", false);
+        Map<String, Object> aissee = new HashMap<>(jnvst);
+        aissee.put("title", "Fixture AISSEE notice");
+        long a = create(jnvst);
+        long b = create(aissee);
+        for (long id : new long[] {a, b}) {
+            mockMvc.perform(post("/api/v1/admin/updates/" + id + "/publish").header("Authorization", editorToken()))
+                    .andExpect(status().isOk());
+        }
+        // The daily check of an official site records the exam a notice is about (NavodayaAdapter: "jnvst").
+        jdbc.update("UPDATE site_update SET topic = ? WHERE id = ?", "jnvst", a);
+        jdbc.update("UPDATE site_update SET topic = ? WHERE id = ?", "aissee", b);
+
+        JsonNode page = body(mockMvc.perform(get("/api/v1/updates").param("topic", "jnvst")).andExpect(status().isOk()).andReturn());
+        assertThat(page.get("content")).isNotEmpty().allMatch(n -> n.get("topic").asText().equals("jnvst"));
+        assertThat(titles("?topic=jnvst")).contains("Fixture JNVST notice").doesNotContain("Fixture AISSEE notice");
+        assertThat(titles("?topic=aissee&category=EXAM")).contains("Fixture AISSEE notice").doesNotContain("Fixture JNVST notice");
+        assertThat(titles("?category=EXAM")).contains("Fixture JNVST notice", "Fixture AISSEE notice");
+        mockMvc.perform(get("/api/v1/updates").param("topic", "JNVST <b>")).andExpect(status().isBadRequest());
+    }
+
     @Test
     void anUpdateWithoutAnOfficialSourceOrWithAnOutsideLinkIsRefused() throws Exception {
         Map<String, Object> noSource = job();
