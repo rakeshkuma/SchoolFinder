@@ -1,13 +1,15 @@
 # JNVST 2027 answer keys for all booklet sets: what was found, built and tested (29 Nov 2026)
 
 For the site owner. **Live since 29 Nov 2026** at https://schooldhundo.in/exams/jnvst/2027-answer-keys, deployed at the
-owner's "push and deploy" (commit 1a6fd13). The page is **not indexed yet** (see section 10).
+owner's "push and deploy" (commit 1a6fd13). The page was **not indexed** when last checked (see section 10). **Set I was
+completed later that evening. That change is tested but not deployed** (see section 11). Sections 5, 6, 7 and 10 describe
+the first release.
 
 ## 1. Summary
 
-1. **Ten sets were found: A to J.** Nine have all 80 answers (A, B, C, D, E, F, G, H, J). Set I has 63; the other 17 are
-   shown as pending, with no answer.
-2. **Every booklet read has the same 80 questions, usually in a different order.** Sets A and E have the same order.
+1. **Sets A to J all have 80 answers.** Set I had 63 in the first release. A printed "(L)" was also seen, so there is
+   probably a Set L; it has not been added (see section 2).
+2. **Every booklet read has the same 80 questions, usually in a different order.** Sets A, E and I have the same order.
 3. **The questions' original text, four options and figures are not published.** NVS owns the paper and has not given
    permission. Each question is described in our own words, with the correct option (§4).
 4. **All ten sets are on one page** (the owner's second request). It has the Set F page's design and features, and the
@@ -26,15 +28,17 @@ owner's "push and deploy" (commit 1a6fd13). The page is **not indexed yet** (see
 | F | Hindi (CS276D HIND – F) | 80 | Existing page, not changed |
 | G | Hindi (CS276D HIND – G) | 80 | No other key found |
 | H | Hindi (CS276D HIND, set H) | 80 | No other key found |
-| I | Hindi (CS276D HIND (I)) | **63** | All 63 are in Set A's order. One other key agrees with Set A except at Q4, where it is wrong |
+| I | Hindi (CS276D HIND (I)) | 80 | Same order as Set A. One key differs only at Q4: it gives (A), but the calculation gives 20, option (B) |
 | J | English (CS276D ENGL (J)) | 80 | No other key found |
 
-- **Set I, pending:** questions 21–25, 34 and 55–65. They were not visible in the copy we read. They are probably the
-  same as in Set A, but that has not been seen, so it is not assumed.
+- **Set I, questions 21–25, 34 and 55–65:** pending in the first release. They have now been read on pages with the Set I
+  code printed on them (see section 11).
 - **Set B, question 35:** only its bottom row of options was visible. The currency symbols there fit the one Set F
   question left over, and all three keys give (C). The page says this.
 - **Where keys differ,** we followed the booklet or the calculation. For example, Set C Q55 is 289/153, option (C).
-- **Other sets may exist.** Searches for K and later found none for this test.
+- **There is probably a Set L.** A preview picture of one YouTube video shows a Hindi page with the code "CS276D HIND (L)".
+  The order on its arithmetic page is different from Set I's. The booklet has not been read, so nothing from it is used. No
+  Set K was found.
 
 ## 3. How the keys were checked, and the limits
 
@@ -147,9 +151,7 @@ Read on 29 November 2026; all except NVS are third parties and unofficial.
 
 1. **Search Console:** in a few days, check whether the page is indexed, and which of this page and the Set F page Google
    shows. Do not request indexing again while the page is unchanged.
-2. **Set I:** needs a clear copy of the pages with questions 21–25, 34 and 55–65. Once they are checked, add them to the
-   builder and update the text. If the order is the same as Set A's, also mark it `sameAs: 'A'`; the builder will ask
-   for it. Set I's calculator will then appear.
+2. **Set L:** look for a readable copy. Add the set only after its questions have been read on pages with that code.
 3. **Sets G, H and J:** compare them with another key, or with all the options, when a good copy appears.
 4. **Full paper:** ask NVS for written permission. With it, the original text, options and figures can be added.
 5. **Official key:** check the NVS portal by hand. If a key appears, compare every set the same day.
@@ -188,3 +190,53 @@ only after the correct version was live. Next time, do not open a new address be
 
 **Hidden text on the NVS portal:** its source has a link named "Class VI JNVST Result 2027 (Summer Bound)" inside an HTML
 comment, which visitors cannot see. It is not a published result. The hidden link was not opened or used.
+
+## 11. Update: Set I completed (29 Nov 2026, evening)
+
+**Status: tested on this PC. Not pushed, deployed or sent for indexing.** These steps need the owner's approval.
+
+**How the 17 questions were read:** they are in two YouTube videos from Akanksha Junior Classes, the channel used for the
+first 63. Each was matched with its Set F question, and the options were visible in Set F's order. Every page has the code
+"CS276D HIND (I)" printed on it.
+
+| Set I questions | Booklet page | Set F questions |
+|---|---|---|
+| 21–25 | 7 | 32, 30, 31, 34, 33 |
+| 34 | 8 | 35 |
+| 55–60 | 12 | 43, 41, 42, 46, 44, 45 |
+| 61–65 (cleanliness passage) | 13 | 66–70 |
+
+- **Result:** all 80 questions are in the same order as in Sets A and E, so the three sets have the same key. All 63 earlier
+  readings are unchanged. This order was read in the booklet, not assumed from Set A.
+- **Pupils' ticks were not used.** Some are wrong. For example, the calculation for question 60 gives 15,74,720, option (B).
+- **Limits:** all four options were not compared for all 80 Set I questions. One of the videos shows a child's details, so
+  it is not linked or named.
+- **Question 34 had been missed:** it was already in the first video, between frames checked 15 seconds apart.
+
+**What changed:**
+
+- **The page:** Set I has all 80 answers and explanations, its full analysis and a marks calculator. The introduction,
+  facts, FAQ, method, search description and PDF have been updated. The other nine sets' questions, answers and order are
+  unchanged.
+- **The page's HTML without JavaScript:** the note about pending questions now appears only if a set has one.
+- **Home page update:** V55 replaces V54's sentence about Set I with "Every set has all 80 answers." It changes the text only
+  if that sentence is still there, so it keeps an editor's wording. Set F's update (V53) is not touched.
+- **Pending questions are still supported:** if a later set has one, the page still gives it no answer and shows no
+  calculator for that set. Tests still cover this.
+
+| Test | Result |
+|---|---|
+| Backend, full run | **510 tests in 88 suites, all pass** |
+| Frontend, full run | **290 tests in 64 files, all pass**; type check and production build are clean |
+| V55 | Ran after V54 on a new database, and on the local database, which already had V54. There, only the all-sets summary had changed |
+| Local server | All ten sets show 80 of 80. Nothing is pending, and there are 80 answers in each language. The structured data parses, there is no `noindex`, and 8 other pages' crawler HTML responds |
+| Chrome, Set I | 80 answers, 80/80 and nothing pending. With every answer right, the calculator gives 100; with one wrong, 98.75 |
+| Chrome, Hindi at 375 px | Correct text and no sideways scrolling. No screenshot was taken, because Chrome froze |
+| Chrome, home page | The old Set I sentence is gone, and links to both answer key pages are there |
+| PDF | 17 pages. In its text, all ten keys match the page, and every question gives its Set I number. The new pages were not viewed as images |
+| Set F | 13 of 13 files unchanged (SHA-256) |
+
+- **Fixed in a new test:** it first expected four choices for each question in the calculator. There are five, because
+  "not answered" is also a choice.
+- **Not tested:** the live site, because this change is not deployed. Printing and whether events reach GA4 are still
+  untested.

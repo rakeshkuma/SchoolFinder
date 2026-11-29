@@ -20,7 +20,7 @@ export const SHARE_IMAGE_PATH = '/images/og/jnvst-2027-answer-keys-all-sets.png'
 
 const PDF_INFO = {
   title: 'JNVST 2027 Answer Key, Class 6, Sets A to J (28 Nov 2026), with solutions – SchoolDhundo.in',
-  subject: 'Unofficial answer keys for the JNVST 2027 Class 6 test of 28 November 2026, booklet sets A to J (Set I in part), with the explanations in Hindi and English. Prepared by SchoolDhundo.in; not an NVS publication.',
+  subject: 'Unofficial answer keys for the JNVST 2027 Class 6 test of 28 November 2026, booklet sets A to J, with the explanations in Hindi and English. Prepared by SchoolDhundo.in; not an NVS publication.',
   keywords: 'JNVST 2027 answer key, Navodaya answer key 2027, JNVST all sets, Set A, Set B, Set C, Set D, Class 6, 28 November 2026, नवोदय उत्तर कुंजी, SchoolDhundo',
   author: 'SchoolDhundo.in',
 };

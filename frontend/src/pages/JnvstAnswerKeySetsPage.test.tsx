@@ -3,7 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ANSWER_KEY } from '../content/jnvstAnswerKey2027';
-import { ANSWER_KEY_SETS, findSet, setRows, setTopics } from '../content/jnvstAnswerKeySets2027';
+import { ANSWER_KEY_SETS, findSet, setKey, setRows, setTopics } from '../content/jnvstAnswerKeySets2027';
 import { ANSWER_KEY_PATH, ANSWER_KEY_SETS_PATH } from '../content/jnvstLinks';
 import { JnvstAnswerKeySetRedirect, JnvstAnswerKeySetsPage } from './JnvstAnswerKeySetsPage';
 
@@ -22,7 +22,7 @@ vi.mock('../services/publicApi', () => ({
   },
 }));
 
-/** Read from the booklets on 29 Nov 2026 ("?" is pending); JnvstAnswerKeySetsTest pins the same lines on the server. */
+/** Read from the booklets on 29 Nov 2026; JnvstAnswerKeySetsTest pins the same lines on the server. */
 const KEYS: Record<string, string> = {
   A: 'BBDBDDCABCCBDCDBBCDACBDBCCBBAADCDCBBCABDCAAACBBBACBBCBAACABBCCACBCCBCDCDACDACBAC',
   B: 'DBBBDCADCBBCCDBDDABCBBCCBDDCDBABACCABCDBBACCAABBBCACCABBABABCCBCDACBACCCACBCDACD',
@@ -32,7 +32,7 @@ const KEYS: Record<string, string> = {
   F: 'BBBDDCADCCBBCDBDCDABBACBCDBADBDCCBCCBBDAACABBAAACCBBAABCBCBBCDACDCCACBACBACCCBCD',
   G: 'DBBBADDCCBBCDCBDDABCCBBDCADCDCBBCBABDCBACBBAAACCAABABCBBBCBACCBCDACBACCCACBCDACD',
   H: 'BDBBCADDBBCCDCDBABCDBBACDCCBABCBDCDBDBCABABACABCBBACBBBACAACACBACCDACDCCBCDCCACB',
-  I: 'BBDBDDCABCCBDCDBBCDA?????CBBAADCD?BBCABDCAAACBBBACBBCB???????????CCBCDCDACDACBAC',
+  I: 'BBDBDDCABCCBDCDBBCDACBDBCCBBAADCDCBBCABDCAAACBBBACBBCBAACABBCCACBCCBCDCDACDACBAC',
   J: 'BDBBDCADCCBBCDBDCDABBBCABDCBDBCCBBAADCDCAACABBCAAACBBBACBBCBACBACCCACBCCBCDCDACD',
 };
 
@@ -70,7 +70,7 @@ const radio = (n: number, letter: string) => container.querySelector<HTMLInputEl
 const button = (text: string) => [...container.querySelectorAll('button')].find((b) => b.textContent?.includes(text))!;
 
 describe('JNVST 2027 answer keys, sets A to J', () => {
-  it('gives every set the key read from its booklet, and no answer to a pending question', () => {
+  it('gives every set the key read from its booklet, with all 80 answers', () => {
     expect(ANSWER_KEY_SETS.path).toBe(ANSWER_KEY_SETS_PATH);
     expect(Object.fromEntries(ANSWER_KEY_SETS.sets.map((s) =>
       [s.set, setRows(s).map((r) => (r.pending ? '?' : r.answer)).join('')]))).toEqual(KEYS);
@@ -86,8 +86,7 @@ describe('JNVST 2027 answer keys, sets A to J', () => {
     expect(numbers('F', 'evs')).toEqual(['21–35', '36–40']);
     expect(numbers('J', 'evs')).toEqual(['21, 27–40', '22–26']);
     expect(numbers('A', 'lang')).toEqual(['71–75', '61–65', '76–80', '66–70']);
-    // Set I: only what has been seen (its cleanliness passage, 61–65, has not).
-    expect(numbers('I', 'lang')).toEqual(['71–75', '76–80', '66–70']);
+    expect(numbers('I', 'lang')).toEqual(['71–75', '61–65', '76–80', '66–70']); // the same order as Set A
   });
 
   it('shows all ten sets on one page and switches the key, explanations and calculator with the set', async () => {
@@ -139,15 +138,36 @@ describe('JNVST 2027 answer keys, sets A to J', () => {
     expect(container.querySelector('#calculator')?.textContent).toContain('Set D: 2 / 80');
   });
 
-  it('shows Set I’s unseen questions as pending, with no answer and no calculator', async () => {
+  it('opens Set I from its own address, complete, with a calculator that uses its key', async () => {
     await render(`${ANSWER_KEY_SETS_PATH}/set-i`); // an address for one set opens the page at that set
     expect(container.querySelector('#key-h')?.textContent).toBe('Answer key, Set I');
-    const pending = [...container.querySelectorAll('[data-question]')].filter((e) => e.textContent?.includes('Pending verification'));
-    expect(pending.map((e) => Number((e as HTMLElement).dataset.question)))
-      .toEqual([21, 22, 23, 24, 25, 34, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]);
-    expect(pending.every((e) => e.tagName !== 'DETAILS' && !e.querySelector('.bg-brand-700'))).toBe(true);
-    expect(container.querySelectorAll('#calculator input')).toHaveLength(0);
-    expect(container.querySelector('#calculator')?.textContent).toContain('pending answers are checked');
+    expect(container.textContent).not.toContain('Pending verification');
+    expect(container.querySelectorAll('#calculator input[type="radio"]')).toHaveLength(80 * 5); // A to D and "not answered"
+    await act(async () => { radio(21, 'C').click(); }); // Set I says C (Set F says B)
+    await act(async () => { radio(60, 'A').click(); }); // Set I says B
+    await act(async () => { button('Show my estimated marks').click(); });
+    expect(container.querySelector('#calculator')?.textContent).toContain('1.25 out of 100');
+    expect(container.querySelector('#calculator')?.textContent).toContain('60: your answer A · key B');
+  });
+
+  it('gives a question not seen in its booklet no answer, and that set no calculator', async () => {
+    const set = findSet('I')!;
+    const real = { order: set.order, pending: set.pending };
+    try {
+      // No set has a pending question now, so six of Set I's are hidden for this test only.
+      set.order = real.order.map((f, i) => (i === 20 || (i >= 60 && i < 65) ? 0 : f));
+      set.pending = 6;
+      expect(setKey(set)).toBeNull();
+      expect(setTopics(set, 'lang').map((x) => x.numbers)).toEqual(['71–75', '76–80', '66–70']);
+      await render(`${ANSWER_KEY_SETS_PATH}#set-i`);
+      const pending = [...container.querySelectorAll('[data-question]')].filter((e) => e.textContent?.includes('Pending verification'));
+      expect(pending.map((e) => Number((e as HTMLElement).dataset.question))).toEqual([21, 61, 62, 63, 64, 65]);
+      expect(pending.every((e) => e.tagName !== 'DETAILS' && !e.querySelector('.bg-brand-700'))).toBe(true);
+      expect(container.querySelectorAll('#calculator input')).toHaveLength(0);
+      expect(container.querySelector('#calculator')?.textContent).toContain('pending answers are checked');
+    } finally {
+      Object.assign(set, real);
+    }
   });
 
   it('opens a linked question of a set, with its number in the other sets', async () => {

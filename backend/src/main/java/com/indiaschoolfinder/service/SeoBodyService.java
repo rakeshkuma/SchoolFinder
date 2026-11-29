@@ -2132,8 +2132,8 @@ public class SeoBodyService {
                 .append("\">Download the answer keys and explanations as a PDF</a> (").append(c.pdf().pages())
                 .append(" pages, ").append(c.pdf().kb()).append(" KB, Hindi and English).</p>");
 
-        h.append("<h2>Answer key for each set</h2><p>The letters are in each booklet’s own question order, in fives. ")
-                .append("A dash is a question that is still pending.</p>");
+        h.append("<h2>Answer key for each set</h2><p>The letters are in each booklet’s own question order, in fives.")
+                .append(c.sets().stream().anyMatch(s -> s.pending() > 0) ? " A dash is a question that is still pending.</p>" : "</p>");
         for (JnvstAnswerKeySets.BookletSet set : c.sets()) {
             List<JnvstAnswerKeySets.Row> rows = jnvstAnswerKeySets.rows(set);
             h.append("<h3>JNVST 2027 Set ").append(set.set()).append(" answer key</h3><p>Booklet we read: ")

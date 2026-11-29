@@ -248,13 +248,13 @@ class SeoBodyIT extends AbstractIntegrationTest {
                 .contains("<a href=\"" + content.pdf().path() + "\">").contains("<h2>Subject-wise paper analysis</h2>")
                 .contains("<h2>Marks and qualifying marks</h2>").contains("at least 14 marks")
                 .contains("<dt>Are these official NVS answer keys?</dt>").contains("<dt lang=\"hi\">")
-                .contains("63 of 80 questions matched to the booklet").contains("href=\"/exams/jnvst/answer-key-2027\"");
+                .doesNotContain("still pending").contains("href=\"/exams/jnvst/answer-key-2027\"");
         for (var set : content.sets()) {
             StringBuilder key = new StringBuilder();
             jnvstAnswerKeySets.rows(set).forEach(r -> key.append(r.isPending() ? "–" : r.answer()));
             String fives = key.substring(40, 60).replaceAll("(.{5})(?!$)", "$1 ");
             assertThat(body).as("set " + set.set()).contains("<h3>JNVST 2027 Set " + set.set() + " answer key</h3>")
-                    .contains(set.code()).contains("<li>Arithmetic (41–60): " + fives + "</li>");
+                    .contains(set.code() + "). 80 of 80 questions matched to the booklet.").contains("<li>Arithmetic (41–60): " + fives + "</li>");
         }
         assertThat(body.split("Correct answer: \\(", -1)).hasSize(81);
         assertThat(body.split("सही उत्तर: \\(", -1)).hasSize(81);

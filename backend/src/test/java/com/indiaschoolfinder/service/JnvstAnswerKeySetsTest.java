@@ -7,6 +7,7 @@ import org.springframework.core.io.ClassPathResource;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -19,7 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 class JnvstAnswerKeySetsTest {
 
-    /** Read from the booklets on 29 Nov 2026 ("?" is pending); the frontend test pins the same lines. */
+    /** Read from the booklets on 29 Nov 2026; the frontend test pins the same lines. */
     static final Map<String, String> KEYS = Map.of(
             "F", JnvstAnswerKeyPageTest.VERIFIED_KEY,
             "A", "BBDBDDCABCCBDCDBBCDA" + "CBDBCCBBAADCDCBBCABD" + "CAAACBBBACBBCBAACABB" + "CCACBCCBCDCDACDACBAC",
@@ -29,7 +30,7 @@ class JnvstAnswerKeySetsTest {
             "E", "BBDBDDCABCCBDCDBBCDA" + "CBDBCCBBAADCDCBBCABD" + "CAAACBBBACBBCBAACABB" + "CCACBCCBCDCDACDACBAC",
             "G", "DBBBADDCCBBCDCBDDABC" + "CBBDCADCDCBBCBABDCBA" + "CBBAAACCAABABCBBBCBA" + "CCBCDACBACCCACBCDACD",
             "H", "BDBBCADDBBCCDCDBABCD" + "BBACDCCBABCBDCDBDBCA" + "BABACABCBBACBBBACAAC" + "ACBACCDACDCCBCDCCACB",
-            "I", "BBDBDDCABCCBDCDBBCDA" + "?????CBBAADCD?BBCABD" + "CAAACBBBACBBCB??????" + "?????CCBCDCDACDACBAC",
+            "I", "BBDBDDCABCCBDCDBBCDA" + "CBDBCCBBAADCDCBBCABD" + "CAAACBBBACBBCBAACABB" + "CCACBCCBCDCDACDACBAC",
             "J", "BDBBDCADCCBBCDBDCDAB" + "BBCABDCBDBCCBBAADCDC" + "AACABBCAAACBBBACBBCB" + "ACBACCCACBCCBCDCDACD");
 
     private static final ObjectMapper MAPPER = new ObjectMapper().findAndRegisterModules();
@@ -56,12 +57,17 @@ class JnvstAnswerKeySetsTest {
     }
 
     @Test
-    void aPendingQuestionHasNoAnswerAndOnlySetIHasAny() {
+    void everySetIsCompleteAndAnUnseenQuestionWouldHaveNoAnswer() {
         for (JnvstAnswerKeySets.BookletSet set : SETS.content().sets()) {
-            List<JnvstAnswerKeySets.Row> pending = SETS.rows(set).stream().filter(JnvstAnswerKeySets.Row::isPending).toList();
-            assertThat(pending).as("set " + set.set()).hasSize("I".equals(set.set()) ? 17 : 0).hasSize(set.pending())
-                    .allMatch(r -> r.answer() == null && r.asks() == null && r.answerText() == null && r.why() == null);
+            assertThat(SETS.rows(set)).as("set " + set.set()).hasSize(80).noneMatch(JnvstAnswerKeySets.Row::isPending);
+            assertThat(set.pending()).as("set " + set.set()).isZero();
         }
+        JnvstAnswerKeySets.BookletSet a = SETS.content().sets().getFirst();
+        List<Integer> order = new ArrayList<>(a.order());
+        order.set(20, 0);
+        var unseen = new JnvstAnswerKeySets.BookletSet(a.set(), a.language(), a.code(), null, 1, a.check(), order);
+        assertThat(SETS.rows(unseen)).filteredOn(JnvstAnswerKeySets.Row::isPending).singleElement()
+                .matches(r -> r.n() == 21 && r.answer() == null && r.asks() == null && r.answerText() == null && r.why() == null);
     }
 
     @Test
@@ -79,9 +85,9 @@ class JnvstAnswerKeySetsTest {
                     .filter(s -> s.set().compareTo(set.set()) < 0 && s.order().equals(set.order())).findFirst();
             assertThat(set.sameAs()).as("set " + set.set()).isEqualTo(twin.map(JnvstAnswerKeySets.BookletSet::set).orElse(null));
         }
-        // Set F question 1 is question 4 in Set A, and nothing is claimed for a question not seen in Set I.
+        // Set F question 1 is question 4 in Set A. Question 32 is question 21 in Sets A, E and I, which have the same order.
         assertThat(SETS.numbers(1)).startsWith("A 4 · ").contains("F 1");
-        assertThat(SETS.numbers(32)).contains("A 21").doesNotContain("I ");
+        assertThat(SETS.numbers(32)).contains("A 21").contains("E 21").contains("I 21");
     }
 
     @Test

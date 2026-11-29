@@ -136,7 +136,7 @@ export const SETS_T = {
     en: 'The calculator for this set will open when its pending answers are checked, so that nobody gets a wrong total.',
     hi: 'इस सेट का कैलकुलेटर तब खुलेगा जब इसके लंबित उत्तर जाँच लिए जाएँगे, ताकि किसी को गलत अंक न दिखें।',
   },
-  pdfNote: { en: 'The answer keys for sets A to J (Set I in part), with explanations', hi: 'सेट A से J की उत्तर-कुंजी (सेट I आंशिक), व्याख्या के साथ' },
+  pdfNote: { en: 'The answer keys for sets A to J, with explanations', hi: 'सेट A से J की उत्तर-कुंजी, व्याख्या के साथ' },
   report: { en: 'Found a mistake? Tell us the set and the question number', hi: 'कोई गलती मिली? हमें सेट और प्रश्न संख्या बताइए' },
   setFPage: { en: 'Set F page with its own PDF', hi: 'सेट F का पेज, अपनी PDF के साथ' },
 } satisfies Record<string, Bi>;

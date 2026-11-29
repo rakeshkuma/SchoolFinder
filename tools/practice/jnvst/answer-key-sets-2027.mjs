@@ -23,7 +23,7 @@ const TITLE_MAX = 60, DESCRIPTION_MAX = 160; // as SeoHeadService sends them
 
 const PUBLISHED_ON = '2026-11-29';
 const VERIFIED_ON = '2026-11-29';
-const UPDATED_AT = '2026-11-29T17:16:00+05:30'; // when the text really last changed, never a planned time
+const UPDATED_AT = '2026-11-29T19:16:00+05:30'; // when the text really last changed, never a planned time
 
 const EN = { en: 'English', hi: 'अंग्रेज़ी' }, HI = { en: 'Hindi', hi: 'हिंदी' }, MR = { en: 'Marathi', hi: 'मराठी' };
 
@@ -87,14 +87,14 @@ const SETS = [
     71, 72, 73, 74, 75, 61, 62, 63, 64, 65, 76, 77, 78, 79, 80, 66, 67, 68, 69, 70,
   ],
     check: ['We found no other key for Set H to compare with.', 'मिलान के लिए हमें सेट H की कोई दूसरी कुंजी नहीं मिली।'] },
-  { set: 'I', language: HI, code: 'CS276D HIND (I)', order: [
+  { set: 'I', language: HI, code: 'CS276D HIND (I)', sameAs: 'A', order: [
     2, 3, 4, 1, 8, 5, 6, 7, 12, 9, 10, 11, 14, 13, 16, 15, 20, 17, 18, 19,
-    0, 0, 0, 0, 0, 23, 24, 21, 22, 28, 29, 25, 26, 0, 27, 37, 36, 40, 38, 39,
-    49, 47, 48, 53, 50, 51, 52, 55, 54, 56, 60, 57, 58, 59, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 76, 77, 78, 79, 80, 61, 62, 63, 64, 65, 71, 72, 73, 74, 75,
+    32, 30, 31, 34, 33, 23, 24, 21, 22, 28, 29, 25, 26, 35, 27, 37, 36, 40, 38, 39,
+    49, 47, 48, 53, 50, 51, 52, 55, 54, 56, 60, 57, 58, 59, 43, 41, 42, 46, 44, 45,
+    66, 67, 68, 69, 70, 76, 77, 78, 79, 80, 61, 62, 63, 64, 65, 71, 72, 73, 74, 75,
   ],
-    check: ['Some pages of this booklet were missing from the copy we read, so 17 questions are pending. The 63 we read are in the same order as in Set A, but we do not assume that the rest are.',
-      'पढ़ी गई प्रति में इस पुस्तिका के कुछ पृष्ठ नहीं थे, इसलिए 17 प्रश्न लंबित हैं। पढ़े गए 63 प्रश्न सेट A के ही क्रम में हैं, पर बाकी के बारे में हम ऐसा मानकर नहीं चलते।'] },
+    check: ['All 80 questions are in the same order as in Set A, so both sets have the same key. One published Set I key differs only at question 4, where the calculation gives (B).',
+      'सभी 80 प्रश्न सेट A के ही क्रम में हैं, इसलिए दोनों सेटों की कुंजी एक ही है। सेट I की एक प्रकाशित कुंजी केवल प्रश्न 4 पर अलग है, जहाँ गणना से (B) आता है।'] },
   { set: 'J', language: EN, code: 'CS276D ENGL (J)', order: [
     3, 4, 1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
     27, 37, 36, 40, 38, 39, 32, 30, 31, 34, 33, 23, 24, 21, 22, 28, 29, 25, 26, 35,
@@ -170,15 +170,15 @@ const content = {
   cycle: SET_F.cycle,
   publishedOn: PUBLISHED_ON, verifiedOn: VERIFIED_ON, updatedAt: UPDATED_AT,
   title: 'JNVST 2027 Answer Key: Class 6, Sets A to J (28 Nov)',
-  description: 'Unofficial JNVST 2027 Class 6 answer key, sets A to J (Set I in part), 28 Nov 2026: explained in Hindi and English, with a marks calculator and PDF.',
+  description: 'Unofficial JNVST 2027 Class 6 answer key, sets A to J (28 Nov 2026): all 80 answers explained in Hindi and English, with a marks calculator and PDF.',
   heading: { en: 'JNVST 2027 answer key: Class 6, sets A to J (28 November 2026)', hi: 'नवोदय (JNVST) 2027 उत्तर-कुंजी: कक्षा 6, सेट A से J (28 नवंबर 2026)' },
   intro: {
-    en: 'Answers to the Navodaya Class 6 test held on 28 November 2026, with explanations in Hindi and English, in your booklet’s own question order. Nine sets are complete and Set I is done in part. These keys are unofficial: SchoolDhundo prepared them, not NVS.',
-    hi: '28 नवंबर 2026 को हुई नवोदय कक्षा 6 परीक्षा के उत्तर, हिंदी और अंग्रेज़ी व्याख्या के साथ, आपकी पुस्तिका के प्रश्न-क्रम में। नौ सेट पूरे हैं और सेट I आंशिक है। ये कुंजियाँ अनौपचारिक हैं: इन्हें SchoolDhundo ने तैयार किया है, NVS ने नहीं।',
+    en: 'Answers to the Navodaya Class 6 test held on 28 November 2026, with explanations in Hindi and English, in your booklet’s own question order. Every set has all 80 answers. These keys are unofficial: SchoolDhundo prepared them, not NVS.',
+    hi: '28 नवंबर 2026 को हुई नवोदय कक्षा 6 परीक्षा के उत्तर, हिंदी और अंग्रेज़ी व्याख्या के साथ, आपकी पुस्तिका के प्रश्न-क्रम में। हर सेट के सभी 80 उत्तर दिए गए हैं। ये कुंजियाँ अनौपचारिक हैं: इन्हें SchoolDhundo ने तैयार किया है, NVS ने नहीं।',
   },
   facts: [
     ...SET_F.facts.filter((f) => ['Exam', 'Held on', 'Session', 'Questions', 'Marks', 'Time'].includes(f.label.en)),
-    { label: { en: 'Booklet sets', hi: 'पुस्तिका के सेट' }, value: { en: 'A to J: nine complete, Set I has 63 of 80 answers', hi: 'A से J: नौ पूरे, सेट I में 80 में से 63 उत्तर' } },
+    { label: { en: 'Booklet sets', hi: 'पुस्तिका के सेट' }, value: { en: 'A to J, with all 80 answers for each', hi: 'A से J, हर सेट के सभी 80 उत्तर' } },
     { label: { en: 'These keys', hi: 'ये कुंजियाँ' }, value: { en: 'Unofficial, prepared by SchoolDhundo; not from NVS', hi: 'अनौपचारिक, SchoolDhundo द्वारा तैयार; NVS की नहीं' } },
   ],
   matchNote: {
@@ -186,8 +186,8 @@ const content = {
     hi: 'हमने हर सेट एक ही भाषा में पढ़ा है। कुंजी का उपयोग करने से पहले देख लें कि प्रश्न 1, 21, 41 और 61 आपकी पुस्तिका से मेल खाते हैं, खासकर यदि आपकी पुस्तिका दूसरी भाषा में है।',
   },
   method: {
-    en: 'We read publicly posted copies of each booklet, checked the printed set code, and matched each question with the 80 questions of Set F, whose answers we had already worked out and checked twice. The questions are the same in every set we read; only their order changes. Wherever the options were visible, they were in the same order as in Set F; for Sets A and C we compared the options of all 80 questions. A question we have not seen in the booklet is marked pending.',
-    hi: 'हमने हर पुस्तिका की सार्वजनिक रूप से डाली गई प्रति पढ़ी, उस पर छपा सेट कोड देखा और हर प्रश्न को सेट F के 80 प्रश्नों से मिलाया, जिनके उत्तर हम पहले ही हल करके दो बार जाँच चुके थे। हमारे पढ़े हर सेट में प्रश्न वही हैं, केवल उनका क्रम अलग है। जहाँ भी विकल्प दिखे, वे सेट F के ही क्रम में थे; सेट A और C में हमने सभी 80 प्रश्नों के विकल्प मिलाए। जो प्रश्न हमने पुस्तिका में नहीं देखा, उसे लंबित लिखा है।',
+    en: 'We read publicly posted copies of each booklet, checked the printed set code, and matched each question with the 80 questions of Set F, whose answers we had already worked out and checked twice. The questions are the same in every set we read; only their order changes. Wherever the options were visible, they were in the same order as in Set F; for Sets A and C we compared the options of all 80 questions.',
+    hi: 'हमने हर पुस्तिका की सार्वजनिक रूप से डाली गई प्रति पढ़ी, उस पर छपा सेट कोड देखा और हर प्रश्न को सेट F के 80 प्रश्नों से मिलाया, जिनके उत्तर हम पहले ही हल करके दो बार जाँच चुके थे। हमारे पढ़े हर सेट में प्रश्न वही हैं, केवल उनका क्रम अलग है। जहाँ भी विकल्प दिखे, वे सेट F के ही क्रम में थे; सेट A और C में हमने सभी 80 प्रश्नों के विकल्प मिलाए।',
   },
   paperNote: {
     en: 'Each question is described in our own words. We do not print the booklet’s text, its four options or its figures, because NVS owns the paper and we do not have its permission. NVS puts past papers on its portal; the 2027 paper was not there on 29 November 2026.',
@@ -211,14 +211,14 @@ const content = {
       ['The Jawahar Navodaya Vidyalaya Selection Test (JNVST) 2027 for Class 6, held on 28 November 2026 for the 2027–28 session. It had 80 questions for 100 marks.',
         'जवाहर नवोदय विद्यालय चयन परीक्षा (JNVST) 2027, कक्षा 6 के, जो सत्र 2027–28 के लिए 28 नवंबर 2026 को हुई। इसमें 100 अंकों के 80 प्रश्न थे।']],
     [['Which booklet sets are covered?', 'कौन-कौन से सेट शामिल हैं?'],
-      ['Sets A, B, C, D, E, F, G, H and J are complete. Set I has 63 of its 80 questions checked. These are the sets we could find; there may be others.',
-        'सेट A, B, C, D, E, F, G, H और J पूरे हैं। सेट I के 80 में से 63 प्रश्न जाँचे गए हैं। हमें यही सेट मिले; इनके अलावा भी सेट हो सकते हैं।']],
+      ['Sets A, B, C, D, E, F, G, H, I and J, with all 80 answers for each. These are the sets we have read so far; there may be others.',
+        'सेट A, B, C, D, E, F, G, H, I और J, हर सेट के सभी 80 उत्तरों के साथ। हमने अब तक यही सेट पढ़े हैं; इनके अलावा भी सेट हो सकते हैं।']],
     [['How do I find my booklet set?', 'अपनी पुस्तिका का सेट कैसे पता करें?'],
       ['Look for the single letter in the box on the cover of the question booklet. It is also printed on inside pages.',
         'प्रश्न-पुस्तिका के आवरण पर बने खाने में एक अक्षर देखें। यह अंदर के पृष्ठों पर भी छपा होता है।']],
     [['Are the questions the same in every set?', 'क्या हर सेट में प्रश्न एक जैसे हैं?'],
-      ['Yes, in every booklet we read, but usually in a different order, so use only your own set’s key. Sets A and E are the exception: they have the same order.',
-        'हाँ, हमारी पढ़ी हर पुस्तिका में प्रश्न वही हैं, पर आम तौर पर क्रम अलग है, इसलिए केवल अपने सेट की कुंजी देखें। सेट A और E अपवाद हैं: उनका क्रम एक ही है।']],
+      ['Yes, in every booklet we read, but usually in a different order, so use only your own set’s key. Sets A, E and I are the exception: all three have the same order.',
+        'हाँ, हमारी पढ़ी हर पुस्तिका में प्रश्न वही हैं, पर आम तौर पर क्रम अलग है, इसलिए केवल अपने सेट की कुंजी देखें। सेट A, E और I अपवाद हैं: इन तीनों का क्रम एक ही है।']],
     [['Are these official NVS answer keys?', 'क्या ये NVS की आधिकारिक उत्तर-कुंजियाँ हैं?'],
       ['No. They are unofficial and prepared by SchoolDhundo. There was no 2027 answer key on the NVS admission portal when we checked on 29 November 2026.',
         'नहीं। ये अनौपचारिक हैं और SchoolDhundo ने तैयार की हैं। 29 नवंबर 2026 को जाँचने पर NVS के प्रवेश पोर्टल पर 2027 की कोई उत्तर-कुंजी नहीं थी।']],
@@ -226,8 +226,8 @@ const content = {
       ['Not here. NVS owns the paper, so we describe each question in our own words and give the correct option. We will link the paper if NVS posts it.',
         'यहाँ नहीं। प्रश्न-पत्र NVS का है, इसलिए हम हर प्रश्न अपने शब्दों में बताते हैं और सही विकल्प देते हैं। NVS के डालने पर हम उसका लिंक देंगे।']],
     [['How can I calculate my expected marks?', 'अपने संभावित अंक कैसे निकालूँ?'],
-      ['Choose your set, then use the calculator on this page. Each answer that matches the key counts 1.25 marks, and nothing is taken off for a wrong one. Your choices stay in your browser. Set I has no calculator until its pending answers are checked.',
-        'अपना सेट चुनिए, फिर इस पेज का कैलकुलेटर उपयोग कीजिए। कुंजी से मिलने वाले हर उत्तर पर 1.25 अंक जुड़ते हैं और गलत उत्तर पर कोई कटौती नहीं होती। आपके चुनाव आपके ब्राउज़र में ही रहते हैं। सेट I के लंबित उत्तर जाँचे जाने तक उसका कैलकुलेटर उपलब्ध नहीं है।']],
+      ['Choose your set, then use the calculator on this page. Each answer that matches the key counts 1.25 marks, and nothing is taken off for a wrong one. Your choices stay in your browser.',
+        'अपना सेट चुनिए, फिर इस पेज का कैलकुलेटर उपयोग कीजिए। कुंजी से मिलने वाले हर उत्तर पर 1.25 अंक जुड़ते हैं और गलत उत्तर पर कोई कटौती नहीं होती। आपके चुनाव आपके ब्राउज़र में ही रहते हैं।']],
   ].map(([q, a]) => ({ q: bi(q), a: bi(a) }))
     .concat(SET_F.faq.filter((f) => /^What are the qualifying marks|^When will the JNVST 2027 result/.test(f.q.en))),
   changes: [],
@@ -264,7 +264,7 @@ for (const s of sets) {
   if ((twin?.set ?? null) !== s.sameAs) problems.push(`set ${s.set}: sameAs is ${s.sameAs}, but its order matches ${twin?.set ?? 'no other set'}`);
 }
 const complete = sets.filter((s) => !s.pending).map((s) => s.set).join('');
-if (complete !== 'ABCDEFGHJ') problems.push(`the complete sets are ${complete}: update the text`);
+if (complete !== 'ABCDEFGHIJ') problems.push(`the complete sets are ${complete}: update the text`);
 for (const q of SET_F.questions) {
   const asks = content.asks[q.n] ?? q.asks;
   const why = content.whys[q.n] ?? q.why;
