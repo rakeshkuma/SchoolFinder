@@ -24,6 +24,6 @@ export const ANSWER_KEY_SETS_PATH = '/exams/jnvst/2027-answer-keys';
 
 /** The link to the JNVST 2027 answer keys for every booklet set (the server's HTML words it the same way). */
 export const ANSWER_KEY_SETS_LINK: Bi = {
-  en: 'JNVST 2027 answer key: sets A to J (28 November 2026), with solutions and a marks calculator',
-  hi: 'JNVST 2027 उत्तर-कुंजी: सेट A से J (28 नवंबर 2026), हल और अंक कैलकुलेटर के साथ',
+  en: 'Navodaya (JNVST) answer key 2027: Class 6, sets A to J (28 November 2026), with solutions and a marks calculator',
+  hi: 'नवोदय (JNVST) उत्तर-कुंजी 2027: कक्षा 6, सेट A से J (28 नवंबर 2026), हल और अंक कैलकुलेटर के साथ',
 };

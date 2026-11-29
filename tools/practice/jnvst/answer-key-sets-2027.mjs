@@ -23,7 +23,7 @@ const TITLE_MAX = 60, DESCRIPTION_MAX = 160; // as SeoHeadService sends them
 
 const PUBLISHED_ON = '2026-11-29';
 const VERIFIED_ON = '2026-11-29';
-const UPDATED_AT = '2026-11-29T19:16:00+05:30'; // when the text really last changed, never a planned time
+const UPDATED_AT = '2026-11-29T19:54:00+05:30'; // when the text really last changed, never a planned time
 
 const EN = { en: 'English', hi: 'अंग्रेज़ी' }, HI = { en: 'Hindi', hi: 'हिंदी' }, MR = { en: 'Marathi', hi: 'मराठी' };
 
@@ -169,9 +169,11 @@ const content = {
   exam: SET_F.exam,
   cycle: SET_F.cycle,
   publishedOn: PUBLISHED_ON, verifiedOn: VERIFIED_ON, updatedAt: UPDATED_AT,
-  title: 'JNVST 2027 Answer Key: Class 6, Sets A to J (28 Nov)',
-  description: 'Unofficial JNVST 2027 Class 6 answer key, sets A to J (28 Nov 2026): all 80 answers explained in Hindi and English, with a marks calculator and PDF.',
-  heading: { en: 'JNVST 2027 answer key: Class 6, sets A to J (28 November 2026)', hi: 'नवोदय (JNVST) 2027 उत्तर-कुंजी: कक्षा 6, सेट A से J (28 नवंबर 2026)' },
+  // People search for "navodaya answer key" far more than "jnvst answer key" (Ubersuggest, India, 29 Nov 2026), with
+  // either year: 2026 is when the test was held and 2027 is the admission year.
+  title: 'Navodaya Answer Key 2027 Class 6: Sets A–J (28 Nov 2026)',
+  description: 'Unofficial JNVST 2027 answer key for the Navodaya Class 6 test of 28 Nov 2026: all 80 answers for sets A to J, solutions, marks calculator and PDF.',
+  heading: { en: 'Navodaya (JNVST) answer key 2027: Class 6, sets A to J (28 November 2026)', hi: 'नवोदय (JNVST) उत्तर-कुंजी (आंसर की) 2027: कक्षा 6, सेट A से J (28 नवंबर 2026)' },
   intro: {
     en: 'Answers to the Navodaya Class 6 test held on 28 November 2026, with explanations in Hindi and English, in your booklet’s own question order. Every set has all 80 answers. These keys are unofficial: SchoolDhundo prepared them, not NVS.',
     hi: '28 नवंबर 2026 को हुई नवोदय कक्षा 6 परीक्षा के उत्तर, हिंदी और अंग्रेज़ी व्याख्या के साथ, आपकी पुस्तिका के प्रश्न-क्रम में। हर सेट के सभी 80 उत्तर दिए गए हैं। ये कुंजियाँ अनौपचारिक हैं: इन्हें SchoolDhundo ने तैयार किया है, NVS ने नहीं।',
@@ -208,8 +210,11 @@ const content = {
   ],
   faq: [
     [['Which test are these answers for?', 'ये उत्तर किस परीक्षा के हैं?'],
-      ['The Jawahar Navodaya Vidyalaya Selection Test (JNVST) 2027 for Class 6, held on 28 November 2026 for the 2027–28 session. It had 80 questions for 100 marks.',
-        'जवाहर नवोदय विद्यालय चयन परीक्षा (JNVST) 2027, कक्षा 6 के, जो सत्र 2027–28 के लिए 28 नवंबर 2026 को हुई। इसमें 100 अंकों के 80 प्रश्न थे।']],
+      ['The Jawahar Navodaya Vidyalaya Selection Test (JNVST) 2027 for admission to Class 6 in 2027–28. Children in Class 5 took it on 28 November 2026. It had 80 questions for 100 marks.',
+        'सत्र 2027–28 में कक्षा 6 में प्रवेश की जवाहर नवोदय विद्यालय चयन परीक्षा (JNVST) 2027 के। कक्षा 5 के बच्चों ने यह परीक्षा 28 नवंबर 2026 को दी। इसमें 100 अंकों के 80 प्रश्न थे।']],
+    [['Is this the 2026 or the 2027 answer key?', 'यह 2026 की उत्तर-कुंजी है या 2027 की?'],
+      ['It is for JNVST 2027. The test was held in 2026, on 28 November, for admission in 2027–28, so people use both years. Answer keys for JNVST 2026 are for the earlier tests, for admission in 2026–27.',
+        'यह JNVST 2027 की है। परीक्षा 28 नवंबर 2026 को हुई, पर प्रवेश सत्र 2027–28 में होगा, इसलिए लोग दोनों साल लिखते हैं। JNVST 2026 की उत्तर-कुंजियाँ इससे पहले की परीक्षाओं की हैं, जो सत्र 2026–27 में प्रवेश के लिए हुई थीं।']],
     [['Which booklet sets are covered?', 'कौन-कौन से सेट शामिल हैं?'],
       ['Sets A, B, C, D, E, F, G, H, I and J, with all 80 answers for each. These are the sets we have read so far; there may be others.',
         'सेट A, B, C, D, E, F, G, H, I और J, हर सेट के सभी 80 उत्तरों के साथ। हमने अब तक यही सेट पढ़े हैं; इनके अलावा भी सेट हो सकते हैं।']],
@@ -276,7 +281,7 @@ for (const part of SET_F.sections) {
   const listed = (content.analysis.find((a) => a.id === part.id)?.topics ?? []).flatMap((t) => t.questions).sort((a, b) => a - b);
   if (listed.join() !== r(part.first, part.last).join()) problems.push(`the topics for ${part.id} do not cover each question once`);
 }
-if (content.faq.length !== 9) problems.push(`${content.faq.length} questions in the FAQ`);
+if (content.faq.length !== 10) problems.push(`${content.faq.length} questions in the FAQ`);
 if (content.facts.length !== 8 || content.official.some((o) => !o)) problems.push('a fact or an official item is missing');
 if (problems.length) {
   console.error('Not written:\n- ' + problems.join('\n- '));

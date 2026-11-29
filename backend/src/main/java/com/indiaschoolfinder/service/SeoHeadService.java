@@ -1250,7 +1250,10 @@ public class SeoHeadService {
         ExamSummaryDto e = detail.exam();
         String title = examGuideTitle(e) + " | " + SITE;
         String url = baseUrl + "/exams/" + e.slug() + (PREP_PAGES.contains(e.slug()) ? "/guide" : "");
-        String description = examGuideDescription(e, detail.content() == null ? List.of() : detail.content().eligibility());
+        String description = jnvstResultDescription(e, java.time.LocalDate.now(IST));
+        if (description == null) {
+            description = examGuideDescription(e, detail.content() == null ? List.of() : detail.content().eligibility());
+        }
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("@context", "https://schema.org");
         data.put("@type", "BreadcrumbList");
@@ -1279,9 +1282,14 @@ public class SeoHeadService {
      * searches carry it ("jnv mock test class 6 2027", "navodaya vidyalaya age limit for class 6 2027"; Search Console,
      * Nov 2026, when the guide without it had 31 impressions at position 8 and no click); it is left out when the title
      * would pass {@link #TITLE_MAX} ("EMRSST Odisha 2027-28: …"). An admission procedure without a test (the Kendriya
-     * Vidyalaya lottery) promises dates and admission steps, as its description does, not a pattern and syllabus.
+     * Vidyalaya lottery) promises dates and admission steps, as its description does, not a pattern and syllabus. The
+     * JNVST guide also has the name parents search by and the result date it gives: "navodaya result" searches far
+     * outnumber any with "JNVST" (Ubersuggest, India, 29 Nov 2026).
      */
     static String examGuideTitle(ExamSummaryDto e) {
+        if ("jnvst".equals(e.slug())) {
+            return "Navodaya (" + e.shortName() + ")" + examName(e).substring(e.shortName().length()) + ": result date, eligibility, syllabus";
+        }
         String covers = e.kind() == ExamKind.SELECTION_PROCESS ? ": eligibility, dates and admission steps"
                 : ": eligibility, dates, pattern and syllabus";
         String dated = examName(e) + covers;
@@ -1298,6 +1306,16 @@ public class SeoHeadService {
         String lead = e.shortName();
         Matcher year = CYCLE_YEAR.matcher(e.currentCycle() == null ? "" : e.currentCycle());
         return year.find() && !lead.matches(".*\\b\\d{4}\\b.*") ? lead + " " + year.group() : lead;
+    }
+
+    /**
+     * The JNVST guide's description once the test is over: its title promises the result date, so that comes first. Null
+     * before the test, and when there is no result date to give (see {@link #resultPhrase}); the usual one is used then.
+     */
+    static String jnvstResultDescription(ExamSummaryDto e, java.time.LocalDate today) {
+        String result = "jnvst".equals(e.slug()) && !examAhead(e) ? resultPhrase(e, today) : null;
+        return result == null ? null : "Navodaya" + examName(e).substring(e.shortName().length()) + " Class 6 (" + e.shortName() + "): "
+                + result + "; exam held on " + DAY.format(e.examDate()) + ". Eligibility, age limit, exam pattern and syllabus.";
     }
 
     static String examGuideDescription(ExamSummaryDto e, List<String> eligibility) {

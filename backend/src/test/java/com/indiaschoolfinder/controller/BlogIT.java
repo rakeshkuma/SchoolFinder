@@ -135,6 +135,17 @@ class BlogIT extends AbstractIntegrationTest {
     }
 
     @Test
+    void onlyTheNavodayaAdmissionArticleLinksToTheAnswerKeys() throws Exception {
+        create(draft("JNV admission guide JNVST Class 6", "GOVERNMENT_SCHOOLS", true)).andExpect(status().isCreated());
+        create(draft("Another article", "GOVERNMENT_SCHOOLS", true)).andExpect(status().isCreated());
+        String link = "<a href=\"/exams/jnvst/2027-answer-keys\">Navodaya (JNVST) answer key 2027";
+        assertThat(mockMvc.perform(get("/api/v1/seo/body/blog/jnv-admission-guide-jnvst-class-6")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8)).containsOnlyOnce(link);
+        assertThat(mockMvc.perform(get("/api/v1/seo/body/blog/another-article")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8)).doesNotContain(link);
+    }
+
+    @Test
     void aPublishedArticleIsInTheServerRenderedPageInFullAndSafely() throws Exception {
         Map<String, Object> post = draft("Documents for admission", "ADMISSIONS", true);
         post.put("body", "Intro with **bold** and [a guide](/admissions/guide).\n\n## Fees & dates\n\n- one\n- two\n\n"

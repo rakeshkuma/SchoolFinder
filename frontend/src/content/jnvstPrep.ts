@@ -249,7 +249,7 @@ export const JNVST_PREP: PrepConfig = {
   answerKey: {
     to: ANSWER_KEY_SETS_PATH,
     tag: { en: 'Test held on 28 Nov 2026', hi: 'परीक्षा 28 नवंबर 2026 को हुई' },
-    label: { en: 'JNVST 2027 answer key (Sets A to J)', hi: 'JNVST 2027 उत्तर-कुंजी (सेट A से J)' },
+    label: { en: 'Navodaya answer key 2027 (Sets A to J)', hi: 'नवोदय उत्तर-कुंजी 2027 (सेट A से J)' },
     note: { en: 'Choose your set: explanations, marks calculator and PDF', hi: 'अपना सेट चुनें: व्याख्या, अंक कैलकुलेटर और PDF' },
   },
   answerKeyMore: { to: ANSWER_KEY_PATH, label: { en: 'Set F page with its own PDF', hi: 'सेट F का पेज, अपनी PDF के साथ' } },

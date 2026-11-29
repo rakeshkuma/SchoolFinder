@@ -128,6 +128,11 @@ export const SETS_T = {
   pendingLong: { en: 'Pending verification', hi: 'सत्यापन लंबित' },
   booklet: { en: 'Booklet we read', hi: 'हमने जो पुस्तिका पढ़ी' },
   key: { en: 'Answer key', hi: 'उत्तर-कुंजी' },
+  allKeys: { en: 'Answer keys for all sets, A to J', hi: 'सभी सेटों की उत्तर-कुंजियाँ, A से J' },
+  allKeysIntro: {
+    en: 'Each key is in its own booklet’s question order, in groups of five.',
+    hi: 'हर कुंजी अपनी पुस्तिका के प्रश्न-क्रम में है, पाँच-पाँच उत्तरों के समूह में।',
+  },
   analysisIntro: { en: 'What each part asked, with this set’s question numbers.', hi: 'हर भाग में क्या पूछा गया, इस सेट की प्रश्न संख्या के साथ।' },
   analysisPending: { en: 'Pending questions are not included.', hi: 'लंबित प्रश्न शामिल नहीं हैं।' },
   questions: { en: 'Questions', hi: 'प्रश्न' },

@@ -108,6 +108,14 @@ describe('JNVST 2027 answer keys, sets A to J', () => {
     expect(localStorage.getItem('sd.jnvst2027.set')).toBe('J');
   }, 60_000); // ten full sets: more than the default 5 s on a busy computer
 
+  it('keeps every set’s key on the page, whichever set is chosen, so search engines can read them all', async () => {
+    await render(`${ANSWER_KEY_SETS_PATH}#set-c`);
+    const cards = [...container.querySelectorAll('#all-keys .card')];
+    expect(cards.map((e) => e.querySelector('h3')?.textContent)).toEqual([...'ABCDEFGHIJ'].map((s) => `Set ${s} answer key`));
+    expect(Object.fromEntries(cards.map((e, i) => ['ABCDEFGHIJ'[i],
+      [...e.querySelectorAll('dd')].map((d) => d.textContent?.replace(/ /g, '')).join('')]))).toEqual(KEYS);
+  });
+
   it('has the Set F page’s sections, its own PDF, and a link to the Set F page', async () => {
     await render(ANSWER_KEY_SETS_PATH);
     for (const id of ['glance', 'key-h', 'analysis-h', 'solutions-h', 'calc-h', 'official-h', 'latest-h', 'how-h', 'faq-h', 'share-h', 'next-h', 'sources-h']) {

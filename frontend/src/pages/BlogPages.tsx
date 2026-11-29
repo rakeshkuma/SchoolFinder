@@ -5,6 +5,7 @@ import { Icon } from '../components/common/Icon';
 import { Pagination } from '../components/common/Pagination';
 import { AsyncContent, EmptyState, Spinner } from '../components/common/States';
 import { SchoolImage } from '../components/school/SchoolImage';
+import { ANSWER_KEY_SETS_LINK, ANSWER_KEY_SETS_PATH } from '../content/jnvstLinks';
 import { useApi } from '../hooks/useApi';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import {
@@ -402,6 +403,12 @@ export function BlogPostPage() {
           {TIME_SENSITIVE.includes(card.category) && (
             <p className="rounded-xl bg-slate-50 p-3 text-sm text-slate-600 ring-1 ring-slate-200">
               Dates, fees and eligibility change from year to year. Always confirm them in the official notice linked below before you apply.
+            </p>
+          )}
+          {card.slug === 'jnv-admission-guide-jnvst-class-6' && (
+            <p className="rounded-xl border border-accent-200 bg-accent-50/60 p-3 text-sm text-slate-700">
+              <span className="font-semibold text-ink">Test held on 28 Nov 2026:</span>{' '}
+              <Link to={ANSWER_KEY_SETS_PATH} className="link font-semibold">{ANSWER_KEY_SETS_LINK.en}</Link>.
             </p>
           )}
           <BlogBody blocks={blocks} />

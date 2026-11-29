@@ -508,7 +508,8 @@ export function ExamGuidePage() {
   const state = useApi(() => examService.get(slug), [slug]);
   const { name: stateName } = useStateNames();
   const detail = state.data;
-  useDocumentTitle(detail ? `${detail.exam.shortName}: eligibility, dates, pattern and syllabus` : undefined);
+  useDocumentTitle(!detail ? undefined : detail.exam.slug === 'jnvst' ? 'Navodaya (JNVST): result date, eligibility, syllabus'
+    : `${detail.exam.shortName}: eligibility, dates, pattern and syllabus`);
   useEffect(() => {
     if (detail) track('exam_page_view', { exam_slug: detail.exam.slug });
   }, [detail]);

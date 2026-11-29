@@ -44,6 +44,27 @@ class SeoSnippetTest {
     }
 
     @Test
+    void theJnvstGuideLeadsWithTheResultOnlyAfterTheTestAndWhileTheDateStands() {
+        LocalDate today = LocalDate.of(2026, 11, 29);
+        String d = SeoHeadService.jnvstResultDescription(jnvst("jnvst", ExamStatus.APPLICATIONS_CLOSED), today);
+        assertThat(d).isEqualTo("Navodaya 2027 Class 6 (JNVST): result expected by end of March 2027; exam held on 28 Nov 2026. "
+                + "Eligibility, age limit, exam pattern and syllabus.");
+        assertThat(d.length()).isLessThanOrEqualTo(SeoHeadService.DESCRIPTION_MAX);
+        // Not before the test, not after the expected date has gone by, and not for another exam.
+        assertThat(SeoHeadService.jnvstResultDescription(jnvst("jnvst", ExamStatus.EXAM_DATE_ANNOUNCED), today)).isNull();
+        assertThat(SeoHeadService.jnvstResultDescription(jnvst("jnvst", ExamStatus.APPLICATIONS_CLOSED), LocalDate.of(2027, 4, 1))).isNull();
+        assertThat(SeoHeadService.jnvstResultDescription(jnvst("aissee", ExamStatus.APPLICATIONS_CLOSED), today)).isNull();
+    }
+
+    private static ExamSummaryDto jnvst(String slug, ExamStatus status) {
+        var result = new com.indiaschoolfinder.dto.exam.ExamDateDto("JNVST-2027", com.indiaschoolfinder.enums.ExamDateKind.RESULT, "Result",
+                LocalDate.of(2027, 3, 1), null, com.indiaschoolfinder.enums.DatePrecision.MONTH, false, null, null);
+        return new ExamSummaryDto(slug, "JNVST", NAME, ExamKind.ENTRANCE_TEST, BODY, ExamScope.NATIONAL, List.of(), List.of(), List.of(6),
+                null, null, true, null, "JNVST-2027", "2027-28", null, status, null, LocalDate.of(2026, 11, 28), null, List.of(result),
+                0, null, null, null);
+    }
+
+    @Test
     void aPassedExamDateIsNeverOfferedAsTheNextOne() {
         ExamSummaryDto held = exam(NAME, "JNVST-2027", BODY, ExamStatus.APPLICATIONS_CLOSED, LocalDate.of(2026, 11, 28));
         assertThat(SeoHeadService.examDateSentence(held, "Selection test")).isEqualTo("Selection test held on 28 Nov 2026.");

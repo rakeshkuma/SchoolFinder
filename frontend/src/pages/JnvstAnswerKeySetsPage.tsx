@@ -193,6 +193,8 @@ export function JnvstAnswerKeySetsPage() {
 
         <SetView set={set} lang={lang} printing={printing} />
 
+        <AllKeys lang={lang} />
+
         <AdSlot slot={AD_SLOTS.answerKeyMiddle} className="print:hidden" />
 
         <section aria-labelledby="official-h">
@@ -536,6 +538,41 @@ function SetView({ set, lang, printing }: { set: BookletSet; lang: Lang; printin
 }
 
 /** One calculator row: the four options and "not attempted", as radio buttons (keyboard and screen readers work). */
+/**
+ * Every set's key, short. The rest of the page shows one set at a time and search engines read the page after the app
+ * has run, so without this they would see only one set's key. It does not depend on the chosen set.
+ */
+const AllKeys = memo(function AllKeys({ lang }: { lang: Lang }) {
+  return (
+    <section id="all-keys" aria-labelledby="all-keys-h" className="scroll-mt-24" data-print="hide">
+      <h2 id="all-keys-h" className="section-title">{S.allKeys[lang]}</h2>
+      <p className="mt-1 text-sm text-slate-600">{S.allKeysIntro[lang]}</p>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        {c.sets.map((set) => {
+          const letters = setRows(set).map((q) => (q.pending ? '–' : q.answer));
+          return (
+            <div key={set.set} className="card p-4">
+              <h3 className="font-display text-base font-bold text-navy">
+                {lang === 'en' ? `Set ${set.set} answer key` : `सेट ${set.set} की उत्तर-कुंजी`}
+              </h3>
+              <dl className="mt-2 space-y-2 text-sm">
+                {SET_SECTIONS.map((s) => (
+                  <div key={s.id}>
+                    <dt className="text-xs text-slate-500">{s.name[lang]} ({s.first}–{s.last})</dt>
+                    <dd className="font-mono text-sm font-semibold text-brand-800">
+                      {letters.slice(s.first - 1, s.last).join('').replace(/(.{5})(?!$)/g, '$1 ')}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+});
+
 const CalcRow = memo(function CalcRow({ n, value, lang, onChoose }: {
   n: number; value: Letter | undefined; lang: Lang; onChoose: (n: number, letter: Letter | null) => void;
 }) {

@@ -1818,6 +1818,9 @@ public class SeoBodyService {
         h.append("</ul></section>");
     }
 
+    /** The Navodaya admission article, which links to the answer keys (pages/BlogPages.tsx does too). */
+    private static final String JNV_ADMISSION_ARTICLE = "jnv-admission-guide-jnvst-class-6";
+
     /** A published article in full: byline and dates, the body, its questions and its sources, as the app shows them. */
     private String blogPost(com.indiaschoolfinder.entity.BlogPost post) {
         StringBuilder h = new StringBuilder();
@@ -1834,6 +1837,10 @@ public class SeoBodyService {
         }
         h.append("</p>");
         h.append("<p class=\"pr-lead\">").append(esc(post.getExcerpt())).append("</p>");
+        if (JNV_ADMISSION_ARTICLE.equals(post.getSlug())) {
+            h.append("<p>Test held on 28 Nov 2026: <a href=\"").append(JnvstAnswerKeySets.PATH).append("\">")
+                    .append(esc(ANSWER_KEY_SETS_LINK)).append("</a>.</p>");
+        }
         h.append(com.indiaschoolfinder.util.BlogBodyHtml.render(post.getBody()));
         if (!post.getFaqs().isEmpty()) {
             h.append("<h2>Frequently asked questions</h2><dl class=\"pr-faq\">");
@@ -2025,7 +2032,8 @@ public class SeoBodyService {
     }
 
     /** The link to the JNVST 2027 answer keys for every booklet set from the other JNVST pages (the app words it the same way). */
-    static final String ANSWER_KEY_SETS_LINK = "JNVST 2027 answer key: sets A to J (28 November 2026), with solutions and a marks calculator";
+    static final String ANSWER_KEY_SETS_LINK = "Navodaya (JNVST) answer key 2027: Class 6, sets A to J (28 November 2026), with solutions "
+            + "and a marks calculator";
 
     /** The link to the JNVST 2027 answer key from the other JNVST pages (the app words it the same way). */
     static final String ANSWER_KEY_LINK = "JNVST 2027 answer key: Class 6, Set F (28 November 2026), with solutions and a marks calculator";

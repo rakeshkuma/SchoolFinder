@@ -272,10 +272,10 @@ class SeoHeadIT extends AbstractIntegrationTest {
         }
         assertThat(head("/exams/jnvst")).contains("<title>JNVST Class 6 Mock Test 2027: Free Navodaya (JNV) Practice</title>")
                 .contains("href=\"http://localhost/exams/jnvst\"").doesNotContain("noindex");
-        assertThat(head("/exams/jnvst/guide")).contains("JNVST 2027: eligibility, dates, pattern and syllabus")
+        assertThat(head("/exams/jnvst/guide")).contains("Navodaya (JNVST) 2027: result date, eligibility, syllabus")
                 .contains("href=\"http://localhost/exams/jnvst/guide\"").doesNotContain("noindex")
                 // The guide is an Article by the site, dated when its facts were last checked, with the questions it shows.
-                .contains("\"@type\":\"Article\"").contains("\"headline\":\"JNVST 2027: eligibility, dates, pattern and syllabus\"")
+                .contains("\"@type\":\"Article\"").contains("\"headline\":\"Navodaya (JNVST) 2027: result date, eligibility, syllabus\"")
                 .contains("\"publisher\":{\"@type\":\"Organization\",\"@id\":\"http://localhost/#organization\"")
                 .contains("\"@type\":\"FAQPage\"").contains("\"name\":\"Is there an application fee for JNVST?\"")
                 .doesNotContain("datePublished");
