@@ -66,6 +66,11 @@ class RankingsHomeIT extends AbstractIntegrationTest {
         String head = mockMvc.perform(get("/api/v1/seo/head/rankings")).andReturn().getResponse().getContentAsString();
         assertThat(head).contains("<title>Best Schools in India: Published School Rankings</title>").doesNotContain("…");
         String body = mockMvc.perform(get("/api/v1/seo/body/rankings")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertThat(head).contains("\"@type\":\"CollectionPage\"").contains("\"@type\":\"BreadcrumbList\"");
+        assertThat(mockMvc.perform(get("/api/v1/seo/head/rankings/boards")).andReturn().getResponse().getContentAsString())
+                .contains("\"name\":\"Board-wise school rankings\"");
+        // No list is published in this test, so there is nothing to answer from.
+        assertThat(body).doesNotContain("Quick answers");
         assertThat(body).contains("<h1>Discover India's Best Schools</h1>")
                 .contains("href=\"/rankings/top-premier-schools\"")
                 .contains("href=\"/rankings/boards\"")

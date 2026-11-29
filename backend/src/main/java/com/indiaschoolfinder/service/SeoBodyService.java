@@ -523,6 +523,35 @@ public class SeoBodyService {
         return h.toString();
     }
 
+    /** The rankings page's quick answers, as the app words them (QuickAnswers in RankingsHome.tsx). */
+    private void rankingAnswers(StringBuilder h, RankingCatalogDtos.Edition list, List<RankingCatalogDtos.Row> rows) {
+        String edition = list.publisherCode() + " " + list.year();
+        h.append("<h2>Quick answers</h2><dl class=\"pr-faq\"><dt>Which is the best school in India?</dt><dd>")
+                .append("There is no single answer, because each publisher uses its own method.");
+        RankingCatalogDtos.Row first = rows.isEmpty() ? null : rows.getFirst();
+        if (first != null && Integer.valueOf(1).equals(first.nationalRank())) {
+            h.append(" In ").append(esc(edition)).append(" (“").append(esc(list.category() != null ? list.category() : list.name())).append("”), ")
+                    .append(esc(first.schoolName())).append(", ")
+                    .append(esc(String.join(", ", java.util.stream.Stream.of(first.city(), first.stateName())
+                            .filter(x -> x != null && !x.isBlank()).distinct().toList())))
+                    .append(", has rank 1. That is its place in this list only.");
+        }
+        h.append("</dd><dt>Which are the top 10 schools in India?</dt><dd>Choose “Top 10” on this page for the schools we list with ")
+                .append(esc(edition)).append(" ranks 1 to 10. We list ").append(list.entries())
+                .append(" schools from this ranking, not all of it, so some places are missing. <a href=\"").append(esc(list.sourceUrl()))
+                .append("\" rel=\"nofollow noopener\">See the publisher's own list</a>.</dd>")
+                .append("<dt>Who published this ranking, and how were schools ranked?</dt><dd>").append(esc(list.publisher()))
+                .append(" published it. ").append(esc(list.methodology() != null ? list.methodology() : "Its page explains how it ranks schools."))
+                .append("</dd>");
+        long boarding = directory.summary().boarding();
+        if (boarding > 0) {
+            h.append("<dt>Which are the best boarding schools in India?</dt><dd>This list does not rank boarding schools separately. Our ")
+                    .append("<a href=\"/rankings/boarding-schools\">premier directory has ").append(boarding)
+                    .append(" boarding schools</a>, listed A to Z. It is our own selection, not a ranking.</dd>");
+        }
+        h.append("</dl>");
+    }
+
     /**
      * The rankings page: the published national list's top places exactly as its publisher printed them (ties and gaps
      * kept, never renumbered), each linked to the school, then the directory's categories. Same facts as the app.
@@ -553,7 +582,8 @@ public class SeoBodyService {
                         .append("</span></li>");
             }
             h.append("</ul>");
-            h.append("<p><a href=\"/rankings?top=all\">All ").append(list.entries()).append(" ranked schools in this list</a></p>");
+            h.append("<p><a href=\"/rankings?top=all\">All ").append(list.entries()).append(" schools we list from this ranking</a></p>");
+            rankingAnswers(h, list, rows);
         }
         PremierDirectoryDtos.Summary summary = directory.summary();
         if (summary.schools() > 0) {

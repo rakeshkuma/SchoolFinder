@@ -143,6 +143,11 @@ class RankingCatalogIT extends AbstractIntegrationTest {
                 .contains(">Ddd Rank School</a>").contains("State #3 · India #4").doesNotContain("Ccc Rank School")
                 .contains("<dt>Which are the best schools in Delhi?</dt>").contains("Aaa Rank School (#1)")
                 .contains("href=\"/states/delhi\"").contains("href=\"/rankings/methodology\"");
+        // The rankings page answers from the published list, for this list only, and says it is not the whole ranking.
+        org.assertj.core.api.Assertions.assertThat(mockMvc.perform(get("/api/v1/seo/body/rankings")).andReturn().getResponse()
+                        .getContentAsString(java.nio.charset.StandardCharsets.UTF_8))
+                .contains("<h2>Quick answers</h2>").contains("Aaa Rank School").contains("That is its place in this list only.")
+                .contains("from this ranking, not all of it");
         // Bihar has one ranked school: still noindex, so no server content is sent for it.
         org.assertj.core.api.Assertions.assertThat(mockMvc.perform(get("/api/v1/seo/body/rankings/best-schools-in-bihar"))
                 .andReturn().getResponse().getContentAsString()).isEmpty();

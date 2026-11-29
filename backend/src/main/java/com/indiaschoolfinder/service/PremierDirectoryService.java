@@ -45,7 +45,7 @@ public class PremierDirectoryService {
     private static final List<View> VIEWS = List.of(
             new View("top-premier-schools", "India’s Top Premier Schools",
                     "Heritage boarding schools, leading day schools and international campuses from SchoolDhundo’s premier school directory.", "TRUE"),
-            new View("boarding-schools", "India’s Top Boarding Schools",
+            new View("boarding-schools", "Best Boarding Schools in India",
                     "Residential and day-cum-boarding schools where students can live on campus during term.", BOARDING),
             new View("boys-boarding-schools", "Best Boys Boarding Schools",
                     "All-boys residential schools, many of them more than a century old.", BOARDING + " AND ps.gender = 'BOYS'"),

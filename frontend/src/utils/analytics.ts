@@ -42,7 +42,12 @@ export type AnalyticsEvent =
   | 'jnvst_score_calculated'
   | 'jnvst_answer_key_print'
   | 'jnvst_pdf_download'
-  | 'jnvst_whatsapp_share';
+  | 'jnvst_whatsapp_share'
+  // The ranking pages (components/ranking/RankingAnalytics): opened, another chosen, filters changed, a school opened.
+  | 'ranking_view'
+  | 'ranking_category_select'
+  | 'ranking_filter_apply'
+  | 'ranking_school_click';
 
 type Params = Record<string, string | number | boolean | undefined>;
 

@@ -117,9 +117,8 @@ function Stat({ value, label }: { value: number | undefined; label: string }) {
 const MEDAL = ['bg-gradient-to-br from-amber-200 via-amber-300 to-amber-500 text-amber-950', 'bg-gradient-to-br from-slate-100 via-slate-200 to-slate-400 text-slate-900',
   'bg-gradient-to-br from-orange-200 via-orange-300 to-orange-500 text-orange-950'];
 
-function Hero({ summary, list }: { summary: DirectorySummary | null; list: RankingEdition | undefined }) {
+function Hero({ summary, list, podium }: { summary: DirectorySummary | null; list: RankingEdition | undefined; podium: RankingRow[] | null }) {
   const navigate = useNavigate();
-  const podium = useApi(() => rankingService.table({ edition: list!.id, size: 3 }), [list?.id], !!list);
   const search = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const q = String(new FormData(e.currentTarget).get('q') ?? '').trim();
@@ -169,7 +168,7 @@ function Hero({ summary, list }: { summary: DirectorySummary | null; list: Ranki
             <h2 id="rk-podium" className="mt-1.5 font-display text-lg font-bold leading-snug text-white">{listTitle(list)}</h2>
             <p className="mt-1 text-xs text-blue-100/75">Highest-placed schools in our directory, with the publisher’s ranks</p>
             <ol className="mt-4 space-y-2.5">
-              {(podium.data?.content ?? []).map((r) => (
+              {(podium ?? []).map((r) => (
                 <li key={r.entryId} className="flex items-center gap-3">
                   <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full font-display text-sm font-extrabold shadow-sm ${r.nationalRank !== null && r.nationalRank <= 3 ? MEDAL[r.nationalRank - 1] : 'bg-white/10 text-white ring-1 ring-white/25'}`}>
                     {r.nationalRank}
@@ -180,10 +179,10 @@ function Hero({ summary, list }: { summary: DirectorySummary | null; list: Ranki
                   </span>
                 </li>
               ))}
-              {!podium.data && Array.from({ length: 3 }, (_, i) => <li key={i} className="h-9 animate-pulse rounded-lg bg-white/10" />)}
+              {!podium && Array.from({ length: 3 }, (_, i) => <li key={i} className="h-9 animate-pulse rounded-lg bg-white/10" />)}
             </ol>
             <a href="#national" className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-amber-300 hover:text-amber-200">
-              See the full ranking <Icon name="arrowRight" className="h-4 w-4" />
+              See the ranked schools we list <Icon name="arrowRight" className="h-4 w-4" />
             </a>
           </aside>
         )}
@@ -677,6 +676,41 @@ function Partner() {
   );
 }
 
+/** Short answers to what parents ask, from the list shown above (the server's HTML says the same: SeoBodyService). */
+export function QuickAnswers({ list, first, boarding }: { list: RankingEdition; first: RankingRow | undefined; boarding: number | undefined }) {
+  const edition = `${list.publisherCode} ${list.year}`;
+  const answers: [string, ReactNode][] = [
+    ['Which is the best school in India?', <>
+      There is no single answer, because each publisher uses its own method.
+      {first?.nationalRank === 1 && <> In {edition} (“{list.category ?? list.name}”), {first.schoolName}, {[first.city, first.stateName].filter((x, i, all) => x && all.indexOf(x) === i).join(', ')}, has rank 1. That is its place in this list only.</>}
+    </>],
+    ['Which are the top 10 schools in India?', <>
+      Choose “Top 10” above for the schools we list with {edition} ranks 1 to 10. We list {list.entries} schools from this ranking, not all of it,
+      so some places are missing. <a href={list.sourceUrl} target="_blank" rel="noopener noreferrer" className="link">See the publisher’s own list</a>.
+    </>],
+    ['Who published this ranking, and how were schools ranked?', <>{list.publisher} published it. {list.methodology ?? 'Its page explains how it ranks schools.'}</>],
+  ];
+  if (boarding) {
+    answers.push(['Which are the best boarding schools in India?', <>
+      This list does not rank boarding schools separately. Our <Link to="/rankings/boarding-schools" className="link">premier directory has {boarding} boarding schools</Link>,
+      listed A to Z. It is our own selection, not a ranking.
+    </>]);
+  }
+  return (
+    <section aria-labelledby="answers-title">
+      <h2 id="answers-title" className="font-display text-2xl font-extrabold tracking-tight text-navy">Quick answers</h2>
+      <dl className="mt-4 grid gap-3 md:grid-cols-2">
+        {answers.map(([q, answer]) => (
+          <div key={q} className="rounded-xl bg-white p-4 ring-1 ring-slate-200/80">
+            <dt className="font-display text-[15px] font-bold text-navy">{q}</dt>
+            <dd className="mt-1 text-sm leading-relaxed text-slate-700">{answer}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 /** /rankings */
 export function RankingsHomePage() {
   useDocumentTitle(TITLE, DESCRIPTION);
@@ -685,16 +719,18 @@ export function RankingsHomePage() {
   const national = (editions.data ?? []).filter(isNational);
   const first = national[0];
   const places = useApi<RankingPlaces>(() => rankingService.places(first!.id), [first?.id], !!first);
+  const podium = useApi(() => rankingService.table({ edition: first!.id, size: 3 }), [first?.id], !!first);
   const green = editions.data?.find((e) => e.ratingBased);
   return (
     <div className="bg-[linear-gradient(180deg,#f5f7fc_0%,#ffffff_40%)]">
-      <Hero summary={summary.data} list={first} />
+      <Hero summary={summary.data} list={first} podium={podium.data?.content ?? null} />
       <PrimaryNav />
       <div className="container-page space-y-14 py-10 sm:py-12">
         {editions.data && national.length === 0 && (
           <EmptyState title="No verified rankings to show yet.">A ranking appears only after we have checked it against its publisher’s list.</EmptyState>
         )}
         {national.length > 0 && <NationalRanking editions={editions.data ?? []} firstPlaces={first ? { id: first.id, places: places.data } : null} />}
+        {first && <QuickAnswers list={first} first={podium.data?.content[0]} boarding={summary.data?.boarding} />}
         {green && <GreenSection list={green} />}
         {summary.data && summary.data.schools > 0 && <Categories summary={summary.data} places={places.data} />}
         {summary.data && summary.data.schools > 0 && <PremierSchools total={summary.data.schools} />}

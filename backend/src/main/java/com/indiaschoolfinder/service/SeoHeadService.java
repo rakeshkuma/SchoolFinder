@@ -377,6 +377,18 @@ public class SeoHeadService {
                 String heading = com.indiaschoolfinder.util.SchoolAboutText.networkName(network(networkPage.group(1))) + "s";
                 return tags(page[0] + " | " + SITE, description, baseUrl + p, null, false,
                         crumbs(listItem(1, "Schools", baseUrl + "/schools"), listItem(2, heading, baseUrl + p)));
+            } else if (p.equals("/rankings")) {
+                Map<String, Object> collection = new LinkedHashMap<>();
+                collection.put("@context", "https://schema.org");
+                collection.put("@type", "CollectionPage");
+                collection.put("name", page[0]);
+                collection.put("description", description);
+                collection.put("url", baseUrl + p);
+                return tags(page[0] + " | " + SITE, description, baseUrl + p, null, false, List.of(
+                        crumbs(listItem(1, "Home", baseUrl + "/"), listItem(2, "Rankings", baseUrl + p)), collection));
+            } else if (p.startsWith("/rankings/")) {
+                return tags(page[0] + " | " + SITE, description, baseUrl + p, null, false,
+                        crumbs(listItem(1, "Home", baseUrl + "/"), listItem(2, "Rankings", baseUrl + "/rankings"), listItem(3, page[0], baseUrl + p)));
             }
             return tags(page[0] + " | " + SITE, description, baseUrl + p, null, false, null);
         }

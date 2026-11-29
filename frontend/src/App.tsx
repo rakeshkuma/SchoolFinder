@@ -2,6 +2,7 @@ import { lazy, Suspense, type ComponentType } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { Spinner } from './components/common/States';
 import { Layout } from './components/layout/Layout';
+import { RankingAnalytics } from './components/ranking/RankingAnalytics';
 import { AuthProvider } from './hooks/useAuth';
 import { MemberProvider } from './hooks/useMember';
 import { CompareProvider } from './hooks/useCompare';
@@ -171,14 +172,16 @@ export default function App() {
               <Route path="states/:state/city/:city" element={<StatePage />} />
               <Route path="network/:network" element={<NetworkPage />} />
               <Route path="saved" element={<SavedSchoolsPage />} />
-              <Route path="rankings" element={<RankingsHomePage />} />
-              <Route path="rankings/states" element={<RankingStatesPage />} />
-              <Route path="rankings/boards" element={<BoardRankingsPage />} />
-              <Route path="rankings/government-boarding" element={<GovernmentBoardingPage />} />
-              <Route path="rankings/score" element={<RankingsPage />} />
-              <Route path="rankings/methodology" element={<MethodologyPage />} />
-              {/* /rankings/{directory view}-schools and /rankings/best-schools-in-{place}; fixed /rankings/... routes match first. */}
-              <Route path="rankings/:page" element={<RankingSlugPage />} />
+              <Route element={<RankingAnalytics />}>
+                <Route path="rankings" element={<RankingsHomePage />} />
+                <Route path="rankings/states" element={<RankingStatesPage />} />
+                <Route path="rankings/boards" element={<BoardRankingsPage />} />
+                <Route path="rankings/government-boarding" element={<GovernmentBoardingPage />} />
+                <Route path="rankings/score" element={<RankingsPage />} />
+                <Route path="rankings/methodology" element={<MethodologyPage />} />
+                {/* /rankings/{directory view}-schools and /rankings/best-schools-in-{place}; fixed /rankings/... routes match first. */}
+                <Route path="rankings/:page" element={<RankingSlugPage />} />
+              </Route>
               <Route path="rankings/india" element={<Navigate to="/rankings" replace />} />
               <Route path="rankings/state/:slug" element={<RankingPlaceRedirect />} />
               <Route path="rankings/city/:slug" element={<RankingPlaceRedirect />} />
