@@ -127,12 +127,21 @@ export function PrivacyPage() {
         <ul>
           <li><strong>Needed cookies:</strong> signed-in members get the session cookie described above, and forms use a security (CSRF) cookie. These are needed for the site to work and are not used for tracking.</li>
           <li><strong>Google Analytics (cookies only if you accept):</strong> the site loads Google Tag Manager, which runs Google Analytics using Google’s Consent Mode, and a banner asks whether we may use analytics cookies. If you accept, Google Analytics sets cookies and records pages viewed and actions such as searching for schools, opening a school profile, comparing schools, starting or finishing a practice quiz and signing up, together with your browser, device and approximate location as Google works them out. We use this only to understand which pages help families. We never send your name, email, mobile number, answers, passwords or sign-in details to Google, and advertising features are turned off. If you decline, or until you choose, no analytics or advertising cookies are set and Google receives only basic signals without cookies that it uses to estimate overall visits. You can change your choice under “Cookie settings” at the bottom of every page.</li>
-          <li><strong>Advertising:</strong> the site shows no advertisements today. If it does later (for example Google AdSense), ads will be shown only after you agree to cookies, will be labelled “Advertisement”, will be kept apart from school information and rankings, and this policy will be updated first.</li>
+        </ul>
+        <h2 id="advertising">Advertising</h2>
+        <p>The site shows no advertisements today, loads no advertising code and sets no advertising cookies.</p>
+        <ul>
+          <li><strong>Google AdSense:</strong> we are setting up Google AdSense. Each page and our <a href="/ads.txt" className="link">ads.txt</a> file carry our AdSense publisher ID, so Google can confirm that this site is ours. The ID is plain text: it runs no code, sets no cookies and sends nothing about you to Google.</li>
+          <li><strong>Before any ads are shown:</strong> we will update this policy and ask for your choice about advertising cookies. This is separate from Google Analytics: accepting analytics cookies does not allow advertising cookies. In the European Economic Area, the UK and Switzerland, personalised ads will be shown only after you agree through a consent tool certified by Google.</li>
+          <li><strong>How Google ads use cookies, if we show them:</strong> third-party vendors, including Google, use cookies to serve ads based on your earlier visits to this website or other websites. Google’s advertising cookies enable it and its partners to serve ads to you based on your visits to this site and other sites on the internet. See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="link">how Google uses information from sites that use its services</a>.</li>
+          <li><strong>Opting out of personalised ads:</strong> use Google’s <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="link">Ads Settings</a>. For some other vendors, use <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="link">aboutads.info</a>. You may still see ads that are not personalised.</li>
+          <li><strong>Children:</strong> practice tests, quizzes, mock tests and the leaderboard will stay free of advertisements. We will not use visits to pages meant for children, or anything children do there, to personalise ads.</li>
+          <li><strong>Labels:</strong> any ad will be labelled “Advertisement” and kept apart from school information and rankings. Ads will never change either.</li>
         </ul>
         <h2>Who else processes data</h2>
         <ul>
           <li><strong>Hosting:</strong> the site and its database run on servers rented from Oracle Cloud in Mumbai, India.</li>
-          <li><strong>Google:</strong> only if you use “Sign in with Google” or accept analytics, as described above.</li>
+          <li><strong>Google:</strong> Google Tag Manager loads on every page, so Google receives standard web requests (such as your IP address) and, without analytics consent, the basic signals described above. It receives more only if you use “Sign in with Google” or accept analytics. AdSense is not running on the site.</li>
           <li><strong>Email:</strong> account emails are sent through an email delivery service once one is set up; it receives the address and the message.</li>
           <li><strong>Maps:</strong> map tiles are loaded from OpenStreetMap, which receives standard web requests (such as your IP address) when tiles are displayed.</li>
         </ul>
@@ -152,10 +161,12 @@ export function PrivacyPage() {
         </ul>
         <h2>Removal requests and questions</h2>
         <p>
-          To ask for a review to be removed or corrected, or with any question about your information,{' '}
+          You can ask us what information we hold about you, ask us to correct or delete it, withdraw a consent you gave, or make
+          a complaint about how we handle it. A parent or guardian can ask for their child. For any of these, to ask for a review
+          to be removed or corrected, or with any question about your information,{' '}
           <Link to="/contact" className="link">contact us</Link>{CONTACT_EMAIL && <> or email <ContactLink /></>}.
         </p>
-        <p className="text-sm text-slate-500">Last updated: 13 November 2026.</p>
+        <p className="text-sm text-slate-500">Last updated: 1 December 2026.</p>
       </div>
     </>
   );

@@ -213,14 +213,22 @@ Mark `user_registration` as a **Key event** in GA (Admin → Events) to see sign
 
 ### 6.2 Apply
 
-1. <https://adsense.google.com/> → sign up with your Google account → site `schooldhundo.in`.
-2. AdSense gives a publisher ID `ca-pub-XXXXXXXXXXXXXXXX` and asks you to prove ownership. Choose the **ads.txt** method
-   (or the meta tag; tell your developer which).
-3. Create `frontend/public/ads.txt` containing exactly the line AdSense shows, typically
-   `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`, and deploy. Check `https://schooldhundo.in/ads.txt`.
-4. Request review. It can take days to weeks.
+1. <https://adsense.google.com/> → site `schooldhundo.in`. Publisher ID: `pub-8560600902928967`.
+2. Done in the code on 1 December 2026, live after the next deploy: `frontend/public/ads.txt` (with its own nginx rule: a
+   missing file is a 404, never the app) and the `google-adsense-account` meta tag in `frontend/index.html`.
+3. After the deploy, check that <https://schooldhundo.in/ads.txt> is plain text and the home page's source has the meta
+   tag. Then choose the ads.txt or meta tag method in AdSense, verify, and request the review. It can take days to weeks.
 
 ### 6.3 After approval: switch ads on
+
+Before step 1, finish these. The privacy policy promises the first two, and `components/common/adsense.test.ts` fails
+while an ad unit has an ID or the security policy allows ad hosts, so switching ads on must be a deliberate change:
+
+- Ask for advertising consent separately. `AdSlot` follows the Google Analytics choice today, so earlier "Accept" clicks
+  would switch ads on. For personalised ads in the EEA, the UK and Switzerland, Google requires a certified consent tool.
+- Never use visits to pages meant for children to personalise ads. Remove the ad places on the JNVST answer key pages
+  (Class 5 and 6 pupils read them), or get advice on child-directed treatment first. `AdSlot` sets no child treatment.
+- Have the rules for children's data in India's DPDP Act checked.
 
 1. AdSense → Ads → **By ad unit** → create two **Display** units: "School profile" and "Blog article". Copy each unit's
    numeric slot ID.

@@ -35,6 +35,17 @@ class RobotsTxtTest {
     }
 
     @Test
+    void adsenseCanReadTheSiteAndAdsTxt() {
+        // Mediapartners-Google (AdSense) and AdsBot-Google ignore the "*" group, so only a group naming them could shut
+        // them out, and none may. Google also says ads.txt can be ignored when robots.txt blocks its path.
+        for (boolean allowTraining : new boolean[]{true, false}) {
+            assertThat(SitemapController.robotsTxt("https://schooldhundo.in", allowTraining))
+                    .doesNotContain("Mediapartners-Google").doesNotContain("AdsBot-Google")
+                    .doesNotContain("User-agent: Google").doesNotContain("Disallow: /ads");
+        }
+    }
+
+    @Test
     void trainingCrawlersCanBeShutOutWithoutTouchingSearchAndAnswerEngines() {
         String robots = SitemapController.robotsTxt("https://schooldhundo.in", false);
         // The general group, which Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User and PerplexityBot follow, is unchanged.
