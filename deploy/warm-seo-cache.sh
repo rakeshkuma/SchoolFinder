@@ -9,7 +9,7 @@
 # the last copy while each page is refreshed.
 #
 # Installed as /usr/local/bin/schooldhundo-warm-cache by deploy/oracle-micro-web.sh, which runs it 10 minutes after
-# every deploy and daily at 06:45 IST (schooldhundo-warm.timer). Read-only: it only sends GET requests to nginx on
+# every deploy and daily at 02:45 IST (schooldhundo-warm.timer). Read-only: it only sends GET requests to nginx on
 # this server. Run by hand with: sudo systemctl start schooldhundo-warm.service; see: journalctl -u schooldhundo-warm
 set -uo pipefail
 

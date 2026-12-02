@@ -178,9 +178,12 @@ curl -fsS -o /dev/null -w "Website through nginx: HTTP %{http_code}\n" http://12
 
 say "Keeping the search-engine copies of every sitemap page warm"
 # deploy/warm-seo-cache.sh asks nginx for every sitemap page, one a second (about an hour), so a search engine is not
-# the first to ask for a page that is not cached. It runs daily at 06:45 IST, after the 06:00 notification sync, and
-# 10 minutes after each deploy: by then every copy made before the deploy has expired, so each one is refreshed from
-# the new version while visitors keep being served the old copy. It never stops a deploy.
+# the first to ask for a page that is not cached. It runs daily at 02:45 IST, and 10 minutes after each deploy: by then
+# every copy made before the deploy has expired, so each one is refreshed from the new version while visitors keep being
+# served the old copy. It never stops a deploy. Until 2 Dec 2026 it ran at 06:45 IST, overlapping the 06:00 notification
+# sync, the 07:30 IndexNow run and the morning visitors: on 2 Dec at 07:40 the 1 GB server was swapping hard (sar -W) and
+# a feed request timed out after 40 s. GA4, 16 Nov-1 Dec: 0-2 sessions an hour between 02:00 and 06:00 IST, 23 at 07:00.
+# Pages changed by the 06:00 sync are refreshed on demand (each cached copy is valid for 10 minutes).
 if [ -f "$UPLOAD/warm-seo-cache.sh" ]; then
   sed 's/\r$//' "$UPLOAD/warm-seo-cache.sh" | sudo tee /usr/local/bin/schooldhundo-warm-cache >/dev/null
   sudo chmod 755 /usr/local/bin/schooldhundo-warm-cache
@@ -201,7 +204,7 @@ EOF
 Description=Daily refresh of nginx's cached copies of SchoolDhundo pages
 
 [Timer]
-OnCalendar=*-*-* 06:45:00 Asia/Kolkata
+OnCalendar=*-*-* 02:45:00 Asia/Kolkata
 RandomizedDelaySec=300
 Persistent=true
 
