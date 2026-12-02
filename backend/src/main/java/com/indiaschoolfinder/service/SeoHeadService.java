@@ -962,7 +962,8 @@ public class SeoHeadService {
         } else if (classes != null) {
             description.append(" Classes ").append(classes).append('.');
         }
-        description.append(' ').append(schoolDescriptionTail(s, fees, admissions, facilities));
+        String tail = schoolDescriptionTail(s, fees, admissions, facilities, DESCRIPTION_MAX - description.length() - 1);
+        if (tail != null) description.append(' ').append(tail);
 
         String url = baseUrl + "/schools/" + s.slug();
         String image = schoolService.images(s.id()).stream()
@@ -1097,20 +1098,36 @@ public class SeoHeadService {
         return board != null ? ": " + board + " School Details" : "";
     }
 
-    /** The description's last sentence: the kinds of facts this profile actually has, never "fees" when there are none. */
-    static String schoolDescriptionTail(SchoolDetailDto s, boolean fees, boolean admissions, boolean facilities) {
+    /**
+     * The description's last sentence: the kinds of facts this profile actually has, never "fees" when there are none, in
+     * the fullest wording that fits in {@code room} characters; null when none does. Until 2 Dec 2026 there was one wording,
+     * and {@link #fitDescription} dropped it whole when it did not fit, so many profiles had descriptions of 80-100
+     * characters (Bing Webmaster Tools flagged /schools/jawahar-navodaya-vidyalaya-dihibagna as too short).
+     */
+    static String schoolDescriptionTail(SchoolDetailDto s, boolean fees, boolean admissions, boolean facilities, int room) {
         List<String> parts = new java.util.ArrayList<>();
         if (fees) parts.add("fees");
         if (admissions) parts.add("admission dates");
         if (facilities) parts.add("facilities");
         if (s.affiliationNumber() != null && !s.affiliationNumber().isBlank()) parts.add("affiliation number");
         if (s.websiteUrl() != null || s.phone() != null || s.email() != null) parts.add("contact details");
-        if (parts.isEmpty()) {
-            return "School details with official sources on " + SITE + ".";
+        List<String> wordings = new java.util.ArrayList<>();
+        // The most useful facts come first in the list, so a shorter wording keeps those and leaves off the last ones.
+        for (int n = parts.size(); n >= 1; n--) {
+            wordings.add("See " + listed(parts.subList(0, n)) + ", with official sources, on " + SITE + ".");
         }
-        String list = parts.size() == 1 ? parts.get(0)
-                : String.join(", ", parts.subList(0, parts.size() - 1)) + " and " + parts.get(parts.size() - 1);
-        return "See " + list + ", with official sources, on " + SITE + ".";
+        for (int n = parts.size(); n >= 1; n--) {
+            wordings.add("See " + listed(parts.subList(0, n)) + " on " + SITE + ".");
+        }
+        wordings.add("School details with official sources on " + SITE + ".");
+        wordings.add("Official school details on " + SITE + ".");
+        return wordings.stream().filter(w -> w.length() <= room).findFirst().orElse(null);
+    }
+
+    /** "a", "a and b", "a, b and c". */
+    private static String listed(List<String> items) {
+        return items.size() == 1 ? items.get(0)
+                : String.join(", ", items.subList(0, items.size() - 1)) + " and " + items.get(items.size() - 1);
     }
 
     /** Schools › state › district › school: the profile page's breadcrumb (its locality link is a filter, not a page). */

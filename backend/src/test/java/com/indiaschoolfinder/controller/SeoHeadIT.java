@@ -34,6 +34,15 @@ class SeoHeadIT extends AbstractIntegrationTest {
                 + " See contact details, with official sources, on SchoolDhundo.\"");
         // No fees or admission dates are recorded, so neither the title nor the description mentions them.
         assertThat(h).doesNotContain("Fees").doesNotContain("fees");
+        // A long name leaves less room: a shorter last sentence is used instead of none (Bing flagged an 96-character
+        // profile description as too short on 2 Dec 2026).
+        long longId = createSchool(school("Fixture Long Named Residential Higher Secondary School of Excellence", Map.of(
+                "stateCode", "UK", "websiteUrl", "https://long.example.org", "classCodes", java.util.List.of("VI", "XII"))));
+        String longSlug = body(mockMvc.perform(get("/api/v1/schools/{id}", longId)).andReturn()).get("slug").asText();
+        String longHead = head("/schools/" + longSlug);
+        String longDescription = longHead.replaceAll("(?s).*name=\"description\" content=\"([^\"]*)\".*", "$1");
+        assertThat(longDescription).isEqualTo("Fixture Long Named Residential Higher Secondary School of Excellence, Uttarakhand. "
+                + "Classes Class VI to Class XII. See contact details on SchoolDhundo.").hasSizeLessThanOrEqualTo(160);
         assertThat(h).contains("<link rel=\"canonical\" href=\"http://localhost/schools/" + slug + "\" />");
         assertThat(h).contains("\"@type\":\"School\"").contains("\"postalCode\":\"263002\"").contains("\"latitude\":29.38");
         // Breadcrumbs: Home › state › school (no district recorded).
