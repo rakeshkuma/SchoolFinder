@@ -16,7 +16,7 @@ const PAGE_SIZE = 12;
  * ?view=past it lists updates that expired in the last 90 days instead.
  */
 export function UpdatesPage() {
-  useDocumentTitle('Latest school & exam updates');
+  useDocumentTitle('Latest School Admission & Entrance Exam Updates');
   const [params] = useSearchParams();
   const category = CATEGORIES.find((c) => c === params.get('category'));
   const page = Math.max(0, Number.parseInt(params.get('page') ?? '0', 10) || 0);
@@ -34,7 +34,7 @@ export function UpdatesPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Notifications" title="Latest School & Exam Updates"
+      <PageHeader eyebrow="Notifications" title="Latest School Admission & Entrance Exam Updates"
         subtitle="Admission deadlines, entrance exam dates and notices from official sources, and new practice sets: the most urgent first." />
       <div className="container-page py-8">
         <nav aria-label="Kind of update" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0">

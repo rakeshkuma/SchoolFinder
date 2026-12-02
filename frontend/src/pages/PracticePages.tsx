@@ -26,7 +26,7 @@ import type {
 import { formatDate } from '../utils/format';
 import { clearProgress, loadProgress, saveProgress, type TestProgress } from '../utils/testProgress';
 import { NotFoundPage } from './InfoPages';
-import { classFromSlug, OLYMPIAD_DESCRIPTION, OLYMPIAD_DOC_TITLE, OLYMPIAD_PATH, olympiadClassHeading, olympiadClassPath } from '../content/olympiad';
+import { classFromSlug, OLYMPIAD_DESCRIPTION, OLYMPIAD_DOC_TITLE, OLYMPIAD_PATH, olympiadClassHeading, olympiadClassPath, olympiadSetHeading } from '../content/olympiad';
 import { classOf, OlympiadPractice, olympiadSessionText } from './OlympiadPractice';
 import { examGuideSection } from '../utils/sectionAddress';
 import { ANSWER_KEY_SETS_PATH } from '../content/jnvstLinks';
@@ -635,7 +635,10 @@ export interface Sitting {
   progressKey: string | null;
   mode: PracticeMode;
   eyebrow: string;
+  /** The name saved with the attempt and shown while answering and on the result. */
   title: string;
+  /** The start page's heading, when it differs from the title. */
+  heading?: string;
   description: string;
   examSlug: string | null;
   setSlug: string | null;
@@ -668,12 +671,14 @@ export interface Sitting {
 export function PracticeTestPage() {
   const { slug = '' } = useParams();
   const state = useApi(() => practiceService.get(slug), [slug]);
-  useDocumentTitle(state.data ? `${state.data.set.title} — practice` : 'Practice test');
+  const heading = state.data?.set.category === 'OLYMPIAD' ? olympiadSetHeading(slug, state.data.set.level) : null;
+  useDocumentTitle(heading ?? (state.data ? `${state.data.set.title} — practice` : 'Practice test'));
   const sitting = useMemo<Sitting | null>(() => {
     if (!state.data) return null;
     const { set, questions, passages } = state.data;
     return {
       key: set.slug, progressKey: `set:${set.slug}`, mode: 'SET', eyebrow: set.kind === 'MOCK' ? 'Timed mock test' : 'Topic quiz', title: set.title,
+      heading: (set.category === 'OLYMPIAD' && olympiadSetHeading(set.slug, set.level)) || undefined,
       description: set.description, examSlug: set.examSlug, setSlug: set.slug, passages, questions,
       marking: { marks: set.marksPerQuestion, negative: set.negativeMarks, sections: set.sectionMarks },
       minutes: set.durationMinutes, reviewedOn: set.reviewedOn,
@@ -1061,7 +1066,7 @@ export function Player({ sitting }: { sitting: Sitting }) {
     if (sitting.challenge) return <Spinner />;
     return (
       <>
-        <PageHeader eyebrow={sitting.eyebrow} title={sitting.title} subtitle={sitting.description}>
+        <PageHeader eyebrow={sitting.eyebrow} title={sitting.heading ?? sitting.title} subtitle={sitting.description}>
           <Link to={(sitting.home ?? PRACTICE_HOME).to} className="chip bg-white/10 px-3 py-1.5 text-sm text-slate-100 ring-1 ring-white/15 hover:bg-white/20">← {(sitting.home ?? PRACTICE_HOME).label}</Link>
         </PageHeader>
         <div className="container-page max-w-3xl space-y-5 py-8">

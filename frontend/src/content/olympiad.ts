@@ -14,6 +14,24 @@ export const classFromSlug = (slug: string | undefined): number | null => {
 /** The heading of a class's page, as the server sends it (OlympiadPages.ClassPage.heading). */
 export const olympiadClassHeading = (n: number) => `Class ${n} Olympiad Preparation`;
 
+const SET_SUBJECTS: Record<string, string> = {
+  maths: 'Maths Olympiad', science: 'Science Olympiad', english: 'English Olympiad', reasoning: 'Olympiad Reasoning',
+};
+const ROMAN_CLASSES = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+/**
+ * "Maths Olympiad Class 5" for a class's main set in a subject, as people search for it; null for any other set. The
+ * same rule as the server's (OlympiadPages.setName). Only headings use it: results and progress keep the set's title.
+ */
+export const olympiadSetName = (slug: string, level: string | null | undefined): string | null => {
+  const m = /^olympiad-class(\d{1,2})-(maths|science|english|reasoning)-1$/.exec(slug);
+  return m && level === `Class ${ROMAN_CLASSES[Number(m[1]) - 1]}` ? `${SET_SUBJECTS[m[2]]} Class ${m[1]}` : null;
+};
+/** The heading of such a set's page, as the server sends it (OlympiadPages.setHeading). */
+export const olympiadSetHeading = (slug: string, level: string | null | undefined): string | null => {
+  const name = olympiadSetName(slug, level);
+  return name && `${name}: Free Practice Questions`;
+};
+
 export const OLYMPIAD_TITLE = 'Olympiad Preparation & Practice';
 /** The same title and description as the server's head for this page (SeoHeadService.OLYMPIAD_TITLE). */
 export const OLYMPIAD_DOC_TITLE = 'Olympiad Preparation & Practice: Classes 1 to 10';

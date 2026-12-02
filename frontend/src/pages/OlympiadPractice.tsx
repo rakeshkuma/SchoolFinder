@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import { Icon } from '../components/common/Icon';
 import { ErrorState, Spinner } from '../components/common/States';
 import {
-  BANDS, CHECKED_ON, classFromSlug, FAQ, OLYMPIAD_PATH, OLYMPIAD_SUBTITLE, OLYMPIAD_TITLE, olympiadClassHeading, olympiadClassPath, PATTERNS,
+  BANDS, CHECKED_ON, classFromSlug, FAQ, OLYMPIAD_PATH, OLYMPIAD_SUBTITLE, OLYMPIAD_TITLE, olympiadClassHeading, olympiadClassPath, olympiadSetName, PATTERNS,
   PATTERN_NOTES, SOF_DATES, SOURCES, SUBJECTS,
 } from '../content/olympiad';
 import { useMember } from '../hooks/useMember';
@@ -553,7 +553,7 @@ export function OlympiadSetCard({ set, bank }: { set: PracticeSetSummary; bank: 
         {advanced && <span className="chip bg-flame-100 text-flame-800">Advanced · optional</span>}
         <span className="chip bg-emerald-50 text-emerald-800">{set.hindi ? <>English · <span lang="hi">हिन्दी</span></> : 'English'}</span>
       </div>
-      <h3 className="mt-3 font-display text-lg font-bold leading-snug text-ink">{set.title}</h3>
+      <h3 className="mt-3 font-display text-lg font-bold leading-snug text-ink">{olympiadSetName(set.slug, set.level) ?? set.title}</h3>
       <p className="mt-1 text-sm text-slate-600">{subjects.join(', ')}{set.chapters.length > 0 && <> · {set.chapters.slice(0, 4).join(', ')}{set.chapters.length > 4 && ` and ${set.chapters.length - 4} more`}</>}</p>
       <dl className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-3 text-xs">
         <div><dt className="text-slate-500">Questions</dt><dd className="mt-0.5 font-semibold text-ink tabular-nums">{set.questionCount}</dd></div>

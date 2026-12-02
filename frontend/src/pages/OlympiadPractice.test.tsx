@@ -109,6 +109,8 @@ describe('OlympiadPractice', () => {
 
     const card = view.container.querySelector('a[href="/exams/practice/olympiad-class5-maths-1"]');
     expect(card?.textContent).toContain('Start Practice');
+    // The card is headed by the name people search for, not the stored title.
+    expect([...view.container.querySelectorAll('h3')].map((h) => h.textContent)).toContain('Maths Olympiad Class 5');
 
     // "Change class" goes back to the Olympiad page for every class.
     const change = [...view.container.querySelectorAll('button')].find((b) => b.textContent === 'Change class');

@@ -1724,6 +1724,16 @@
             "question": "Is the application free?",
             "answer": "Yes. The advertisement invites free (निःशुल्क) applications.",
             "guidance": false
+          },
+          {
+            "question": "When can I download the Netarhat admit card for the 2026-27 entrance exam?",
+            "answer": "From 30 November 2026, on the school’s website, according to Notice no. 408 of 25 November 2026. The download page asks for the category, date of birth and mobile number. An admit card does not confirm eligibility: certificates are checked before admission.",
+            "guidance": false
+          },
+          {
+            "question": "Where is the Netarhat entrance exam held?",
+            "answer": "In the five divisional headquarters of Jharkhand: Chaibasa (Kolhan), Hazaribagh (North Chotanagpur), Ranchi (South Chotanagpur), Medininagar (Palamu) and Dumka (Santhal Pargana), according to advertisement no. 262.",
+            "guidance": false
           }
         ],
         "papers": [
@@ -1756,6 +1766,14 @@
             "url": "https://www.netarhatvidyalaya.com/"
           },
           {
+            "label": "Download the admit card (official page)",
+            "url": "https://www.netarhatvidyalaya.com/netar/home/download-admit-card"
+          },
+          {
+            "label": "Admit card notice no. 408, 25.11.2026 (PDF, Hindi)",
+            "url": "https://www.netarhatvidyalaya.com/pdf/2026/251126_notc_408_net_admit_card_rej_lst_notc.pdf"
+          },
+          {
             "label": "2026-27 advertisement (PDF, Hindi)",
             "url": "https://www.netarhatvidyalaya.com/master_login/dashboard/assest/file/140826_advt_net_2627_ntrht.pdf"
           },
@@ -1774,6 +1792,10 @@
             "url": "https://www.netarhatvidyalaya.com/master_login/dashboard/assest/file/24_09_26_dt_ext_notc_304_net_2627.pdf"
           },
           {
+            "label": "Admit card notice no. 408, 25.11.2026 (PDF, Hindi)",
+            "url": "https://www.netarhatvidyalaya.com/pdf/2026/251126_notc_408_net_admit_card_rej_lst_notc.pdf"
+          },
+          {
             "label": "Netarhat Vidyalaya website",
             "url": "https://www.netarhatvidyalaya.com/"
           },
@@ -1787,7 +1809,7 @@
         "examDay": null
       },
       "displayOrder": 40,
-      "lastVerifiedOn": "2026-10-25",
+      "lastVerifiedOn": "2026-12-02",
       "verificationStatus": "VERIFIED",
       "published": true,
       "dates": [
@@ -1819,10 +1841,10 @@
           "note": null,
           "cycle": "Netarhat 2026-27",
           "kind": "ADMIT_CARD",
-          "label": "Admit card download (revised from 26.10.2026)",
-          "startsOn": "2026-11-09",
+          "label": "Admit card download (revised from 09.11.2026)",
+          "startsOn": "2026-11-30",
           "confirmed": true,
-          "sourceUrl": "https://www.netarhatvidyalaya.com/master_login/dashboard/assest/file/24_09_26_dt_ext_notc_304_net_2627.pdf"
+          "sourceUrl": "https://www.netarhatvidyalaya.com/pdf/2026/251126_notc_408_net_admit_card_rej_lst_notc.pdf"
         },
         {
           "endsOn": null,
@@ -1837,6 +1859,13 @@
         }
       ],
       "notices": [
+        {
+          "cycle": "Netarhat 2026-27",
+          "kind": "ADMIT_CARD",
+          "title": "Notice no. 408: admit cards for the Netarhat entrance examination 2026-27 can be downloaded from 30.11.2026",
+          "publishedOn": "2026-11-25",
+          "url": "https://www.netarhatvidyalaya.com/pdf/2026/251126_notc_408_net_admit_card_rej_lst_notc.pdf"
+        },
         {
           "cycle": "Netarhat 2026-27",
           "kind": "DATE_CHANGE",

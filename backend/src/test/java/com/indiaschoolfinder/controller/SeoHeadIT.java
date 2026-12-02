@@ -180,6 +180,16 @@ class SeoHeadIT extends AbstractIntegrationTest {
                 .contains("content=\"Class 5 Olympiad practice: ").contains("timed mock tests")
                 .contains("\"position\":3,\"name\":\"Olympiad preparation\",\"item\":\"http://localhost/exams/olympiad\"")
                 .doesNotContain("noindex");
+        // A class's subject set carries the name people search for, in its title, its Quiz data and its links.
+        assertThat(head("/exams/practice/olympiad-class5-maths-1"))
+                .contains("<title>Maths Olympiad Class 5: Free Practice Questions</title>")
+                .contains("\"name\":\"Maths Olympiad Class 5: Free Practice Questions\"")
+                .contains("content=\"Maths Olympiad Class 5: ").contains("Original questions, not official papers.")
+                .doesNotContain("noindex");
+        String classTen = mockMvc.perform(get("/api/v1/seo/body/exams/practice/olympiad-class10-maths-1")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertThat(classTen).contains("<h1>Maths Olympiad Class 10: Free Practice Questions</h1>")
+                .contains(">Science Olympiad Class 10<").contains(">Maths Olympiad Class 9<").doesNotContain(">Science Olympiad Class 1<");
         // A class without Olympiad sets, and any other address under /exams/olympiad, is not a page.
         assertThat(head("/exams/olympiad/class-12")).contains("noindex");
         assertThat(head("/exams/olympiad/class-x")).contains("noindex");
@@ -288,7 +298,7 @@ class SeoHeadIT extends AbstractIntegrationTest {
         }
         assertThat(head("/exams/aissee")).contains("<title>AISSEE 2027 Class 6 Preparation: Free Mock Tests</title>")
                 .contains("href=\"http://localhost/exams/aissee\"").doesNotContain("noindex");
-        assertThat(head("/exams/aissee/guide")).contains("AISSEE 2027: eligibility, dates, pattern and syllabus")
+        assertThat(head("/exams/aissee/guide")).contains("AISSEE 2027: exam date, registration, eligibility, syllabus")
                 .contains("href=\"http://localhost/exams/aissee/guide\"").doesNotContain("noindex");
         assertThat(head("/exams/netarhat")).contains("<title>Netarhat Vidyalaya Entrance Exam 2026-27: Free Mock Tests</title>")
                 .contains("href=\"http://localhost/exams/netarhat\"").contains("mock tests (full Paper 1)").doesNotContain("noindex")

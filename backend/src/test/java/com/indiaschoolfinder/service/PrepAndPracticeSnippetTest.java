@@ -58,6 +58,39 @@ class PrepAndPracticeSnippetTest {
                 .isEqualTo(NETARHAT + " Entrance exam date: 6 Dec 2026.");
     }
 
+    /** Notice no. 408 (25 Nov 2026): Netarhat admit cards from 30 Nov for the exam on 6 Dec. */
+    @Test
+    void admitCardsAreNamedFromTheDayTheyComeOutUntilTheExam() {
+        var card = new ExamDateDto("cycle", ExamDateKind.ADMIT_CARD, "Admit card", LocalDate.of(2026, 11, 30), null, DatePrecision.DAY,
+                true, null, "https://example.org/notice.pdf");
+        var netarhat = exam("Netarhat", "Netarhat 2026-27", ExamStatus.EXAM_DATE_ANNOUNCED, LocalDate.of(2026, 10, 8),
+                LocalDate.of(2026, 12, 6), List.of(card));
+        assertThat(SeoHeadService.prepDescription(netarhat, NETARHAT, "Entrance exam", LocalDate.of(2026, 12, 2)))
+                .isEqualTo(NETARHAT + " Admit cards from 30 Nov 2026; exam on 6 Dec 2026.")
+                .hasSizeLessThanOrEqualTo(SeoHeadService.DESCRIPTION_MAX);
+        assertThat(SeoHeadService.prepDescription(netarhat, NETARHAT, "Entrance exam", LocalDate.of(2026, 11, 29)))
+                .isEqualTo(NETARHAT + " Entrance exam date: 6 Dec 2026.");
+        var tentative = new ExamDateDto("cycle", ExamDateKind.ADMIT_CARD, "Admit card", LocalDate.of(2026, 11, 30), null,
+                DatePrecision.DAY, false, null, "https://example.org/notice.pdf");
+        assertThat(SeoHeadService.prepDescription(exam("Netarhat", "Netarhat 2026-27", ExamStatus.EXAM_DATE_ANNOUNCED,
+                LocalDate.of(2026, 10, 8), LocalDate.of(2026, 12, 6), List.of(tentative)), NETARHAT, "Entrance exam",
+                LocalDate.of(2026, 12, 2))).doesNotContain("Admit cards");
+    }
+
+    /** Only a class's main set in a subject takes the searched name, so no two sets share a title. */
+    @Test
+    void olympiadSubjectSetsAreNamedAsPeopleSearchForThem() {
+        assertThat(OlympiadPages.setHeading("olympiad-class5-maths-1", "Class V")).isEqualTo("Maths Olympiad Class 5: Free Practice Questions");
+        assertThat(OlympiadPages.setName("olympiad-class10-english-1", "Class X")).isEqualTo("English Olympiad Class 10");
+        assertThat(OlympiadPages.setName("olympiad-class3-reasoning-1", "Class III")).isEqualTo("Olympiad Reasoning Class 3");
+        assertThat(OlympiadPages.setHeading("olympiad-class10-reasoning-1", "Class X").length()).isLessThanOrEqualTo(SeoHeadService.TITLE_MAX);
+        assertThat(OlympiadPages.setName("olympiad-maths-class5-1", "Class V")).isNull();
+        assertThat(OlympiadPages.setName("olympiad-class5-maths-2", "Class V")).isNull();
+        assertThat(OlympiadPages.setName("olympiad-class8-ioqm-style-1", "Class VIII")).isNull();
+        assertThat(OlympiadPages.setName("olympiad-class5-maths-1", "Class VI")).isNull();
+        assertThat(OlympiadPages.setName("olympiad-class5-maths-1", null)).isNull();
+    }
+
     @Test
     void afterTheExamTheExpectedResultFollowsUntilItsMonthHasPassed() {
         var held = exam("JNVST", "JNVST-2027", ExamStatus.APPLICATIONS_CLOSED, LocalDate.of(2026, 7, 31), LocalDate.of(2026, 11, 28),

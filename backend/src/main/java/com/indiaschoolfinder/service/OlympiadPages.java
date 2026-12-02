@@ -67,6 +67,33 @@ public class OlympiadPages {
         }
     }
 
+    private static final java.util.regex.Pattern SUBJECT_SET =
+            java.util.regex.Pattern.compile("^olympiad-class(\\d{1,2})-(maths|science|english|reasoning)-1$");
+
+    /**
+     * The name of a class's main set in a subject, as people search for it: "Maths Olympiad Class 5" (class-wise maths
+     * Olympiad searches reach 1,600-5,400 a month each in India, most at difficulty 12-19; Ubersuggest, 2 Dec 2026). Null
+     * for any other set, such as a second maths set for a class, so two sets never share a name. The app has the same rule
+     * (content/olympiad.ts, olympiadSetName). A set's stored title, which results and progress use, does not change.
+     */
+    public static String setName(String slug, String level) {
+        java.util.regex.Matcher m = SUBJECT_SET.matcher(slug == null ? "" : slug);
+        if (!m.matches() || Integer.parseInt(m.group(1)) != classNumber(level)) return null;
+        String subject = switch (m.group(2)) {
+            case "maths" -> "Maths Olympiad";
+            case "science" -> "Science Olympiad";
+            case "english" -> "English Olympiad";
+            default -> "Olympiad Reasoning";
+        };
+        return subject + " Class " + m.group(1);
+    }
+
+    /** The heading of such a set's page ("Maths Olympiad Class 5: Free Practice Questions"); null for any other set. */
+    public static String setHeading(String slug, String level) {
+        String name = setName(slug, level);
+        return name == null ? null : name + ": Free Practice Questions";
+    }
+
     private final PracticeService practiceService;
 
     public OlympiadPages(PracticeService practiceService) {

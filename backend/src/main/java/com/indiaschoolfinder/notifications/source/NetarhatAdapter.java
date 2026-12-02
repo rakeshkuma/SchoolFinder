@@ -18,8 +18,9 @@ import java.util.regex.Pattern;
 
 /**
  * Netarhat Residential School's home page. Its "Notices" box lists entries as "24-09-2026 : title" (mostly Hindi);
- * that printed date is the publication date. The page also links notice PDFs without a date; those are kept for review
- * with no date (the dates inside their file names are written in several formats and are not relied on).
+ * that printed date is the publication date, whether it is in the link or in a heading row above a "Notice" link (see
+ * {@link #headingsByFile}). The page also links notice PDFs without a date; those are kept for review with no date (the
+ * dates inside their file names are written in several formats and are not relied on).
  */
 @Component
 public class NetarhatAdapter implements OfficialSourceAdapter {
@@ -75,6 +76,7 @@ public class NetarhatAdapter implements OfficialSourceAdapter {
 
     static SourceListing parse(Document doc, LocalDate today) throws SourceLayoutException {
         Map<String, FoundNotice> byUrl = new LinkedHashMap<>();
+        Map<String, String> headings = headingsByFile(doc);
         int listed = 0;
         int ignored = 0;
         for (Element a : doc.select("a[href]")) {
@@ -83,7 +85,12 @@ public class NetarhatAdapter implements OfficialSourceAdapter {
                 continue;
             }
             listed++;
-            String text = NoticeText.clean(a.text());
+            String heading = headings.get(url);
+            if (heading == null && headings.containsKey(fileName(url))) {
+                ignored++; // another copy of a file that has a dated heading: the dated entry stands for it
+                continue;
+            }
+            String text = heading != null ? heading : NoticeText.clean(a.text());
             if (text == null) {
                 ignored++;
                 continue;
@@ -120,5 +127,34 @@ public class NetarhatAdapter implements OfficialSourceAdapter {
             throw new SourceLayoutException("no notice PDF links found on the home page");
         }
         return new SourceListing(listed, new ArrayList<>(byUrl.values()), ignored);
+    }
+
+    /**
+     * Since 25 Nov 2026 some entries print "25-11-2026 : title" in a row of its own, and the next row links the papers as
+     * "Notice", "Rejected Applications List" and so on. Only a link named "Notice" takes the heading: the other papers
+     * (lists of applicants) are not the notice. Each such notice is keyed by its address, and by its file name so that a
+     * copy of the same file elsewhere on the page is recognised.
+     */
+    private static Map<String, String> headingsByFile(Document doc) {
+        Map<String, String> found = new LinkedHashMap<>();
+        for (Element row : doc.select("tr")) {
+            String heading = NoticeText.clean(row.text());
+            Element next = row.nextElementSibling();
+            if (heading == null || next == null || !row.select("a[href]").isEmpty() || !DATED.matcher(heading).matches()) {
+                continue;
+            }
+            for (Element a : next.select("a[href]")) {
+                String url = NoticeText.url(a.absUrl("href"));
+                if (url != null && NOTICE_FILE.matcher(url).find() && "Notice".equalsIgnoreCase(a.text().trim())) {
+                    found.put(url, heading);
+                    found.put(fileName(url), heading);
+                }
+            }
+        }
+        return found;
+    }
+
+    private static String fileName(String url) {
+        return url.substring(url.lastIndexOf('/') + 1);
     }
 }

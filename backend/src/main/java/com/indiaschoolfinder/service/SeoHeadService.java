@@ -152,8 +152,8 @@ public class SeoHeadService {
             page("/admissions/guide", "School admission guide: process, eligibility and documents", "How school "
                     + "admission works in India: the steps, Class I age rules, RTE reserved seats and the documents commonly asked "
                     + "for. Also what to check about hostels."),
-            page("/updates", "Latest school & exam updates", "Latest official notices for AISSEE, JNVST, Netarhat and other "
-                    + "entrance exams, open admissions with last dates, and new practice sets. Each links to its source."),
+            page("/updates", "Latest School Admission & Entrance Exam Updates", "Official notices for AISSEE, JNVST, Netarhat and "
+                    + "other entrance exams: admit cards, dates and results, plus open admissions and school jobs."),
             page("/admissions/notifications", "Latest school admission notifications", "School admission cycles "
                     + "recently added or updated from official notices, by state, class, category and status."),
             // "teacher vacancy" and "school teacher jobs" are the searches; the page lists official notices only.
@@ -377,15 +377,17 @@ public class SeoHeadService {
                 String heading = com.indiaschoolfinder.util.SchoolAboutText.networkName(network(networkPage.group(1))) + "s";
                 return tags(page[0] + " | " + SITE, description, baseUrl + p, null, false,
                         crumbs(listItem(1, "Schools", baseUrl + "/schools"), listItem(2, heading, baseUrl + p)));
-            } else if (p.equals("/rankings")) {
+            } else if (p.equals("/rankings") || p.equals("/updates")) {
                 Map<String, Object> collection = new LinkedHashMap<>();
                 collection.put("@context", "https://schema.org");
                 collection.put("@type", "CollectionPage");
                 collection.put("name", page[0]);
                 collection.put("description", description);
                 collection.put("url", baseUrl + p);
+                // Named as each page's visible breadcrumb names it.
+                String crumb = p.equals("/rankings") ? "Rankings" : "Notifications";
                 return tags(page[0] + " | " + SITE, description, baseUrl + p, null, false, List.of(
-                        crumbs(listItem(1, "Home", baseUrl + "/"), listItem(2, "Rankings", baseUrl + p)), collection));
+                        crumbs(listItem(1, "Home", baseUrl + "/"), listItem(2, crumb, baseUrl + p)), collection));
             } else if (p.startsWith("/rankings/")) {
                 return tags(page[0] + " | " + SITE, description, baseUrl + p, null, false,
                         crumbs(listItem(1, "Home", baseUrl + "/"), listItem(2, "Rankings", baseUrl + "/rankings"), listItem(3, page[0], baseUrl + p)));
@@ -901,19 +903,26 @@ public class SeoHeadService {
         String url = baseUrl + "/exams/practice/" + set.getSlug();
         boolean hindi = set.getContent().questions().stream().anyMatch(q -> q.hi() != null);
         List<String> sections = set.getContent().questions().stream().map(q -> q.section()).distinct().toList();
-        String description = practiceDescription(set.getSlug(), set.getDescription(), practiceFacts(set.getContent().questions().size(),
-                practiceExam(set), sections, set.getLevel(), set.getDurationMinutes(), hindi));
+        int count = set.getContent().questions().size();
+        String olympiad = set.getCategory() == com.indiaschoolfinder.entity.PracticeSet.Category.OLYMPIAD
+                ? OlympiadPages.setName(set.getSlug(), set.getLevel()) : null;
+        String title = olympiad == null ? set.getTitle() : OlympiadPages.setHeading(set.getSlug(), set.getLevel());
+        String description = olympiad == null
+                ? practiceDescription(set.getSlug(), set.getDescription(), practiceFacts(count,
+                        practiceExam(set), sections, set.getLevel(), set.getDurationMinutes(), hindi))
+                : olympiad + ": " + count + " free practice questions with explained answers"
+                        + (hindi ? ", in English and Hindi" : "") + ". " + PRACTICE_NOTE;
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("@context", "https://schema.org");
         data.put("@type", "Quiz");
-        data.put("name", set.getTitle());
+        data.put("name", title);
         data.put("description", description);
         data.put("url", url);
         data.put("educationalLevel", set.getLevel());
         data.put("inLanguage", hindi ? java.util.List.of("en", "hi") : java.util.List.of("en"));
         data.put("isAccessibleForFree", true);
         data.put("provider", publisher(baseUrl));
-        return tags(set.getTitle() + " | " + SITE, description, url, null, false, data);
+        return tags(title + " | " + SITE, description, url, null, false, data);
     }
 
     /**
@@ -1302,6 +1311,11 @@ public class SeoHeadService {
         if ("jnvst".equals(e.slug())) {
             return "Navodaya (" + e.shortName() + ")" + examName(e).substring(e.shortName().length()) + ": result date, eligibility, syllabus";
         }
+        if ("aissee".equals(e.slug())) {
+            // "aissee 2027 registration" has 1,000 searches a month and "aissee 2027 exam date" 260 (difficulty 15 and 5),
+            // against 30 for "aissee 2027 syllabus" (Ubersuggest, India, 2 Dec 2026). The guide covers all of them.
+            return examName(e) + ": exam date, registration, eligibility, syllabus";
+        }
         String covers = e.kind() == ExamKind.SELECTION_PROCESS ? ": eligibility, dates and admission steps"
                 : ": eligibility, dates, pattern and syllabus";
         String dated = examName(e) + covers;
@@ -1556,10 +1570,24 @@ public class SeoHeadService {
         } else if (date != null) {
             String result = examAhead(e) ? null : resultPhrase(e, today);
             if (result != null) candidates.add(offer + " " + date.substring(0, date.length() - 1) + "; " + result + ".");
+            java.time.LocalDate admitCards = examAhead(e) ? admitCardsFrom(e, today) : null;
+            if (admitCards != null) {
+                candidates.add(offer + " Admit cards from " + DAY.format(admitCards) + "; exam on " + DAY.format(e.examDate()) + ".");
+            }
             candidates.add(offer + " " + date);
         }
         candidates.add(offer);
         return candidates.stream().filter(c -> c.length() <= DESCRIPTION_MAX).findFirst().orElse(offer);
+    }
+
+    /** The day admit cards came out, once it has come and until the exam; only a confirmed, exact day. */
+    private static java.time.LocalDate admitCardsFrom(ExamSummaryDto e, java.time.LocalDate today) {
+        if (e.currentDates() == null || e.examDate() == null || e.examDate().isBefore(today)) return null;
+        return e.currentDates().stream()
+                .filter(d -> d.kind() == com.indiaschoolfinder.enums.ExamDateKind.ADMIT_CARD && d.confirmed()
+                        && d.precision() != com.indiaschoolfinder.enums.DatePrecision.MONTH && d.startsOn() != null
+                        && !d.startsOn().isAfter(today) && !d.startsOn().isAfter(e.examDate()))
+                .map(d -> d.startsOn()).max(java.util.Comparator.naturalOrder()).orElse(null);
     }
 
     /**

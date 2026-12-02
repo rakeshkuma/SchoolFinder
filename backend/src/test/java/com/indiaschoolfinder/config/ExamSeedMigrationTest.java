@@ -74,6 +74,39 @@ class ExamSeedMigrationTest {
         assertThat(m.find()).as("one update").isFalse();
     }
 
+    /** V58: Netarhat's admit-card date and notice (no. 408, 25 Nov 2026), as in the seed. */
+    @Test
+    void netarhatAdmitCardIsTheSeeds() throws IOException {
+        JsonNode netarhat = null;
+        for (JsonNode exam : json.readTree(read("seed/exams.json")).get("exams")) {
+            if ("netarhat".equals(exam.get("slug").asText())) netarhat = exam;
+        }
+        assertThat(netarhat).isNotNull();
+        String migration = read("db/migration/V58__netarhat_admit_card_2026_27.sql");
+        Matcher m = UPDATE.matcher(migration);
+        assertThat(m.find()).isTrue();
+        assertThat(m.group(3)).isEqualTo("netarhat");
+        assertThat(m.group(2)).isEqualTo(netarhat.get("lastVerifiedOn").asText());
+        JsonNode content = netarhat.get("content");
+        JsonNode patch = json.readTree(m.group(1).replace("''", "'"));
+        patch.fieldNames().forEachRemaining(key -> assertThat(patch.get(key)).as(key).isEqualTo(content.get(key)));
+        assertThat(patch.size()).isEqualTo(3);
+
+        JsonNode card = null;
+        for (JsonNode d : netarhat.get("dates")) {
+            if ("ADMIT_CARD".equals(d.get("kind").asText())) card = d;
+        }
+        assertThat(card).isNotNull();
+        assertThat(card.get("startsOn").asText()).isEqualTo("2026-11-30");
+        assertThat(migration).contains("starts_on = DATE '" + card.get("startsOn").asText() + "'",
+                "label = '" + card.get("label").asText() + "'", "source_url = '" + card.get("sourceUrl").asText() + "'");
+        JsonNode notice = netarhat.get("notices").get(0);
+        assertThat(migration).contains(notice.get("title").asText(), notice.get("url").asText(),
+                "DATE '" + notice.get("publishedOn").asText() + "'");
+        // The list of rejected applicants may name children: it is never linked.
+        assertThat(migration).doesNotContain("rejctd");
+    }
+
     @Test
     void aisseeGuideNoLongerCarriesTheEarlierCycle() throws IOException {
         String migration = read(MIGRATION);

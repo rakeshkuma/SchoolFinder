@@ -86,6 +86,7 @@ public class SeoBodyService {
     private static final Set<String> EXAM_PAGES = Set.of("practice", "finder", "calendar", "syllabus", "resources",
             "leaderboard", "achievements", "challenges", "guide", "olympiad");
     private static final Pattern OLYMPIAD_CLASS = Pattern.compile("^" + OlympiadPages.PATH + "/class-(\\d{1,2})$");
+    private static final Pattern OLYMPIAD_SET = Pattern.compile("^olympiad-class\\d{1,2}-([a-z-]+)-\\d+$");
     private static final java.time.ZoneId INDIA = java.time.ZoneId.of("Asia/Kolkata");
     private static final DateTimeFormatter MONTH = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH);
     private static final Pattern TITLE = Pattern.compile("<title>(.*?)</title>", Pattern.DOTALL);
@@ -119,6 +120,7 @@ public class SeoBodyService {
     private final MentalAbilityPage mentalAbilityPage;
     private final JnvstAnswerKeyPage jnvstAnswerKeyPage;
     private final JnvstAnswerKeySets jnvstAnswerKeySets;
+    private final com.indiaschoolfinder.notifications.NotificationSyncStatusService syncStatus;
 
     public SeoBodyService(SeoHeadService seoHeadService, SchoolService schoolService, LocationService locationService,
                           SchoolFaqService faqService, UpdateFeedService updateFeed, RankingCatalogService rankings,
@@ -127,7 +129,9 @@ public class SeoBodyService {
                           BestPlacesService bestPlaces, SchoolListService schoolLists, OlympiadPages olympiadPages,
                           AdmissionService admissions, NoticeService notices, ReferenceDataService referenceData,
                           MentalAbilityPage mentalAbilityPage, JnvstAnswerKeyPage jnvstAnswerKeyPage,
-                          JnvstAnswerKeySets jnvstAnswerKeySets) {
+                          JnvstAnswerKeySets jnvstAnswerKeySets,
+                          com.indiaschoolfinder.notifications.NotificationSyncStatusService syncStatus) {
+        this.syncStatus = syncStatus;
         this.mentalAbilityPage = mentalAbilityPage;
         this.jnvstAnswerKeyPage = jnvstAnswerKeyPage;
         this.jnvstAnswerKeySets = jnvstAnswerKeySets;
@@ -860,8 +864,33 @@ public class SeoBodyService {
         if (description != null) {
             h.append("<p class=\"pr-lead\">").append(description).append("</p>");
         }
-        items(h, updateFeed.feed(null, 0, 40).content());
+        java.time.Instant checked = syncStatus.publicStatus().lastCheckedAt();
+        if (checked != null) {
+            // The day the daily check last finished, as the app's note says; each notice keeps its own date.
+            java.time.LocalDate day = checked.atZone(java.time.ZoneId.of("Asia/Kolkata")).toLocalDate();
+            h.append("<p>Official sources last checked on <time datetime=\"").append(day).append("\">").append(day.format(DAY))
+                    .append("</time>.</p>");
+        }
+        List<UpdateDtos.UpdateItem> latest = updateFeed.feed(null, 0, 40).content();
+        updateGroup(h, "Entrance exam updates", latest, com.indiaschoolfinder.entity.SiteUpdate.Category.EXAM);
+        updateGroup(h, "School admission updates", latest, com.indiaschoolfinder.entity.SiteUpdate.Category.ADMISSION);
+        updateGroup(h, "School and teacher job notices", latest, com.indiaschoolfinder.entity.SiteUpdate.Category.JOB);
+        updateGroup(h, "Practice sets", latest, com.indiaschoolfinder.entity.SiteUpdate.Category.PREP);
+        h.append("<h2>More dates and notices</h2><ul class=\"pr-grid\">")
+                .append(link("/exams/calendar", "Exam calendar"))
+                .append(link("/admissions", "School admissions calendar"))
+                .append(link("/admissions/notifications", "Admission notifications"))
+                .append(link("/jobs", "School jobs")).append("</ul>");
         return h.toString();
+    }
+
+    /** One kind of update under its own heading, in the feed's order; nothing when there is none of that kind. */
+    private static void updateGroup(StringBuilder h, String title, List<UpdateDtos.UpdateItem> all,
+                                    com.indiaschoolfinder.entity.SiteUpdate.Category category) {
+        List<UpdateDtos.UpdateItem> group = all.stream().filter(u -> u.category() == category).toList();
+        if (group.isEmpty()) return;
+        h.append("<h2>").append(title).append("</h2>");
+        items(h, group);
     }
 
     /** Feed items as a list: each title links its page (or the official notice), with its key date, summary and source. */
@@ -1632,10 +1661,12 @@ public class SeoBodyService {
                 .append("or previous-year exam questions.</p>");
         List<Object[]> related = set.getExamSlug() != null ? practiceSets.findPublishedOutlineByExam(set.getExamSlug())
                 : practiceSets.findPublishedOutlineByCategory(set.getCategory());
-        List<Object[]> others = related.stream().filter(s -> !set.getSlug().equals(s[0])).limit(12).toList();
+        java.util.stream.Stream<Object[]> rest = related.stream().filter(s -> !set.getSlug().equals(s[0]));
+        if (olympiadClass > 0) rest = rest.sorted(Comparator.comparingInt((Object[] s) -> relatedRank(set.getSlug(), olympiadClass, s)));
+        List<Object[]> others = rest.limit(12).toList();
         if (!others.isEmpty()) {
             h.append("<h2>More practice</h2><ul class=\"pr-list\">");
-            others.forEach(s -> h.append(link("/exams/practice/" + s[0], (String) s[1])));
+            others.forEach(s -> h.append(link("/exams/practice/" + s[0], olympiadSetName(s))));
             h.append("</ul>");
         }
         h.append("<ul class=\"pr-grid\">");
@@ -1652,6 +1683,35 @@ public class SeoBodyService {
         }
         h.append(link("/exams/practice", "Practice centre")).append("</ul>");
         return h.toString();
+    }
+
+    /**
+     * How close another Olympiad set is to this one: the same class first, then the same subject in the nearest classes,
+     * then the rest. Until 2 Dec 2026 every set linked the first twelve sets of all, for Classes 1 to 3.
+     */
+    private static int relatedRank(String slug, int olympiadClass, Object[] other) {
+        int otherClass = OlympiadPages.classNumber(levelOf(other));
+        if (otherClass == olympiadClass) return 0;
+        String subject = subjectOf(slug);
+        return otherClass > 0 && subject != null && subject.equals(subjectOf((String) other[0]))
+                ? Math.abs(otherClass - olympiadClass) : 100;
+    }
+
+    /** "maths" for "olympiad-class5-maths-1"; null for an address of another form. */
+    private static String subjectOf(String slug) {
+        Matcher m = OLYMPIAD_SET.matcher(slug);
+        return m.matches() ? m.group(1) : null;
+    }
+
+    /** A set's link text: the name people search for when it has one (OlympiadPages.setName), else its title. */
+    private static String olympiadSetName(Object[] outline) {
+        String name = OlympiadPages.setName((String) outline[0], levelOf(outline));
+        return name != null ? name : (String) outline[1];
+    }
+
+    /** The level in a category outline; null in an exam's outline, which does not carry it. */
+    private static String levelOf(Object[] outline) {
+        return outline.length > 5 ? (String) outline[5] : null;
     }
 
     /** The school directory: the best-documented schools first, as the app lists them, and the ways to browse. */
@@ -2473,7 +2533,7 @@ public class SeoBodyService {
                     .forEach(e -> {
                         h.append("<h3>").append(esc(e.getKey())).append("</h3><ul class=\"pr-list\">");
                         for (Object[] s : e.getValue()) {
-                            h.append("<li><a href=\"/exams/practice/").append(s[0]).append("\">").append(esc((String) s[1])).append("</a></li>");
+                            h.append("<li><a href=\"/exams/practice/").append(s[0]).append("\">").append(esc(olympiadSetName(s))).append("</a></li>");
                         }
                         h.append("</ul>");
                     });
@@ -2507,8 +2567,9 @@ public class SeoBodyService {
         h.append("</dl>");
         h.append("<h2>").append(esc(page.level())).append(" practice sets</h2><ul class=\"pr-list\">");
         for (var set : page.sets()) {
-            h.append("<li><a href=\"/exams/practice/").append(set.slug()).append("\">").append(esc(set.title())).append("</a> <span>")
-                    .append(set.questionCount()).append(" questions · ")
+            String name = OlympiadPages.setName(set.slug(), set.level());
+            h.append("<li><a href=\"/exams/practice/").append(set.slug()).append("\">")
+                    .append(esc(name != null ? name : set.title())).append("</a> <span>").append(set.questionCount()).append(" questions · ")
                     .append(set.durationMinutes() == null ? "untimed" : "timed, " + set.durationMinutes() + " minutes").append("</span></li>");
         }
         h.append("</ul>");

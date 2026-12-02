@@ -100,6 +100,29 @@ class OfficialSourceAdaptersTest {
         assertThat(dated.title()).startsWith("नेतरहाट प्रवेश परीक्षा 2026-27").doesNotStartWith("24-09-2026").doesNotEndWith("|");
     }
 
+    /** From 25 Nov 2026 the school prints some dates in a heading row: the admit-card notice waited as undated. */
+    @Test
+    void netarhatReadsADatePrintedInARowAboveItsNoticeLink() throws Exception {
+        SourceListing l = NetarhatAdapter.parse(html("netarhat-home-dec.html", NetarhatAdapter.HOME), LocalDate.of(2026, 12, 2));
+
+        assertThat(l.listed()).isEqualTo(5);
+        assertThat(l.notices()).extracting(FoundNotice::url, FoundNotice::publishedOn, FoundNotice::category)
+                .containsExactlyInAnyOrder(
+                        tuple("https://www.netarhatvidyalaya.com/pdf/2026/251126_notc_408_net_admit_card_rej_lst_notc.pdf",
+                                LocalDate.of(2026, 11, 25), SiteUpdate.Category.EXAM),
+                        // Still undated on the page, so it still waits for an editor.
+                        tuple("https://www.netarhatvidyalaya.com/master_login/dashboard/assest/file/notice_doc_27112026.pdf",
+                                null, SiteUpdate.Category.EXAM),
+                        tuple("https://www.netarhatvidyalaya.com/master_login/dashboard/assest/file/24_09_26_dt_ext_notc_304_net_2627.pdf",
+                                LocalDate.of(2026, 9, 24), SiteUpdate.Category.EXAM));
+        FoundNotice admitCard = l.notices().stream().filter(n -> n.url().contains("notc_408")).findFirst().orElseThrow();
+        assertThat(admitCard.title()).startsWith("नेतरहाट प्रवेश परीक्षा").endsWith("प्रवेश पत्र से संबंधित सूचना");
+        assertThat(admitCard.reviewNote()).isNull();
+        // Neither the list of rejected applicants (it may name children) nor the notice's second copy becomes an item.
+        assertThat(l.notices()).extracting(FoundNotice::url).noneMatch(u -> u.contains("rejctd"));
+        assertThat(l.ignored()).isEqualTo(2);
+    }
+
     @Test
     void kvsReadsThePublishedOnColumnAndAcceptsAnEmptyAdmissionPage() throws Exception {
         SourceListing jobs = KvsAdapter.parse(html("kvs-interview-notice.html", KvsAdapter.RECRUITMENT), SiteUpdate.Category.JOB, true, TODAY);
