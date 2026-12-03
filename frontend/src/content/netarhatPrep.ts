@@ -172,8 +172,8 @@ const T: PrepTexts = {
     hi: '100 प्रश्न, 100 अंक, 2½ घंटे, पेपर 1 के क्रम में: मानसिक योग्यता, हिंदी, गणित, विज्ञान, सामाजिक अध्ययन। हिंदी खंड हिंदी में है; बाकी विषय कभी भी अंग्रेज़ी या हिंदी में पढ़ें।',
   },
   roadmapHelp: {
-    en: 'A plan of about ten weeks. If the exam is close, do the daily quiz, the two mock tests and Paper 2 writing practice.',
-    hi: 'लगभग दस सप्ताह की योजना। परीक्षा निकट हो तो दैनिक क्विज़, दोनों मॉक टेस्ट और पेपर 2 का लेखन अभ्यास कीजिए।',
+    en: 'A plan of about ten weeks. If the exam is close, do the daily quiz, the four mock tests and Paper 2 writing practice.',
+    hi: 'लगभग दस सप्ताह की योजना। परीक्षा निकट हो तो दैनिक क्विज़, चारों मॉक टेस्ट और पेपर 2 का लेखन अभ्यास कीजिए।',
   },
   progress: { en: 'Your Netarhat progress', hi: 'आपकी नेतरहाट प्रगति' },
   progressEmpty: {
