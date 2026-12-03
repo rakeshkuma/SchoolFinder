@@ -18,9 +18,9 @@ describe('Netarhat preparation page', () => {
     }
   });
 
-  it('has two full Paper 1 mock tests in the pattern: 100 questions, 20 per subject in order, 150 minutes', () => {
+  it('has four full Paper 1 mock tests in the pattern: 100 questions, 20 per subject in order, 150 minutes', () => {
     const mocks = sets.filter((s) => s.kind === 'MOCK');
-    expect(mocks.map((m) => m.slug)).toEqual(['netarhat-paper1-mock-1', 'netarhat-paper1-mock-2']);
+    expect(mocks.map((m) => m.slug)).toEqual(['netarhat-paper1-mock-1', 'netarhat-paper1-mock-2', 'netarhat-paper1-mock-3', 'netarhat-paper1-mock-4']);
     expect(NETARHAT_PREP.firstMock).toBe('netarhat-paper1-mock-1');
     for (const m of mocks) {
       expect(m.durationMinutes).toBe(150);

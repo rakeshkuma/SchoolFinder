@@ -23,6 +23,11 @@ const ODD = [
   [['Bus', 'Train', 'Aeroplane', 'Truck'], ['बस', 'रेलगाड़ी', 'हवाई जहाज़', 'ट्रक'], 'Bus, train and truck travel on land; the aeroplane flies.', 'बस, रेलगाड़ी और ट्रक ज़मीन पर चलते हैं; हवाई जहाज़ उड़ता है।', 2],
   // Added for the full mock tests (quizzes use rows 0–8 only, so these never change a quiz).
   [['Rose', 'Lotus', 'Marigold', 'Mango'], ['गुलाब', 'कमल', 'गेंदा', 'आम'], 'Rose, lotus and marigold are flowers; the mango is a fruit.', 'गुलाब, कमल और गेंदा फूल हैं; आम फल है।', 3],
+  // Added for mocks 3 and 4: they read rows 14 and 16 (rows 13 and 15 are spares, as only even rows are read).
+  [['Cricket', 'Hockey', 'Football', 'Chess'], ['क्रिकेट', 'हॉकी', 'फ़ुटबॉल', 'शतरंज'], 'Cricket, hockey and football are played on a field; chess is a board game played indoors.', 'क्रिकेट, हॉकी और फ़ुटबॉल मैदान में खेले जाते हैं; शतरंज घर के अंदर बोर्ड पर खेला जाता है।', 3],
+  [['Cow', 'Goat', 'Buffalo', 'Hen'], ['गाय', 'बकरी', 'भैंस', 'मुर्गी'], 'Cow, goat and buffalo are mammals that give milk; the hen is a bird.', 'गाय, बकरी और भैंस दूध देने वाले स्तनधारी हैं; मुर्गी पक्षी है।', 3],
+  [['Monday', 'Friday', 'Sunday', 'March'], ['सोमवार', 'शुक्रवार', 'रविवार', 'मार्च'], 'Monday, Friday and Sunday are days of the week; March is a month.', 'सोमवार, शुक्रवार और रविवार सप्ताह के दिन हैं; मार्च एक महीना है।', 3],
+  [['Kilogram', 'Gram', 'Tonne', 'Litre'], ['किलोग्राम', 'ग्राम', 'टन', 'लीटर'], 'Kilogram, gram and tonne measure weight (mass); the litre measures volume.', 'किलोग्राम, ग्राम और टन भार (द्रव्यमान) की इकाइयाँ हैं; लीटर आयतन की इकाई है।', 3],
 ];
 
 // [A, B, C, answer, wrong×3] in English and Hindi, reason
@@ -41,6 +46,11 @@ const ANALOGY = [
   [['Book', 'Read', 'Song', 'Sing', 'Dance', 'Paper', 'Write'], ['पुस्तक', 'पढ़ना', 'गीत', 'गाना', 'नाचना', 'काग़ज़', 'लिखना'], 'A book is read; a song is sung.', 'पुस्तक पढ़ी जाती है; गीत गाया जाता है।'],
   [['Hot', 'Cold', 'Up', 'Down', 'High', 'Top', 'Sky'], ['गरम', 'ठंडा', 'ऊपर', 'नीचे', 'ऊँचा', 'चोटी', 'आकाश'], 'Hot is the opposite of cold; up is the opposite of down.', 'गरम का उल्टा ठंडा; ऊपर का उल्टा नीचे।'],
   [['Bee', 'Hive', 'Horse', 'Stable', 'Saddle', 'Grass', 'Field'], ['मधुमक्खी', 'छत्ता', 'घोड़ा', 'अस्तबल', 'काठी', 'घास', 'खेत'], 'A bee lives in a hive; a horse lives in a stable.', 'मधुमक्खी छत्ते में रहती है; घोड़ा अस्तबल में।'],
+  // Added for mocks 3 and 4: they read rows 14 and 16 (rows 13 and 15 are spares).
+  [['Cat', 'Mew', 'Dog', 'Bark', 'Tail', 'Bone', 'Kennel'], ['बिल्ली', 'म्याऊँ', 'कुत्ता', 'भौंकना', 'पूँछ', 'हड्डी', 'कुत्ताघर'], 'A cat mews; a dog barks.', 'बिल्ली म्याऊँ करती है; कुत्ता भौंकता है।'],
+  [['Carpenter', 'Wood', 'Potter', 'Clay', 'Wheel', 'Pot', 'Brick'], ['बढ़ई', 'लकड़ी', 'कुम्हार', 'मिट्टी', 'चाक', 'घड़ा', 'ईंट'], 'A carpenter makes things from wood; a potter makes things from clay.', 'बढ़ई लकड़ी से चीज़ें बनाता है; कुम्हार मिट्टी से।'],
+  [['Ice', 'Cold', 'Fire', 'Hot', 'Water', 'Smoke', 'Wood'], ['बर्फ़', 'ठंडी', 'आग', 'गरम', 'पानी', 'धुआँ', 'लकड़ी'], 'Ice is cold; fire is hot.', 'बर्फ़ ठंडी होती है; आग गरम होती है।'],
+  [['Painter', 'Brush', 'Writer', 'Pen', 'Book', 'Colour', 'Paper'], ['चित्रकार', 'कूची', 'लेखक', 'कलम', 'पुस्तक', 'रंग', 'काग़ज़'], 'A painter works with a brush; a writer works with a pen.', 'चित्रकार कूची (ब्रश) से काम करता है; लेखक कलम से।'],
 ];
 
 // relation puzzles: [EN prompt, HI prompt, answer EN, answer HI, wrong EN×3, wrong HI×3, explanation EN, HI]
@@ -53,6 +63,9 @@ const RELATIONS = [
   // Added for the full mock tests (quizzes use rows 0–4 only).
   ['Raju is the brother of Kavita. Kavita is the mother of Sonu. How is Raju related to Sonu?', 'राजू, कविता का भाई है। कविता, सोनू की माँ है। राजू का सोनू से क्या संबंध है?', 'Maternal uncle', 'मामा', ['Father', 'Brother', 'Grandfather'], ['पिता', 'भाई', 'दादा'], 'Raju is the brother of Sonu\'s mother, so he is Sonu\'s maternal uncle (मामा).', 'राजू, सोनू की माँ का भाई है, इसलिए वह सोनू का मामा है।'],
   ['Anil\'s mother is Sarla. Sarla\'s mother is Kamla. How is Kamla related to Anil?', 'अनिल की माँ सरला हैं। सरला की माँ कमला हैं। कमला का अनिल से क्या संबंध है?', 'Grandmother (mother\'s mother)', 'नानी', ['Mother', 'Aunt', 'Sister'], ['माँ', 'मौसी', 'बहन'], 'The mother\'s mother is the grandmother (नानी).', 'माँ की माँ नानी होती हैं।'],
+  // Added for mocks 3 and 4 (rows 7 and 8).
+  ['Sita\'s mother has only one daughter. Ravi is the son of that daughter. How is Sita related to Ravi?', 'सीता की माँ की केवल एक बेटी है। रवि उसी बेटी का पुत्र है। सीता का रवि से क्या संबंध है?', 'Mother', 'माँ', ['Sister', 'Aunt', 'Grandmother'], ['बहन', 'मौसी', 'नानी'], 'Sita\'s mother\'s only daughter is Sita herself, so Ravi is Sita\'s son and Sita is his mother.', 'सीता की माँ की इकलौती बेटी स्वयं सीता है, इसलिए रवि सीता का पुत्र है और सीता उसकी माँ है।'],
+  ['Deepak is the brother of Sanjay. Sanjay is the son of Kailash. How is Kailash related to Deepak?', 'दीपक, संजय का भाई है। संजय, कैलाश का पुत्र है। कैलाश का दीपक से क्या संबंध है?', 'Father', 'पिता', ['Brother', 'Uncle', 'Grandfather'], ['भाई', 'चाचा', 'दादा'], 'Sanjay is Kailash\'s son and Deepak is Sanjay\'s brother, so Deepak is also Kailash\'s son: Kailash is his father.', 'संजय कैलाश का पुत्र है और दीपक संजय का भाई है, इसलिए दीपक भी कैलाश का पुत्र है: कैलाश उसके पिता हैं।'],
 ];
 
 export const GENERATORS = [

@@ -2,11 +2,11 @@
 // subject of Paper 1 (Mental Ability, Hindi, Mathematics, Science, Social Studies) at Class 5 level — and writes them
 // into practice.json. Usage: node build.mjs <path/to/practice.json>. Re-running replaces these sets, never duplicates.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { check, fixed, int, mcq, rng, shuffleFixed } from './core.mjs';
+import { check, fixed, int, mcq, pick, rng, shuffleFixed } from './core.mjs';
 import { hindiSet } from './hindi.mjs';
 import { GENERATORS as MATHS, mathsSet } from './maths.mjs';
 import { GENERATORS as MENTAL, mentalSet } from './mental.mjs';
-import { SCIENCE_MOCK, SOCIAL_MOCK, hindiMockSet } from './mock.mjs';
+import { HINDI_MOCK_34, SCIENCE_MOCK, SCIENCE_MOCK_34, SOCIAL_MOCK, SOCIAL_MOCK_34, hindiMockSet } from './mock.mjs';
 import { SCIENCE } from './science.mjs';
 import { SOCIAL } from './social.mjs';
 
@@ -65,16 +65,18 @@ for (const s of SUBJECTS) {
 // mock.mjs. A separate seed keeps the quizzes above exactly as they were.
 const rm = rng(20261207);
 const fresh = (make) => {
+  let topic;
   for (let i = 0; i < 400; i++) {
     let q;
     try { q = make(); } catch { continue; } // an unlucky draw without three distinct distractors
+    topic = q.topic;
     const key = `${q.prompt}|${[...q.options].sort().join('|')}`;
     if (!seen.has(key)) {
       seen.add(key);
       return q;
     }
   }
-  throw new Error('mock: could not find a new question');
+  throw new Error(`mock: could not find a new question (${topic})`);
 };
 // The quizzes have used every square series that the Number series rule makes (2² to 10²), so mocks start at 7².
 const bigSquares = () => {
@@ -83,14 +85,37 @@ const bigSquares = () => {
     en: [`What comes next? ${xs.join(', ')}, ?`, `These are squares: ${xs.map((x, i) => `${s + i}²`).join(', ')}; next is ${s + 4}² = ${n}.`],
     hi: [`आगे क्या आएगा? ${xs.join(', ')}, ?`, `ये वर्ग संख्याएँ हैं: ${xs.map((x, i) => `${s + i}²`).join(', ')}; अगली ${s + 4}² = ${n}।`] };
 };
+// The letter-value rule has only eight words and mocks 1 and 2 used the last new one, so mocks 3 and 4 use new words.
+const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const letterValues = () => {
+  const w = pick(rm, ['FAN', 'JAR', 'MAP', 'LOG', 'TOY', 'KEY', 'BUS', 'RAT']), v = w.split('').reduce((s, c) => s + A.indexOf(c) + 1, 0);
+  const parts = w.split('').map((c) => `${c} = ${A.indexOf(c) + 1}`).join(', ');
+  return { topic: 'Coding-decoding', difficulty: 'MEDIUM', correct: v, wrong: [v + 1, v - 2, v + 3, v + 10],
+    en: [`If A = 1, B = 2, C = 3 and so on up to Z = 26, what is the total value of the letters of ${w}?`, `${parts}; total = ${v}.`],
+    hi: [`यदि A = 1, B = 2, C = 3 … Z = 26 हो, तो ${w} के अक्षरों के मानों का योग क्या होगा?`, `${parts}; योग = ${v}।`] };
+};
 const mockMental = (setNo) => MENTAL.map((g, i) => fresh(() => {
-  const x = i === 3 ? bigSquares() : g(rm, setNo);
+  const x = i === 3 ? bigSquares() : i === 6 && setNo > 7 ? letterValues() : g(rm, setNo);
   const hiFmt = x.hiMap ? (v) => x.hiMap[v] ?? String(v) : undefined;
   return mcq(rm, { id: 'x', section: 'Mental Ability', topic: x.topic, difficulty: x.difficulty, prompt: x.en[0], correct: x.correct,
     wrong: x.wrong, explanation: x.en[1], hi: { prompt: x.hi[0], explanation: x.hi[1], fmt: hiFmt } });
 }));
-const mockMaths = () => MATHS.map((g) => fresh(() => {
-  const x = g(rm);
+// The primes rule (index 18) has only eight ranges and mocks 1 and 2 used the last new one, so mocks 3 and 4 ask instead
+// which of four numbers is prime; the three wrong options are odd numbers that are not prime.
+const primeChoice = () => {
+  const p = pick(rm, [23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]);
+  const wrong = [];
+  while (wrong.length < 3) {
+    const c = pick(rm, [21, 27, 33, 39, 49, 51, 57, 63, 69, 77, 81, 87, 91, 93]);
+    if (!wrong.includes(c)) wrong.push(c);
+  }
+  const f = (n) => { for (let d = 3; ; d += 2) if (n % d === 0) return `${n} = ${d} × ${n / d}`; };
+  return { topic: 'Prime numbers', difficulty: 'MEDIUM', correct: p, wrong,
+    en: ['Which of these numbers is a prime number?', `${p} can be divided exactly only by 1 and itself. The others are not prime: ${wrong.map(f).join(', ')}.`],
+    hi: ['इनमें से कौन-सी संख्या अभाज्य है?', `${p} केवल 1 और स्वयं से पूरी-पूरी विभाजित होती है। बाक़ी अभाज्य नहीं हैं: ${wrong.map(f).join(', ')}।`] };
+};
+const mockMaths = (late) => MATHS.map((g, i) => fresh(() => {
+  const x = late && i === 18 ? primeChoice() : g(rm);
   return mcq(rm, { id: 'x', section: 'Mathematics', topic: x.topic, difficulty: x.difficulty, prompt: x.en[0], correct: x.correct,
     wrong: x.wrong, explanation: x.en[1], fmt: x.fmt, hi: { prompt: x.hi[0], explanation: x.hi[1], fmt: x.hiFmt ?? x.fmt } });
 }));
@@ -99,9 +124,12 @@ const mockRows = (rows, section, k) => rows.filter((_, i) => i % 2 === k).map((r
   return shuffleFixed(rm, fixed({ id: 'x', section, topic, difficulty, prompt: en, options: enOpts, answer, explanation: enWhy,
     hi: { prompt: hi, options: hiOpts, explanation: hiWhy } }));
 });
-for (const n of [1, 2]) {
-  const hindi = hindiMockSet(rm, n - 1);
-  const parts = [mockMental(5 + n), hindi.questions, mockMaths(), mockRows(SCIENCE_MOCK, 'Science', n - 1), mockRows(SOCIAL_MOCK, 'Social Studies', n - 1)];
+// Mocks 3 and 4 (added 3 Dec 2026) come after 1 and 2 and use their own tables, so mocks 1 and 2 stay exactly as they were.
+for (const n of [1, 2, 3, 4]) {
+  const late = n > 2, k = (n - 1) % 2;
+  const hindi = hindiMockSet(rm, k, late ? HINDI_MOCK_34 : undefined);
+  const parts = [mockMental(5 + n), hindi.questions, mockMaths(late), mockRows(late ? SCIENCE_MOCK_34 : SCIENCE_MOCK, 'Science', k),
+    mockRows(late ? SOCIAL_MOCK_34 : SOCIAL_MOCK, 'Social Studies', k)];
   parts.forEach((p, i) => { if (p.length !== 20) throw new Error(`mock ${n}, part ${i + 1}: ${p.length} questions`); });
   const questions = parts.flat().map((q, i) => check({ ...q, id: `q${i + 1}` }));
   sets.push({
@@ -111,7 +139,7 @@ for (const n of [1, 2]) {
       + ' in 2½ hours — Mental Ability 1–20, Hindi 21–40, Mathematics 41–60, Science 61–80 and Social Studies 81–100. No marks are taken'
       + ' off for wrong answers. Hindi is in Hindi; the other subjects can be read in English or Hindi. Paper 1 is qualifying; the written'
       + ' Paper 2 is not covered here. Written by SchoolDhundo for practice; these are not official or previous-year questions.',
-    durationMinutes: 150, marksPerQuestion: 1, negativeMarks: 0, displayOrder: 290 + n, published: true, reviewedOn: '2026-11-15',
+    durationMinutes: 150, marksPerQuestion: 1, negativeMarks: 0, displayOrder: 290 + n, published: true, reviewedOn: late ? '2026-12-03' : '2026-11-15',
     content: { questions, passages: hindi.passages },
   });
 }

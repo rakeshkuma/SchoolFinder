@@ -18796,6 +18796,4662 @@
       }
     },
     {
+      "slug": "netarhat-paper1-mock-3",
+      "examSlug": "netarhat",
+      "category": "ENTRANCE",
+      "kind": "MOCK",
+      "level": "Class V",
+      "title": "Netarhat Paper 1 full mock test 3 (पूर्ण मॉक टेस्ट 3)",
+      "description": "A full-length practice paper in the Paper 1 pattern of the 2026-27 advertisement: 100 objective questions, 1 mark each, in 2½ hours — Mental Ability 1–20, Hindi 21–40, Mathematics 41–60, Science 61–80 and Social Studies 81–100. No marks are taken off for wrong answers. Hindi is in Hindi; the other subjects can be read in English or Hindi. Paper 1 is qualifying; the written Paper 2 is not covered here. Written by SchoolDhundo for practice; these are not official or previous-year questions.",
+      "durationMinutes": 150,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 293,
+      "published": true,
+      "reviewedOn": "2026-12-03",
+      "content": {
+        "questions": [
+          {
+            "id": "q1",
+            "section": "Mental Ability",
+            "topic": "Number series",
+            "difficulty": "EASY",
+            "prompt": "What comes next? 24, 36, 48, 60, 72, ?",
+            "options": [
+              "85",
+              "84",
+              "73",
+              "96"
+            ],
+            "answer": 1,
+            "explanation": "Each number is 12 more than the one before: 72 + 12 = 84.",
+            "hi": {
+              "prompt": "आगे क्या आएगा? 24, 36, 48, 60, 72, ?",
+              "options": [
+                "85",
+                "84",
+                "73",
+                "96"
+              ],
+              "explanation": "हर संख्या पिछली से 12 अधिक है: 72 + 12 = 84।"
+            }
+          },
+          {
+            "id": "q2",
+            "section": "Mental Ability",
+            "topic": "Number series",
+            "difficulty": "EASY",
+            "prompt": "What comes next? 3, 9, 27, 81, ?",
+            "options": [
+              "243",
+              "240",
+              "84",
+              "246"
+            ],
+            "answer": 0,
+            "explanation": "Each number is 3 times the one before: 81 × 3 = 243.",
+            "hi": {
+              "prompt": "आगे क्या आएगा? 3, 9, 27, 81, ?",
+              "options": [
+                "243",
+                "240",
+                "84",
+                "246"
+              ],
+              "explanation": "हर संख्या पिछली की 3 गुनी है: 81 × 3 = 243।"
+            }
+          },
+          {
+            "id": "q3",
+            "section": "Mental Ability",
+            "topic": "Number series",
+            "difficulty": "MEDIUM",
+            "prompt": "What comes next? 9, 10, 12, 15, 19, ?",
+            "options": [
+              "23",
+              "25",
+              "24",
+              "27"
+            ],
+            "answer": 2,
+            "explanation": "The differences are 1, 2, 3, 4, growing by 1; the next difference is 5: 19 + 5 = 24.",
+            "hi": {
+              "prompt": "आगे क्या आएगा? 9, 10, 12, 15, 19, ?",
+              "options": [
+                "23",
+                "25",
+                "24",
+                "27"
+              ],
+              "explanation": "अंतर 1, 2, 3, 4 हैं, जो 1-1 बढ़ते हैं; अगला अंतर 5: 19 + 5 = 24।"
+            }
+          },
+          {
+            "id": "q4",
+            "section": "Mental Ability",
+            "topic": "Number series",
+            "difficulty": "MEDIUM",
+            "prompt": "What comes next? 81, 100, 121, 144, ?",
+            "options": [
+              "169",
+              "168",
+              "171",
+              "167"
+            ],
+            "answer": 0,
+            "explanation": "These are squares: 9², 10², 11², 12²; next is 13² = 169.",
+            "hi": {
+              "prompt": "आगे क्या आएगा? 81, 100, 121, 144, ?",
+              "options": [
+                "169",
+                "168",
+                "171",
+                "167"
+              ],
+              "explanation": "ये वर्ग संख्याएँ हैं: 9², 10², 11², 12²; अगली 13² = 169।"
+            }
+          },
+          {
+            "id": "q5",
+            "section": "Mental Ability",
+            "topic": "Letter series",
+            "difficulty": "MEDIUM",
+            "prompt": "What comes next? E, I, M, Q, ?",
+            "options": [
+              "T",
+              "V",
+              "U",
+              "R"
+            ],
+            "answer": 2,
+            "explanation": "Each letter is 4 places after the one before (skip 3): Q → U.",
+            "hi": {
+              "prompt": "आगे कौन-सा अक्षर आएगा? E, I, M, Q, ?",
+              "options": [
+                "T",
+                "V",
+                "U",
+                "R"
+              ],
+              "explanation": "हर अक्षर पिछले से 4 स्थान आगे है (3 छोड़कर): Q → U।"
+            }
+          },
+          {
+            "id": "q6",
+            "section": "Mental Ability",
+            "topic": "Coding-decoding",
+            "difficulty": "MEDIUM",
+            "prompt": "If RAIN is written as SBJO, how is KITE written in the same code?",
+            "options": [
+              "JHSD",
+              "MKVG",
+              "LJUF",
+              "FUJL"
+            ],
+            "answer": 2,
+            "explanation": "Each letter moves 1 place forward in the alphabet, so KITE becomes LJUF.",
+            "hi": {
+              "prompt": "यदि किसी कूट भाषा में RAIN को SBJO लिखा जाता है, तो उसी कूट में KITE को कैसे लिखा जाएगा?",
+              "options": [
+                "JHSD",
+                "MKVG",
+                "LJUF",
+                "FUJL"
+              ],
+              "explanation": "हर अक्षर वर्णमाला में 1 स्थान आगे खिसकता है, इसलिए KITE = LJUF।"
+            }
+          },
+          {
+            "id": "q7",
+            "section": "Mental Ability",
+            "topic": "Coding-decoding",
+            "difficulty": "MEDIUM",
+            "prompt": "If A = 1, B = 2, C = 3 and so on up to Z = 26, what is the total value of the letters of JAR?",
+            "options": [
+              "30",
+              "29",
+              "27",
+              "32"
+            ],
+            "answer": 1,
+            "explanation": "J = 10, A = 1, R = 18; total = 29.",
+            "hi": {
+              "prompt": "यदि A = 1, B = 2, C = 3 … Z = 26 हो, तो JAR के अक्षरों के मानों का योग क्या होगा?",
+              "options": [
+                "30",
+                "29",
+                "27",
+                "32"
+              ],
+              "explanation": "J = 10, A = 1, R = 18; योग = 29।"
+            }
+          },
+          {
+            "id": "q8",
+            "section": "Mental Ability",
+            "topic": "Odd one out",
+            "difficulty": "MEDIUM",
+            "prompt": "Which number is different from the others?",
+            "options": [
+              "14",
+              "12",
+              "24",
+              "40"
+            ],
+            "answer": 0,
+            "explanation": "12, 24, 40 are all multiples of 4; 14 is not.",
+            "hi": {
+              "prompt": "कौन-सी संख्या बाक़ियों से भिन्न है?",
+              "options": [
+                "14",
+                "12",
+                "24",
+                "40"
+              ],
+              "explanation": "12, 24, 40 सभी 4 के गुणज हैं; 14 नहीं है।"
+            }
+          },
+          {
+            "id": "q9",
+            "section": "Mental Ability",
+            "topic": "Odd one out",
+            "difficulty": "EASY",
+            "prompt": "Which one is different from the others?",
+            "options": [
+              "Cow",
+              "Goat",
+              "Hen",
+              "Buffalo"
+            ],
+            "answer": 2,
+            "explanation": "Cow, goat and buffalo are mammals that give milk; the hen is a bird.",
+            "hi": {
+              "prompt": "इनमें से कौन-सा बाक़ियों से भिन्न है?",
+              "options": [
+                "गाय",
+                "बकरी",
+                "मुर्गी",
+                "भैंस"
+              ],
+              "explanation": "गाय, बकरी और भैंस दूध देने वाले स्तनधारी हैं; मुर्गी पक्षी है।"
+            }
+          },
+          {
+            "id": "q10",
+            "section": "Mental Ability",
+            "topic": "Analogy",
+            "difficulty": "EASY",
+            "prompt": "Carpenter is to Wood as Potter is to ?",
+            "options": [
+              "Wheel",
+              "Pot",
+              "Clay",
+              "Brick"
+            ],
+            "answer": 2,
+            "explanation": "A carpenter makes things from wood; a potter makes things from clay.",
+            "hi": {
+              "prompt": "बढ़ई : लकड़ी :: कुम्हार : ?",
+              "options": [
+                "चाक",
+                "घड़ा",
+                "मिट्टी",
+                "ईंट"
+              ],
+              "explanation": "बढ़ई लकड़ी से चीज़ें बनाता है; कुम्हार मिट्टी से।"
+            }
+          },
+          {
+            "id": "q11",
+            "section": "Mental Ability",
+            "topic": "Analogy",
+            "difficulty": "MEDIUM",
+            "prompt": "3 : 27 :: 6 : ?",
+            "options": [
+              "217",
+              "216",
+              "210",
+              "12"
+            ],
+            "answer": 1,
+            "explanation": "The second number is the number × itself × itself: 3 → 27, so 6 → 216.",
+            "hi": {
+              "prompt": "3 : 27 :: 6 : ?",
+              "options": [
+                "217",
+                "216",
+                "210",
+                "12"
+              ],
+              "explanation": "दूसरी संख्या, पहली का संख्या का घन है: 3 → 27, इसलिए 6 → 216।"
+            }
+          },
+          {
+            "id": "q12",
+            "section": "Mental Ability",
+            "topic": "Direction sense",
+            "difficulty": "MEDIUM",
+            "prompt": "Raju faces West. He turns right, walks a little, then turns left. Which direction is he facing now?",
+            "options": [
+              "North",
+              "East",
+              "West",
+              "South"
+            ],
+            "answer": 2,
+            "explanation": "West → turn right → North → turn left → West.",
+            "hi": {
+              "prompt": "राजू का मुँह पश्चिम की ओर है। वह दाएँ मुड़ता है, थोड़ा चलता है, फिर बाएँ मुड़ता है। अब उसका मुँह किस दिशा में है?",
+              "options": [
+                "उत्तर",
+                "पूर्व",
+                "पश्चिम",
+                "दक्षिण"
+              ],
+              "explanation": "पश्चिम → दाएँ मुड़ा → उत्तर → बाएँ मुड़ा → पश्चिम।"
+            }
+          },
+          {
+            "id": "q13",
+            "section": "Mental Ability",
+            "topic": "Ranking",
+            "difficulty": "MEDIUM",
+            "prompt": "In a row of children, Mohan is 18th from the front and 10th from the back. How many children are in the row?",
+            "options": [
+              "28",
+              "26",
+              "29",
+              "27"
+            ],
+            "answer": 3,
+            "explanation": "18 + 10 − 1 = 27 (Mohan is counted twice, so subtract 1).",
+            "hi": {
+              "prompt": "बच्चों की एक पंक्ति में मोहन आगे से 18वाँ और पीछे से 10वाँ है। पंक्ति में कुल कितने बच्चे हैं?",
+              "options": [
+                "28",
+                "26",
+                "29",
+                "27"
+              ],
+              "explanation": "18 + 10 − 1 = 27 (मोहन दो बार गिना गया है, इसलिए 1 घटाएँ)।"
+            }
+          },
+          {
+            "id": "q14",
+            "section": "Mental Ability",
+            "topic": "Calendar",
+            "difficulty": "MEDIUM",
+            "prompt": "Today is Sunday. What day of the week will it be 13 days from today?",
+            "options": [
+              "Sunday",
+              "Friday",
+              "Monday",
+              "Saturday"
+            ],
+            "answer": 3,
+            "explanation": "Days repeat every 7. 13 ÷ 7 leaves remainder 6, so count 6 days on from Sunday: Saturday.",
+            "hi": {
+              "prompt": "आज रविवार है। आज से 13 दिन बाद सप्ताह का कौन-सा दिन होगा?",
+              "options": [
+                "रविवार",
+                "शुक्रवार",
+                "सोमवार",
+                "शनिवार"
+              ],
+              "explanation": "दिन हर 7 पर दोहराते हैं। 13 ÷ 7 का शेषफल 6 है, इसलिए रविवार से 6 दिन आगे गिनें: शनिवार।"
+            }
+          },
+          {
+            "id": "q15",
+            "section": "Mental Ability",
+            "topic": "Age problems",
+            "difficulty": "MEDIUM",
+            "prompt": "A father is 31 years older than his son. The son is 9 years old now. How old will the father be after 6 years?",
+            "options": [
+              "46",
+              "40",
+              "55",
+              "15"
+            ],
+            "answer": 0,
+            "explanation": "Father now = 9 + 31 = 40; after 6 years: 40 + 6 = 46.",
+            "hi": {
+              "prompt": "एक पिता अपने पुत्र से 31 वर्ष बड़े हैं। पुत्र अभी 9 वर्ष का है। 6 वर्ष बाद पिता की आयु कितनी होगी?",
+              "options": [
+                "46",
+                "40",
+                "55",
+                "15"
+              ],
+              "explanation": "पिता की अभी की आयु = 9 + 31 = 40; 6 वर्ष बाद: 40 + 6 = 46।"
+            }
+          },
+          {
+            "id": "q16",
+            "section": "Mental Ability",
+            "topic": "Missing number",
+            "difficulty": "MEDIUM",
+            "prompt": "Find the missing number: (8, 5) → 40; (7, 4) → 28; (2, 8) → ?",
+            "options": [
+              "16",
+              "17",
+              "10",
+              "14"
+            ],
+            "answer": 0,
+            "explanation": "The result is the product of the two numbers: 2 × 8 = 16.",
+            "hi": {
+              "prompt": "लुप्त संख्या ज्ञात करें: (8, 5) → 40; (7, 4) → 28; (2, 8) → ?",
+              "options": [
+                "16",
+                "17",
+                "10",
+                "14"
+              ],
+              "explanation": "परिणाम दोनों संख्याओं का गुणनफल है: 2 × 8 = 16।"
+            }
+          },
+          {
+            "id": "q17",
+            "section": "Mental Ability",
+            "topic": "Alphabet test",
+            "difficulty": "MEDIUM",
+            "prompt": "In the English alphabet, which letter is 6 places to the right of the 14th letter from the left?",
+            "options": [
+              "T",
+              "S",
+              "U",
+              "O"
+            ],
+            "answer": 0,
+            "explanation": "The 14th letter is N; 6 places to its right is the 20th letter, T.",
+            "hi": {
+              "prompt": "अंग्रेज़ी वर्णमाला में बाएँ से 14वें अक्षर के 6 स्थान दाईं ओर कौन-सा अक्षर है?",
+              "options": [
+                "T",
+                "S",
+                "U",
+                "O"
+              ],
+              "explanation": "14वाँ अक्षर N है; उससे 6 स्थान दाईं ओर 20वाँ अक्षर T है।"
+            }
+          },
+          {
+            "id": "q18",
+            "section": "Mental Ability",
+            "topic": "Blood relations",
+            "difficulty": "MEDIUM",
+            "prompt": "Sita's mother has only one daughter. Ravi is the son of that daughter. How is Sita related to Ravi?",
+            "options": [
+              "Sister",
+              "Mother",
+              "Aunt",
+              "Grandmother"
+            ],
+            "answer": 1,
+            "explanation": "Sita's mother's only daughter is Sita herself, so Ravi is Sita's son and Sita is his mother.",
+            "hi": {
+              "prompt": "सीता की माँ की केवल एक बेटी है। रवि उसी बेटी का पुत्र है। सीता का रवि से क्या संबंध है?",
+              "options": [
+                "बहन",
+                "माँ",
+                "मौसी",
+                "नानी"
+              ],
+              "explanation": "सीता की माँ की इकलौती बेटी स्वयं सीता है, इसलिए रवि सीता का पुत्र है और सीता उसकी माँ है।"
+            }
+          },
+          {
+            "id": "q19",
+            "section": "Mental Ability",
+            "topic": "Counting",
+            "difficulty": "MEDIUM",
+            "prompt": "How many numbers from 1 to 50 can be divided exactly by 6?",
+            "options": [
+              "9",
+              "7",
+              "11",
+              "8"
+            ],
+            "answer": 3,
+            "explanation": "50 ÷ 6 = 8 remainder 2, so there are 8 multiples of 6 (6, 12, … 48).",
+            "hi": {
+              "prompt": "1 से 50 तक की कितनी संख्याएँ 6 से पूरी-पूरी विभाजित होती हैं?",
+              "options": [
+                "9",
+                "7",
+                "11",
+                "8"
+              ],
+              "explanation": "50 ÷ 6 = 8, शेष 2; अतः 6 के 8 गुणज हैं (6, 12, … 48)।"
+            }
+          },
+          {
+            "id": "q20",
+            "section": "Mental Ability",
+            "topic": "Dictionary order",
+            "difficulty": "MEDIUM",
+            "prompt": "If these words are arranged in dictionary order, which word comes second? Plant, Planet, Plate, Place",
+            "options": [
+              "Planet",
+              "Plant",
+              "Plate",
+              "Place"
+            ],
+            "answer": 0,
+            "explanation": "In dictionary order: Place, Planet, Plant, Plate. The second word is Planet.",
+            "hi": {
+              "prompt": "यदि इन अंग्रेज़ी शब्दों को शब्दकोश के क्रम में लगाया जाए, तो दूसरा शब्द कौन-सा होगा? Plant, Planet, Plate, Place",
+              "options": [
+                "Planet",
+                "Plant",
+                "Plate",
+                "Place"
+              ],
+              "explanation": "शब्दकोश क्रम: Place, Planet, Plant, Plate। दूसरा शब्द Planet है।"
+            }
+          },
+          {
+            "id": "q21",
+            "section": "Hindi",
+            "topic": "पर्यायवाची",
+            "difficulty": "EASY",
+            "prompt": "\"बाग\" का पर्यायवाची शब्द कौन-सा है?",
+            "options": [
+              "अश्रु",
+              "उद्यान",
+              "शीश",
+              "पर्ण"
+            ],
+            "answer": 1,
+            "explanation": "\"बाग\" का पर्यायवाची \"उद्यान\" है।"
+          },
+          {
+            "id": "q22",
+            "section": "Hindi",
+            "topic": "पर्यायवाची",
+            "difficulty": "EASY",
+            "prompt": "\"आँसू\" का पर्यायवाची शब्द कौन-सा है?",
+            "options": [
+              "पर्ण",
+              "भ्राता",
+              "अश्रु",
+              "गुरु"
+            ],
+            "answer": 2,
+            "explanation": "\"आँसू\" का पर्यायवाची \"अश्रु\" है।"
+          },
+          {
+            "id": "q23",
+            "section": "Hindi",
+            "topic": "पर्यायवाची",
+            "difficulty": "EASY",
+            "prompt": "\"सिर\" का पर्यायवाची शब्द कौन-सा है?",
+            "options": [
+              "गुरु",
+              "शीश",
+              "रश्मि",
+              "सरोवर"
+            ],
+            "answer": 1,
+            "explanation": "\"सिर\" का पर्यायवाची \"शीश\" है।"
+          },
+          {
+            "id": "q24",
+            "section": "Hindi",
+            "topic": "पर्यायवाची",
+            "difficulty": "EASY",
+            "prompt": "\"पत्ता\" का पर्यायवाची शब्द कौन-सा है?",
+            "options": [
+              "पर्ण",
+              "सरोवर",
+              "मृग",
+              "कपि"
+            ],
+            "answer": 0,
+            "explanation": "\"पत्ता\" का पर्यायवाची \"पर्ण\" है।"
+          },
+          {
+            "id": "q25",
+            "section": "Hindi",
+            "topic": "विलोम शब्द",
+            "difficulty": "EASY",
+            "prompt": "\"सुबह\" का विलोम शब्द कौन-सा है?",
+            "options": [
+              "शाम",
+              "रोना",
+              "विष",
+              "व्यय"
+            ],
+            "answer": 0,
+            "explanation": "\"सुबह\" का विलोम (उल्टा अर्थ) \"शाम\" है।"
+          },
+          {
+            "id": "q26",
+            "section": "Hindi",
+            "topic": "विलोम शब्द",
+            "difficulty": "EASY",
+            "prompt": "\"हँसना\" का विलोम शब्द कौन-सा है?",
+            "options": [
+              "रोना",
+              "अंत",
+              "विद्वान",
+              "वीर"
+            ],
+            "answer": 0,
+            "explanation": "\"हँसना\" का विलोम (उल्टा अर्थ) \"रोना\" है।"
+          },
+          {
+            "id": "q27",
+            "section": "Hindi",
+            "topic": "विलोम शब्द",
+            "difficulty": "EASY",
+            "prompt": "\"अमृत\" का विलोम शब्द कौन-सा है?",
+            "options": [
+              "विष",
+              "अशुद्ध",
+              "नरक",
+              "अनुत्तीर्ण"
+            ],
+            "answer": 0,
+            "explanation": "\"अमृत\" का विलोम (उल्टा अर्थ) \"विष\" है।"
+          },
+          {
+            "id": "q28",
+            "section": "Hindi",
+            "topic": "विलोम शब्द",
+            "difficulty": "EASY",
+            "prompt": "\"आय\" का विलोम शब्द कौन-सा है?",
+            "options": [
+              "व्यय",
+              "शाम",
+              "रोना",
+              "विष"
+            ],
+            "answer": 0,
+            "explanation": "\"आय\" का विलोम (उल्टा अर्थ) \"व्यय\" है।"
+          },
+          {
+            "id": "q29",
+            "section": "Hindi",
+            "topic": "वचन",
+            "difficulty": "MEDIUM",
+            "prompt": "\"कमरा\" का बहुवचन रूप क्या है?",
+            "options": [
+              "कमराएँ",
+              "कमरें",
+              "कमरियाँ",
+              "कमरे"
+            ],
+            "answer": 3,
+            "explanation": "\"कमरा\" का बहुवचन \"कमरे\" है।"
+          },
+          {
+            "id": "q30",
+            "section": "Hindi",
+            "topic": "वचन",
+            "difficulty": "MEDIUM",
+            "prompt": "\"लता\" का बहुवचन रूप क्या है?",
+            "options": [
+              "लते",
+              "लतियाँ",
+              "लताएँ",
+              "लताओ"
+            ],
+            "answer": 2,
+            "explanation": "\"लता\" का बहुवचन \"लताएँ\" है।"
+          },
+          {
+            "id": "q31",
+            "section": "Hindi",
+            "topic": "लिंग",
+            "difficulty": "EASY",
+            "prompt": "\"नायक\" का स्त्रीलिंग रूप क्या है?",
+            "options": [
+              "नायकी",
+              "नायिका",
+              "नायकनी",
+              "नायिकी"
+            ],
+            "answer": 1,
+            "explanation": "\"नायक\" (पुल्लिंग) का स्त्रीलिंग \"नायिका\" है।"
+          },
+          {
+            "id": "q32",
+            "section": "Hindi",
+            "topic": "लिंग",
+            "difficulty": "EASY",
+            "prompt": "\"ऊँट\" का स्त्रीलिंग रूप क्या है?",
+            "options": [
+              "ऊँटी",
+              "ऊँटिन",
+              "ऊँटाइन",
+              "ऊँटनी"
+            ],
+            "answer": 3,
+            "explanation": "\"ऊँट\" (पुल्लिंग) का स्त्रीलिंग \"ऊँटनी\" है।"
+          },
+          {
+            "id": "q33",
+            "section": "Hindi",
+            "topic": "मुहावरे",
+            "difficulty": "MEDIUM",
+            "prompt": "मुहावरे \"आँखें खुलना\" का अर्थ क्या है?",
+            "options": [
+              "नींद से जागना",
+              "आँखों में दर्द होना",
+              "सच्चाई का पता चलना",
+              "चश्मा लगाना"
+            ],
+            "answer": 2,
+            "explanation": "\"आँखें खुलना\" का अर्थ है \"सच्चाई का पता चलना\"।"
+          },
+          {
+            "id": "q34",
+            "section": "Hindi",
+            "topic": "मुहावरे",
+            "difficulty": "MEDIUM",
+            "prompt": "मुहावरे \"घाव पर नमक छिड़कना\" का अर्थ क्या है?",
+            "options": [
+              "घाव का इलाज करना",
+              "दुखी को और दुखी करना",
+              "खाने में नमक डालना",
+              "चोट पर पट्टी बाँधना"
+            ],
+            "answer": 1,
+            "explanation": "\"घाव पर नमक छिड़कना\" का अर्थ है \"दुखी को और दुखी करना\"।"
+          },
+          {
+            "id": "q35",
+            "section": "Hindi",
+            "topic": "मुहावरे",
+            "difficulty": "MEDIUM",
+            "prompt": "मुहावरे \"सिर पर चढ़ाना\" का अर्थ क्या है?",
+            "options": [
+              "अधिक लाड़-प्यार से बिगाड़ देना",
+              "सिर पर बोझ रखना",
+              "टोपी पहनाना",
+              "पहाड़ पर चढ़ना"
+            ],
+            "answer": 0,
+            "explanation": "\"सिर पर चढ़ाना\" का अर्थ है \"अधिक लाड़-प्यार से बिगाड़ देना\"।"
+          },
+          {
+            "id": "q36",
+            "section": "Hindi",
+            "topic": "वाक्यांश के लिए एक शब्द",
+            "difficulty": "MEDIUM",
+            "prompt": "\"जो दूसरों की भलाई चाहता हो\" — इसके लिए एक शब्द क्या है?",
+            "options": [
+              "स्वार्थी",
+              "अहंकारी",
+              "आलसी",
+              "हितैषी"
+            ],
+            "answer": 3,
+            "explanation": "\"जो दूसरों की भलाई चाहता हो\" के लिए एक शब्द \"हितैषी\" है।"
+          },
+          {
+            "id": "q37",
+            "section": "Hindi",
+            "topic": "वाक्यांश के लिए एक शब्द",
+            "difficulty": "MEDIUM",
+            "prompt": "\"जिसकी कोई उपमा न हो\" — इसके लिए एक शब्द क्या है?",
+            "options": [
+              "उपमेय",
+              "साधारण",
+              "अनुपम",
+              "अनुपयोगी"
+            ],
+            "answer": 2,
+            "explanation": "\"जिसकी कोई उपमा न हो\" के लिए एक शब्द \"अनुपम\" है।"
+          },
+          {
+            "id": "q38",
+            "section": "Hindi",
+            "topic": "वर्तनी",
+            "difficulty": "MEDIUM",
+            "prompt": "सही वर्तनी वाला शब्द चुनिए।",
+            "options": [
+              "एतिहासिक",
+              "ऐतीहासिक",
+              "ऐतिहासिक",
+              "एतिहासीक"
+            ],
+            "answer": 2,
+            "explanation": "\"इतिहास\" से \"ऐतिहासिक\" बनता है, इसलिए पहले अक्षर में \"ऐ\" आता है।"
+          },
+          {
+            "id": "q39",
+            "section": "Hindi",
+            "topic": "अपठित गद्यांश",
+            "difficulty": "EASY",
+            "prompt": "वर्षा कम होने पर रामू ने क्या किया?",
+            "options": [
+              "खेती करना छोड़ दिया",
+              "शहर चला गया",
+              "गाँव वालों के साथ मिलकर तालाब खुदवाया",
+              "दूसरे गाँव से अनाज ख़रीदा"
+            ],
+            "answer": 2,
+            "explanation": "गद्यांश में लिखा है: \"उसने गाँव वालों के साथ मिलकर एक तालाब खुदवाया।\"",
+            "passageId": "nh-m3"
+          },
+          {
+            "id": "q40",
+            "section": "Hindi",
+            "topic": "अपठित गद्यांश",
+            "difficulty": "EASY",
+            "prompt": "रामू खेत पर कब पहुँचता था?",
+            "options": [
+              "दोपहर में",
+              "सूरज निकलने से पहले",
+              "शाम को",
+              "रात में"
+            ],
+            "answer": 1,
+            "explanation": "गद्यांश में लिखा है: \"वह रोज़ सुबह सूरज निकलने से पहले खेत पर पहुँच जाता था।\"",
+            "passageId": "nh-m3"
+          },
+          {
+            "id": "q41",
+            "section": "Mathematics",
+            "topic": "Place value",
+            "difficulty": "EASY",
+            "prompt": "What is the place value of the digit 8 in 6,68,375? (Take the 8 in the thousands place.)",
+            "options": [
+              "800",
+              "80,000",
+              "8",
+              "8,000"
+            ],
+            "answer": 3,
+            "explanation": "The 8 is in the thousands place, so its value is 8 × 1,000 = 8,000.",
+            "hi": {
+              "prompt": "6,68,375 में हज़ार के स्थान पर स्थित अंक 8 का स्थानीय मान क्या है?",
+              "options": [
+                "800",
+                "80,000",
+                "8",
+                "8,000"
+              ],
+              "explanation": "8 हज़ार के स्थान पर है, इसलिए उसका स्थानीय मान 8 × 1,000 = 8,000 है।"
+            }
+          },
+          {
+            "id": "q42",
+            "section": "Mathematics",
+            "topic": "Addition",
+            "difficulty": "EASY",
+            "prompt": "45,130 + 25,429 = ?",
+            "options": [
+              "69,559",
+              "70,569",
+              "70,459",
+              "70,559"
+            ],
+            "answer": 3,
+            "explanation": "Add place by place, carrying where needed: 45,130 + 25,429 = 70,559.",
+            "hi": {
+              "prompt": "45,130 + 25,429 = ?",
+              "options": [
+                "69,559",
+                "70,569",
+                "70,459",
+                "70,559"
+              ],
+              "explanation": "स्थान के अनुसार जोड़ें और हासिल आगे ले जाएँ: 45,130 + 25,429 = 70,559।"
+            }
+          },
+          {
+            "id": "q43",
+            "section": "Mathematics",
+            "topic": "Subtraction",
+            "difficulty": "MEDIUM",
+            "prompt": "76,960 − 45,079 = ?",
+            "options": [
+              "31,881",
+              "32,881",
+              "31,871",
+              "31,981"
+            ],
+            "answer": 0,
+            "explanation": "76,960 − 45,079 = 31,881. Check: 31,881 + 45,079 = 76,960.",
+            "hi": {
+              "prompt": "76,960 − 45,079 = ?",
+              "options": [
+                "31,881",
+                "32,881",
+                "31,871",
+                "31,981"
+              ],
+              "explanation": "76,960 − 45,079 = 31,881। जाँच: 31,881 + 45,079 = 76,960।"
+            }
+          },
+          {
+            "id": "q44",
+            "section": "Mathematics",
+            "topic": "Multiplication",
+            "difficulty": "MEDIUM",
+            "prompt": "414 × 39 = ?",
+            "options": [
+              "16,146",
+              "16,560",
+              "15,732",
+              "4,968"
+            ],
+            "answer": 0,
+            "explanation": "414 × 39 = 414 × 30 + 414 × 9 = 12,420 + 3,726 = 16,146.",
+            "hi": {
+              "prompt": "414 × 39 = ?",
+              "options": [
+                "16,146",
+                "16,560",
+                "15,732",
+                "4,968"
+              ],
+              "explanation": "414 × 39 = 414 × 30 + 414 × 9 = 12,420 + 3,726 = 16,146।"
+            }
+          },
+          {
+            "id": "q45",
+            "section": "Mathematics",
+            "topic": "Division",
+            "difficulty": "MEDIUM",
+            "prompt": "When 914 is divided by 10, what are the quotient and the remainder?",
+            "options": [
+              "92, 4",
+              "91, 4",
+              "91, 5",
+              "90, 4"
+            ],
+            "answer": 1,
+            "explanation": "10 × 91 = 910, and 914 − 910 = 4. Quotient 91, remainder 4.",
+            "hi": {
+              "prompt": "914 को 10 से भाग देने पर भागफल और शेषफल क्या होंगे?",
+              "options": [
+                "92, 4",
+                "91, 4",
+                "91, 5",
+                "90, 4"
+              ],
+              "explanation": "10 × 91 = 910, और 914 − 910 = 4। भागफल 91, शेषफल 4।"
+            }
+          },
+          {
+            "id": "q46",
+            "section": "Mathematics",
+            "topic": "LCM",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the LCM (lowest common multiple) of 7 and 16?",
+            "options": [
+              "1",
+              "224",
+              "56",
+              "112"
+            ],
+            "answer": 3,
+            "explanation": "The smallest number that both 7 and 16 divide exactly is 112.",
+            "hi": {
+              "prompt": "7 और 16 का ल.स. (लघुत्तम समापवर्त्य) क्या है?",
+              "options": [
+                "1",
+                "224",
+                "56",
+                "112"
+              ],
+              "explanation": "वह सबसे छोटी संख्या जिसे 7 और 16 दोनों पूरा-पूरा विभाजित करते हैं, 112 है।"
+            }
+          },
+          {
+            "id": "q47",
+            "section": "Mathematics",
+            "topic": "HCF",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the HCF (highest common factor) of 70 and 42?",
+            "options": [
+              "28",
+              "7",
+              "14",
+              "210"
+            ],
+            "answer": 2,
+            "explanation": "70 = 14 × 5 and 42 = 14 × 3; 5 and 3 have no common factor except 1, so the HCF is 14.",
+            "hi": {
+              "prompt": "70 और 42 का म.स. (महत्तम समापवर्तक) क्या है?",
+              "options": [
+                "28",
+                "7",
+                "14",
+                "210"
+              ],
+              "explanation": "70 = 14 × 5 और 42 = 14 × 3; 5 और 3 का 1 के अलावा कोई उभयनिष्ठ गुणनखंड नहीं है, इसलिए म.स. 14 है।"
+            }
+          },
+          {
+            "id": "q48",
+            "section": "Mathematics",
+            "topic": "Fractions",
+            "difficulty": "EASY",
+            "prompt": "What is 5/6 of 48?",
+            "options": [
+              "40",
+              "8",
+              "48",
+              "30"
+            ],
+            "answer": 0,
+            "explanation": "1/6 of 48 is 8, so 5/6 of 48 is 5 × 8 = 40.",
+            "hi": {
+              "prompt": "48 का 5/6 कितना है?",
+              "options": [
+                "40",
+                "8",
+                "48",
+                "30"
+              ],
+              "explanation": "48 का 1/6 = 8, इसलिए 5/6 = 5 × 8 = 40।"
+            }
+          },
+          {
+            "id": "q49",
+            "section": "Mathematics",
+            "topic": "Fractions",
+            "difficulty": "EASY",
+            "prompt": "1/9 + 1/9 = ?",
+            "options": [
+              "2/18",
+              "1/9",
+              "3/9",
+              "2/9"
+            ],
+            "answer": 3,
+            "explanation": "The denominators are the same, so add the numerators: (1 + 1)/9 = 2/9.",
+            "hi": {
+              "prompt": "1/9 + 1/9 = ?",
+              "options": [
+                "2/18",
+                "1/9",
+                "3/9",
+                "2/9"
+              ],
+              "explanation": "हर समान हैं, इसलिए अंश जोड़ें: (1 + 1)/9 = 2/9।"
+            }
+          },
+          {
+            "id": "q50",
+            "section": "Mathematics",
+            "topic": "Decimals",
+            "difficulty": "MEDIUM",
+            "prompt": "2.46 + 6.4 = ?",
+            "options": [
+              "8.86",
+              "3.10",
+              "9.86",
+              "8.76"
+            ],
+            "answer": 0,
+            "explanation": "Line up the decimal points: 2.46 + 6.40 = 8.86.",
+            "hi": {
+              "prompt": "2.46 + 6.4 = ?",
+              "options": [
+                "8.86",
+                "3.10",
+                "9.86",
+                "8.76"
+              ],
+              "explanation": "दशमलव बिंदु एक सीध में रखें: 2.46 + 6.40 = 8.86।"
+            }
+          },
+          {
+            "id": "q51",
+            "section": "Mathematics",
+            "topic": "Perimeter",
+            "difficulty": "EASY",
+            "prompt": "A rectangular garden is 40 m long and 5 m wide. How much fencing is needed to go round it once?",
+            "options": [
+              "90 m",
+              "45 m",
+              "200 m",
+              "92 m"
+            ],
+            "answer": 0,
+            "explanation": "Perimeter = 2 × (length + breadth) = 2 × (40 + 5) = 90 m.",
+            "hi": {
+              "prompt": "एक आयताकार बगीचा 40 मी लंबा और 5 मी चौड़ा है। इसके चारों ओर एक बार बाड़ लगाने के लिए कितनी बाड़ चाहिए?",
+              "options": [
+                "90 मी",
+                "45 मी",
+                "200 मी",
+                "92 मी"
+              ],
+              "explanation": "परिमाप = 2 × (लंबाई + चौड़ाई) = 2 × (40 + 5) = 90 मी।"
+            }
+          },
+          {
+            "id": "q52",
+            "section": "Mathematics",
+            "topic": "Area",
+            "difficulty": "EASY",
+            "prompt": "What is the area of a square of side 11 cm?",
+            "options": [
+              "44 sq cm",
+              "22 sq cm",
+              "132 sq cm",
+              "121 sq cm"
+            ],
+            "answer": 3,
+            "explanation": "Area of a square = side × side = 11 × 11 = 121 sq cm. (44 cm would be its perimeter.)",
+            "hi": {
+              "prompt": "11 सेमी भुजा वाले वर्ग का क्षेत्रफल क्या है?",
+              "options": [
+                "44 वर्ग सेमी",
+                "22 वर्ग सेमी",
+                "132 वर्ग सेमी",
+                "121 वर्ग सेमी"
+              ],
+              "explanation": "वर्ग का क्षेत्रफल = भुजा × भुजा = 11 × 11 = 121 वर्ग सेमी। (44 सेमी उसका परिमाप होगा।)"
+            }
+          },
+          {
+            "id": "q53",
+            "section": "Mathematics",
+            "topic": "Time",
+            "difficulty": "MEDIUM",
+            "prompt": "Meena's train left at 7:15 a.m. and the journey took 1 hour 52 minutes. When did it arrive?",
+            "options": [
+              "10:07 a.m.",
+              "9:37 a.m.",
+              "9:07 a.m.",
+              "8:07 a.m."
+            ],
+            "answer": 2,
+            "explanation": "7:15 a.m. + 1 h 52 min = 9:07 a.m..",
+            "hi": {
+              "prompt": "मीना की रेलगाड़ी 7:15 a.m. पर चली और यात्रा में 1 घंटे 52 मिनट लगे। वह कब पहुँची?",
+              "options": [
+                "10:07 पूर्वाह्न",
+                "9:37 पूर्वाह्न",
+                "9:07 पूर्वाह्न",
+                "8:07 पूर्वाह्न"
+              ],
+              "explanation": "7:15 a.m. + 1 घंटे 52 मिनट = 9:07 a.m.।"
+            }
+          },
+          {
+            "id": "q54",
+            "section": "Mathematics",
+            "topic": "Money",
+            "difficulty": "MEDIUM",
+            "prompt": "Salim buys 8 notebooks at ₹47 each and pays with ₹400. How much change should Salim get?",
+            "options": [
+              "₹24",
+              "₹376",
+              "₹71",
+              "₹14"
+            ],
+            "answer": 0,
+            "explanation": "Cost = 8 × ₹47 = ₹376. Change = ₹400 − ₹376 = ₹24.",
+            "hi": {
+              "prompt": "सलीम ने ₹47 प्रति कॉपी की दर से 8 कॉपियाँ खरीदीं और दुकानदार को ₹400 दिए। उसे कितने रुपये वापस मिलने चाहिए?",
+              "options": [
+                "₹24",
+                "₹376",
+                "₹71",
+                "₹14"
+              ],
+              "explanation": "कुल मूल्य = 8 × ₹47 = ₹376। वापसी = ₹400 − ₹376 = ₹24।"
+            }
+          },
+          {
+            "id": "q55",
+            "section": "Mathematics",
+            "topic": "Measurement",
+            "difficulty": "EASY",
+            "prompt": "4 l 600 ml = how many ml?",
+            "options": [
+              "4,600 ml",
+              "1,000 ml",
+              "604 ml",
+              "10,000 ml"
+            ],
+            "answer": 0,
+            "explanation": "1 l = 1,000 ml, so 4 l = 4,000 ml; add 600: 4,600 ml.",
+            "hi": {
+              "prompt": "4 ली 600 मिली = कितने मिली?",
+              "options": [
+                "4,600 मिली",
+                "1,000 मिली",
+                "604 मिली",
+                "10,000 मिली"
+              ],
+              "explanation": "1 ली = 1,000 मिली, इसलिए 4 ली = 4,000 मिली; 600 जोड़ने पर 4,600 मिली।"
+            }
+          },
+          {
+            "id": "q56",
+            "section": "Mathematics",
+            "topic": "Roman numerals",
+            "difficulty": "EASY",
+            "prompt": "What number does XX stand for?",
+            "options": [
+              "30",
+              "19",
+              "20",
+              "24"
+            ],
+            "answer": 2,
+            "explanation": "XX = 20. (X = 10, V = 5, I = 1, L = 50, and a smaller numeral before a larger one is subtracted.)",
+            "hi": {
+              "prompt": "रोमन संख्या XX किस संख्या को दर्शाती है?",
+              "options": [
+                "30",
+                "19",
+                "20",
+                "24"
+              ],
+              "explanation": "XX = 20। (X = 10, V = 5, I = 1, L = 50; बड़े अंक से पहले लिखा छोटा अंक घटाया जाता है।)"
+            }
+          },
+          {
+            "id": "q57",
+            "section": "Mathematics",
+            "topic": "Average",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the average of 46, 55, 61?",
+            "options": [
+              "162",
+              "55",
+              "51",
+              "54"
+            ],
+            "answer": 3,
+            "explanation": "Sum = 162; divide by 3 numbers: 162 ÷ 3 = 54.",
+            "hi": {
+              "prompt": "46, 55, 61 का औसत क्या है?",
+              "options": [
+                "162",
+                "55",
+                "51",
+                "54"
+              ],
+              "explanation": "योग = 162; 3 संख्याओं से भाग देने पर 162 ÷ 3 = 54।"
+            }
+          },
+          {
+            "id": "q58",
+            "section": "Mathematics",
+            "topic": "Word problems",
+            "difficulty": "EASY",
+            "prompt": "360 mangoes are shared equally among 15 children. How many mangoes does each child get?",
+            "options": [
+              "24",
+              "25",
+              "345",
+              "15"
+            ],
+            "answer": 0,
+            "explanation": "360 ÷ 15 = 24.",
+            "hi": {
+              "prompt": "360 आम 15 बच्चों में बराबर-बराबर बाँटे जाते हैं। प्रत्येक बच्चे को कितने आम मिलेंगे?",
+              "options": [
+                "24",
+                "25",
+                "345",
+                "15"
+              ],
+              "explanation": "360 ÷ 15 = 24।"
+            }
+          },
+          {
+            "id": "q59",
+            "section": "Mathematics",
+            "topic": "Prime numbers",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these numbers is a prime number?",
+            "options": [
+              "63",
+              "81",
+              "83",
+              "39"
+            ],
+            "answer": 2,
+            "explanation": "83 can be divided exactly only by 1 and itself. The others are not prime: 63 = 3 × 21, 81 = 3 × 27, 39 = 3 × 13.",
+            "hi": {
+              "prompt": "इनमें से कौन-सी संख्या अभाज्य है?",
+              "options": [
+                "63",
+                "81",
+                "83",
+                "39"
+              ],
+              "explanation": "83 केवल 1 और स्वयं से पूरी-पूरी विभाजित होती है। बाक़ी अभाज्य नहीं हैं: 63 = 3 × 21, 81 = 3 × 27, 39 = 3 × 13।"
+            }
+          },
+          {
+            "id": "q60",
+            "section": "Mathematics",
+            "topic": "Rounding",
+            "difficulty": "EASY",
+            "prompt": "Round 4,153 to the nearest hundred.",
+            "options": [
+              "4,100",
+              "4,150",
+              "4,200",
+              "4,000"
+            ],
+            "answer": 2,
+            "explanation": "Look at the tens digit (5): 5 or more, so round up. 4,153 → 4,200.",
+            "hi": {
+              "prompt": "4,153 को निकटतम सैकड़े तक पूर्णांकित करें।",
+              "options": [
+                "4,100",
+                "4,150",
+                "4,200",
+                "4,000"
+              ],
+              "explanation": "दहाई का अंक (5) 5 या अधिक है, इसलिए ऊपर पूर्णांकित करें: 4,153 → 4,200।"
+            }
+          },
+          {
+            "id": "q61",
+            "section": "Science",
+            "topic": "Plants",
+            "difficulty": "EASY",
+            "prompt": "Which part of a plant carries water from the roots to the leaves?",
+            "options": [
+              "Flower",
+              "Stem",
+              "Fruit",
+              "Seed"
+            ],
+            "answer": 1,
+            "explanation": "The stem carries water and minerals from the roots up to the leaves.",
+            "hi": {
+              "prompt": "पौधे का कौन-सा भाग जड़ों से पानी पत्तियों तक पहुँचाता है?",
+              "options": [
+                "फूल",
+                "तना",
+                "फल",
+                "बीज"
+              ],
+              "explanation": "तना जड़ों से पानी और खनिज लवण पत्तियों तक ले जाता है।"
+            }
+          },
+          {
+            "id": "q62",
+            "section": "Science",
+            "topic": "Plants",
+            "difficulty": "MEDIUM",
+            "prompt": "Seeds with hooks or spines that stick to the fur of animals are spread by:",
+            "options": [
+              "Wind",
+              "Animals",
+              "Water",
+              "Bursting of the pod"
+            ],
+            "answer": 1,
+            "explanation": "Such seeds cling to animals' fur and drop off far from the parent plant.",
+            "hi": {
+              "prompt": "जिन बीजों पर काँटे या हुक होते हैं और जो जानवरों के बालों में चिपक जाते हैं, वे किसके द्वारा फैलते हैं?",
+              "options": [
+                "हवा द्वारा",
+                "जानवरों द्वारा",
+                "पानी द्वारा",
+                "फली के फटने से"
+              ],
+              "explanation": "ऐसे बीज जानवरों के बालों में चिपककर दूर तक पहुँच जाते हैं और वहाँ गिर जाते हैं।"
+            }
+          },
+          {
+            "id": "q63",
+            "section": "Science",
+            "topic": "Plants",
+            "difficulty": "EASY",
+            "prompt": "Which part of a plant attracts insects with its bright colour and smell?",
+            "options": [
+              "Root",
+              "Stem",
+              "Bark",
+              "Flower"
+            ],
+            "answer": 3,
+            "explanation": "Flowers attract insects, which carry pollen from flower to flower.",
+            "hi": {
+              "prompt": "पौधे का कौन-सा भाग अपने चमकीले रंग और सुगंध से कीड़ों को आकर्षित करता है?",
+              "options": [
+                "जड़",
+                "तना",
+                "छाल",
+                "फूल"
+              ],
+              "explanation": "फूल कीड़ों को आकर्षित करते हैं, जो परागकणों को एक फूल से दूसरे फूल तक ले जाते हैं।"
+            }
+          },
+          {
+            "id": "q64",
+            "section": "Science",
+            "topic": "Animals",
+            "difficulty": "EASY",
+            "prompt": "Which of these animals carries its baby in a pouch?",
+            "options": [
+              "Elephant",
+              "Kangaroo",
+              "Camel",
+              "Tiger"
+            ],
+            "answer": 1,
+            "explanation": "A female kangaroo carries and feeds her young in a pouch on her belly.",
+            "hi": {
+              "prompt": "इनमें से कौन-सा जानवर अपने बच्चे को थैली में रखता है?",
+              "options": [
+                "हाथी",
+                "कंगारू",
+                "ऊँट",
+                "बाघ"
+              ],
+              "explanation": "मादा कंगारू अपने बच्चे को पेट पर बनी थैली में रखती और पालती है।"
+            }
+          },
+          {
+            "id": "q65",
+            "section": "Science",
+            "topic": "Animals",
+            "difficulty": "MEDIUM",
+            "prompt": "Animals that are active at night and rest during the day, like the owl, are called:",
+            "options": [
+              "Nocturnal",
+              "Herbivores",
+              "Amphibians",
+              "Aquatic"
+            ],
+            "answer": 0,
+            "explanation": "Nocturnal animals, such as owls and bats, look for food at night.",
+            "hi": {
+              "prompt": "उल्लू जैसे जीव, जो रात में सक्रिय रहते हैं और दिन में आराम करते हैं, क्या कहलाते हैं?",
+              "options": [
+                "निशाचर",
+                "शाकाहारी",
+                "उभयचर",
+                "जलीय"
+              ],
+              "explanation": "निशाचर जीव, जैसे उल्लू और चमगादड़, रात में भोजन खोजते हैं।"
+            }
+          },
+          {
+            "id": "q66",
+            "section": "Science",
+            "topic": "Animals",
+            "difficulty": "MEDIUM",
+            "prompt": "The earthworm is called a friend of the farmer because it:",
+            "options": [
+              "Eats all the crops",
+              "Gives milk",
+              "Pulls the plough",
+              "Makes the soil loose and fertile"
+            ],
+            "answer": 3,
+            "explanation": "Earthworms dig tunnels that let in air and water, and their waste makes the soil fertile.",
+            "hi": {
+              "prompt": "केंचुए को किसान का मित्र क्यों कहा जाता है?",
+              "options": [
+                "वह सारी फ़सल खा जाता है",
+                "वह दूध देता है",
+                "वह हल खींचता है",
+                "वह मिट्टी को भुरभुरी और उपजाऊ बनाता है"
+              ],
+              "explanation": "केंचुए सुरंगें बनाते हैं जिनसे मिट्टी में हवा और पानी पहुँचता है, और उनका मल मिट्टी को उपजाऊ बनाता है।"
+            }
+          },
+          {
+            "id": "q67",
+            "section": "Science",
+            "topic": "Human body",
+            "difficulty": "MEDIUM",
+            "prompt": "How many chambers does the human heart have?",
+            "options": [
+              "Two",
+              "Four",
+              "Three",
+              "Six"
+            ],
+            "answer": 1,
+            "explanation": "The human heart has four chambers: two atria above and two ventricles below.",
+            "hi": {
+              "prompt": "मनुष्य के हृदय में कितने कक्ष (खाने) होते हैं?",
+              "options": [
+                "दो",
+                "चार",
+                "तीन",
+                "छह"
+              ],
+              "explanation": "मनुष्य के हृदय में चार कक्ष होते हैं: ऊपर दो आलिंद और नीचे दो निलय।"
+            }
+          },
+          {
+            "id": "q68",
+            "section": "Science",
+            "topic": "Human body",
+            "difficulty": "MEDIUM",
+            "prompt": "Which blood vessels carry blood from the heart to all parts of the body?",
+            "options": [
+              "Arteries",
+              "Veins",
+              "Food pipe",
+              "Windpipe"
+            ],
+            "answer": 0,
+            "explanation": "Arteries carry blood away from the heart; veins bring it back to the heart.",
+            "hi": {
+              "prompt": "कौन-सी रक्त नलिकाएँ हृदय से रक्त को शरीर के सभी भागों तक ले जाती हैं?",
+              "options": [
+                "धमनियाँ",
+                "शिराएँ",
+                "भोजन नली",
+                "श्वास नली"
+              ],
+              "explanation": "धमनियाँ रक्त को हृदय से दूर ले जाती हैं; शिराएँ उसे वापस हृदय तक लाती हैं।"
+            }
+          },
+          {
+            "id": "q69",
+            "section": "Science",
+            "topic": "Health",
+            "difficulty": "EASY",
+            "prompt": "A balanced diet is food that contains:",
+            "options": [
+              "Only fats",
+              "Only sweets",
+              "Only fruits",
+              "All the nutrients in the right amounts"
+            ],
+            "answer": 3,
+            "explanation": "A balanced diet gives carbohydrates, proteins, fats, vitamins, minerals, fibre and water in the right amounts.",
+            "hi": {
+              "prompt": "संतुलित आहार में क्या होता है?",
+              "options": [
+                "केवल वसा",
+                "केवल मिठाइयाँ",
+                "केवल फल",
+                "सभी पोषक तत्व सही मात्रा में"
+              ],
+              "explanation": "संतुलित आहार से कार्बोहाइड्रेट, प्रोटीन, वसा, विटामिन, खनिज, रेशे और पानी सही मात्रा में मिलते हैं।"
+            }
+          },
+          {
+            "id": "q70",
+            "section": "Science",
+            "topic": "Health",
+            "difficulty": "MEDIUM",
+            "prompt": "Kwashiorkor in children is caused by a lack of:",
+            "options": [
+              "Vitamin C",
+              "Iodine",
+              "Protein",
+              "Water"
+            ],
+            "answer": 2,
+            "explanation": "Kwashiorkor is caused by too little protein in the diet; the child gets a swollen belly and weak muscles.",
+            "hi": {
+              "prompt": "बच्चों में क्वाशियोरकर रोग किसकी कमी से होता है?",
+              "options": [
+                "विटामिन C",
+                "आयोडीन",
+                "प्रोटीन",
+                "पानी"
+              ],
+              "explanation": "क्वाशियोरकर भोजन में प्रोटीन की कमी से होता है; बच्चे का पेट फूल जाता है और मांसपेशियाँ कमज़ोर हो जाती हैं।"
+            }
+          },
+          {
+            "id": "q71",
+            "section": "Science",
+            "topic": "Matter",
+            "difficulty": "EASY",
+            "prompt": "The three states of matter are:",
+            "options": [
+              "Hot, cold and warm",
+              "Solid, liquid and gas",
+              "Hard, soft and rough",
+              "Air, water and fire"
+            ],
+            "answer": 1,
+            "explanation": "Matter exists as a solid (ice), a liquid (water) or a gas (steam).",
+            "hi": {
+              "prompt": "पदार्थ की तीन अवस्थाएँ कौन-सी हैं?",
+              "options": [
+                "गर्म, ठंडा और गुनगुना",
+                "ठोस, द्रव और गैस",
+                "कठोर, नरम और खुरदरा",
+                "हवा, पानी और आग"
+              ],
+              "explanation": "पदार्थ ठोस (बर्फ़), द्रव (पानी) या गैस (भाप) के रूप में होता है।"
+            }
+          },
+          {
+            "id": "q72",
+            "section": "Science",
+            "topic": "Matter",
+            "difficulty": "MEDIUM",
+            "prompt": "When muddy water is left still for some time, the mud settles at the bottom. This is called:",
+            "options": [
+              "Evaporation",
+              "Melting",
+              "Sedimentation",
+              "Freezing"
+            ],
+            "answer": 2,
+            "explanation": "Heavy particles sinking to the bottom of a liquid is sedimentation.",
+            "hi": {
+              "prompt": "मटमैले पानी को कुछ देर स्थिर रखने पर मिट्टी नीचे बैठ जाती है। इसे क्या कहते हैं?",
+              "options": [
+                "वाष्पीकरण",
+                "पिघलना",
+                "अवसादन",
+                "जमना"
+              ],
+              "explanation": "भारी कणों का द्रव की तली में बैठ जाना अवसादन कहलाता है।"
+            }
+          },
+          {
+            "id": "q73",
+            "section": "Science",
+            "topic": "Force and energy",
+            "difficulty": "MEDIUM",
+            "prompt": "When the like poles of two magnets (north and north) are brought together, they:",
+            "options": [
+              "Pull each other (attract)",
+              "Do nothing",
+              "Melt",
+              "Push each other away (repel)"
+            ],
+            "answer": 3,
+            "explanation": "Like poles repel each other; unlike poles (north and south) attract.",
+            "hi": {
+              "prompt": "दो चुंबकों के समान ध्रुव (उत्तर और उत्तर) पास लाने पर वे क्या करते हैं?",
+              "options": [
+                "एक-दूसरे को खींचते हैं (आकर्षण)",
+                "कुछ नहीं करते",
+                "पिघल जाते हैं",
+                "एक-दूसरे को दूर धकेलते हैं (प्रतिकर्षण)"
+              ],
+              "explanation": "समान ध्रुव एक-दूसरे को प्रतिकर्षित करते हैं; असमान ध्रुव (उत्तर और दक्षिण) आकर्षित करते हैं।"
+            }
+          },
+          {
+            "id": "q74",
+            "section": "Science",
+            "topic": "Force and energy",
+            "difficulty": "EASY",
+            "prompt": "A pulley, as used over a well, helps us to:",
+            "options": [
+              "Lift loads more easily",
+              "Measure weight",
+              "Cut wood",
+              "Store water"
+            ],
+            "answer": 0,
+            "explanation": "With a pulley we pull down on the rope to lift the bucket up, which is easier.",
+            "hi": {
+              "prompt": "कुएँ पर लगी घिरनी (पुली) हमारी किसमें मदद करती है?",
+              "options": [
+                "भार को आसानी से ऊपर उठाने में",
+                "वज़न मापने में",
+                "लकड़ी काटने में",
+                "पानी जमा करने में"
+              ],
+              "explanation": "घिरनी से हम रस्सी को नीचे खींचकर बाल्टी ऊपर उठाते हैं, जो आसान होता है।"
+            }
+          },
+          {
+            "id": "q75",
+            "section": "Science",
+            "topic": "Light",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these lets only a little light pass, so that things behind it look blurred?",
+            "options": [
+              "Clear glass",
+              "A wooden board",
+              "A brick",
+              "Butter paper (oiled paper)"
+            ],
+            "answer": 3,
+            "explanation": "Butter paper is translucent. Clear glass is transparent; wood and brick are opaque.",
+            "hi": {
+              "prompt": "इनमें से कौन थोड़ा-सा ही प्रकाश गुज़रने देता है, जिससे उसके पीछे की चीज़ें धुँधली दिखती हैं?",
+              "options": [
+                "साफ़ काँच",
+                "लकड़ी का तख़्ता",
+                "ईंट",
+                "बटर पेपर (तेल लगा काग़ज़)"
+              ],
+              "explanation": "बटर पेपर पारभासी है। साफ़ काँच पारदर्शी है; लकड़ी और ईंट अपारदर्शी हैं।"
+            }
+          },
+          {
+            "id": "q76",
+            "section": "Science",
+            "topic": "Light",
+            "difficulty": "MEDIUM",
+            "prompt": "In a plane mirror, the image of your right hand looks like:",
+            "options": [
+              "A right hand",
+              "A left hand",
+              "An upside-down hand",
+              "A much bigger hand"
+            ],
+            "answer": 1,
+            "explanation": "A plane mirror swaps left and right (lateral inversion); the image is upright and the same size.",
+            "hi": {
+              "prompt": "समतल दर्पण में आपके दाएँ हाथ का प्रतिबिंब कैसा दिखता है?",
+              "options": [
+                "दाएँ हाथ जैसा",
+                "बाएँ हाथ जैसा",
+                "उल्टा (ऊपर-नीचे)",
+                "बहुत बड़ा"
+              ],
+              "explanation": "समतल दर्पण में दायाँ-बायाँ बदल जाता है (पार्श्व परिवर्तन); प्रतिबिंब सीधा और उतना ही बड़ा होता है।"
+            }
+          },
+          {
+            "id": "q77",
+            "section": "Science",
+            "topic": "Sound",
+            "difficulty": "MEDIUM",
+            "prompt": "The loudness of sound is measured in:",
+            "options": [
+              "Kilograms",
+              "Litres",
+              "Degrees Celsius",
+              "Decibels"
+            ],
+            "answer": 3,
+            "explanation": "Loudness is measured in decibels (dB); sounds above about 80 dB can harm our ears.",
+            "hi": {
+              "prompt": "ध्वनि की प्रबलता (तीव्रता) किस इकाई में मापी जाती है?",
+              "options": [
+                "किलोग्राम",
+                "लीटर",
+                "डिग्री सेल्सियस",
+                "डेसिबल"
+              ],
+              "explanation": "ध्वनि की प्रबलता डेसिबल (dB) में मापी जाती है; लगभग 80 dB से तेज़ ध्वनि कानों को हानि पहुँचा सकती है।"
+            }
+          },
+          {
+            "id": "q78",
+            "section": "Science",
+            "topic": "Earth and space",
+            "difficulty": "MEDIUM",
+            "prompt": "Which planet is farthest from the Sun?",
+            "options": [
+              "Neptune",
+              "Mercury",
+              "Mars",
+              "Earth"
+            ],
+            "answer": 0,
+            "explanation": "Neptune is the eighth and farthest planet from the Sun.",
+            "hi": {
+              "prompt": "सूर्य से सबसे दूर कौन-सा ग्रह है?",
+              "options": [
+                "वरुण (नेपच्यून)",
+                "बुध",
+                "मंगल",
+                "पृथ्वी"
+              ],
+              "explanation": "वरुण (नेपच्यून) सूर्य से आठवाँ और सबसे दूर का ग्रह है।"
+            }
+          },
+          {
+            "id": "q79",
+            "section": "Science",
+            "topic": "Earth and space",
+            "difficulty": "MEDIUM",
+            "prompt": "Who was the first person to walk on the Moon, in 1969?",
+            "options": [
+              "Rakesh Sharma",
+              "Neil Armstrong",
+              "Yuri Gagarin",
+              "Kalpana Chawla"
+            ],
+            "answer": 1,
+            "explanation": "Neil Armstrong stepped on the Moon on 20 July 1969 (Apollo 11).",
+            "hi": {
+              "prompt": "1969 में चंद्रमा पर चलने वाले पहले व्यक्ति कौन थे?",
+              "options": [
+                "राकेश शर्मा",
+                "नील आर्मस्ट्रांग",
+                "यूरी गागरिन",
+                "कल्पना चावला"
+              ],
+              "explanation": "नील आर्मस्ट्रांग 20 जुलाई 1969 को (अपोलो 11) चंद्रमा पर उतरे।"
+            }
+          },
+          {
+            "id": "q80",
+            "section": "Science",
+            "topic": "Environment",
+            "difficulty": "EASY",
+            "prompt": "The \"3 R\" rule for waste is Reduce, Reuse and:",
+            "options": [
+              "Remove",
+              "Run",
+              "Recycle",
+              "Rest"
+            ],
+            "answer": 2,
+            "explanation": "Recycling turns used things, such as paper and plastic, into new things.",
+            "hi": {
+              "prompt": "कचरे के लिए \"3 R\" नियम में Reduce (कम उपयोग), Reuse (दोबारा उपयोग) और तीसरा R क्या है?",
+              "options": [
+                "Remove (हटाना)",
+                "Run (दौड़ना)",
+                "Recycle (पुनर्चक्रण)",
+                "Rest (आराम)"
+              ],
+              "explanation": "पुनर्चक्रण में काग़ज़ और प्लास्टिक जैसी इस्तेमाल की हुई चीज़ों से नई चीज़ें बनाई जाती हैं।"
+            }
+          },
+          {
+            "id": "q81",
+            "section": "Social Studies",
+            "topic": "Jharkhand",
+            "difficulty": "MEDIUM",
+            "prompt": "Albert Ekka of Jharkhand received which award for his bravery in the 1971 war?",
+            "options": [
+              "Bharat Ratna",
+              "Padma Shri",
+              "Arjuna Award",
+              "Param Vir Chakra"
+            ],
+            "answer": 3,
+            "explanation": "Lance Naik Albert Ekka was awarded the Param Vir Chakra, India's highest award for bravery in war, after he died in the 1971 war.",
+            "hi": {
+              "prompt": "झारखंड के अल्बर्ट एक्का को 1971 के युद्ध में वीरता के लिए कौन-सा सम्मान मिला?",
+              "options": [
+                "भारत रत्न",
+                "पद्म श्री",
+                "अर्जुन पुरस्कार",
+                "परमवीर चक्र"
+              ],
+              "explanation": "लांस नायक अल्बर्ट एक्का को 1971 के युद्ध में वीरगति के बाद युद्ध में वीरता का सर्वोच्च सम्मान परमवीर चक्र मिला।"
+            }
+          },
+          {
+            "id": "q82",
+            "section": "Social Studies",
+            "topic": "Jharkhand",
+            "difficulty": "MEDIUM",
+            "prompt": "Which mineral, used to make aluminium, is mined around Lohardaga in Jharkhand?",
+            "options": [
+              "Mica",
+              "Salt",
+              "Gold",
+              "Bauxite"
+            ],
+            "answer": 3,
+            "explanation": "Lohardaga is known for its bauxite mines; aluminium is made from bauxite.",
+            "hi": {
+              "prompt": "एल्युमिनियम बनाने में काम आने वाला कौन-सा खनिज झारखंड के लोहरदगा क्षेत्र में निकाला जाता है?",
+              "options": [
+                "अभ्रक",
+                "नमक",
+                "सोना",
+                "बॉक्साइट"
+              ],
+              "explanation": "लोहरदगा बॉक्साइट की खानों के लिए जाना जाता है; एल्युमिनियम बॉक्साइट से बनता है।"
+            }
+          },
+          {
+            "id": "q83",
+            "section": "Social Studies",
+            "topic": "Jharkhand",
+            "difficulty": "MEDIUM",
+            "prompt": "Hazaribagh in Jharkhand is well known for its:",
+            "options": [
+              "Sea beach",
+              "Tea gardens",
+              "Snow-covered peaks",
+              "Wildlife sanctuary"
+            ],
+            "answer": 3,
+            "explanation": "Hazaribagh Wildlife Sanctuary has forests with deer, sambar and many birds.",
+            "hi": {
+              "prompt": "झारखंड का हज़ारीबाग किसके लिए जाना जाता है?",
+              "options": [
+                "समुद्र तट",
+                "चाय बागान",
+                "बर्फ़ से ढकी चोटियाँ",
+                "वन्यजीव अभयारण्य"
+              ],
+              "explanation": "हज़ारीबाग वन्यजीव अभयारण्य के जंगलों में हिरण, साँभर और अनेक पक्षी हैं।"
+            }
+          },
+          {
+            "id": "q84",
+            "section": "Social Studies",
+            "topic": "Jharkhand",
+            "difficulty": "MEDIUM",
+            "prompt": "Ghatshila and Musabani in Jharkhand are known for mines of:",
+            "options": [
+              "Copper",
+              "Diamond",
+              "Salt",
+              "Marble"
+            ],
+            "answer": 0,
+            "explanation": "The copper belt of East Singhbhum has mines at Musabani and a copper plant at Ghatshila.",
+            "hi": {
+              "prompt": "झारखंड के घाटशिला और मुसाबनी किसकी खानों के लिए जाने जाते हैं?",
+              "options": [
+                "ताँबा",
+                "हीरा",
+                "नमक",
+                "संगमरमर"
+              ],
+              "explanation": "पूर्वी सिंहभूम की ताँबा पट्टी में मुसाबनी में खानें और घाटशिला में ताँबे का कारख़ाना है।"
+            }
+          },
+          {
+            "id": "q85",
+            "section": "Social Studies",
+            "topic": "India: geography",
+            "difficulty": "MEDIUM",
+            "prompt": "Which state is called the \"land of the rising sun\" of India, as the Sun rises there first?",
+            "options": [
+              "Arunachal Pradesh",
+              "Gujarat",
+              "Kerala",
+              "Rajasthan"
+            ],
+            "answer": 0,
+            "explanation": "Arunachal Pradesh is in the far north-east, so the Sun rises there first in India.",
+            "hi": {
+              "prompt": "भारत में सबसे पहले सूर्योदय होने के कारण किस राज्य को \"उगते सूरज की भूमि\" कहा जाता है?",
+              "options": [
+                "अरुणाचल प्रदेश",
+                "गुजरात",
+                "केरल",
+                "राजस्थान"
+              ],
+              "explanation": "अरुणाचल प्रदेश सुदूर उत्तर-पूर्व में है, इसलिए भारत में सबसे पहले सूर्योदय वहीं होता है।"
+            }
+          },
+          {
+            "id": "q86",
+            "section": "Social Studies",
+            "topic": "India: geography",
+            "difficulty": "EASY",
+            "prompt": "The Western Ghats run along which side of India?",
+            "options": [
+              "The east coast",
+              "The west coast",
+              "The northern border",
+              "The middle of the Thar Desert"
+            ],
+            "answer": 1,
+            "explanation": "The Western Ghats are a chain of hills along India's west coast, from Gujarat to Kerala.",
+            "hi": {
+              "prompt": "पश्चिमी घाट भारत के किस भाग में फैले हैं?",
+              "options": [
+                "पूर्वी तट के साथ",
+                "पश्चिमी तट के साथ",
+                "उत्तरी सीमा पर",
+                "थार मरुस्थल के बीच में"
+              ],
+              "explanation": "पश्चिमी घाट भारत के पश्चिमी तट के साथ गुजरात से केरल तक फैली पहाड़ियों की शृंखला है।"
+            }
+          },
+          {
+            "id": "q87",
+            "section": "Social Studies",
+            "topic": "India: geography",
+            "difficulty": "MEDIUM",
+            "prompt": "Sambhar Lake in Rajasthan is famous for:",
+            "options": [
+              "Tea",
+              "Coal",
+              "Salt",
+              "Silk"
+            ],
+            "answer": 2,
+            "explanation": "Sambhar is India's largest inland salt lake, and salt is made from its water.",
+            "hi": {
+              "prompt": "राजस्थान की साँभर झील किसके लिए प्रसिद्ध है?",
+              "options": [
+                "चाय",
+                "कोयला",
+                "नमक",
+                "रेशम"
+              ],
+              "explanation": "साँभर भारत की सबसे बड़ी अंतर्देशीय खारी झील है और उसके पानी से नमक बनाया जाता है।"
+            }
+          },
+          {
+            "id": "q88",
+            "section": "Social Studies",
+            "topic": "India: geography",
+            "difficulty": "MEDIUM",
+            "prompt": "The Bhakra Nangal Dam is built on which river?",
+            "options": [
+              "Sutlej",
+              "Ganga",
+              "Kaveri",
+              "Narmada"
+            ],
+            "answer": 0,
+            "explanation": "The Bhakra Nangal Dam is on the Sutlej river, on the border of Himachal Pradesh and Punjab.",
+            "hi": {
+              "prompt": "भाखड़ा नांगल बाँध किस नदी पर बना है?",
+              "options": [
+                "सतलुज",
+                "गंगा",
+                "कावेरी",
+                "नर्मदा"
+              ],
+              "explanation": "भाखड़ा नांगल बाँध सतलुज नदी पर, हिमाचल प्रदेश और पंजाब की सीमा के पास बना है।"
+            }
+          },
+          {
+            "id": "q89",
+            "section": "Social Studies",
+            "topic": "Maps and globe",
+            "difficulty": "EASY",
+            "prompt": "The direction halfway between North and East is:",
+            "options": [
+              "South-west",
+              "North-west",
+              "South-east",
+              "North-east"
+            ],
+            "answer": 3,
+            "explanation": "North-east lies between north and east; it is one of the four in-between directions.",
+            "hi": {
+              "prompt": "उत्तर और पूर्व के ठीक बीच की दिशा कौन-सी है?",
+              "options": [
+                "दक्षिण-पश्चिम (नैऋत्य)",
+                "उत्तर-पश्चिम (वायव्य)",
+                "दक्षिण-पूर्व (आग्नेय)",
+                "उत्तर-पूर्व (ईशान)"
+              ],
+              "explanation": "उत्तर और पूर्व के बीच उत्तर-पूर्व (ईशान) दिशा है; यह चार उप-दिशाओं में से एक है।"
+            }
+          },
+          {
+            "id": "q90",
+            "section": "Social Studies",
+            "topic": "Maps and globe",
+            "difficulty": "MEDIUM",
+            "prompt": "The 0° longitude (Prime Meridian) passes through:",
+            "options": [
+              "New Delhi",
+              "Greenwich (London)",
+              "Tokyo",
+              "Cairo"
+            ],
+            "answer": 1,
+            "explanation": "The Prime Meridian passes through Greenwich in London; longitudes are counted east and west from it.",
+            "hi": {
+              "prompt": "0° देशांतर (प्रधान मध्याह्न रेखा) कहाँ से होकर गुज़रती है?",
+              "options": [
+                "नई दिल्ली",
+                "ग्रीनविच (लंदन)",
+                "टोक्यो",
+                "काहिरा"
+              ],
+              "explanation": "प्रधान मध्याह्न रेखा लंदन के ग्रीनविच से होकर गुज़रती है; देशांतर इसी से पूर्व और पश्चिम की ओर गिने जाते हैं।"
+            }
+          },
+          {
+            "id": "q91",
+            "section": "Social Studies",
+            "topic": "Maps and globe",
+            "difficulty": "MEDIUM",
+            "prompt": "A rough drawing of a place, made from memory without a scale, is called a:",
+            "options": [
+              "Globe",
+              "Sketch",
+              "Atlas",
+              "Physical map"
+            ],
+            "answer": 1,
+            "explanation": "A sketch is drawn from memory or by looking, without a scale.",
+            "hi": {
+              "prompt": "याद के आधार पर बिना पैमाने के बनाया गया किसी स्थान का कच्चा चित्र क्या कहलाता है?",
+              "options": [
+                "ग्लोब",
+                "रेखाचित्र (स्केच)",
+                "एटलस",
+                "भौतिक मानचित्र"
+              ],
+              "explanation": "रेखाचित्र याद से या देखकर बिना पैमाने के बनाया जाता है।"
+            }
+          },
+          {
+            "id": "q92",
+            "section": "Social Studies",
+            "topic": "History",
+            "difficulty": "EASY",
+            "prompt": "Who founded the Sikh religion?",
+            "options": [
+              "Guru Gobind Singh",
+              "Kabir",
+              "Tulsidas",
+              "Guru Nanak Dev"
+            ],
+            "answer": 3,
+            "explanation": "Guru Nanak Dev was the first Sikh Guru; Guru Gobind Singh was the tenth.",
+            "hi": {
+              "prompt": "सिख धर्म के संस्थापक कौन थे?",
+              "options": [
+                "गुरु गोबिंद सिंह",
+                "कबीर",
+                "तुलसीदास",
+                "गुरु नानक देव"
+              ],
+              "explanation": "गुरु नानक देव सिखों के पहले गुरु थे; गुरु गोबिंद सिंह दसवें गुरु थे।"
+            }
+          },
+          {
+            "id": "q93",
+            "section": "Social Studies",
+            "topic": "History",
+            "difficulty": "MEDIUM",
+            "prompt": "Who started the Non-Cooperation Movement in 1920?",
+            "options": [
+              "Mahatma Gandhi",
+              "Bhagat Singh",
+              "Lord Mountbatten",
+              "Rani Lakshmibai"
+            ],
+            "answer": 0,
+            "explanation": "Gandhiji asked Indians not to cooperate with British rule: to leave British schools, courts and goods.",
+            "hi": {
+              "prompt": "1920 में असहयोग आंदोलन किसने शुरू किया?",
+              "options": [
+                "महात्मा गांधी",
+                "भगत सिंह",
+                "लॉर्ड माउंटबेटन",
+                "रानी लक्ष्मीबाई"
+              ],
+              "explanation": "गांधीजी ने भारतीयों से अंग्रेज़ी शासन से सहयोग न करने को कहा: अंग्रेज़ी स्कूल, अदालतें और सामान छोड़ने को।"
+            }
+          },
+          {
+            "id": "q94",
+            "section": "Social Studies",
+            "topic": "History",
+            "difficulty": "MEDIUM",
+            "prompt": "Shivaji, the Maratha king, was crowned in 1674 at:",
+            "options": [
+              "Agra",
+              "Raigad",
+              "Delhi",
+              "Patna"
+            ],
+            "answer": 1,
+            "explanation": "Shivaji was crowned Chhatrapati at Raigad fort in 1674.",
+            "hi": {
+              "prompt": "मराठा राजा शिवाजी का राज्याभिषेक 1674 में कहाँ हुआ?",
+              "options": [
+                "आगरा",
+                "रायगढ़",
+                "दिल्ली",
+                "पटना"
+              ],
+              "explanation": "शिवाजी का 1674 में रायगढ़ क़िले में छत्रपति के रूप में राज्याभिषेक हुआ।"
+            }
+          },
+          {
+            "id": "q95",
+            "section": "Social Studies",
+            "topic": "Our government",
+            "difficulty": "EASY",
+            "prompt": "Who leads the Union (central) Council of Ministers?",
+            "options": [
+              "The Governor",
+              "The Mukhiya",
+              "The Mayor",
+              "The Prime Minister"
+            ],
+            "answer": 3,
+            "explanation": "The Prime Minister heads the Council of Ministers of the Union government.",
+            "hi": {
+              "prompt": "केंद्र सरकार की मंत्रिपरिषद का प्रमुख कौन होता है?",
+              "options": [
+                "राज्यपाल",
+                "मुखिया",
+                "महापौर",
+                "प्रधानमंत्री"
+              ],
+              "explanation": "प्रधानमंत्री केंद्र सरकार की मंत्रिपरिषद के प्रमुख होते हैं।"
+            }
+          },
+          {
+            "id": "q96",
+            "section": "Social Studies",
+            "topic": "Our government",
+            "difficulty": "MEDIUM",
+            "prompt": "Who is the chairman of the Rajya Sabha?",
+            "options": [
+              "The Vice-President",
+              "The Prime Minister",
+              "The Speaker",
+              "The Chief Minister"
+            ],
+            "answer": 0,
+            "explanation": "The Vice-President of India is the chairman of the Rajya Sabha.",
+            "hi": {
+              "prompt": "राज्यसभा का सभापति कौन होता है?",
+              "options": [
+                "उपराष्ट्रपति",
+                "प्रधानमंत्री",
+                "लोकसभा अध्यक्ष",
+                "मुख्यमंत्री"
+              ],
+              "explanation": "भारत के उपराष्ट्रपति राज्यसभा के सभापति होते हैं।"
+            }
+          },
+          {
+            "id": "q97",
+            "section": "Social Studies",
+            "topic": "Our government",
+            "difficulty": "EASY",
+            "prompt": "The President of India is elected for a term of:",
+            "options": [
+              "2 years",
+              "10 years",
+              "5 years",
+              "Their whole life"
+            ],
+            "answer": 2,
+            "explanation": "The President holds office for five years.",
+            "hi": {
+              "prompt": "भारत के राष्ट्रपति का कार्यकाल कितने वर्ष का होता है?",
+              "options": [
+                "2 वर्ष",
+                "10 वर्ष",
+                "5 वर्ष",
+                "जीवन भर"
+              ],
+              "explanation": "राष्ट्रपति का कार्यकाल पाँच वर्ष का होता है।"
+            }
+          },
+          {
+            "id": "q98",
+            "section": "Social Studies",
+            "topic": "Our country",
+            "difficulty": "EASY",
+            "prompt": "What is India's national river?",
+            "options": [
+              "Yamuna",
+              "Godavari",
+              "Ganga",
+              "Brahmaputra"
+            ],
+            "answer": 2,
+            "explanation": "The Ganga was declared India's national river in 2008.",
+            "hi": {
+              "prompt": "भारत की राष्ट्रीय नदी कौन-सी है?",
+              "options": [
+                "यमुना",
+                "गोदावरी",
+                "गंगा",
+                "ब्रह्मपुत्र"
+              ],
+              "explanation": "गंगा को 2008 में भारत की राष्ट्रीय नदी घोषित किया गया।"
+            }
+          },
+          {
+            "id": "q99",
+            "section": "Social Studies",
+            "topic": "Our country",
+            "difficulty": "EASY",
+            "prompt": "Onam is a harvest festival of which state?",
+            "options": [
+              "Kerala",
+              "Punjab",
+              "Bihar",
+              "Assam"
+            ],
+            "answer": 0,
+            "explanation": "Onam is Kerala's harvest festival, known for flower rangoli (pookalam) and boat races.",
+            "hi": {
+              "prompt": "ओणम किस राज्य का फ़सल उत्सव है?",
+              "options": [
+                "केरल",
+                "पंजाब",
+                "बिहार",
+                "असम"
+              ],
+              "explanation": "ओणम केरल का फ़सल उत्सव है, जो फूलों की रंगोली (पूकलम) और नौका दौड़ के लिए जाना जाता है।"
+            }
+          },
+          {
+            "id": "q100",
+            "section": "Social Studies",
+            "topic": "Our country",
+            "difficulty": "EASY",
+            "prompt": "The Gateway of India is in which city?",
+            "options": [
+              "Mumbai",
+              "Kolkata",
+              "Chennai",
+              "Hyderabad"
+            ],
+            "answer": 0,
+            "explanation": "The Gateway of India stands on the sea front in Mumbai.",
+            "hi": {
+              "prompt": "गेटवे ऑफ़ इंडिया किस शहर में है?",
+              "options": [
+                "मुंबई",
+                "कोलकाता",
+                "चेन्नई",
+                "हैदराबाद"
+              ],
+              "explanation": "गेटवे ऑफ़ इंडिया मुंबई में समुद्र के किनारे स्थित है।"
+            }
+          }
+        ],
+        "passages": [
+          {
+            "id": "nh-m3",
+            "title": "मेहनती किसान",
+            "text": "रामू एक मेहनती किसान था। वह रोज़ सुबह सूरज निकलने से पहले खेत पर पहुँच जाता था। एक वर्ष वर्षा बहुत कम हुई, तो उसने गाँव वालों के साथ मिलकर एक तालाब खुदवाया। तालाब के पानी से सबके खेत हरे-भरे हो गए और उस वर्ष अच्छी फ़सल हुई।"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "netarhat-paper1-mock-4",
+      "examSlug": "netarhat",
+      "category": "ENTRANCE",
+      "kind": "MOCK",
+      "level": "Class V",
+      "title": "Netarhat Paper 1 full mock test 4 (पूर्ण मॉक टेस्ट 4)",
+      "description": "A full-length practice paper in the Paper 1 pattern of the 2026-27 advertisement: 100 objective questions, 1 mark each, in 2½ hours — Mental Ability 1–20, Hindi 21–40, Mathematics 41–60, Science 61–80 and Social Studies 81–100. No marks are taken off for wrong answers. Hindi is in Hindi; the other subjects can be read in English or Hindi. Paper 1 is qualifying; the written Paper 2 is not covered here. Written by SchoolDhundo for practice; these are not official or previous-year questions.",
+      "durationMinutes": 150,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 294,
+      "published": true,
+      "reviewedOn": "2026-12-03",
+      "content": {
+        "questions": [
+          {
+            "id": "q1",
+            "section": "Mental Ability",
+            "topic": "Number series",
+            "difficulty": "EASY",
+            "prompt": "What comes next? 21, 25, 29, 33, 37, ?",
+            "options": [
+              "42",
+              "38",
+              "45",
+              "41"
+            ],
+            "answer": 3,
+            "explanation": "Each number is 4 more than the one before: 37 + 4 = 41.",
+            "hi": {
+              "prompt": "आगे क्या आएगा? 21, 25, 29, 33, 37, ?",
+              "options": [
+                "42",
+                "38",
+                "45",
+                "41"
+              ],
+              "explanation": "हर संख्या पिछली से 4 अधिक है: 37 + 4 = 41।"
+            }
+          },
+          {
+            "id": "q2",
+            "section": "Mental Ability",
+            "topic": "Number series",
+            "difficulty": "EASY",
+            "prompt": "What comes next? 6, 12, 24, 48, ?",
+            "options": [
+              "96",
+              "90",
+              "50",
+              "98"
+            ],
+            "answer": 0,
+            "explanation": "Each number is 2 times the one before: 48 × 2 = 96.",
+            "hi": {
+              "prompt": "आगे क्या आएगा? 6, 12, 24, 48, ?",
+              "options": [
+                "96",
+                "90",
+                "50",
+                "98"
+              ],
+              "explanation": "हर संख्या पिछली की 2 गुनी है: 48 × 2 = 96।"
+            }
+          },
+          {
+            "id": "q3",
+            "section": "Mental Ability",
+            "topic": "Number series",
+            "difficulty": "MEDIUM",
+            "prompt": "What comes next? 5, 8, 12, 17, 23, ?",
+            "options": [
+              "29",
+              "31",
+              "33",
+              "30"
+            ],
+            "answer": 3,
+            "explanation": "The differences are 3, 4, 5, 6, growing by 1; the next difference is 7: 23 + 7 = 30.",
+            "hi": {
+              "prompt": "आगे क्या आएगा? 5, 8, 12, 17, 23, ?",
+              "options": [
+                "29",
+                "31",
+                "33",
+                "30"
+              ],
+              "explanation": "अंतर 3, 4, 5, 6 हैं, जो 1-1 बढ़ते हैं; अगला अंतर 7: 23 + 7 = 30।"
+            }
+          },
+          {
+            "id": "q4",
+            "section": "Mental Ability",
+            "topic": "Number series",
+            "difficulty": "MEDIUM",
+            "prompt": "What comes next? 64, 81, 100, 121, ?",
+            "options": [
+              "143",
+              "146",
+              "142",
+              "144"
+            ],
+            "answer": 3,
+            "explanation": "These are squares: 8², 9², 10², 11²; next is 12² = 144.",
+            "hi": {
+              "prompt": "आगे क्या आएगा? 64, 81, 100, 121, ?",
+              "options": [
+                "143",
+                "146",
+                "142",
+                "144"
+              ],
+              "explanation": "ये वर्ग संख्याएँ हैं: 8², 9², 10², 11²; अगली 12² = 144।"
+            }
+          },
+          {
+            "id": "q5",
+            "section": "Mental Ability",
+            "topic": "Letter series",
+            "difficulty": "MEDIUM",
+            "prompt": "What comes next? C, E, G, I, ?",
+            "options": [
+              "J",
+              "K",
+              "L",
+              "I"
+            ],
+            "answer": 1,
+            "explanation": "Each letter is 2 places after the one before (skip 1): I → K.",
+            "hi": {
+              "prompt": "आगे कौन-सा अक्षर आएगा? C, E, G, I, ?",
+              "options": [
+                "J",
+                "K",
+                "L",
+                "I"
+              ],
+              "explanation": "हर अक्षर पिछले से 2 स्थान आगे है (1 छोड़कर): I → K।"
+            }
+          },
+          {
+            "id": "q6",
+            "section": "Mental Ability",
+            "topic": "Coding-decoding",
+            "difficulty": "MEDIUM",
+            "prompt": "If BOOK is written as ANNJ, how is FISH written in the same code?",
+            "options": [
+              "GJTI",
+              "DGQF",
+              "EHRG",
+              "GRHE"
+            ],
+            "answer": 2,
+            "explanation": "Each letter moves 1 place back in the alphabet, so FISH becomes EHRG.",
+            "hi": {
+              "prompt": "यदि किसी कूट भाषा में BOOK को ANNJ लिखा जाता है, तो उसी कूट में FISH को कैसे लिखा जाएगा?",
+              "options": [
+                "GJTI",
+                "DGQF",
+                "EHRG",
+                "GRHE"
+              ],
+              "explanation": "हर अक्षर वर्णमाला में 1 स्थान पीछे खिसकता है, इसलिए FISH = EHRG।"
+            }
+          },
+          {
+            "id": "q7",
+            "section": "Mental Ability",
+            "topic": "Coding-decoding",
+            "difficulty": "MEDIUM",
+            "prompt": "If A = 1, B = 2, C = 3 and so on up to Z = 26, what is the total value of the letters of MAP?",
+            "options": [
+              "31",
+              "28",
+              "33",
+              "30"
+            ],
+            "answer": 3,
+            "explanation": "M = 13, A = 1, P = 16; total = 30.",
+            "hi": {
+              "prompt": "यदि A = 1, B = 2, C = 3 … Z = 26 हो, तो MAP के अक्षरों के मानों का योग क्या होगा?",
+              "options": [
+                "31",
+                "28",
+                "33",
+                "30"
+              ],
+              "explanation": "M = 13, A = 1, P = 16; योग = 30।"
+            }
+          },
+          {
+            "id": "q8",
+            "section": "Mental Ability",
+            "topic": "Odd one out",
+            "difficulty": "MEDIUM",
+            "prompt": "Which number is different from the others?",
+            "options": [
+              "30",
+              "34",
+              "36",
+              "72"
+            ],
+            "answer": 1,
+            "explanation": "30, 36, 72 are all multiples of 6; 34 is not.",
+            "hi": {
+              "prompt": "कौन-सी संख्या बाक़ियों से भिन्न है?",
+              "options": [
+                "30",
+                "34",
+                "36",
+                "72"
+              ],
+              "explanation": "30, 36, 72 सभी 6 के गुणज हैं; 34 नहीं है।"
+            }
+          },
+          {
+            "id": "q9",
+            "section": "Mental Ability",
+            "topic": "Odd one out",
+            "difficulty": "EASY",
+            "prompt": "Which one is different from the others?",
+            "options": [
+              "Kilogram",
+              "Gram",
+              "Litre",
+              "Tonne"
+            ],
+            "answer": 2,
+            "explanation": "Kilogram, gram and tonne measure weight (mass); the litre measures volume.",
+            "hi": {
+              "prompt": "इनमें से कौन-सा बाक़ियों से भिन्न है?",
+              "options": [
+                "किलोग्राम",
+                "ग्राम",
+                "लीटर",
+                "टन"
+              ],
+              "explanation": "किलोग्राम, ग्राम और टन भार (द्रव्यमान) की इकाइयाँ हैं; लीटर आयतन की इकाई है।"
+            }
+          },
+          {
+            "id": "q10",
+            "section": "Mental Ability",
+            "topic": "Analogy",
+            "difficulty": "EASY",
+            "prompt": "Painter is to Brush as Writer is to ?",
+            "options": [
+              "Book",
+              "Colour",
+              "Pen",
+              "Paper"
+            ],
+            "answer": 2,
+            "explanation": "A painter works with a brush; a writer works with a pen.",
+            "hi": {
+              "prompt": "चित्रकार : कूची :: लेखक : ?",
+              "options": [
+                "पुस्तक",
+                "रंग",
+                "कलम",
+                "काग़ज़"
+              ],
+              "explanation": "चित्रकार कूची (ब्रश) से काम करता है; लेखक कलम से।"
+            }
+          },
+          {
+            "id": "q11",
+            "section": "Mental Ability",
+            "topic": "Analogy",
+            "difficulty": "MEDIUM",
+            "prompt": "3 : 9 :: 9 : ?",
+            "options": [
+              "82",
+              "72",
+              "81",
+              "18"
+            ],
+            "answer": 2,
+            "explanation": "The second number is the number multiplied by itself: 3 → 9, so 9 → 81.",
+            "hi": {
+              "prompt": "3 : 9 :: 9 : ?",
+              "options": [
+                "82",
+                "72",
+                "81",
+                "18"
+              ],
+              "explanation": "दूसरी संख्या, पहली का संख्या का वर्ग है: 3 → 9, इसलिए 9 → 81।"
+            }
+          },
+          {
+            "id": "q12",
+            "section": "Mental Ability",
+            "topic": "Direction sense",
+            "difficulty": "MEDIUM",
+            "prompt": "Raju faces South. He turns right, walks a little, then turns right. Which direction is he facing now?",
+            "options": [
+              "East",
+              "North",
+              "South",
+              "West"
+            ],
+            "answer": 1,
+            "explanation": "South → turn right → West → turn right → North.",
+            "hi": {
+              "prompt": "राजू का मुँह दक्षिण की ओर है। वह दाएँ मुड़ता है, थोड़ा चलता है, फिर दाएँ मुड़ता है। अब उसका मुँह किस दिशा में है?",
+              "options": [
+                "पूर्व",
+                "उत्तर",
+                "दक्षिण",
+                "पश्चिम"
+              ],
+              "explanation": "दक्षिण → दाएँ मुड़ा → पश्चिम → दाएँ मुड़ा → उत्तर।"
+            }
+          },
+          {
+            "id": "q13",
+            "section": "Mental Ability",
+            "topic": "Ranking",
+            "difficulty": "MEDIUM",
+            "prompt": "In a row of children, Mohan is 5th from the front and 14th from the back. How many children are in the row?",
+            "options": [
+              "19",
+              "17",
+              "18",
+              "20"
+            ],
+            "answer": 2,
+            "explanation": "5 + 14 − 1 = 18 (Mohan is counted twice, so subtract 1).",
+            "hi": {
+              "prompt": "बच्चों की एक पंक्ति में मोहन आगे से 5वाँ और पीछे से 14वाँ है। पंक्ति में कुल कितने बच्चे हैं?",
+              "options": [
+                "19",
+                "17",
+                "18",
+                "20"
+              ],
+              "explanation": "5 + 14 − 1 = 18 (मोहन दो बार गिना गया है, इसलिए 1 घटाएँ)।"
+            }
+          },
+          {
+            "id": "q14",
+            "section": "Mental Ability",
+            "topic": "Calendar",
+            "difficulty": "MEDIUM",
+            "prompt": "Today is Sunday. What day of the week will it be 19 days from today?",
+            "options": [
+              "Saturday",
+              "Thursday",
+              "Sunday",
+              "Friday"
+            ],
+            "answer": 3,
+            "explanation": "Days repeat every 7. 19 ÷ 7 leaves remainder 5, so count 5 days on from Sunday: Friday.",
+            "hi": {
+              "prompt": "आज रविवार है। आज से 19 दिन बाद सप्ताह का कौन-सा दिन होगा?",
+              "options": [
+                "शनिवार",
+                "गुरुवार",
+                "रविवार",
+                "शुक्रवार"
+              ],
+              "explanation": "दिन हर 7 पर दोहराते हैं। 19 ÷ 7 का शेषफल 5 है, इसलिए रविवार से 5 दिन आगे गिनें: शुक्रवार।"
+            }
+          },
+          {
+            "id": "q15",
+            "section": "Mental Ability",
+            "topic": "Age problems",
+            "difficulty": "MEDIUM",
+            "prompt": "A father is 24 years older than his son. The son is 11 years old now. How old will the father be after 5 years?",
+            "options": [
+              "40",
+              "35",
+              "51",
+              "16"
+            ],
+            "answer": 0,
+            "explanation": "Father now = 11 + 24 = 35; after 5 years: 35 + 5 = 40.",
+            "hi": {
+              "prompt": "एक पिता अपने पुत्र से 24 वर्ष बड़े हैं। पुत्र अभी 11 वर्ष का है। 5 वर्ष बाद पिता की आयु कितनी होगी?",
+              "options": [
+                "40",
+                "35",
+                "51",
+                "16"
+              ],
+              "explanation": "पिता की अभी की आयु = 11 + 24 = 35; 5 वर्ष बाद: 35 + 5 = 40।"
+            }
+          },
+          {
+            "id": "q16",
+            "section": "Mental Ability",
+            "topic": "Missing number",
+            "difficulty": "MEDIUM",
+            "prompt": "Find the missing number: (7, 3) → 21; (8, 9) → 72; (3, 2) → ?",
+            "options": [
+              "7",
+              "5",
+              "6",
+              "4"
+            ],
+            "answer": 2,
+            "explanation": "The result is the product of the two numbers: 3 × 2 = 6.",
+            "hi": {
+              "prompt": "लुप्त संख्या ज्ञात करें: (7, 3) → 21; (8, 9) → 72; (3, 2) → ?",
+              "options": [
+                "7",
+                "5",
+                "6",
+                "4"
+              ],
+              "explanation": "परिणाम दोनों संख्याओं का गुणनफल है: 3 × 2 = 6।"
+            }
+          },
+          {
+            "id": "q17",
+            "section": "Mental Ability",
+            "topic": "Alphabet test",
+            "difficulty": "MEDIUM",
+            "prompt": "In the English alphabet, which letter is 8 places to the right of the 9th letter from the left?",
+            "options": [
+              "P",
+              "Q",
+              "R",
+              "J"
+            ],
+            "answer": 1,
+            "explanation": "The 9th letter is I; 8 places to its right is the 17th letter, Q.",
+            "hi": {
+              "prompt": "अंग्रेज़ी वर्णमाला में बाएँ से 9वें अक्षर के 8 स्थान दाईं ओर कौन-सा अक्षर है?",
+              "options": [
+                "P",
+                "Q",
+                "R",
+                "J"
+              ],
+              "explanation": "9वाँ अक्षर I है; उससे 8 स्थान दाईं ओर 17वाँ अक्षर Q है।"
+            }
+          },
+          {
+            "id": "q18",
+            "section": "Mental Ability",
+            "topic": "Blood relations",
+            "difficulty": "MEDIUM",
+            "prompt": "Deepak is the brother of Sanjay. Sanjay is the son of Kailash. How is Kailash related to Deepak?",
+            "options": [
+              "Brother",
+              "Uncle",
+              "Grandfather",
+              "Father"
+            ],
+            "answer": 3,
+            "explanation": "Sanjay is Kailash's son and Deepak is Sanjay's brother, so Deepak is also Kailash's son: Kailash is his father.",
+            "hi": {
+              "prompt": "दीपक, संजय का भाई है। संजय, कैलाश का पुत्र है। कैलाश का दीपक से क्या संबंध है?",
+              "options": [
+                "भाई",
+                "चाचा",
+                "दादा",
+                "पिता"
+              ],
+              "explanation": "संजय कैलाश का पुत्र है और दीपक संजय का भाई है, इसलिए दीपक भी कैलाश का पुत्र है: कैलाश उसके पिता हैं।"
+            }
+          },
+          {
+            "id": "q19",
+            "section": "Mental Ability",
+            "topic": "Counting",
+            "difficulty": "MEDIUM",
+            "prompt": "How many numbers from 1 to 100 can be divided exactly by 6?",
+            "options": [
+              "17",
+              "15",
+              "19",
+              "16"
+            ],
+            "answer": 3,
+            "explanation": "100 ÷ 6 = 16 remainder 4, so there are 16 multiples of 6 (6, 12, … 96).",
+            "hi": {
+              "prompt": "1 से 100 तक की कितनी संख्याएँ 6 से पूरी-पूरी विभाजित होती हैं?",
+              "options": [
+                "17",
+                "15",
+                "19",
+                "16"
+              ],
+              "explanation": "100 ÷ 6 = 16, शेष 4; अतः 6 के 16 गुणज हैं (6, 12, … 96)।"
+            }
+          },
+          {
+            "id": "q20",
+            "section": "Mental Ability",
+            "topic": "Dictionary order",
+            "difficulty": "MEDIUM",
+            "prompt": "If these words are arranged in dictionary order, which word comes third? Train, Tree, Trace, Trick",
+            "options": [
+              "Train",
+              "Trace",
+              "Tree",
+              "Trick"
+            ],
+            "answer": 2,
+            "explanation": "In dictionary order: Trace, Train, Tree, Trick. The third word is Tree.",
+            "hi": {
+              "prompt": "यदि इन अंग्रेज़ी शब्दों को शब्दकोश के क्रम में लगाया जाए, तो तीसरा शब्द कौन-सा होगा? Train, Tree, Trace, Trick",
+              "options": [
+                "Train",
+                "Trace",
+                "Tree",
+                "Trick"
+              ],
+              "explanation": "शब्दकोश क्रम: Trace, Train, Tree, Trick। तीसरा शब्द Tree है।"
+            }
+          },
+          {
+            "id": "q21",
+            "section": "Hindi",
+            "topic": "पर्यायवाची",
+            "difficulty": "EASY",
+            "prompt": "\"भाई\" का पर्यायवाची शब्द कौन-सा है?",
+            "options": [
+              "भ्राता",
+              "पर्ण",
+              "गुरु",
+              "रश्मि"
+            ],
+            "answer": 0,
+            "explanation": "\"भाई\" का पर्यायवाची \"भ्राता\" है।"
+          },
+          {
+            "id": "q22",
+            "section": "Hindi",
+            "topic": "पर्यायवाची",
+            "difficulty": "EASY",
+            "prompt": "\"शिक्षक\" का पर्यायवाची शब्द कौन-सा है?",
+            "options": [
+              "रश्मि",
+              "सरोवर",
+              "मृग",
+              "गुरु"
+            ],
+            "answer": 3,
+            "explanation": "\"शिक्षक\" का पर्यायवाची \"गुरु\" है।"
+          },
+          {
+            "id": "q23",
+            "section": "Hindi",
+            "topic": "पर्यायवाची",
+            "difficulty": "EASY",
+            "prompt": "\"किरण\" का पर्यायवाची शब्द कौन-सा है?",
+            "options": [
+              "मृग",
+              "कपि",
+              "उद्यान",
+              "रश्मि"
+            ],
+            "answer": 3,
+            "explanation": "\"किरण\" का पर्यायवाची \"रश्मि\" है।"
+          },
+          {
+            "id": "q24",
+            "section": "Hindi",
+            "topic": "पर्यायवाची",
+            "difficulty": "EASY",
+            "prompt": "\"तालाब\" का पर्यायवाची शब्द कौन-सा है?",
+            "options": [
+              "सरोवर",
+              "उद्यान",
+              "अश्रु",
+              "शीश"
+            ],
+            "answer": 0,
+            "explanation": "\"तालाब\" का पर्यायवाची \"सरोवर\" है।"
+          },
+          {
+            "id": "q25",
+            "section": "Hindi",
+            "topic": "विलोम शब्द",
+            "difficulty": "EASY",
+            "prompt": "\"आरंभ\" का विलोम शब्द कौन-सा है?",
+            "options": [
+              "वीर",
+              "अशुद्ध",
+              "नरक",
+              "अंत"
+            ],
+            "answer": 3,
+            "explanation": "\"आरंभ\" का विलोम (उल्टा अर्थ) \"अंत\" है।"
+          },
+          {
+            "id": "q26",
+            "section": "Hindi",
+            "topic": "विलोम शब्द",
+            "difficulty": "EASY",
+            "prompt": "\"मूर्ख\" का विलोम शब्द कौन-सा है?",
+            "options": [
+              "विद्वान",
+              "अनुत्तीर्ण",
+              "शाम",
+              "रोना"
+            ],
+            "answer": 0,
+            "explanation": "\"मूर्ख\" का विलोम (उल्टा अर्थ) \"विद्वान\" है।"
+          },
+          {
+            "id": "q27",
+            "section": "Hindi",
+            "topic": "विलोम शब्द",
+            "difficulty": "EASY",
+            "prompt": "\"कायर\" का विलोम शब्द कौन-सा है?",
+            "options": [
+              "विष",
+              "व्यय",
+              "वीर",
+              "अंत"
+            ],
+            "answer": 2,
+            "explanation": "\"कायर\" का विलोम (उल्टा अर्थ) \"वीर\" है।"
+          },
+          {
+            "id": "q28",
+            "section": "Hindi",
+            "topic": "विलोम शब्द",
+            "difficulty": "EASY",
+            "prompt": "\"शुद्ध\" का विलोम शब्द कौन-सा है?",
+            "options": [
+              "अशुद्ध",
+              "विद्वान",
+              "वीर",
+              "नरक"
+            ],
+            "answer": 0,
+            "explanation": "\"शुद्ध\" का विलोम (उल्टा अर्थ) \"अशुद्ध\" है।"
+          },
+          {
+            "id": "q29",
+            "section": "Hindi",
+            "topic": "वचन",
+            "difficulty": "MEDIUM",
+            "prompt": "\"लड़की\" का बहुवचन रूप क्या है?",
+            "options": [
+              "लड़कीयाँ",
+              "लड़कियाँ",
+              "लड़कीं",
+              "लड़किएँ"
+            ],
+            "answer": 1,
+            "explanation": "\"लड़की\" का बहुवचन \"लड़कियाँ\" है।"
+          },
+          {
+            "id": "q30",
+            "section": "Hindi",
+            "topic": "वचन",
+            "difficulty": "MEDIUM",
+            "prompt": "\"किताब\" का बहुवचन रूप क्या है?",
+            "options": [
+              "किताबे",
+              "किताबें",
+              "किताबियाँ",
+              "किताबाएँ"
+            ],
+            "answer": 1,
+            "explanation": "\"किताब\" का बहुवचन \"किताबें\" है।"
+          },
+          {
+            "id": "q31",
+            "section": "Hindi",
+            "topic": "लिंग",
+            "difficulty": "EASY",
+            "prompt": "\"पुत्र\" का स्त्रीलिंग रूप क्या है?",
+            "options": [
+              "पुत्रनी",
+              "पुत्री",
+              "पुत्राइन",
+              "पुत्रिन"
+            ],
+            "answer": 1,
+            "explanation": "\"पुत्र\" (पुल्लिंग) का स्त्रीलिंग \"पुत्री\" है।"
+          },
+          {
+            "id": "q32",
+            "section": "Hindi",
+            "topic": "लिंग",
+            "difficulty": "EASY",
+            "prompt": "\"पति\" का स्त्रीलिंग रूप क्या है?",
+            "options": [
+              "पतिनी",
+              "पतिन",
+              "पत्नी",
+              "पताइन"
+            ],
+            "answer": 2,
+            "explanation": "\"पति\" (पुल्लिंग) का स्त्रीलिंग \"पत्नी\" है।"
+          },
+          {
+            "id": "q33",
+            "section": "Hindi",
+            "topic": "मुहावरे",
+            "difficulty": "MEDIUM",
+            "prompt": "मुहावरे \"पेट में चूहे दौड़ना\" का अर्थ क्या है?",
+            "options": [
+              "पेट में दर्द होना",
+              "चूहे पालना",
+              "घर में चूहे होना",
+              "बहुत भूख लगना"
+            ],
+            "answer": 3,
+            "explanation": "\"पेट में चूहे दौड़ना\" का अर्थ है \"बहुत भूख लगना\"।"
+          },
+          {
+            "id": "q34",
+            "section": "Hindi",
+            "topic": "मुहावरे",
+            "difficulty": "MEDIUM",
+            "prompt": "मुहावरे \"फूला न समाना\" का अर्थ क्या है?",
+            "options": [
+              "फूल न तोड़ना",
+              "बहुत प्रसन्न होना",
+              "बहुत मोटा होना",
+              "घर में जगह न होना"
+            ],
+            "answer": 1,
+            "explanation": "\"फूला न समाना\" का अर्थ है \"बहुत प्रसन्न होना\"।"
+          },
+          {
+            "id": "q35",
+            "section": "Hindi",
+            "topic": "मुहावरे",
+            "difficulty": "MEDIUM",
+            "prompt": "मुहावरे \"ईंट से ईंट बजाना\" का अर्थ क्या है?",
+            "options": [
+              "मकान बनाना",
+              "ईंटें गिनना",
+              "पूरी तरह नष्ट कर देना",
+              "ढोल बजाना"
+            ],
+            "answer": 2,
+            "explanation": "\"ईंट से ईंट बजाना\" का अर्थ है \"पूरी तरह नष्ट कर देना\"।"
+          },
+          {
+            "id": "q36",
+            "section": "Hindi",
+            "topic": "वाक्यांश के लिए एक शब्द",
+            "difficulty": "MEDIUM",
+            "prompt": "\"जो मांस न खाता हो\" — इसके लिए एक शब्द क्या है?",
+            "options": [
+              "मांसाहारी",
+              "सर्वाहारी",
+              "भिखारी",
+              "शाकाहारी"
+            ],
+            "answer": 3,
+            "explanation": "\"जो मांस न खाता हो\" के लिए एक शब्द \"शाकाहारी\" है।"
+          },
+          {
+            "id": "q37",
+            "section": "Hindi",
+            "topic": "वाक्यांश के लिए एक शब्द",
+            "difficulty": "MEDIUM",
+            "prompt": "\"जिसका जन्म पहले हुआ हो (बड़ा भाई)\" — इसके लिए एक शब्द क्या है?",
+            "options": [
+              "अनुज",
+              "वंशज",
+              "सहज",
+              "अग्रज"
+            ],
+            "answer": 3,
+            "explanation": "\"जिसका जन्म पहले हुआ हो (बड़ा भाई)\" के लिए एक शब्द \"अग्रज\" है।"
+          },
+          {
+            "id": "q38",
+            "section": "Hindi",
+            "topic": "वर्तनी",
+            "difficulty": "MEDIUM",
+            "prompt": "सही वर्तनी वाला शब्द चुनिए।",
+            "options": [
+              "श्रीमती",
+              "श्रीमति",
+              "श्रिमती",
+              "स्रीमती"
+            ],
+            "answer": 0,
+            "explanation": "शुद्ध रूप \"श्रीमती\" है: \"श्री\" में \"श्र\" और अंत में दीर्घ \"ती\" आता है।"
+          },
+          {
+            "id": "q39",
+            "section": "Hindi",
+            "topic": "अपठित गद्यांश",
+            "difficulty": "EASY",
+            "prompt": "पुस्तकालय में किस बात का ध्यान रखना पड़ता है?",
+            "options": [
+              "शांत रहने का",
+              "ज़ोर से पढ़ने का",
+              "खेलने का",
+              "खाना खाने का"
+            ],
+            "answer": 0,
+            "explanation": "गद्यांश में लिखा है: \"पुस्तकालय में सबको शांत रहना पड़ता है।\"",
+            "passageId": "nh-m4"
+          },
+          {
+            "id": "q40",
+            "section": "Hindi",
+            "topic": "अपठित गद्यांश",
+            "difficulty": "EASY",
+            "prompt": "छात्र घर ले जाई गई पुस्तक कब लौटाते हैं?",
+            "options": [
+              "उसी दिन",
+              "अगले वर्ष",
+              "कभी नहीं",
+              "अगले सप्ताह"
+            ],
+            "answer": 3,
+            "explanation": "गद्यांश में लिखा है: \"हर छात्र एक पुस्तक घर ले जाकर अगले सप्ताह लौटा देता है।\"",
+            "passageId": "nh-m4"
+          },
+          {
+            "id": "q41",
+            "section": "Mathematics",
+            "topic": "Place value",
+            "difficulty": "EASY",
+            "prompt": "What is the place value of the digit 7 in 5,07,978? (Take the 7 in the tens place.)",
+            "options": [
+              "7",
+              "700",
+              "7,000",
+              "70"
+            ],
+            "answer": 3,
+            "explanation": "The 7 is in the tens place, so its value is 7 × 10 = 70.",
+            "hi": {
+              "prompt": "5,07,978 में दहाई के स्थान पर स्थित अंक 7 का स्थानीय मान क्या है?",
+              "options": [
+                "7",
+                "700",
+                "7,000",
+                "70"
+              ],
+              "explanation": "7 दहाई के स्थान पर है, इसलिए उसका स्थानीय मान 7 × 10 = 70 है।"
+            }
+          },
+          {
+            "id": "q42",
+            "section": "Mathematics",
+            "topic": "Addition",
+            "difficulty": "EASY",
+            "prompt": "30,539 + 13,302 = ?",
+            "options": [
+              "42,841",
+              "43,851",
+              "43,741",
+              "43,841"
+            ],
+            "answer": 3,
+            "explanation": "Add place by place, carrying where needed: 30,539 + 13,302 = 43,841.",
+            "hi": {
+              "prompt": "30,539 + 13,302 = ?",
+              "options": [
+                "42,841",
+                "43,851",
+                "43,741",
+                "43,841"
+              ],
+              "explanation": "स्थान के अनुसार जोड़ें और हासिल आगे ले जाएँ: 30,539 + 13,302 = 43,841।"
+            }
+          },
+          {
+            "id": "q43",
+            "section": "Mathematics",
+            "topic": "Subtraction",
+            "difficulty": "MEDIUM",
+            "prompt": "58,502 − 15,384 = ?",
+            "options": [
+              "43,118",
+              "44,118",
+              "43,108",
+              "43,218"
+            ],
+            "answer": 0,
+            "explanation": "58,502 − 15,384 = 43,118. Check: 43,118 + 15,384 = 58,502.",
+            "hi": {
+              "prompt": "58,502 − 15,384 = ?",
+              "options": [
+                "43,118",
+                "44,118",
+                "43,108",
+                "43,218"
+              ],
+              "explanation": "58,502 − 15,384 = 43,118। जाँच: 43,118 + 15,384 = 58,502।"
+            }
+          },
+          {
+            "id": "q44",
+            "section": "Mathematics",
+            "topic": "Multiplication",
+            "difficulty": "MEDIUM",
+            "prompt": "151 × 27 = ?",
+            "options": [
+              "4,228",
+              "3,926",
+              "4,077",
+              "1,359"
+            ],
+            "answer": 2,
+            "explanation": "151 × 27 = 151 × 20 + 151 × 7 = 3,020 + 1,057 = 4,077.",
+            "hi": {
+              "prompt": "151 × 27 = ?",
+              "options": [
+                "4,228",
+                "3,926",
+                "4,077",
+                "1,359"
+              ],
+              "explanation": "151 × 27 = 151 × 20 + 151 × 7 = 3,020 + 1,057 = 4,077।"
+            }
+          },
+          {
+            "id": "q45",
+            "section": "Mathematics",
+            "topic": "Division",
+            "difficulty": "MEDIUM",
+            "prompt": "When 274 is divided by 11, what are the quotient and the remainder?",
+            "options": [
+              "25, 10",
+              "24, 9",
+              "24, 10",
+              "23, 10"
+            ],
+            "answer": 2,
+            "explanation": "11 × 24 = 264, and 274 − 264 = 10. Quotient 24, remainder 10.",
+            "hi": {
+              "prompt": "274 को 11 से भाग देने पर भागफल और शेषफल क्या होंगे?",
+              "options": [
+                "25, 10",
+                "24, 9",
+                "24, 10",
+                "23, 10"
+              ],
+              "explanation": "11 × 24 = 264, और 274 − 264 = 10। भागफल 24, शेषफल 10।"
+            }
+          },
+          {
+            "id": "q46",
+            "section": "Mathematics",
+            "topic": "LCM",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the LCM (lowest common multiple) of 18 and 8?",
+            "options": [
+              "144",
+              "72",
+              "2",
+              "36"
+            ],
+            "answer": 1,
+            "explanation": "The smallest number that both 18 and 8 divide exactly is 72.",
+            "hi": {
+              "prompt": "18 और 8 का ल.स. (लघुत्तम समापवर्त्य) क्या है?",
+              "options": [
+                "144",
+                "72",
+                "2",
+                "36"
+              ],
+              "explanation": "वह सबसे छोटी संख्या जिसे 18 और 8 दोनों पूरा-पूरा विभाजित करते हैं, 72 है।"
+            }
+          },
+          {
+            "id": "q47",
+            "section": "Mathematics",
+            "topic": "HCF",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the HCF (highest common factor) of 63 and 54?",
+            "options": [
+              "18",
+              "10",
+              "9",
+              "378"
+            ],
+            "answer": 2,
+            "explanation": "63 = 9 × 7 and 54 = 9 × 6; 7 and 6 have no common factor except 1, so the HCF is 9.",
+            "hi": {
+              "prompt": "63 और 54 का म.स. (महत्तम समापवर्तक) क्या है?",
+              "options": [
+                "18",
+                "10",
+                "9",
+                "378"
+              ],
+              "explanation": "63 = 9 × 7 और 54 = 9 × 6; 7 और 6 का 1 के अलावा कोई उभयनिष्ठ गुणनखंड नहीं है, इसलिए म.स. 9 है।"
+            }
+          },
+          {
+            "id": "q48",
+            "section": "Mathematics",
+            "topic": "Fractions",
+            "difficulty": "EASY",
+            "prompt": "What is 2/3 of 39?",
+            "options": [
+              "13",
+              "39",
+              "26",
+              "6"
+            ],
+            "answer": 2,
+            "explanation": "1/3 of 39 is 13, so 2/3 of 39 is 2 × 13 = 26.",
+            "hi": {
+              "prompt": "39 का 2/3 कितना है?",
+              "options": [
+                "13",
+                "39",
+                "26",
+                "6"
+              ],
+              "explanation": "39 का 1/3 = 13, इसलिए 2/3 = 2 × 13 = 26।"
+            }
+          },
+          {
+            "id": "q49",
+            "section": "Mathematics",
+            "topic": "Fractions",
+            "difficulty": "EASY",
+            "prompt": "3/11 + 3/11 = ?",
+            "options": [
+              "6/11",
+              "6/22",
+              "9/11",
+              "7/11"
+            ],
+            "answer": 0,
+            "explanation": "The denominators are the same, so add the numerators: (3 + 3)/11 = 6/11.",
+            "hi": {
+              "prompt": "3/11 + 3/11 = ?",
+              "options": [
+                "6/11",
+                "6/22",
+                "9/11",
+                "7/11"
+              ],
+              "explanation": "हर समान हैं, इसलिए अंश जोड़ें: (3 + 3)/11 = 6/11।"
+            }
+          },
+          {
+            "id": "q50",
+            "section": "Mathematics",
+            "topic": "Decimals",
+            "difficulty": "MEDIUM",
+            "prompt": "5.10 + 3.6 = ?",
+            "options": [
+              "8.70",
+              "5.46",
+              "9.70",
+              "8.60"
+            ],
+            "answer": 0,
+            "explanation": "Line up the decimal points: 5.10 + 3.60 = 8.70.",
+            "hi": {
+              "prompt": "5.10 + 3.6 = ?",
+              "options": [
+                "8.70",
+                "5.46",
+                "9.70",
+                "8.60"
+              ],
+              "explanation": "दशमलव बिंदु एक सीध में रखें: 5.10 + 3.60 = 8.70।"
+            }
+          },
+          {
+            "id": "q51",
+            "section": "Mathematics",
+            "topic": "Perimeter",
+            "difficulty": "EASY",
+            "prompt": "A rectangular garden is 34 m long and 30 m wide. How much fencing is needed to go round it once?",
+            "options": [
+              "64 m",
+              "128 m",
+              "1020 m",
+              "130 m"
+            ],
+            "answer": 1,
+            "explanation": "Perimeter = 2 × (length + breadth) = 2 × (34 + 30) = 128 m.",
+            "hi": {
+              "prompt": "एक आयताकार बगीचा 34 मी लंबा और 30 मी चौड़ा है। इसके चारों ओर एक बार बाड़ लगाने के लिए कितनी बाड़ चाहिए?",
+              "options": [
+                "64 मी",
+                "128 मी",
+                "1020 मी",
+                "130 मी"
+              ],
+              "explanation": "परिमाप = 2 × (लंबाई + चौड़ाई) = 2 × (34 + 30) = 128 मी।"
+            }
+          },
+          {
+            "id": "q52",
+            "section": "Mathematics",
+            "topic": "Area",
+            "difficulty": "EASY",
+            "prompt": "What is the area of a square of side 6 cm?",
+            "options": [
+              "24 sq cm",
+              "12 sq cm",
+              "36 sq cm",
+              "42 sq cm"
+            ],
+            "answer": 2,
+            "explanation": "Area of a square = side × side = 6 × 6 = 36 sq cm. (24 cm would be its perimeter.)",
+            "hi": {
+              "prompt": "6 सेमी भुजा वाले वर्ग का क्षेत्रफल क्या है?",
+              "options": [
+                "24 वर्ग सेमी",
+                "12 वर्ग सेमी",
+                "36 वर्ग सेमी",
+                "42 वर्ग सेमी"
+              ],
+              "explanation": "वर्ग का क्षेत्रफल = भुजा × भुजा = 6 × 6 = 36 वर्ग सेमी। (24 सेमी उसका परिमाप होगा।)"
+            }
+          },
+          {
+            "id": "q53",
+            "section": "Mathematics",
+            "topic": "Time",
+            "difficulty": "MEDIUM",
+            "prompt": "Ravi's train left at 7:45 a.m. and the journey took 1 hour 35 minutes. When did it arrive?",
+            "options": [
+              "10:20 a.m.",
+              "9:50 a.m.",
+              "8:20 a.m.",
+              "9:20 a.m."
+            ],
+            "answer": 3,
+            "explanation": "7:45 a.m. + 1 h 35 min = 9:20 a.m..",
+            "hi": {
+              "prompt": "रवि की रेलगाड़ी 7:45 a.m. पर चली और यात्रा में 1 घंटे 35 मिनट लगे। वह कब पहुँची?",
+              "options": [
+                "10:20 पूर्वाह्न",
+                "9:50 पूर्वाह्न",
+                "8:20 पूर्वाह्न",
+                "9:20 पूर्वाह्न"
+              ],
+              "explanation": "7:45 a.m. + 1 घंटे 35 मिनट = 9:20 a.m.।"
+            }
+          },
+          {
+            "id": "q54",
+            "section": "Mathematics",
+            "topic": "Money",
+            "difficulty": "MEDIUM",
+            "prompt": "Anita buys 6 notebooks at ₹45 each and pays with ₹300. How much change should Anita get?",
+            "options": [
+              "₹30",
+              "₹270",
+              "₹75",
+              "₹20"
+            ],
+            "answer": 0,
+            "explanation": "Cost = 6 × ₹45 = ₹270. Change = ₹300 − ₹270 = ₹30.",
+            "hi": {
+              "prompt": "अनिता ने ₹45 प्रति कॉपी की दर से 6 कॉपियाँ खरीदीं और दुकानदार को ₹300 दिए। उसे कितने रुपये वापस मिलने चाहिए?",
+              "options": [
+                "₹30",
+                "₹270",
+                "₹75",
+                "₹20"
+              ],
+              "explanation": "कुल मूल्य = 6 × ₹45 = ₹270। वापसी = ₹300 − ₹270 = ₹30।"
+            }
+          },
+          {
+            "id": "q55",
+            "section": "Mathematics",
+            "topic": "Measurement",
+            "difficulty": "EASY",
+            "prompt": "8 l 250 ml = how many ml?",
+            "options": [
+              "1,050 ml",
+              "258 ml",
+              "10,500 ml",
+              "8,250 ml"
+            ],
+            "answer": 3,
+            "explanation": "1 l = 1,000 ml, so 8 l = 8,000 ml; add 250: 8,250 ml.",
+            "hi": {
+              "prompt": "8 ली 250 मिली = कितने मिली?",
+              "options": [
+                "1,050 मिली",
+                "258 मिली",
+                "10,500 मिली",
+                "8,250 मिली"
+              ],
+              "explanation": "1 ली = 1,000 मिली, इसलिए 8 ली = 8,000 मिली; 250 जोड़ने पर 8,250 मिली।"
+            }
+          },
+          {
+            "id": "q56",
+            "section": "Mathematics",
+            "topic": "Roman numerals",
+            "difficulty": "EASY",
+            "prompt": "What number does XIV stand for?",
+            "options": [
+              "24",
+              "13",
+              "14",
+              "18"
+            ],
+            "answer": 2,
+            "explanation": "XIV = 14. (X = 10, V = 5, I = 1, L = 50, and a smaller numeral before a larger one is subtracted.)",
+            "hi": {
+              "prompt": "रोमन संख्या XIV किस संख्या को दर्शाती है?",
+              "options": [
+                "24",
+                "13",
+                "14",
+                "18"
+              ],
+              "explanation": "XIV = 14। (X = 10, V = 5, I = 1, L = 50; बड़े अंक से पहले लिखा छोटा अंक घटाया जाता है।)"
+            }
+          },
+          {
+            "id": "q57",
+            "section": "Mathematics",
+            "topic": "Average",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the average of 39, 49, 50?",
+            "options": [
+              "138",
+              "47",
+              "46",
+              "44"
+            ],
+            "answer": 2,
+            "explanation": "Sum = 138; divide by 3 numbers: 138 ÷ 3 = 46.",
+            "hi": {
+              "prompt": "39, 49, 50 का औसत क्या है?",
+              "options": [
+                "138",
+                "47",
+                "46",
+                "44"
+              ],
+              "explanation": "योग = 138; 3 संख्याओं से भाग देने पर 138 ÷ 3 = 46।"
+            }
+          },
+          {
+            "id": "q58",
+            "section": "Mathematics",
+            "topic": "Word problems",
+            "difficulty": "EASY",
+            "prompt": "198 mangoes are shared equally among 9 children. How many mangoes does each child get?",
+            "options": [
+              "23",
+              "189",
+              "9",
+              "22"
+            ],
+            "answer": 3,
+            "explanation": "198 ÷ 9 = 22.",
+            "hi": {
+              "prompt": "198 आम 9 बच्चों में बराबर-बराबर बाँटे जाते हैं। प्रत्येक बच्चे को कितने आम मिलेंगे?",
+              "options": [
+                "23",
+                "189",
+                "9",
+                "22"
+              ],
+              "explanation": "198 ÷ 9 = 22।"
+            }
+          },
+          {
+            "id": "q59",
+            "section": "Mathematics",
+            "topic": "Prime numbers",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these numbers is a prime number?",
+            "options": [
+              "93",
+              "29",
+              "81",
+              "51"
+            ],
+            "answer": 1,
+            "explanation": "29 can be divided exactly only by 1 and itself. The others are not prime: 93 = 3 × 31, 81 = 3 × 27, 51 = 3 × 17.",
+            "hi": {
+              "prompt": "इनमें से कौन-सी संख्या अभाज्य है?",
+              "options": [
+                "93",
+                "29",
+                "81",
+                "51"
+              ],
+              "explanation": "29 केवल 1 और स्वयं से पूरी-पूरी विभाजित होती है। बाक़ी अभाज्य नहीं हैं: 93 = 3 × 31, 81 = 3 × 27, 51 = 3 × 17।"
+            }
+          },
+          {
+            "id": "q60",
+            "section": "Mathematics",
+            "topic": "Rounding",
+            "difficulty": "EASY",
+            "prompt": "Round 8,511 to the nearest hundred.",
+            "options": [
+              "8,600",
+              "8,500",
+              "8,510",
+              "9,000"
+            ],
+            "answer": 1,
+            "explanation": "Look at the tens digit (1): less than 5, so round down. 8,511 → 8,500.",
+            "hi": {
+              "prompt": "8,511 को निकटतम सैकड़े तक पूर्णांकित करें।",
+              "options": [
+                "8,600",
+                "8,500",
+                "8,510",
+                "9,000"
+              ],
+              "explanation": "दहाई का अंक (1) 5 से कम है, इसलिए नीचे पूर्णांकित करें: 8,511 → 8,500।"
+            }
+          },
+          {
+            "id": "q61",
+            "section": "Science",
+            "topic": "Plants",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these is a leaf that we eat?",
+            "options": [
+              "Carrot",
+              "Ginger",
+              "Spinach",
+              "Pea"
+            ],
+            "answer": 2,
+            "explanation": "We eat the leaves of spinach. The carrot is a root, ginger is an underground stem and the pea is a seed.",
+            "hi": {
+              "prompt": "इनमें से कौन-सी खाई जाने वाली पत्ती है?",
+              "options": [
+                "गाजर",
+                "अदरक",
+                "पालक",
+                "मटर"
+              ],
+              "explanation": "पालक की हम पत्तियाँ खाते हैं। गाजर जड़ है, अदरक भूमिगत तना है और मटर बीज है।"
+            }
+          },
+          {
+            "id": "q62",
+            "section": "Science",
+            "topic": "Plants",
+            "difficulty": "EASY",
+            "prompt": "The process by which green plants make food using sunlight is called:",
+            "options": [
+              "Respiration",
+              "Photosynthesis",
+              "Digestion",
+              "Germination"
+            ],
+            "answer": 1,
+            "explanation": "In photosynthesis, leaves use sunlight, water and carbon dioxide to make food.",
+            "hi": {
+              "prompt": "हरे पौधे सूर्य के प्रकाश की सहायता से भोजन बनाते हैं। इस प्रक्रिया को क्या कहते हैं?",
+              "options": [
+                "श्वसन",
+                "प्रकाश-संश्लेषण",
+                "पाचन",
+                "अंकुरण"
+              ],
+              "explanation": "प्रकाश-संश्लेषण में पत्तियाँ सूर्य के प्रकाश, पानी और कार्बन डाइऑक्साइड से भोजन बनाती हैं।"
+            }
+          },
+          {
+            "id": "q63",
+            "section": "Science",
+            "topic": "Plants",
+            "difficulty": "MEDIUM",
+            "prompt": "Rice, wheat and maize are which kind of crops?",
+            "options": [
+              "Pulses",
+              "Oilseeds",
+              "Cereals (food grains)",
+              "Fibre crops"
+            ],
+            "answer": 2,
+            "explanation": "Rice, wheat and maize are cereals, grown for their grains.",
+            "hi": {
+              "prompt": "चावल, गेहूँ और मक्का किस प्रकार की फ़सलें हैं?",
+              "options": [
+                "दालें",
+                "तिलहन",
+                "अनाज (खाद्यान्न)",
+                "रेशे वाली फ़सलें"
+              ],
+              "explanation": "चावल, गेहूँ और मक्का अनाज हैं, जिन्हें उनके दानों के लिए उगाया जाता है।"
+            }
+          },
+          {
+            "id": "q64",
+            "section": "Science",
+            "topic": "Animals",
+            "difficulty": "MEDIUM",
+            "prompt": "Which animal chews the cud (brings swallowed food back to the mouth to chew again)?",
+            "options": [
+              "Dog",
+              "Cat",
+              "Cow",
+              "Lion"
+            ],
+            "answer": 2,
+            "explanation": "Cows, buffaloes and goats chew the cud; dogs, cats and lions do not.",
+            "hi": {
+              "prompt": "कौन-सा जानवर जुगाली करता है (निगले हुए भोजन को फिर से मुँह में लाकर चबाता है)?",
+              "options": [
+                "कुत्ता",
+                "बिल्ली",
+                "गाय",
+                "शेर"
+              ],
+              "explanation": "गाय, भैंस और बकरी जुगाली करती हैं; कुत्ता, बिल्ली और शेर नहीं।"
+            }
+          },
+          {
+            "id": "q65",
+            "section": "Science",
+            "topic": "Animals",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these is a reptile?",
+            "options": [
+              "Frog",
+              "Lizard",
+              "Bat",
+              "Hen"
+            ],
+            "answer": 1,
+            "explanation": "The lizard is a reptile with dry, scaly skin. The frog is an amphibian, the bat a mammal and the hen a bird.",
+            "hi": {
+              "prompt": "इनमें से कौन-सा सरीसृप है?",
+              "options": [
+                "मेंढक",
+                "छिपकली",
+                "चमगादड़",
+                "मुर्गी"
+              ],
+              "explanation": "छिपकली सूखी, शल्कों वाली त्वचा का सरीसृप है। मेंढक उभयचर, चमगादड़ स्तनधारी और मुर्गी पक्षी है।"
+            }
+          },
+          {
+            "id": "q66",
+            "section": "Science",
+            "topic": "Animals",
+            "difficulty": "EASY",
+            "prompt": "Which body parts help a fish to swim and steer?",
+            "options": [
+              "Fins",
+              "Gills",
+              "Scales",
+              "Eyes"
+            ],
+            "answer": 0,
+            "explanation": "Fins and the tail move and steer a fish; gills are for breathing.",
+            "hi": {
+              "prompt": "मछली को तैरने और दिशा बदलने में कौन-से अंग मदद करते हैं?",
+              "options": [
+                "पंख (मीनपक्ष)",
+                "गलफड़े",
+                "शल्क",
+                "आँखें"
+              ],
+              "explanation": "मीनपक्ष (पंख) और पूँछ मछली को चलाते और मोड़ते हैं; गलफड़े साँस लेने के लिए हैं।"
+            }
+          },
+          {
+            "id": "q67",
+            "section": "Science",
+            "topic": "Human body",
+            "difficulty": "MEDIUM",
+            "prompt": "Which is the largest organ of the human body?",
+            "options": [
+              "Heart",
+              "Skin",
+              "Brain",
+              "Kidney"
+            ],
+            "answer": 1,
+            "explanation": "The skin covers the whole body, so it is the largest organ.",
+            "hi": {
+              "prompt": "मानव शरीर का सबसे बड़ा अंग कौन-सा है?",
+              "options": [
+                "हृदय",
+                "त्वचा",
+                "मस्तिष्क",
+                "गुर्दा"
+              ],
+              "explanation": "त्वचा पूरे शरीर को ढकती है, इसलिए यह सबसे बड़ा अंग है।"
+            }
+          },
+          {
+            "id": "q68",
+            "section": "Science",
+            "topic": "Human body",
+            "difficulty": "MEDIUM",
+            "prompt": "The elbow lets the arm bend in only one direction, like a door. Which joint is it?",
+            "options": [
+              "Hinge joint",
+              "Ball and socket joint",
+              "Fixed joint",
+              "Pivot joint"
+            ],
+            "answer": 0,
+            "explanation": "The elbow and knee are hinge joints; the shoulder is a ball and socket joint.",
+            "hi": {
+              "prompt": "कोहनी हाथ को दरवाज़े की तरह केवल एक दिशा में मोड़ने देती है। यह कौन-सा जोड़ है?",
+              "options": [
+                "कब्ज़ा जोड़",
+                "कंदुक-खल्लिका जोड़",
+                "अचल जोड़",
+                "धुराग्र जोड़"
+              ],
+              "explanation": "कोहनी और घुटना कब्ज़ा जोड़ हैं; कंधा कंदुक-खल्लिका जोड़ है।"
+            }
+          },
+          {
+            "id": "q69",
+            "section": "Science",
+            "topic": "Health",
+            "difficulty": "EASY",
+            "prompt": "Mosquitoes lay their eggs in:",
+            "options": [
+              "Fast-flowing river water",
+              "Stagnant (still) water",
+              "Dry sand",
+              "Hot ash"
+            ],
+            "answer": 1,
+            "explanation": "Mosquitoes breed in still water, so we should not let water collect in coolers, pots and old tyres.",
+            "hi": {
+              "prompt": "मच्छर अपने अंडे कहाँ देते हैं?",
+              "options": [
+                "तेज़ बहती नदी में",
+                "रुके हुए पानी में",
+                "सूखी रेत में",
+                "गर्म राख में"
+              ],
+              "explanation": "मच्छर रुके हुए पानी में पनपते हैं, इसलिए कूलर, गमलों और पुराने टायरों में पानी जमा नहीं होने देना चाहिए।"
+            }
+          },
+          {
+            "id": "q70",
+            "section": "Science",
+            "topic": "Health",
+            "difficulty": "EASY",
+            "prompt": "Which of these is a good habit for healthy teeth?",
+            "options": [
+              "Brushing twice a day",
+              "Eating sweets just before sleeping",
+              "Opening bottles with the teeth",
+              "Never rinsing the mouth"
+            ],
+            "answer": 0,
+            "explanation": "Brushing in the morning and at night removes food and germs that cause tooth decay.",
+            "hi": {
+              "prompt": "स्वस्थ दाँतों के लिए इनमें से कौन-सी अच्छी आदत है?",
+              "options": [
+                "दिन में दो बार ब्रश करना",
+                "सोने से ठीक पहले मिठाई खाना",
+                "दाँतों से बोतल खोलना",
+                "कभी कुल्ला न करना"
+              ],
+              "explanation": "सुबह और रात को ब्रश करने से भोजन के कण और कीटाणु हट जाते हैं, जो दाँत ख़राब करते हैं।"
+            }
+          },
+          {
+            "id": "q71",
+            "section": "Science",
+            "topic": "Matter",
+            "difficulty": "MEDIUM",
+            "prompt": "Separating husk from grain by letting the wind blow the light husk away is called:",
+            "options": [
+              "Filtering",
+              "Using a magnet",
+              "Winnowing",
+              "Boiling"
+            ],
+            "answer": 2,
+            "explanation": "In winnowing, the heavy grain falls straight down while the wind carries the light husk away.",
+            "hi": {
+              "prompt": "हवा की सहायता से हल्की भूसी को उड़ाकर अनाज से अलग करने को क्या कहते हैं?",
+              "options": [
+                "छानना",
+                "चुंबक से अलग करना",
+                "फटकना (ओसाई)",
+                "उबालना"
+              ],
+              "explanation": "फटकने में भारी दाने सीधे नीचे गिरते हैं और हवा हल्की भूसी को उड़ा ले जाती है।"
+            }
+          },
+          {
+            "id": "q72",
+            "section": "Science",
+            "topic": "Matter",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these is a good conductor of heat?",
+            "options": [
+              "Steel spoon",
+              "Wooden spoon",
+              "Plastic handle",
+              "Cloth"
+            ],
+            "answer": 0,
+            "explanation": "Metals such as steel let heat pass quickly; wood, plastic and cloth are poor conductors.",
+            "hi": {
+              "prompt": "इनमें से कौन ऊष्मा का अच्छा चालक है?",
+              "options": [
+                "स्टील का चम्मच",
+                "लकड़ी का चम्मच",
+                "प्लास्टिक का हत्था",
+                "कपड़ा"
+              ],
+              "explanation": "स्टील जैसी धातुएँ ऊष्मा को जल्दी गुज़रने देती हैं; लकड़ी, प्लास्टिक और कपड़ा ऊष्मा के कुचालक हैं।"
+            }
+          },
+          {
+            "id": "q73",
+            "section": "Science",
+            "topic": "Force and energy",
+            "difficulty": "MEDIUM",
+            "prompt": "Which energy is stored in a cell (battery)?",
+            "options": [
+              "Sound energy",
+              "Chemical energy",
+              "Light energy",
+              "Wind energy"
+            ],
+            "answer": 1,
+            "explanation": "A cell stores chemical energy and changes it into electrical energy when used.",
+            "hi": {
+              "prompt": "सेल (बैटरी) में कौन-सी ऊर्जा संचित रहती है?",
+              "options": [
+                "ध्वनि ऊर्जा",
+                "रासायनिक ऊर्जा",
+                "प्रकाश ऊर्जा",
+                "पवन ऊर्जा"
+              ],
+              "explanation": "सेल रासायनिक ऊर्जा संचित रखता है और उपयोग के समय उसे विद्युत ऊर्जा में बदलता है।"
+            }
+          },
+          {
+            "id": "q74",
+            "section": "Science",
+            "topic": "Force and energy",
+            "difficulty": "EASY",
+            "prompt": "The energy of water flowing through a dam is used to make:",
+            "options": [
+              "Electricity",
+              "Coal",
+              "Petrol",
+              "Salt"
+            ],
+            "answer": 0,
+            "explanation": "Flowing water turns turbines that make electricity (hydroelectricity).",
+            "hi": {
+              "prompt": "बाँध से बहते पानी की ऊर्जा से क्या बनाया जाता है?",
+              "options": [
+                "बिजली",
+                "कोयला",
+                "पेट्रोल",
+                "नमक"
+              ],
+              "explanation": "बहता पानी टरबाइन घुमाता है जिससे बिजली बनती है (जलविद्युत)।"
+            }
+          },
+          {
+            "id": "q75",
+            "section": "Science",
+            "topic": "Light",
+            "difficulty": "MEDIUM",
+            "prompt": "A rainbow appears in the sky when sunlight passes through:",
+            "options": [
+              "Raindrops",
+              "Dust",
+              "Smoke",
+              "Sand"
+            ],
+            "answer": 0,
+            "explanation": "Raindrops split white sunlight into its seven colours.",
+            "hi": {
+              "prompt": "आकाश में इंद्रधनुष तब दिखता है जब सूर्य का प्रकाश किससे होकर गुज़रता है?",
+              "options": [
+                "वर्षा की बूँदों से",
+                "धूल से",
+                "धुएँ से",
+                "रेत से"
+              ],
+              "explanation": "वर्षा की बूँदें सूर्य के सफ़ेद प्रकाश को सात रंगों में बाँट देती हैं।"
+            }
+          },
+          {
+            "id": "q76",
+            "section": "Science",
+            "topic": "Light",
+            "difficulty": "MEDIUM",
+            "prompt": "About how long does light from the Sun take to reach the Earth?",
+            "options": [
+              "About 1 second",
+              "About 1 day",
+              "About 1 year",
+              "About 8 minutes"
+            ],
+            "answer": 3,
+            "explanation": "Sunlight takes a little over 8 minutes to travel about 15 crore km to the Earth.",
+            "hi": {
+              "prompt": "सूर्य का प्रकाश पृथ्वी तक पहुँचने में लगभग कितना समय लेता है?",
+              "options": [
+                "लगभग 1 सेकंड",
+                "लगभग 1 दिन",
+                "लगभग 1 वर्ष",
+                "लगभग 8 मिनट"
+              ],
+              "explanation": "सूर्य का प्रकाश लगभग 15 करोड़ किमी की दूरी 8 मिनट से कुछ अधिक समय में तय करता है।"
+            }
+          },
+          {
+            "id": "q77",
+            "section": "Science",
+            "topic": "Sound",
+            "difficulty": "EASY",
+            "prompt": "A sound that is heard again after bouncing back from a wall or a hill is called:",
+            "options": [
+              "Noise",
+              "Music",
+              "A vibration",
+              "An echo"
+            ],
+            "answer": 3,
+            "explanation": "An echo is sound reflected back to us from a large surface.",
+            "hi": {
+              "prompt": "दीवार या पहाड़ी से टकराकर लौटी ध्वनि जब दोबारा सुनाई दे, तो उसे क्या कहते हैं?",
+              "options": [
+                "शोर",
+                "संगीत",
+                "कंपन",
+                "प्रतिध्वनि"
+              ],
+              "explanation": "किसी बड़ी सतह से टकराकर हमारे पास लौटी ध्वनि प्रतिध्वनि कहलाती है।"
+            }
+          },
+          {
+            "id": "q78",
+            "section": "Science",
+            "topic": "Earth and space",
+            "difficulty": "EASY",
+            "prompt": "How many planets go round the Sun in our solar system?",
+            "options": [
+              "Nine",
+              "Seven",
+              "Ten",
+              "Eight"
+            ],
+            "answer": 3,
+            "explanation": "There are eight planets; Pluto has been called a dwarf planet since 2006.",
+            "hi": {
+              "prompt": "हमारे सौरमंडल में कितने ग्रह सूर्य की परिक्रमा करते हैं?",
+              "options": [
+                "नौ",
+                "सात",
+                "दस",
+                "आठ"
+              ],
+              "explanation": "सौरमंडल में आठ ग्रह हैं; 2006 से प्लूटो को बौना ग्रह माना जाता है।"
+            }
+          },
+          {
+            "id": "q79",
+            "section": "Science",
+            "topic": "Earth and space",
+            "difficulty": "MEDIUM",
+            "prompt": "The changing shapes of the Moon that we see on different nights are called:",
+            "options": [
+              "Eclipses",
+              "Phases of the Moon",
+              "Seasons",
+              "Tides"
+            ],
+            "answer": 1,
+            "explanation": "As the Moon goes round the Earth we see different amounts of its lit half: these are its phases.",
+            "hi": {
+              "prompt": "अलग-अलग रातों में दिखने वाले चंद्रमा के बदलते आकार क्या कहलाते हैं?",
+              "options": [
+                "ग्रहण",
+                "चंद्रमा की कलाएँ",
+                "ऋतुएँ",
+                "ज्वार-भाटा"
+              ],
+              "explanation": "चंद्रमा पृथ्वी की परिक्रमा करता है, इसलिए हमें उसका प्रकाशित भाग अलग-अलग मात्रा में दिखता है: ये उसकी कलाएँ हैं।"
+            }
+          },
+          {
+            "id": "q80",
+            "section": "Science",
+            "topic": "Environment",
+            "difficulty": "EASY",
+            "prompt": "The Chipko movement was started to save:",
+            "options": [
+              "Rivers",
+              "Trees",
+              "Tigers",
+              "Mountains"
+            ],
+            "answer": 1,
+            "explanation": "In the 1970s, villagers in the Himalayan hills hugged trees to stop them from being cut.",
+            "hi": {
+              "prompt": "चिपको आंदोलन किसे बचाने के लिए शुरू हुआ था?",
+              "options": [
+                "नदियों को",
+                "पेड़ों को",
+                "बाघों को",
+                "पहाड़ों को"
+              ],
+              "explanation": "1970 के दशक में हिमालय के पहाड़ी गाँवों के लोगों ने पेड़ों से चिपककर उन्हें कटने से बचाया।"
+            }
+          },
+          {
+            "id": "q81",
+            "section": "Social Studies",
+            "topic": "Jharkhand",
+            "difficulty": "MEDIUM",
+            "prompt": "The Jagannath temple of Jharkhand, famous for its Rath Yatra, is in:",
+            "options": [
+              "Dumka",
+              "Chaibasa",
+              "Ranchi",
+              "Godda"
+            ],
+            "answer": 2,
+            "explanation": "The Jagannath temple at Jagannathpur in Ranchi holds a large Rath Yatra fair every year.",
+            "hi": {
+              "prompt": "रथ यात्रा के लिए प्रसिद्ध झारखंड का जगन्नाथ मंदिर कहाँ है?",
+              "options": [
+                "दुमका",
+                "चाईबासा",
+                "राँची",
+                "गोड्डा"
+              ],
+              "explanation": "राँची के जगन्नाथपुर में स्थित जगन्नाथ मंदिर में हर वर्ष रथ यात्रा का बड़ा मेला लगता है।"
+            }
+          },
+          {
+            "id": "q82",
+            "section": "Social Studies",
+            "topic": "Jharkhand",
+            "difficulty": "MEDIUM",
+            "prompt": "Koderma in Jharkhand has long been famous for which mineral?",
+            "options": [
+              "Coal",
+              "Bauxite",
+              "Copper",
+              "Mica"
+            ],
+            "answer": 3,
+            "explanation": "Koderma was once called the \"mica capital of India\".",
+            "hi": {
+              "prompt": "झारखंड का कोडरमा लंबे समय से किस खनिज के लिए प्रसिद्ध रहा है?",
+              "options": [
+                "कोयला",
+                "बॉक्साइट",
+                "ताँबा",
+                "अभ्रक"
+              ],
+              "explanation": "कोडरमा को कभी \"भारत की अभ्रक राजधानी\" कहा जाता था।"
+            }
+          },
+          {
+            "id": "q83",
+            "section": "Social Studies",
+            "topic": "Jharkhand",
+            "difficulty": "EASY",
+            "prompt": "Which is the main language of the Santhal people of Jharkhand?",
+            "options": [
+              "Tamil",
+              "Marathi",
+              "Santhali",
+              "Punjabi"
+            ],
+            "answer": 2,
+            "explanation": "The Santhal people speak Santhali, which is written in the Ol Chiki script.",
+            "hi": {
+              "prompt": "झारखंड के संथाल लोगों की मुख्य भाषा कौन-सी है?",
+              "options": [
+                "तमिल",
+                "मराठी",
+                "संथाली",
+                "पंजाबी"
+              ],
+              "explanation": "संथाल लोग संथाली भाषा बोलते हैं, जो ओल चिकी लिपि में लिखी जाती है।"
+            }
+          },
+          {
+            "id": "q84",
+            "section": "Social Studies",
+            "topic": "Jharkhand",
+            "difficulty": "MEDIUM",
+            "prompt": "Hirni, Lodh and Panchghagh are names of:",
+            "options": [
+              "Rivers of Punjab",
+              "Hills of Kerala",
+              "Lakes of Kashmir",
+              "Waterfalls in Jharkhand"
+            ],
+            "answer": 3,
+            "explanation": "These are waterfalls of Jharkhand; Lodh Falls in Latehar district is the highest in the state.",
+            "hi": {
+              "prompt": "हिरणी, लोध और पंचघाघ किनके नाम हैं?",
+              "options": [
+                "पंजाब की नदियों के",
+                "केरल की पहाड़ियों के",
+                "कश्मीर की झीलों के",
+                "झारखंड के जलप्रपातों के"
+              ],
+              "explanation": "ये झारखंड के जलप्रपात हैं; लातेहार ज़िले का लोध जलप्रपात राज्य का सबसे ऊँचा जलप्रपात है।"
+            }
+          },
+          {
+            "id": "q85",
+            "section": "Social Studies",
+            "topic": "India: geography",
+            "difficulty": "MEDIUM",
+            "prompt": "Which is the largest freshwater lake of India, in Jammu and Kashmir?",
+            "options": [
+              "Chilika Lake",
+              "Wular Lake",
+              "Sambhar Lake",
+              "Pulicat Lake"
+            ],
+            "answer": 1,
+            "explanation": "Wular Lake is the largest freshwater lake; Chilika and Pulicat are salty lagoons and Sambhar is a salt lake.",
+            "hi": {
+              "prompt": "जम्मू-कश्मीर में स्थित भारत की सबसे बड़ी मीठे पानी की झील कौन-सी है?",
+              "options": [
+                "चिल्का झील",
+                "वुलर झील",
+                "साँभर झील",
+                "पुलिकट झील"
+              ],
+              "explanation": "वुलर मीठे पानी की सबसे बड़ी झील है; चिल्का और पुलिकट खारे पानी के लैगून हैं और साँभर नमक की झील है।"
+            }
+          },
+          {
+            "id": "q86",
+            "section": "Social Studies",
+            "topic": "India: geography",
+            "difficulty": "MEDIUM",
+            "prompt": "Black soil, which is good for growing cotton, is found mostly in:",
+            "options": [
+              "Ladakh",
+              "Assam",
+              "Sikkim",
+              "Maharashtra"
+            ],
+            "answer": 3,
+            "explanation": "Black soil covers much of the Deccan plateau, especially Maharashtra; it holds water well and suits cotton.",
+            "hi": {
+              "prompt": "कपास के लिए अच्छी काली मिट्टी मुख्य रूप से कहाँ पाई जाती है?",
+              "options": [
+                "लद्दाख",
+                "असम",
+                "सिक्किम",
+                "महाराष्ट्र"
+              ],
+              "explanation": "काली मिट्टी दक्कन के पठार, विशेषकर महाराष्ट्र में फैली है; यह पानी रोककर रखती है और कपास के लिए अच्छी है।"
+            }
+          },
+          {
+            "id": "q87",
+            "section": "Social Studies",
+            "topic": "India: geography",
+            "difficulty": "EASY",
+            "prompt": "Kaziranga National Park, famous for the one-horned rhinoceros, is in:",
+            "options": [
+              "Gujarat",
+              "Assam",
+              "Rajasthan",
+              "Punjab"
+            ],
+            "answer": 1,
+            "explanation": "Kaziranga, on the Brahmaputra in Assam, has most of the world's one-horned rhinos.",
+            "hi": {
+              "prompt": "एक सींग वाले गैंडे के लिए प्रसिद्ध काज़ीरंगा राष्ट्रीय उद्यान किस राज्य में है?",
+              "options": [
+                "गुजरात",
+                "असम",
+                "राजस्थान",
+                "पंजाब"
+              ],
+              "explanation": "असम में ब्रह्मपुत्र के किनारे स्थित काज़ीरंगा में दुनिया के अधिकतर एक सींग वाले गैंडे रहते हैं।"
+            }
+          },
+          {
+            "id": "q88",
+            "section": "Social Studies",
+            "topic": "India: geography",
+            "difficulty": "EASY",
+            "prompt": "Which state of India has the largest population?",
+            "options": [
+              "Goa",
+              "Sikkim",
+              "Kerala",
+              "Uttar Pradesh"
+            ],
+            "answer": 3,
+            "explanation": "Uttar Pradesh has the most people of any Indian state.",
+            "hi": {
+              "prompt": "भारत के किस राज्य की जनसंख्या सबसे अधिक है?",
+              "options": [
+                "गोवा",
+                "सिक्किम",
+                "केरल",
+                "उत्तर प्रदेश"
+              ],
+              "explanation": "भारत के सभी राज्यों में उत्तर प्रदेश की जनसंख्या सबसे अधिक है।"
+            }
+          },
+          {
+            "id": "q89",
+            "section": "Social Studies",
+            "topic": "Maps and globe",
+            "difficulty": "EASY",
+            "prompt": "On a map, blue colour is usually used to show:",
+            "options": [
+              "Water: seas, rivers and lakes",
+              "Mountains",
+              "Deserts",
+              "Roads"
+            ],
+            "answer": 0,
+            "explanation": "Maps use blue for water, green for plains and brown for mountains.",
+            "hi": {
+              "prompt": "मानचित्र पर नीला रंग प्रायः किसे दिखाता है?",
+              "options": [
+                "जल: समुद्र, नदियाँ और झीलें",
+                "पर्वत",
+                "मरुस्थल",
+                "सड़कें"
+              ],
+              "explanation": "मानचित्र में नीला रंग जल के लिए, हरा मैदानों के लिए और भूरा पर्वतों के लिए होता है।"
+            }
+          },
+          {
+            "id": "q90",
+            "section": "Social Studies",
+            "topic": "Maps and globe",
+            "difficulty": "MEDIUM",
+            "prompt": "The ratio between a distance on a map and the real distance on the ground is called the:",
+            "options": [
+              "Scale",
+              "Key",
+              "Symbol",
+              "Title"
+            ],
+            "answer": 0,
+            "explanation": "A scale such as \"1 cm = 10 km\" tells how much real distance a length on the map stands for.",
+            "hi": {
+              "prompt": "मानचित्र पर दूरी और ज़मीन पर वास्तविक दूरी के अनुपात को क्या कहते हैं?",
+              "options": [
+                "पैमाना (मापनी)",
+                "कुंजी",
+                "चिह्न",
+                "शीर्षक"
+              ],
+              "explanation": "\"1 सेमी = 10 किमी\" जैसा पैमाना बताता है कि मानचित्र की एक लंबाई ज़मीन पर कितनी दूरी दर्शाती है।"
+            }
+          },
+          {
+            "id": "q91",
+            "section": "Social Studies",
+            "topic": "Maps and globe",
+            "difficulty": "EASY",
+            "prompt": "A book of maps is called an:",
+            "options": [
+              "Atlas",
+              "Album",
+              "Encyclopaedia",
+              "Almanac"
+            ],
+            "answer": 0,
+            "explanation": "An atlas is a collection of maps bound into a book.",
+            "hi": {
+              "prompt": "मानचित्रों की पुस्तक को क्या कहते हैं?",
+              "options": [
+                "एटलस",
+                "एल्बम",
+                "विश्वकोश",
+                "पंचांग"
+              ],
+              "explanation": "एटलस मानचित्रों का संग्रह है, जो पुस्तक के रूप में होता है।"
+            }
+          },
+          {
+            "id": "q92",
+            "section": "Social Studies",
+            "topic": "History",
+            "difficulty": "MEDIUM",
+            "prompt": "The Mughal emperor Akbar was the grandson of:",
+            "options": [
+              "Babur",
+              "Shah Jahan",
+              "Aurangzeb",
+              "Ashoka"
+            ],
+            "answer": 0,
+            "explanation": "Babur's son was Humayun, and Humayun's son was Akbar.",
+            "hi": {
+              "prompt": "मुग़ल बादशाह अकबर किसके पोते थे?",
+              "options": [
+                "बाबर",
+                "शाहजहाँ",
+                "औरंगज़ेब",
+                "अशोक"
+              ],
+              "explanation": "बाबर के पुत्र हुमायूँ थे और हुमायूँ के पुत्र अकबर।"
+            }
+          },
+          {
+            "id": "q93",
+            "section": "Social Studies",
+            "topic": "History",
+            "difficulty": "MEDIUM",
+            "prompt": "Who wrote the famous Sanskrit play \"Abhijnana Shakuntalam\"?",
+            "options": [
+              "Tulsidas",
+              "Premchand",
+              "Kabir",
+              "Kalidasa"
+            ],
+            "answer": 3,
+            "explanation": "Kalidasa, the great Sanskrit poet, wrote Abhijnana Shakuntalam and Meghaduta.",
+            "hi": {
+              "prompt": "प्रसिद्ध संस्कृत नाटक \"अभिज्ञानशाकुंतलम्\" किसने लिखा?",
+              "options": [
+                "तुलसीदास",
+                "प्रेमचंद",
+                "कबीर",
+                "कालिदास"
+              ],
+              "explanation": "संस्कृत के महाकवि कालिदास ने अभिज्ञानशाकुंतलम् और मेघदूत की रचना की।"
+            }
+          },
+          {
+            "id": "q94",
+            "section": "Social Studies",
+            "topic": "History",
+            "difficulty": "EASY",
+            "prompt": "Nalanda in ancient India was famous as a:",
+            "options": [
+              "Fort",
+              "Sea port",
+              "Centre of learning (university)",
+              "Sun temple"
+            ],
+            "answer": 2,
+            "explanation": "Nalanda in Bihar was a great university where students came even from other countries.",
+            "hi": {
+              "prompt": "प्राचीन भारत में नालंदा किस रूप में प्रसिद्ध था?",
+              "options": [
+                "क़िला",
+                "बंदरगाह",
+                "शिक्षा का केंद्र (विश्वविद्यालय)",
+                "सूर्य मंदिर"
+              ],
+              "explanation": "बिहार का नालंदा एक महान विश्वविद्यालय था, जहाँ दूसरे देशों से भी विद्यार्थी पढ़ने आते थे।"
+            }
+          },
+          {
+            "id": "q95",
+            "section": "Social Studies",
+            "topic": "Our government",
+            "difficulty": "MEDIUM",
+            "prompt": "Who conducts the meetings of the Lok Sabha?",
+            "options": [
+              "The President",
+              "The Chief Justice",
+              "The Governor",
+              "The Speaker"
+            ],
+            "answer": 3,
+            "explanation": "The Speaker, chosen by the members, runs the meetings of the Lok Sabha.",
+            "hi": {
+              "prompt": "लोकसभा की बैठकों का संचालन कौन करता है?",
+              "options": [
+                "राष्ट्रपति",
+                "मुख्य न्यायाधीश",
+                "राज्यपाल",
+                "अध्यक्ष (स्पीकर)"
+              ],
+              "explanation": "सदस्यों द्वारा चुने गए अध्यक्ष (स्पीकर) लोकसभा की बैठकों का संचालन करते हैं।"
+            }
+          },
+          {
+            "id": "q96",
+            "section": "Social Studies",
+            "topic": "Our government",
+            "difficulty": "MEDIUM",
+            "prompt": "Panchayati Raj has three levels. The body at the district level is the:",
+            "options": [
+              "Gram Panchayat",
+              "Lok Sabha",
+              "Zila Parishad",
+              "Municipal Corporation"
+            ],
+            "answer": 2,
+            "explanation": "The three levels are the Gram Panchayat (village), the Panchayat Samiti (block) and the Zila Parishad (district).",
+            "hi": {
+              "prompt": "पंचायती राज के तीन स्तर होते हैं। ज़िला स्तर की संस्था कौन-सी है?",
+              "options": [
+                "ग्राम पंचायत",
+                "लोकसभा",
+                "ज़िला परिषद",
+                "नगर निगम"
+              ],
+              "explanation": "तीन स्तर हैं: ग्राम पंचायत (गाँव), पंचायत समिति (प्रखंड) और ज़िला परिषद (ज़िला)।"
+            }
+          },
+          {
+            "id": "q97",
+            "section": "Social Studies",
+            "topic": "Our government",
+            "difficulty": "EASY",
+            "prompt": "Which of these is a fundamental right of every Indian citizen?",
+            "options": [
+              "Right to equality",
+              "Right to a free car",
+              "Right to break traffic rules",
+              "Right to take others' property"
+            ],
+            "answer": 0,
+            "explanation": "The Constitution gives every citizen the right to equality: all are equal before the law.",
+            "hi": {
+              "prompt": "इनमें से कौन-सा हर भारतीय नागरिक का मौलिक अधिकार है?",
+              "options": [
+                "समानता का अधिकार",
+                "मुफ़्त कार पाने का अधिकार",
+                "यातायात नियम तोड़ने का अधिकार",
+                "दूसरों की संपत्ति लेने का अधिकार"
+              ],
+              "explanation": "संविधान हर नागरिक को समानता का अधिकार देता है: क़ानून के सामने सब बराबर हैं।"
+            }
+          },
+          {
+            "id": "q98",
+            "section": "Social Studies",
+            "topic": "Our country",
+            "difficulty": "MEDIUM",
+            "prompt": "What is India's national heritage animal?",
+            "options": [
+              "Tiger",
+              "Lion",
+              "Elephant",
+              "Cow"
+            ],
+            "answer": 2,
+            "explanation": "The elephant was declared the national heritage animal in 2010; the tiger is the national animal.",
+            "hi": {
+              "prompt": "भारत का राष्ट्रीय धरोहर पशु कौन-सा है?",
+              "options": [
+                "बाघ",
+                "शेर",
+                "हाथी",
+                "गाय"
+              ],
+              "explanation": "हाथी को 2010 में राष्ट्रीय धरोहर पशु घोषित किया गया; बाघ राष्ट्रीय पशु है।"
+            }
+          },
+          {
+            "id": "q99",
+            "section": "Social Studies",
+            "topic": "Our country",
+            "difficulty": "MEDIUM",
+            "prompt": "Kuchipudi is a classical dance from:",
+            "options": [
+              "Andhra Pradesh",
+              "Punjab",
+              "Assam",
+              "Gujarat"
+            ],
+            "answer": 0,
+            "explanation": "Kuchipudi takes its name from a village in Andhra Pradesh.",
+            "hi": {
+              "prompt": "कुचिपुड़ी किस राज्य का शास्त्रीय नृत्य है?",
+              "options": [
+                "आंध्र प्रदेश",
+                "पंजाब",
+                "असम",
+                "गुजरात"
+              ],
+              "explanation": "कुचिपुड़ी का नाम आंध्र प्रदेश के एक गाँव के नाम पर पड़ा है।"
+            }
+          },
+          {
+            "id": "q100",
+            "section": "Social Studies",
+            "topic": "Our country",
+            "difficulty": "EASY",
+            "prompt": "Chhath Puja, celebrated in Jharkhand and Bihar, is the worship of the:",
+            "options": [
+              "Moon",
+              "Rain",
+              "Snake god",
+              "Sun"
+            ],
+            "answer": 3,
+            "explanation": "In Chhath Puja, people offer prayers to the setting and the rising Sun.",
+            "hi": {
+              "prompt": "झारखंड और बिहार में मनाई जाने वाली छठ पूजा में किसकी उपासना होती है?",
+              "options": [
+                "चंद्रमा की",
+                "वर्षा की",
+                "नाग देवता की",
+                "सूर्य की"
+              ],
+              "explanation": "छठ पूजा में लोग डूबते और उगते सूर्य को अर्घ्य देते हैं।"
+            }
+          }
+        ],
+        "passages": [
+          {
+            "id": "nh-m4",
+            "title": "हमारा पुस्तकालय",
+            "text": "हमारे विद्यालय में एक बड़ा पुस्तकालय है। उसमें कहानियों, विज्ञान और इतिहास की हज़ारों पुस्तकें हैं। पुस्तकालय में सबको शांत रहना पड़ता है। हर शनिवार को हमारी कक्षा वहाँ जाती है और हर छात्र एक पुस्तक घर ले जाकर अगले सप्ताह लौटा देता है।"
+          }
+        ]
+      }
+    },
+    {
       "slug": "jnvst-mock-1",
       "examSlug": "jnvst",
       "category": "ENTRANCE",

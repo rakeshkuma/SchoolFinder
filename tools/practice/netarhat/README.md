@@ -1,7 +1,7 @@
 # Netarhat question bank builder
 
 Builds the 25 Netarhat Paper 1 practice quizzes (500 original questions: Mental Ability, Hindi, Mathematics, Science and
-Social Studies, 100 each, at Class 5 level) and two full Paper 1 mock tests (`netarhat-paper1-mock-1`, `-2`: 100 new
+Social Studies, 100 each, at Class 5 level) and four full Paper 1 mock tests (`netarhat-paper1-mock-1` to `-4`: 100 new
 questions each, 20 per subject in paper order, 150 minutes, 1 mark, no negative marking), and writes them into
 `backend/src/main/resources/seed/practice.json`. They power the dashboard at `/exams/netarhat`
 (`frontend/src/content/netarhatPrep.ts`).
