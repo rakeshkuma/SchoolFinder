@@ -762,9 +762,12 @@ public class UniversalSearchService {
                     u.publishedOn() != null ? u.publishedOn() : today, 0));
         }
 
-        blog.list(null, null, 0, 50).content().forEach(b -> docs.add(doc(Category.STUDY, b.title(), "Guide",
-                "/blog/" + b.slug(), b.title() + " " + b.excerpt() + " " + String.join(" ", b.tags() == null ? List.of() : b.tags())
-                        + " guide preparation", null, 0.1)));
+        blog.list(null, null, 0, 50).content().forEach(b -> {
+            String words = b.title() + " " + b.excerpt() + " " + String.join(" ", b.tags() == null ? List.of() : b.tags());
+            // A guide about scholarships is listed with scholarships, not with study material.
+            Category c = SearchText.tokens(b.title()).contains("scholarship") ? Category.SCHOLARSHIP : Category.STUDY;
+            docs.add(doc(c, b.title(), "Guide", "/blog/" + b.slug(), words + " guide preparation", null, 0.1));
+        });
 
         // "Best schools in Bihar / Noida": only places with published ranks or school lists have such a page.
         for (BestPlacesService.Related place : bestPlaces.all()) {
