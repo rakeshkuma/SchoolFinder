@@ -266,7 +266,7 @@ const EXAMS: { slug: string; name: string; tag: string; to: string; text: string
   },
   {
     slug: 'netarhat', name: 'Netarhat', tag: 'Entrance Prep', to: '/exams/netarhat', image: 'netarhat', icon: 'tree',
-    text: 'Syllabus, exam pattern, dates and practice sets for the Netarhat entrance exam.',
+    text: 'Syllabus, exam pattern, dates, practice sets and full mock tests for the Netarhat entrance exam.',
     accent: 'bg-emerald-600', tagTone: 'bg-emerald-50 text-emerald-800', button: 'bg-emerald-700 hover:bg-emerald-800', action: 'Start Preparation',
   },
   {
