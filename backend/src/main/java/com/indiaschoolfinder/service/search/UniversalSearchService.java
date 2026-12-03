@@ -23,8 +23,12 @@ import com.indiaschoolfinder.service.UpdateFeedService;
 import com.indiaschoolfinder.specification.SchoolSpecifications;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import java.time.Clock;
@@ -45,6 +49,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 
 /**
@@ -165,10 +170,13 @@ public class UniversalSearchService {
     private final LocationService locations;
     private final SchoolRepository schools;
     private final Clock clock;
+    private final TransactionTemplate tx;
+    private final AtomicBoolean rebuilding = new AtomicBoolean();
     private volatile Index index;
 
     public UniversalSearchService(ExamService exams, PracticeService practice, UpdateFeedService updates, BlogService blog,
-                                  LocationService locations, SchoolRepository schools, Clock clock) {
+                                  LocationService locations, SchoolRepository schools, Clock clock,
+                                  PlatformTransactionManager transactions) {
         this.exams = exams;
         this.practice = practice;
         this.updates = updates;
@@ -176,6 +184,14 @@ public class UniversalSearchService {
         this.locations = locations;
         this.schools = schools;
         this.clock = clock;
+        this.tx = new TransactionTemplate(transactions);
+        this.tx.setReadOnly(true);
+    }
+
+    /** Builds the index once the application is up, so the first visitor does not wait for it. */
+    @EventListener(ApplicationReadyEvent.class)
+    public void warmUp() {
+        Thread.ofVirtual().name("search-index").start(this::rebuildQuietly);
     }
 
     // ------------------------------------------------------------------------------------------------- the query
@@ -207,8 +223,10 @@ public class UniversalSearchService {
         all.stream().filter(t -> !SearchText.FILLER.contains(t)).forEach(terms::add);
 
         Set<Intent> intents = intentsOf(words);
-        boolean schoolIntent = intents.contains(Intent.SCHOOL);
-        boolean otherIntent = intents.stream().anyMatch(i -> i != Intent.SCHOOL && i != Intent.RANKING);
+        // "Sainik School mock test" asks for mock tests and "best boarding schools" for rankings: the word "school" only
+        // puts schools first when nothing else is asked for.
+        boolean otherIntent = intents.stream().anyMatch(i -> i != Intent.SCHOOL);
+        boolean schoolIntent = intents.contains(Intent.SCHOOL) && !otherIntent;
 
         List<Scored> scored = new ArrayList<>(content(words, intents, idx));
         SchoolPart schoolPart = schools(words, idx, schoolIntent, otherIntent, intents.contains(Intent.RANKING));
@@ -624,23 +642,37 @@ public class UniversalSearchService {
 
     // -------------------------------------------------------------------------------------------------- index
 
+    /**
+     * The current index. Only the very first query waits for one to be built; after that an old index keeps answering
+     * while a fresh one is built in the background, so no visitor waits for a refresh.
+     */
     Index index() {
         Index current = index;
-        if (current != null && current.builtAt().plus(INDEX_TTL).isAfter(clock.instant())) {
-            return current;
-        }
-        synchronized (this) {
-            if (index == null || !index.builtAt().plus(INDEX_TTL).isAfter(clock.instant())) {
-                try {
+        if (current == null) {
+            synchronized (this) {
+                if (index == null) {
                     index = build();
-                } catch (RuntimeException e) {
-                    if (index == null) {
-                        throw e;
-                    }
-                    log.warn("Search index refresh failed; keeping the previous one: {}", e.getMessage());
                 }
+                return index;
             }
-            return index;
+        }
+        if (!current.builtAt().plus(INDEX_TTL).isAfter(clock.instant()) && rebuilding.compareAndSet(false, true)) {
+            Thread.ofVirtual().name("search-index").start(() -> {
+                try {
+                    rebuildQuietly();
+                } finally {
+                    rebuilding.set(false);
+                }
+            });
+        }
+        return current;
+    }
+
+    private void rebuildQuietly() {
+        try {
+            index = tx.execute(status -> build());
+        } catch (RuntimeException e) {
+            log.warn("Search index refresh failed; keeping the previous one: {}", e.getMessage());
         }
     }
 
@@ -801,10 +833,10 @@ public class UniversalSearchService {
                         "near nearby location school"));
     }
 
-    /** Builds the index now (tests). */
-    void refresh() {
+    /** Builds the index now, from content just imported (tests and imports that need it at once). */
+    public void refresh() {
         synchronized (this) {
-            index = build();
+            index = tx.execute(status -> build());
         }
     }
 }

@@ -5,6 +5,7 @@ import com.indiaschoolfinder.dto.exam.ExamImportRequest;
 import com.indiaschoolfinder.dto.practice.PracticeImportRequest;
 import com.indiaschoolfinder.service.ExamService;
 import com.indiaschoolfinder.service.PracticeService;
+import com.indiaschoolfinder.service.search.UniversalSearchService;
 import com.indiaschoolfinder.support.AbstractIntegrationTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +26,7 @@ class SearchApiIT extends AbstractIntegrationTest {
 
     @Autowired ExamService examService;
     @Autowired PracticeService practiceService;
+    @Autowired UniversalSearchService searchService;
 
     private JsonNode suggest(String q) throws Exception {
         return body(mockMvc.perform(get("/api/v1/search/suggest").param("q", q))
@@ -55,6 +57,7 @@ class SearchApiIT extends AbstractIntegrationTest {
         createSchool(school("Apeejay School Saket", Map.of("city", "New Delhi", "boardCode", "CBSE")));
         createSchool(school("Kendriya Vidyalaya Andrews Ganj", Map.of("city", "New Delhi", "boardCode", "CBSE",
                 "schoolType", "GOVERNMENT", "network", "KENDRIYA_VIDYALAYA")));
+        searchService.refresh();
 
         // Exams and their mock tests, with typing mistakes and in Hindi.
         assertThat(first(suggest("Netarhat"))).isEqualTo("/exams/netarhat");
@@ -82,6 +85,7 @@ class SearchApiIT extends AbstractIntegrationTest {
         assertThat(paths(suggest("Navodaya exam ki date"))).first().isEqualTo("/exams/jnvst/guide#dates");
         assertThat(first(suggest("Sainik school ka syllabus"))).isEqualTo("/exams/aissee/guide#pattern");
         assertThat(first(suggest("Teacher jobs"))).isEqualTo("/jobs");
+        assertThat(first(suggest("Sainik School mock test"))).startsWith("/exams/practice/aissee-");
         assertThat(first(suggest("Best boarding schools in India"))).isIn("/rankings/boarding", "/boarding");
 
         // Schools: names, abbreviations, places and filters read from the words.
