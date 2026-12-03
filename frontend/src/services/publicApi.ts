@@ -1,5 +1,6 @@
 import { cleanParams, http } from './http';
 import type {
+  SearchSuggestions,
   Admission,
   AdmissionCategory,
   AdmissionStatus,
@@ -634,4 +635,10 @@ export const updateService = {
   past: (params: { category?: UpdateCategory; page?: number; size?: number }) =>
     http.get<PageResponse<UpdateItem>>('/updates/past', { params: cleanParams(params) }).then((r) => r.data),
   syncStatus: () => http.get<UpdateSyncStatus>('/updates/sync-status').then((r) => r.data),
+};
+
+export const searchService = {
+  /** Site-wide suggestions; pass the signal so a newer query cancels this one. */
+  suggest: (q: string, signal?: AbortSignal) =>
+    http.get<SearchSuggestions>('/search/suggest', { params: { q }, signal }).then((r) => r.data),
 };

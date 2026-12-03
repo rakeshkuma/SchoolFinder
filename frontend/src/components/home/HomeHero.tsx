@@ -1,9 +1,10 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { rememberSearch } from '../../hooks/usePersonal';
 import { Icon, type IconName } from '../common/Icon';
-import { SchoolSuggestInput } from '../school/SearchAutocomplete';
 import { HomePhoto } from './HomePhoto';
+import { fetchSuggestions, UniversalSearchInput } from './UniversalSearch';
+import type { SearchSuggestions } from '../../types/api';
 
 interface Stat { to: string; icon: IconName; tone: string; title: string; sub: string; label: string }
 
@@ -29,11 +30,30 @@ export function roundedCount(n: number): string {
 export function HomeHero({ schools, practiceSets }: { schools: number | null; practiceSets: number | null }) {
   const navigate = useNavigate();
   const [q, setQ] = useState('');
-  const submit = (e: FormEvent) => {
+  const latest = useRef<SearchSuggestions | null>(null);
+  // The full placeholder where it fits; phones get a shorter one.
+  const [wide, setWide] = useState(true);
+  useEffect(() => {
+    const m = window.matchMedia?.('(min-width: 640px)');
+    if (!m) return undefined;
+    setWide(m.matches);
+    const on = () => setWide(m.matches);
+    m.addEventListener?.('change', on);
+    return () => m.removeEventListener?.('change', on);
+  }, []);
+  // Enter or Search opens the best match: an exam, mock test or page directly, school results in the directory.
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
     const term = q.trim();
-    if (term) rememberSearch(term);
-    navigate(term ? `/schools?q=${encodeURIComponent(term)}#directory` : '/schools#directory');
+    if (!term) {
+      navigate('/schools#directory');
+      return;
+    }
+    rememberSearch(term);
+    const fallback = `/schools?q=${encodeURIComponent(term)}#directory`;
+    let answer = latest.current;
+    if (!answer && term.length >= 2) answer = await fetchSuggestions(term).catch(() => null);
+    navigate(answer?.enterPath ?? fallback);
   };
   const stats: Stat[] = [
     {
@@ -69,14 +89,15 @@ export function HomeHero({ schools, practiceSets }: { schools: number | null; pr
             preparation and more, all in one place.
           </p>
 
-          <form onSubmit={submit} role="search" aria-label="Search schools"
+          <form onSubmit={submit} role="search" aria-label="Search SchoolDhundo"
             className="hero-search mt-7 flex flex-col gap-2 rounded-2xl bg-white p-1.5 shadow-[0_18px_40px_-22px_rgba(15,37,87,0.5)] ring-1 ring-slate-200/90 transition focus-within:ring-2 focus-within:ring-royal-500 sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1">
-              <SchoolSuggestInput id="home-search" value={q} onChange={setQ} placeholder="Search school, city, board or location" />
+              <UniversalSearchInput id="home-search" value={q} onChange={setQ} latest={latest}
+                placeholder={wide ? 'Search schools, exams, mock tests and admissions...' : 'Search schools, exams, mock tests...'} />
             </div>
             <button type="submit"
               className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-royal-600 px-7 text-[15px] font-bold text-white shadow-[0_10px_20px_-10px_rgba(11,92,213,0.9)] transition hover:bg-royal-700 active:bg-royal-800">
-              Explore Schools <Icon name="arrowRight" className="h-5 w-5" />
+              Search <Icon name="arrowRight" className="h-5 w-5" />
             </button>
           </form>
 

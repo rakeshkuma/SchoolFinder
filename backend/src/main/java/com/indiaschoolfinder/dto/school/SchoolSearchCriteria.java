@@ -75,6 +75,14 @@ public record SchoolSearchCriteria(
                 null, null, null, null, null);
     }
 
+    /** A free-text query with the filters the site-wide search box can read from it; any of them may be null. */
+    public static SchoolSearchCriteria ofSearch(String q, String state, String district, String city, String board,
+                                                SchoolType schoolType, SchoolNetwork network, Boolean boarding) {
+        return new SchoolSearchCriteria(q, null, null, state, district, city, null, board, schoolType, null, network, null,
+                null, null, null, null, null, null, null, null, null, null, null, null, boarding, null, null, null, null,
+                null, null, null, null, null, null);
+    }
+
     public int pageOrDefault() {
         return page == null ? 0 : page;
     }

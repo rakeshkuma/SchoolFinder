@@ -1404,3 +1404,24 @@ export interface DuplicateReport {
   groups: DuplicateGroup[];
   counts: Record<DuplicateReason, number>;
 }
+
+/** The home page's site-wide search (GET /search/suggest). */
+export type SearchCategory =
+  | 'SCHOOL' | 'PLACE' | 'SCHOOL_SEARCH' | 'EXAM' | 'PRACTICE' | 'STUDY' | 'ADMISSION' | 'EXAM_UPDATE' | 'RANKING'
+  | 'SCHOLARSHIP' | 'JOB';
+
+export interface SearchHit {
+  category: SearchCategory;
+  title: string;
+  detail?: string | null;
+  path: string;
+}
+
+export interface SearchSuggestions {
+  query: string;
+  correctedTo: string | null;
+  terms: string[];
+  hits: SearchHit[];
+  enterPath: string | null;
+  allSchoolsPath: string | null;
+}
