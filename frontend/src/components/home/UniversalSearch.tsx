@@ -1,4 +1,5 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent, type MutableRefObject, type ReactNode } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MutableRefObject, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { useDebounce } from '../../hooks/useDebounce';
 import { recentSearches, rememberSearch, searchHistoryPaused, useLocalFlag, useLocalList } from '../../hooks/usePersonal';
@@ -68,6 +69,8 @@ export function UniversalSearchInput({ id, value, onChange, latest, placeholder 
   const [failed, setFailed] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const [place, setPlace] = useState<{ top: number; left: number; width: number; maxHeight: number } | null>(null);
   const recent = useLocalList(recentSearches);
   const paused = useLocalFlag(searchHistoryPaused);
   const typed = value.trim();
@@ -85,7 +88,8 @@ export function UniversalSearchInput({ id, value, onChange, latest, placeholder 
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      if (wrapper.current && !wrapper.current.contains(e.target as Node)) setOpen(false);
+      const t = e.target as Node;
+      if (wrapper.current && !wrapper.current.contains(t) && !panel.current?.contains(t)) setOpen(false);
     };
     document.addEventListener('mousedown', onClick);
     return () => document.removeEventListener('mousedown', onClick);
@@ -144,6 +148,22 @@ export function UniversalSearchInput({ id, value, onChange, latest, placeholder 
   };
 
   const showList = open && (typed.length >= MIN || options.length > 0 || paused);
+
+  // The list is drawn over the page (a portal, fixed under the box), so the clipped hero frame cannot cut it off.
+  useLayoutEffect(() => {
+    if (!showList) return undefined;
+    const measure = () => {
+      const r = wrapper.current?.getBoundingClientRect();
+      if (r) setPlace({ top: r.bottom + 4, left: r.left, width: r.width, maxHeight: Math.max(160, window.innerHeight - r.bottom - 16) });
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('scroll', measure, true);
+    return () => {
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('scroll', measure, true);
+    };
+  }, [showList]);
   const groupLabel = (o: Option, i: number) => {
     if (!o.group || o.group === 'all' || (i > 0 && options[i - 1].group === o.group)) return null;
     const label = Object.values(GROUPS).find((g) => g.group === o.group)?.label;
@@ -179,8 +199,9 @@ export function UniversalSearchInput({ id, value, onChange, latest, placeholder 
           <Icon name="close" className="h-4 w-4" />
         </button>
       )}
-      {showList && (
-        <div className="absolute left-0 right-0 top-full z-[600] mt-1 overflow-hidden rounded-2xl bg-white text-left shadow-lift ring-1 ring-slate-200">
+      {showList && place && createPortal(
+        <div ref={panel} style={{ position: 'fixed', top: place.top, left: place.left, width: place.width, maxHeight: place.maxHeight }}
+          className="z-[600] flex flex-col overflow-hidden rounded-2xl bg-white text-left shadow-lift ring-1 ring-slate-200">
           {typed.length < MIN && (
             <div className="flex items-center justify-between border-b border-slate-100 px-4 py-2 text-xs text-slate-500">
               <span>{paused ? 'Search history is paused' : recent.length ? 'Recent searches (this device only)' : 'Type a school, city, exam or class'}</span>
@@ -199,7 +220,7 @@ export function UniversalSearchInput({ id, value, onChange, latest, placeholder 
               Showing results for <strong className="font-semibold text-ink">{fresh.correctedTo}</strong>
             </p>
           )}
-          <ul id={listId} role="listbox" aria-label="Search suggestions" className="max-h-[min(70vh,26rem)] overflow-y-auto py-1">
+          <ul id={listId} role="listbox" aria-label="Search suggestions" className="max-h-[26rem] min-h-0 flex-1 overflow-y-auto py-1">
             {options.map((o, i) => (
               <Fragment key={o.id}>
                 {groupLabel(o, i)}
@@ -235,7 +256,8 @@ export function UniversalSearchInput({ id, value, onChange, latest, placeholder 
           {failed && typed.length >= MIN && (
             <p className="border-t border-slate-100 px-4 py-2 text-xs text-slate-500">Suggestions are unavailable right now — press Search to see results.</p>
           )}
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

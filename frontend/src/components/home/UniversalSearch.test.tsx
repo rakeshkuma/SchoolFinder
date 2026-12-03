@@ -51,13 +51,13 @@ describe('UniversalSearchInput', () => {
 
   it('groups suggestions by kind, says what was corrected and offers all school results', async () => {
     view = await open('netrahat mock');
-    const text = view.container.textContent ?? '';
+    const text = document.body.textContent ?? '';
     expect(text).toContain('Showing results for netarhat mock');
     expect(text).toContain('Mock Tests & Practice');
     expect(text).toContain('Entrance Exams');
     expect(text).toContain('Schools');
     expect(text).toContain('View all school results for “netrahat mock”');
-    expect(view.container.querySelectorAll('[role="option"]')).toHaveLength(4);
+    expect(document.body.querySelectorAll('[role="option"]')).toHaveLength(4);
     expect(view.container.querySelector('input')!.getAttribute('aria-expanded')).toBe('true');
   });
 
@@ -72,7 +72,7 @@ describe('UniversalSearchInput', () => {
 
   it('says plainly when nothing matches', async () => {
     view = await open('zzqx');
-    expect(view.container.textContent).toContain('No matches for “zzqx”');
-    expect(view.container.querySelectorAll('[role="option"]')).toHaveLength(0);
+    expect(document.body.textContent).toContain('No matches for “zzqx”');
+    expect(document.body.querySelectorAll('[role="option"]')).toHaveLength(0);
   });
 });
