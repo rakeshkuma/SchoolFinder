@@ -15,6 +15,7 @@ import com.indiaschoolfinder.entity.SiteUpdate;
 import com.indiaschoolfinder.enums.SchoolNetwork;
 import com.indiaschoolfinder.enums.SchoolType;
 import com.indiaschoolfinder.repository.SchoolRepository;
+import com.indiaschoolfinder.service.BestPlacesService;
 import com.indiaschoolfinder.service.BlogService;
 import com.indiaschoolfinder.service.ExamService;
 import com.indiaschoolfinder.service.LocationService;
@@ -169,13 +170,14 @@ public class UniversalSearchService {
     private final BlogService blog;
     private final LocationService locations;
     private final SchoolRepository schools;
+    private final BestPlacesService bestPlaces;
     private final Clock clock;
     private final TransactionTemplate tx;
     private final AtomicBoolean rebuilding = new AtomicBoolean();
     private volatile Index index;
 
     public UniversalSearchService(ExamService exams, PracticeService practice, UpdateFeedService updates, BlogService blog,
-                                  LocationService locations, SchoolRepository schools, Clock clock,
+                                  LocationService locations, SchoolRepository schools, BestPlacesService bestPlaces, Clock clock,
                                   PlatformTransactionManager transactions) {
         this.exams = exams;
         this.practice = practice;
@@ -183,6 +185,7 @@ public class UniversalSearchService {
         this.blog = blog;
         this.locations = locations;
         this.schools = schools;
+        this.bestPlaces = bestPlaces;
         this.clock = clock;
         this.tx = new TransactionTemplate(transactions);
         this.tx.setReadOnly(true);
@@ -762,6 +765,19 @@ public class UniversalSearchService {
         blog.list(null, null, 0, 50).content().forEach(b -> docs.add(doc(Category.STUDY, b.title(), "Guide",
                 "/blog/" + b.slug(), b.title() + " " + b.excerpt() + " " + String.join(" ", b.tags() == null ? List.of() : b.tags())
                         + " guide preparation", null, 0.1)));
+
+        // "Best schools in Bihar / Noida": only places with published ranks or school lists have such a page.
+        for (BestPlacesService.Related place : bestPlaces.all()) {
+            if (place.ranked() == 0 && place.listed() == 0) {
+                continue;
+            }
+            String detail = place.ranked() > 0
+                    ? place.ranked() + (place.ranked() == 1 ? " ranked school" : " ranked schools")
+                    + (place.listed() > 0 ? " · " + place.listed() + " on school lists" : "")
+                    : place.listed() + (place.listed() == 1 ? " school" : " schools") + " on school lists";
+            docs.add(doc(Category.RANKING, "Best schools in " + place.name(), detail, "/rankings/best-schools-in-" + place.slug(),
+                    "best top ranking good school " + place.name(), null, place.kind() == BestPlacesService.Kind.STATE ? 0.4 : 0.3));
+        }
 
         hubs().forEach(h -> docs.add(doc(h.category(), h.title(), h.detail(), h.path(), h.title() + " " + h.words(), null, 0.5)));
 
