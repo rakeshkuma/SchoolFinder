@@ -18,8 +18,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.Clock;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -49,9 +51,19 @@ public class PracticeService {
     public record BankItem(String id, PracticeSet set, PracticeContent.Question question, PracticeContent.Passage passage) {
     }
 
+    /** A published set's summary with the dates the updates feed needs. */
+    public record PublishedSet(PracticeSetSummaryDto summary, Instant createdAt, Instant updatedAt) {
+    }
+
+    /** The published sets as last built, and the {@link PracticeSetRepository#publishedSignature()} they were built at. */
+    private record Catalogue(List<Object> signature, List<PublishedSet> sets) {
+    }
+
     private final PracticeSetRepository repository;
     private final AuditService auditService;
     private final Clock clock;
+    /** Built from every set's questions (megabytes of JSON), so it is rebuilt only when a published set changes. */
+    private volatile Catalogue catalogue;
 
     public PracticeService(PracticeSetRepository repository, AuditService auditService, Clock clock) {
         this.repository = repository;
@@ -61,11 +73,35 @@ public class PracticeService {
 
     /** Published sets, optionally only those for one exam guide and/or one category. */
     public List<PracticeSetSummaryDto> list(String examSlug, PracticeSet.Category category) {
-        return repository.findByPublishedTrueOrderByDisplayOrderAscTitleAsc().stream()
-                .filter(s -> examSlug == null || examSlug.isBlank() || examSlug.equals(s.getExamSlug()))
-                .filter(s -> category == null || category == s.getCategory())
-                .map(PracticeService::summary)
+        return published().stream()
+                .map(PublishedSet::summary)
+                .filter(s -> examSlug == null || examSlug.isBlank() || examSlug.equals(s.examSlug()))
+                .filter(s -> category == null || category == s.category())
                 .toList();
+    }
+
+    /**
+     * Every published set in display order. Reading all questions to summarise them took hundreds of milliseconds per
+     * request, so the result is kept and rebuilt when the count or the newest change of the published sets differs
+     * (publishing, editing, withdrawing or deleting a set changes one of them).
+     */
+    public List<PublishedSet> published() {
+        List<Object> signature = Arrays.asList(repository.publishedSignature().get(0));
+        Catalogue current = catalogue;
+        if (current != null && current.signature().equals(signature)) {
+            return current.sets();
+        }
+        synchronized (this) {
+            current = catalogue;
+            if (current == null || !current.signature().equals(signature)) {
+                // The signature is read before the sets, so a change in between is seen (and rebuilt) on the next call.
+                current = new Catalogue(signature, repository.findByPublishedTrueOrderByDisplayOrderAscTitleAsc().stream()
+                        .map(s -> new PublishedSet(summary(s), s.getCreatedAt(), s.getUpdatedAt()))
+                        .toList());
+                catalogue = current;
+            }
+            return current.sets();
+        }
     }
 
     public PracticeSetDto get(String slug) {

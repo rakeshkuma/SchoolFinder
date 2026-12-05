@@ -59,6 +59,31 @@ class PracticeApiIT extends AbstractIntegrationTest {
     }
 
     @Test
+    void theListFollowsEveryChangeToThePublishedSets() throws Exception {
+        // The list is kept between requests; each change below must still show on the next request.
+        importJson(Map.of("sets", List.of(set("kept", "QUIZ", 5, List.of(q("k1", "Maths", 0)))))).andExpect(status().isOk());
+        mockMvc.perform(get("/api/v1/practice-sets")).andExpect(jsonPath("$[0].title").value("Fixture set"))
+                .andExpect(jsonPath("$[0].questionCount").value(1));
+
+        Map<String, Object> edited = set("kept", "QUIZ", 5, List.of(q("k1", "Maths", 0), q("k2", "Maths", 1)));
+        edited.put("title", "Renamed set");
+        importJson(Map.of("sets", List.of(edited))).andExpect(status().isOk());
+        mockMvc.perform(get("/api/v1/practice-sets")).andExpect(jsonPath("$[0].title").value("Renamed set"))
+                .andExpect(jsonPath("$[0].questionCount").value(2));
+
+        importJson(Map.of("sets", List.of(set("added", "QUIZ", 5, List.of(q("a1", "Maths", 0)))))).andExpect(status().isOk());
+        mockMvc.perform(get("/api/v1/practice-sets")).andExpect(jsonPath("$.length()").value(2));
+
+        edited.put("published", false);
+        importJson(Map.of("sets", List.of(edited))).andExpect(status().isOk());
+        mockMvc.perform(get("/api/v1/practice-sets")).andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].slug").value("added"));
+
+        jdbc.update("DELETE FROM practice_set WHERE slug = ?", "added");
+        mockMvc.perform(get("/api/v1/practice-sets")).andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
     void sectionMarksOverrideTheSetMarksForThatSectionOnly() throws Exception {
         // Like the AISSEE Class VI paper: Mathematics 3 marks a question, other sections 2.
         Map<String, Object> s = set("marked", "MOCK", 10, List.of(q("m1", "Mathematics", 0), q("m2", "Mathematics", 1), q("g1", "General Knowledge", 2)));

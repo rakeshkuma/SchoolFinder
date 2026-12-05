@@ -16,6 +16,10 @@ public interface PracticeSetRepository extends JpaRepository<PracticeSet, Long> 
 
     List<PracticeSet> findByPublishedTrueOrderByDisplayOrderAscTitleAsc();
 
+    /** How many sets are published and when the newest of them last changed: one row, read before reusing summaries. */
+    @Query("select count(p), max(p.updatedAt) from PracticeSet p where p.published = true")
+    List<Object[]> publishedSignature();
+
     /** Published sets without their questions (slug, title, kind, minutes, last update): for links and the sitemap. */
     @Query("select p.slug, p.title, p.kind, p.durationMinutes, p.updatedAt from PracticeSet p where p.published = true"
             + " order by p.displayOrder, p.title")

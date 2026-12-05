@@ -12,6 +12,30 @@ import { Icon, type IconName } from '../common/Icon';
 import { CompareBar } from '../school/CompareBar';
 import { CONTACT_EMAIL, CREATOR_INSTITUTE, CREATOR_NAME, DISCLAIMER } from '../../content/site';
 
+/**
+ * The first page's server-rendered content (headings, facts and links), taken out of the HTML before React replaces
+ * it. It is shown while that page's code downloads, in place of a spinner, so a visitor keeps the text that was
+ * already on screen. The nodes themselves are moved, not copied: images already drawn are not downloaded or drawn anew.
+ */
+let firstContent: { path: string; nodes: Node[] } | null = (() => {
+  // At this point React has not rendered: a <main> inside #root is the server's. (Its class names are not named here:
+  // Tailwind would then keep the server copy's unused styles, change how it looks and fetch two more fonts first.)
+  const main = typeof document === 'undefined' ? null : document.querySelector('#root > div > main');
+  return main ? { path: window.location.pathname, nodes: [...main.childNodes] } : null;
+})();
+
+function PageLoading() {
+  const { pathname } = useLocation();
+  if (firstContent && firstContent.path !== pathname) firstContent = null; // only ever the first page's
+  const content = firstContent;
+  if (!content) return <div className="min-h-[100svh]"><Spinner label="Loading…" /></div>;
+  return (
+    <div className="min-h-[100svh]" data-first-content>
+      <div ref={(el) => { if (el && !el.firstChild) el.append(...content.nodes); }} />
+    </div>
+  );
+}
+
 const FOOTER: { title: string; links: { to: string; label: string }[] }[] = [
   {
     title: 'Schools',
@@ -264,7 +288,7 @@ export function Layout() {
           then jumps away when the content arrives (the layout shift Lighthouse measured on school profiles). */}
       <main id="main" className="isolate min-h-[100svh] flex-1">
         {/* Pages load on first visit; the header and footer stay in place meanwhile. */}
-        <Suspense fallback={<div className="min-h-[100svh]"><Spinner label="Loading…" /></div>}>
+        <Suspense fallback={<PageLoading />}>
           <Outlet />
         </Suspense>
       </main>

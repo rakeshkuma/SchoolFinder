@@ -13,7 +13,7 @@ export interface HomeImage {
 
 export const HOME_IMAGES = {
   'hero-campus': {
-    srcSet: '/images/home/hero-campus-960.webp 960w, /images/home/hero-campus-1600.webp 1600w',
+    srcSet: '/images/home/hero-campus-400.webp 400w, /images/home/hero-campus-720.webp 720w, /images/home/hero-campus-960.webp 960w, /images/home/hero-campus-1600.webp 1600w',
     src: '/images/home/hero-campus-960.webp', width: 1600, height: 988, position: '50% 88%',
     alt: "A school campus in India with the national flag, students at morning assembly and a bright blue sky",
     credit: "Advaithacademy / Wikimedia Commons", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",

@@ -15,7 +15,7 @@ import com.indiaschoolfinder.enums.ExamDateKind;
 import com.indiaschoolfinder.enums.ExamStatus;
 import com.indiaschoolfinder.enums.ExamVerificationStatus;
 import com.indiaschoolfinder.enums.VerificationStatus;
-import com.indiaschoolfinder.repository.PracticeSetRepository;
+import com.indiaschoolfinder.dto.practice.PracticeSetSummaryDto;
 import com.indiaschoolfinder.repository.SiteUpdateRepository;
 import com.indiaschoolfinder.notifications.fetch.UrlPolicy;
 import com.indiaschoolfinder.notifications.opportunity.ApplicationStatus;
@@ -69,15 +69,15 @@ public class UpdateFeedService {
     private final SiteUpdateRepository updates;
     private final ExamService exams;
     private final AdmissionService admissions;
-    private final PracticeSetRepository practiceSets;
+    private final PracticeService practice;
     private final Clock clock;
 
     public UpdateFeedService(SiteUpdateRepository updates, ExamService exams, AdmissionService admissions,
-                             PracticeSetRepository practiceSets, Clock clock) {
+                             PracticeService practice, Clock clock) {
         this.updates = updates;
         this.exams = exams;
         this.admissions = admissions;
-        this.practiceSets = practiceSets;
+        this.practice = practice;
         this.clock = clock;
     }
 
@@ -427,39 +427,39 @@ public class UpdateFeedService {
     /** Practice sets added or changed recently, one item per exam and level. */
     private List<UpdateItem> practiceItems(Map<String, ExamSummaryDto> examsBySlug, LocalDate today) {
         Instant since = today.minusDays(PRACTICE_WINDOW_DAYS).atStartOfDay(INDIA).toInstant();
-        Map<String, List<PracticeSet>> groups = new LinkedHashMap<>();
-        for (PracticeSet s : practiceSets.findByPublishedTrueOrderByDisplayOrderAscTitleAsc()) {
-            if (s.getExamSlug() == null) {
+        Map<String, List<PracticeService.PublishedSet>> groups = new LinkedHashMap<>();
+        for (PracticeService.PublishedSet s : practice.published()) {
+            if (s.summary().examSlug() == null) {
                 continue;
             }
-            groups.computeIfAbsent(s.getExamSlug() + "|" + s.getLevel(), k -> new ArrayList<>()).add(s);
+            groups.computeIfAbsent(s.summary().examSlug() + "|" + s.summary().level(), k -> new ArrayList<>()).add(s);
         }
         List<UpdateItem> items = new ArrayList<>();
-        for (List<PracticeSet> sets : groups.values()) {
-            Instant newestChange = sets.stream().map(PracticeSet::getUpdatedAt).filter(Objects::nonNull).max(Comparator.naturalOrder()).orElse(null);
-            Instant newestAdded = sets.stream().map(PracticeSet::getCreatedAt).filter(Objects::nonNull).max(Comparator.naturalOrder()).orElse(null);
+        for (List<PracticeService.PublishedSet> sets : groups.values()) {
+            Instant newestChange = sets.stream().map(PracticeService.PublishedSet::updatedAt).filter(Objects::nonNull).max(Comparator.naturalOrder()).orElse(null);
+            Instant newestAdded = sets.stream().map(PracticeService.PublishedSet::createdAt).filter(Objects::nonNull).max(Comparator.naturalOrder()).orElse(null);
             if (newestChange == null || newestChange.isBefore(since)) {
                 continue;
             }
-            PracticeSet first = sets.get(0);
-            ExamSummaryDto exam = examsBySlug.get(first.getExamSlug());
-            String name = exam != null ? exam.shortName() : first.getExamSlug().toUpperCase(Locale.ROOT);
-            int questions = sets.stream().mapToInt(s -> s.getContent() == null || s.getContent().questions() == null ? 0 : s.getContent().questions().size()).sum();
-            long mocks = sets.stream().filter(s -> s.getKind() == PracticeSet.Kind.MOCK).count();
+            PracticeSetSummaryDto first = sets.get(0).summary();
+            ExamSummaryDto exam = examsBySlug.get(first.examSlug());
+            String name = exam != null ? exam.shortName() : first.examSlug().toUpperCase(Locale.ROOT);
+            int questions = sets.stream().mapToInt(s -> s.summary().questionCount()).sum();
+            long mocks = sets.stream().filter(s -> s.summary().kind() == PracticeSet.Kind.MOCK).count();
             LocalDate addedOn = newestAdded == null ? null : newestAdded.atZone(INDIA).toLocalDate();
             LocalDate changedOn = newestChange.atZone(INDIA).toLocalDate();
             LocalDate examDate = exam != null && exam.examDate() != null && !exam.examDate().isBefore(today) ? exam.examDate() : null;
             String summary = sets.size() + (sets.size() == 1 ? " set" : " sets")
                     + (mocks > 0 ? " (" + mocks + (mocks == 1 ? " full mock test" : " full mock tests") + ")" : "")
-                    + " with " + questions + " original practice questions with explanations, " + first.getLevel() + " level."
+                    + " with " + questions + " original practice questions with explanations, " + first.level() + " level."
                     + " Written by SchoolDhundo; not official questions.";
-            String link = DASHBOARD_EXAMS.contains(first.getExamSlug()) ? "/exams/" + first.getExamSlug()
-                    : "/exams/practice?exam=" + first.getExamSlug();
-            items.add(new UpdateItem("practice:" + first.getExamSlug() + ":" + Integer.toHexString(first.getLevel().hashCode()),
-                    SiteUpdate.Category.PREP, name + " practice sets: " + first.getLevel(), shorten(summary, 300), null,
+            String link = DASHBOARD_EXAMS.contains(first.examSlug()) ? "/exams/" + first.examSlug()
+                    : "/exams/practice?exam=" + first.examSlug();
+            items.add(new UpdateItem("practice:" + first.examSlug() + ":" + Integer.toHexString(first.level().hashCode()),
+                    SiteUpdate.Category.PREP, name + " practice sets: " + first.level(), shorten(summary, 300), null,
                     addedOn, newestChange, examDate, examDate == null ? null : "Exam date", false,
                     badge(today, addedOn, changedOn, examDate, false, false), null, "SchoolDhundo", link, "Start Practice",
-                    false, Origin.PRACTICE, first.getExamSlug()));
+                    false, Origin.PRACTICE, first.examSlug()));
         }
         return items;
     }

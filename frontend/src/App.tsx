@@ -7,8 +7,6 @@ import { AuthProvider } from './hooks/useAuth';
 import { MemberProvider } from './hooks/useMember';
 import { CompareProvider } from './hooks/useCompare';
 import { BOARDING_LANDINGS } from './content/boardingLandings';
-import { AdminLayout } from './pages/admin/AdminLayout';
-import { AdminLoginPage } from './pages/admin/AdminLoginPage';
 
 /**
  * Each page is downloaded when it is first visited, so a parent opening one school profile on a phone does not also
@@ -102,7 +100,9 @@ const NotFoundPage = page(info, 'NotFoundPage');
 const SuggestUpdatePage = page(() => import('./pages/SuggestUpdatePage'), 'SuggestUpdatePage');
 const FindSchoolPage = page(() => import('./pages/FindSchoolPage'), 'FindSchoolPage');
 
-// Admin screens are only downloaded by administrators.
+// Admin screens (and the form library they use) are only downloaded by administrators.
+const AdminLayout = lazy(() => import('./pages/admin/AdminLayout').then((m) => ({ default: m.AdminLayout })));
+const AdminLoginPage = lazy(() => import('./pages/admin/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage })));
 const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage })));
 const AdminCoveragePage = lazy(() => import('./pages/admin/AdminCoveragePage').then((m) => ({ default: m.AdminCoveragePage })));
 const AdminSchoolsPage = lazy(() => import('./pages/admin/AdminSchoolsPage').then((m) => ({ default: m.AdminSchoolsPage })));
