@@ -309,7 +309,7 @@ class SeoHeadIT extends AbstractIntegrationTest {
             assertThat(head("/exams/jnvst/guide")).contains("\"dateModified\":\"" + checked + "\"");
             assertThat(guideBody).contains("Checked against these sources on <time datetime=\"" + checked + "\">");
         }
-        assertThat(head("/exams/aissee")).contains("<title>AISSEE 2027 Class 6 Preparation: Free Mock Tests</title>")
+        assertThat(head("/exams/aissee")).contains("<title>AISSEE 2027 Mock Test for Class 6 and 9: Free Practice</title>")
                 .contains("href=\"http://localhost/exams/aissee\"").doesNotContain("noindex");
         assertThat(head("/exams/aissee/guide")).contains("AISSEE 2027: exam date, registration, eligibility, syllabus")
                 .contains("href=\"http://localhost/exams/aissee/guide\"").doesNotContain("noindex");

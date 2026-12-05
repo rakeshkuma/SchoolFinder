@@ -1551,9 +1551,11 @@ public class SeoHeadService {
         String title, offer, dateLabel;
         switch (e.slug()) {
             case "aissee" -> {
-                // Searched as "aissee 2027", "aissee class 6", "aissee mock test" (Ubersuggest, India, 2026-11-16).
-                title = "AISSEE 2027 Class 6 Preparation: Free Mock Tests";
-                offer = "Free AISSEE (Sainik School) Class 6 mock tests in the 125-question pattern, in English and Hindi.";
+                // Searched as "aissee 2027", "aissee class 6", "aissee mock test" (Ubersuggest, India, 2026-11-16) and
+                // "aissee mock test class 9" (320 a month, difficulty 11, no practice page in the results; 2026-12-05).
+                // Class 9 is the same page at ?class=9 (one canonical address).
+                title = "AISSEE 2027 Mock Test for Class 6 and 9: Free Practice";
+                offer = "Free AISSEE (Sainik School) mock tests: Class 6 in English and Hindi, Class 9 in the 150-question pattern.";
                 dateLabel = "Entrance exam";
             }
             case "netarhat" -> {

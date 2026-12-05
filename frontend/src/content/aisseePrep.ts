@@ -1,5 +1,5 @@
 /**
- * AISSEE Class VI preparation content, in English and Hindi, for the shared preparation page. The exam pattern and the
+ * AISSEE Class VI and Class IX preparation content, in English and Hindi, for the shared preparation page. The exam pattern and the
  * syllabus are NOT copied here: the page reads them from the existing AISSEE exam data (exams.json → /api/v1/exams/aissee),
  * so the guide stays the single source of truth. Practice topics below are the topic names of the questions in the
  * bank (tools/practice/aissee), each a part of a syllabus line.
@@ -9,7 +9,7 @@ import type { Bi, PatternRow, PrepConfig, PrepSection, PrepTexts, RoadmapStage }
 import { T as JT } from './jnvstPrep';
 
 const LEVEL = 'Class V–VI';
-const BULLETIN = 'https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2025/10/20251010937989896.pdf';
+const BULLETIN = 'https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/202611031403322790.pdf';
 const tp = (topic: string, en: string, hi: string, lang?: 'en' | 'hi') => ({ topic, label: { en, hi }, ...(lang ? { lang } : {}) });
 const session = (q: Record<string, string>) => `/exams/practice/session?${new URLSearchParams({ exam: 'aissee', level: LEVEL, ...q })}`;
 
@@ -185,11 +185,14 @@ const T: PrepTexts = {
   coverage: { en: 'Practice topics tried', hi: 'अभ्यास किए गए विषय' },
 };
 
-const NAME_HI: Record<string, string> = { Language: 'भाषा', Mathematics: 'गणित', Intelligence: 'बुद्धिमत्ता', 'General Knowledge': 'सामान्य ज्ञान' };
+const NAME_HI: Record<string, string> = {
+  Language: 'भाषा', Mathematics: 'गणित', Intelligence: 'बुद्धिमत्ता', 'General Knowledge': 'सामान्य ज्ञान', English: 'अंग्रेज़ी',
+  'General Science': 'सामान्य विज्ञान', 'Social Science': 'सामाजिक विज्ञान',
+};
 
-/** The Class VI pattern exactly as stored for the AISSEE guide (the entry whose title starts "Class VI"). */
-function table(lang: 'en' | 'hi', detail: ExamDetail | null) {
-  const p = detail?.content.pattern.find((x) => x.title.startsWith('Class VI'));
+/** A class's pattern exactly as stored for the AISSEE guide (the entry whose title starts "Class VI " or "Class IX "). */
+function patternTable(cls: 'VI' | 'IX', lang: 'en' | 'hi', detail: ExamDetail | null) {
+  const p = detail?.content.pattern.find((x) => x.title.startsWith(`Class ${cls} `));
   const rows: PatternRow[] = (p?.sections ?? []).map((s, i) => ({
     label: `${i + 1}. ${lang === 'hi' ? NAME_HI[s.name] ?? s.name : s.name}`, questions: s.questions ?? '–', marks: s.marks ?? '–', minutes: s.duration ?? '–',
   }));
@@ -209,7 +212,7 @@ export const AISSEE_PREP: PrepConfig = {
   level: LEVEL,
   setPrefix: 'aissee-class6-',
   coverage: true,
-  docTitle: 'AISSEE 2027 Class 6 Preparation: Free Mock Tests',
+  docTitle: 'AISSEE 2027 Mock Test for Class 6 and 9: Free Practice',
   breadcrumb: 'AISSEE',
   firstMock: 'aissee-class6-mock-1',
   T,
@@ -220,16 +223,188 @@ export const AISSEE_PREP: PrepConfig = {
   mockLine: (m, t) => `${m.questionCount} ${t(JT.questions)} · ${m.durationMinutes} min · 300 ${t(JT.marks)}`,
   links: [
     ['https://exams.nta.nic.in/sainik-school-society/', { en: 'NTA AISSEE page', hi: 'NTA का AISSEE पृष्ठ' }],
-    [BULLETIN, { en: 'AISSEE-2026 information bulletin (PDF)', hi: 'AISSEE-2026 सूचना बुलेटिन (PDF)' }],
+    [BULLETIN, { en: 'AISSEE-2027 information bulletin (PDF)', hi: 'AISSEE-2027 सूचना बुलेटिन (PDF)' }],
     ['https://nta.ac.in/', { en: 'National Testing Agency', hi: 'राष्ट्रीय परीक्षा एजेंसी (NTA)' }],
   ],
   findSchools: { to: '/schools?network=SAINIK_SCHOOL', label: { en: 'Find Sainik Schools near you', hi: 'अपने पास के सैनिक स्कूल खोजें' } },
   pattern: {
-    year: { en: 'Class VI, as listed in the AISSEE guide on SchoolDhundo (latest published bulletin: AISSEE-2026)', hi: 'कक्षा 6, SchoolDhundo की AISSEE गाइड के अनुसार (नवीनतम प्रकाशित बुलेटिन: AISSEE-2026)' },
-    sourceLabel: 'NTA AISSEE-2026 information bulletin',
+    year: { en: 'Class VI, from the NTA AISSEE-2027 information bulletin', hi: 'कक्षा 6, NTA के AISSEE-2027 सूचना बुलेटिन से' },
+    sourceLabel: 'NTA AISSEE-2027 information bulletin',
     sourceUrl: BULLETIN,
-    checked: (detail) => detail?.exam.lastVerifiedOn ?? '2026-10-25',
-    table,
+    checked: (detail) => detail?.exam.lastVerifiedOn ?? '2026-11-25',
+    table: (lang, detail) => patternTable('VI', lang, detail),
+  },
+};
+
+// ---- Class IX (English only; topics from Appendix III of the AISSEE-2027 bulletin, tools/practice/aissee/build9.mjs) ----
+const LEVEL_9 = 'Class VIII';
+const CHECKED_9 = '2026-12-05';
+const ch = (topic: string) => ({ topic, label: { en: topic, hi: topic } });
+const session9 = (q: Record<string, string>) => `/exams/practice/session?${new URLSearchParams({ exam: 'aissee', level: LEVEL_9, ...q })}`;
+
+const SECTIONS_9: PrepSection[] = [
+  {
+    key: 'maths', section: 'Mathematics', icon: 'chart', tone: 'from-brand-600 to-brand-400',
+    name: { en: 'Mathematics', hi: 'गणित' }, questions: 50, marks: 200,
+    about: { en: '4 marks a question — half of the 400 marks. NCERT Class VIII level; every answer is worked out.', hi: 'हर प्रश्न 4 अंक का — 400 में से आधे अंक। NCERT कक्षा 8 का स्तर; हर उत्तर हल करके समझाया गया है।' },
+    topics: ['Rational Numbers', 'Linear Equations', 'Quadrilaterals', 'Polygons', 'Triangle Properties', 'Lines and Angles', 'Parallel Lines',
+      'Squares and Square Roots', 'Cubes and Cube Roots', 'Exponents', 'Algebraic Expressions and Identities', 'Factorisation', 'Ratio', 'Percentage',
+      'Profit and Loss', 'Discount', 'SI and CI', 'Direct and Inverse Proportion', 'Time and Work', 'Mensuration', 'Area of Circle', 'Area/Volume',
+      'Volume of Cube/Cuboid', 'Unit Conversion of Area/Volume', 'Visualising Solid Shapes', "Euler's Formula", 'Data Handling', 'Bar Graph', 'Pie Chart',
+      'Graphs', 'Statistics', 'Mean, Median and Mode of Raw Data', 'Average/Median/Mode', 'Probability', 'Playing with Numbers', 'Divisibility Tests',
+      'Divisibility'].map(ch),
+    tips: [
+      { en: 'Mathematics decides the result: learn squares to 30, cubes to 15, the identities and the interest and mensuration formulas.', hi: 'परिणाम गणित तय करता है: 30 तक वर्ग, 15 तक घन, सर्वसमिकाएँ और ब्याज व क्षेत्रमिति के सूत्र याद कीजिए।' },
+      { en: 'There is no negative marking: never leave a question blank.', hi: 'ऋणात्मक अंकन नहीं है: कोई प्रश्न ख़ाली मत छोड़िए।' },
+    ],
+  },
+  {
+    key: 'intelligence', section: 'Intelligence', icon: 'target', tone: 'from-violet-600 to-violet-400',
+    name: { en: 'Intelligence', hi: 'बुद्धिमत्ता' }, questions: 25, marks: 50,
+    about: { en: 'The seven topics in the bulletin: verbal and figure reasoning.', hi: 'बुलेटिन के सात विषय: शाब्दिक और आकृति-आधारित तर्क।' },
+    topics: ['Analogies', 'Patterns', 'Classification', 'Visual and Logical Reasoning', 'Series and Sequences', 'Critical Thinking and Problem Solving',
+      'Familial Relations'].map(ch),
+    tips: [
+      { en: 'Find the rule first, then test it on every term before choosing.', hi: 'पहले नियम खोजिए, फिर चुनने से पहले हर पद पर जाँचिए।' },
+      { en: 'For family questions, draw a small family tree.', hi: 'पारिवारिक संबंध के प्रश्नों में छोटा-सा वंश-वृक्ष बनाइए।' },
+    ],
+  },
+  {
+    key: 'english', section: 'English', icon: 'book', tone: 'from-accent-600 to-accent-400',
+    name: { en: 'English', hi: 'अंग्रेज़ी' }, questions: 25, marks: 50,
+    about: { en: 'A reading passage, grammar and vocabulary at Class VIII level.', hi: 'एक गद्यांश, व्याकरण और शब्द-ज्ञान, कक्षा 8 के स्तर पर।' },
+    topics: ['Comprehension Passages', 'Synonyms', 'Antonyms', 'Spelling Check', 'Error Correction', 'Preposition', 'Determiners', 'Verbs and Tense',
+      'Reported Speech', 'Confusion Words', 'Subject-Verb Agreement', 'Para Jumbled', 'Idioms & Phrases', 'Vocabulary', 'Phrases and Clauses',
+      'Noun and its kinds', 'Adjective', 'Interjection', 'Question Tags', 'Adverb', 'Conjunction', 'Conditions', 'Active/Passive Voice',
+      'Kinds of Pronouns', 'Change of Gender', 'Change of Number'].map(ch),
+    tips: [
+      { en: 'Learn the rules of tense, voice and narration with two examples each.', hi: 'काल, वाच्य और कथन के नियम दो-दो उदाहरणों के साथ सीखिए।' },
+      { en: 'Read the passage questions first, then find each answer in the text.', hi: 'पहले गद्यांश के प्रश्न पढ़िए, फिर हर उत्तर पाठ में खोजिए।' },
+    ],
+  },
+  {
+    key: 'science', section: 'General Science', icon: 'sparkle', tone: 'from-emerald-600 to-emerald-400',
+    name: { en: 'General Science', hi: 'सामान्य विज्ञान' }, questions: 25, marks: 50,
+    about: { en: 'The topics in the bulletin: NCERT Class VIII science, from crops and cells to stars and pollution.', hi: 'बुलेटिन के विषय: NCERT कक्षा 8 का विज्ञान, फ़सल और कोशिका से लेकर तारे और प्रदूषण तक।' },
+    topics: ['Coal and Petroleum', 'Combustion and Flame', 'Cell', 'Reproduction in Plants/Animals/Organisms', 'Force and Pressure', 'Friction',
+      'Types of Friction', 'Sound and Light', 'Reflection and Dispersion of Light', 'Metals and Non-metals', 'Synthetic Fibres and Plastics',
+      'Chemical Effects of Current', 'Electroplating', 'Stars and the Solar System', 'Pollution of Air and Water', 'Global Warming', 'Microorganisms',
+      'Natural Phenomena', 'Crop Production', 'Conservation of Plants and Animals', 'Adolescence', 'Puberty', 'Endocrine Glands and Hormones'].map(ch),
+    tips: [
+      { en: 'Read every NCERT Class VIII science chapter once, then practise its questions here.', hi: 'NCERT कक्षा 8 विज्ञान का हर अध्याय एक बार पढ़िए, फिर यहाँ उसके प्रश्नों का अभ्यास कीजिए।' },
+      { en: 'Keep a list of units, instruments and examples for each chapter.', hi: 'हर अध्याय की इकाइयों, उपकरणों और उदाहरणों की सूची बनाइए।' },
+    ],
+  },
+  {
+    key: 'social', section: 'Social Science', icon: 'globe', tone: 'from-amber-600 to-amber-400',
+    name: { en: 'Social Science', hi: 'सामाजिक विज्ञान' }, questions: 25, marks: 50,
+    about: {
+      en: 'The 23 topics in the bulletin: chapters of NCERT "Exploring Society: India and Beyond" for Classes 6, 7 and 8.',
+      hi: 'बुलेटिन के 23 विषय: कक्षा 6, 7 और 8 की NCERT "Exploring Society: India and Beyond" के अध्याय।',
+    },
+    topics: ['Geographical Diversity of India', 'Resources and Their Conservation', 'Weather and Climate', 'Landforms and Life', 'Locating Places on the Earth',
+      'Oceans and Continents', 'From the Rulers to the Ruled: Types of Government', 'The Constitution of India', "Universal Franchise and India's Electoral System",
+      'The Parliamentary System: Legislature and Executive', 'Grassroots Democracy: Local Self-Government', 'From Barter to Money', 'Understanding Markets',
+      'Economic Activities Around Us', 'The Beginnings of Indian Civilisation', "India's Cultural Roots", 'New Beginnings: Cities and States',
+      'The Rise of Empires', 'The Age of Reorganisation', 'The Gupta Era: An Age of Tireless Creativity', "Reshaping India's Political Map",
+      'The Rise of the Marathas', 'The Colonial Era in India'].map(ch),
+    tips: [
+      { en: 'Make one timeline from the Harappans to the colonial era and revise it every week.', hi: 'हड़प्पा से औपनिवेशिक काल तक एक समय-रेखा बनाइए और हर सप्ताह दोहराइए।' },
+      { en: 'Practise latitudes, longitudes and the map of India with an atlas.', hi: 'एटलस के साथ अक्षांश, देशांतर और भारत के मानचित्र का अभ्यास कीजिए।' },
+    ],
+  },
+];
+
+const ROADMAP_9: RoadmapStage[] = [
+  {
+    title: { en: 'Beginner: know the exam', hi: 'शुरुआत: परीक्षा को जानिए' }, weeks: { en: 'Week 1', hi: 'सप्ताह 1' },
+    steps: [
+      { en: 'Read the pattern, eligibility and Appendix III of the NTA bulletin', hi: 'पैटर्न, पात्रता और NTA बुलेटिन का परिशिष्ट III पढ़िए' },
+      { en: 'Take one quiz in each section to see where you stand', hi: 'अपनी स्थिति जानने के लिए हर खंड का एक क्विज़ दीजिए' },
+    ],
+    to: '/exams/aissee/guide', action: { en: 'Read the guide', hi: 'गाइड पढ़िए' },
+  },
+  {
+    title: { en: 'Mathematics first', hi: 'पहले गणित' }, weeks: { en: 'Weeks 2–4', hi: 'सप्ताह 2–4' },
+    steps: [
+      { en: 'Mathematics every day: it carries 200 of 400 marks', hi: 'गणित रोज़: 400 में से 200 अंक इसी के हैं' },
+      { en: 'One chapter at a time, easy then medium', hi: 'एक बार में एक अध्याय, पहले आसान फिर मध्यम' },
+    ],
+    to: session9({ mode: 'TOPIC', section: 'Mathematics', chapter: 'Linear Equations', count: '10' }), action: { en: 'Start with Linear Equations', hi: 'रैखिक समीकरण से शुरू करें' },
+  },
+  {
+    title: { en: 'The other four sections', hi: 'बाकी चार खंड' }, weeks: { en: 'Weeks 3–6', hi: 'सप्ताह 3–6' },
+    steps: [
+      { en: 'Alternate Science, Social Science, English and Intelligence', hi: 'विज्ञान, सामाजिक विज्ञान, अंग्रेज़ी और बुद्धिमत्ता बारी-बारी से' },
+      { en: 'Read the explanation for every wrong answer', hi: 'हर गलत उत्तर की व्याख्या पढ़िए' },
+    ],
+    to: session9({ mode: 'TOPIC', section: 'General Science', count: '20', timer: '1' }), action: { en: 'Practise General Science', hi: 'सामान्य विज्ञान का अभ्यास' },
+  },
+  {
+    title: { en: 'Weekly revision', hi: 'साप्ताहिक दोहराई' }, weeks: { en: 'Every Sunday', hi: 'हर रविवार' },
+    steps: [{ en: 'Retry the week\'s wrong answers', hi: 'सप्ताह के गलत उत्तर दोबारा हल कीजिए' }],
+    to: '/exams/practice/session?mode=REVISION', action: { en: 'Revise my mistakes', hi: 'मेरी गलतियाँ दोहराएँ' },
+  },
+  {
+    title: { en: 'Mock tests', hi: 'मॉक टेस्ट' }, weeks: { en: 'Last three weeks', hi: 'अंतिम तीन सप्ताह' },
+    steps: [
+      { en: '150 questions in 180 minutes, at the real exam time (2 pm)', hi: 'असली परीक्षा के समय (दोपहर 2 बजे) पर 180 मिनट में 150 प्रश्न' },
+      { en: 'There is no negative marking: attempt every question', hi: 'ऋणात्मक अंकन नहीं है: हर प्रश्न का उत्तर दीजिए' },
+    ],
+    to: '/exams/practice/aissee-class9-mock-1', action: { en: 'Start mock test 1', hi: 'मॉक टेस्ट 1 शुरू करें' },
+  },
+];
+
+const T_9: PrepTexts = {
+  ...T,
+  eyebrow: { en: 'AISSEE Class IX preparation', hi: 'AISSEE कक्षा 9 की तैयारी' },
+  title: { en: 'AISSEE Class 9 Mock Test and Preparation 2027', hi: 'AISSEE कक्षा 9 मॉक टेस्ट और तैयारी 2027' },
+  subtitle: {
+    en: 'Free practice for the Class IX paper of the All India Sainik Schools Entrance Examination: original questions on every topic in the NTA bulletin, two full mock tests in the 150-question pattern, and a study plan.',
+    hi: 'अखिल भारतीय सैनिक स्कूल प्रवेश परीक्षा के कक्षा 9 प्रश्न-पत्र की मुफ़्त तैयारी: NTA बुलेटिन के हर विषय पर मौलिक प्रश्न, 150 प्रश्नों के पैटर्न में दो पूर्ण मॉक टेस्ट और अध्ययन योजना।',
+  },
+  pattern: { en: 'Class IX exam pattern', hi: 'कक्षा 9 का परीक्षा पैटर्न' },
+  patternNote: {
+    en: 'One OMR paper in English only, from 2 pm to 5 pm. Mathematics carries 4 marks a question and the other sections 2 marks each; no marks are deducted for wrong answers.',
+    hi: 'केवल अंग्रेज़ी में एक OMR प्रश्न-पत्र, दोपहर 2 से 5 बजे तक। गणित के हर प्रश्न पर 4 अंक और बाकी खंडों में 2-2 अंक; गलत उत्तर पर अंक नहीं कटते।',
+  },
+  mocksHelp: {
+    en: '150 questions, 400 marks, 180 minutes, in the order of the pattern above. The questions are in English, as in the real Class IX paper.',
+    hi: '150 प्रश्न, 400 अंक, 180 मिनट, ऊपर दिए पैटर्न के क्रम में। प्रश्न अंग्रेज़ी में हैं, जैसे असली कक्षा 9 के प्रश्न-पत्र में।',
+  },
+  roadmapHelp: { en: 'A plan for the weeks before the test. Start wherever you are; the stages can overlap.', hi: 'परीक्षा से पहले के सप्ताहों की योजना। जहाँ हैं वहीं से शुरू कीजिए; चरण साथ-साथ चल सकते हैं।' },
+  progressEmpty: {
+    en: 'No AISSEE Class IX practice on this device yet. Your scores, section accuracy, topics covered and a suggestion for what to practise next will appear here after your first quiz.',
+    hi: 'इस डिवाइस पर अभी कोई AISSEE कक्षा 9 अभ्यास नहीं। पहले क्विज़ के बाद आपके अंक, खंडवार सटीकता, पढ़े गए विषय और अगले अभ्यास का सुझाव यहाँ दिखेगा।',
+  },
+  originality: {
+    en: 'All practice questions on this page are written by SchoolDhundo in the style of the AISSEE Class IX paper. They are not official or previous-year questions, and practice scores do not predict selection. Official papers and answer keys are linked from the AISSEE guide, never copied.',
+    hi: 'इस पृष्ठ के सभी अभ्यास प्रश्न SchoolDhundo ने AISSEE कक्षा 9 के प्रश्न-पत्र की शैली में लिखे हैं। ये आधिकारिक या पिछले वर्षों के प्रश्न नहीं हैं, और अभ्यास के अंक चयन का अनुमान नहीं हैं। आधिकारिक प्रश्न-पत्र और उत्तर कुंजियाँ AISSEE गाइड में लिंक हैं, नकल नहीं की गईं।',
+  },
+};
+
+export const AISSEE_PREP_9: PrepConfig = {
+  ...AISSEE_PREP,
+  level: LEVEL_9,
+  setPrefix: 'aissee-class9-',
+  chipsBy: 'chapter',
+  // the coverage meter counts question topics, not the chapter chips used here
+  coverage: false,
+  hindiFilter: false,
+  bankLanguages: 'English',
+  docTitle: 'AISSEE Class 9 Mock Test 2027: Free Practice',
+  firstMock: 'aissee-class9-mock-1',
+  T: T_9,
+  sections: SECTIONS_9,
+  roadmap: ROADMAP_9,
+  heroStats: [[150, JT.questions], [400, JT.marks], ['180 min', JT.minutes]],
+  mockLine: (m, t) => `${m.questionCount} ${t(JT.questions)} · ${m.durationMinutes} min · 400 ${t(JT.marks)}`,
+  pattern: {
+    year: { en: 'Class IX, from the NTA AISSEE-2027 information bulletin', hi: 'कक्षा 9, NTA के AISSEE-2027 सूचना बुलेटिन से' },
+    sourceLabel: 'NTA AISSEE-2027 information bulletin',
+    sourceUrl: BULLETIN,
+    checked: () => CHECKED_9,
+    table: (lang, detail) => patternTable('IX', lang, detail),
   },
 };
 

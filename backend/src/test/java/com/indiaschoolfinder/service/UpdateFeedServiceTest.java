@@ -13,6 +13,14 @@ class UpdateFeedServiceTest {
     private static final LocalDate TODAY = LocalDate.of(2026, 11, 14);
 
     @Test
+    void aisseeClassNinePracticeOpensTheClassNineViewAndOtherDashboardsAreUnchanged() {
+        assertThat(UpdateFeedService.dashboardLink("aissee", "Class VIII")).isEqualTo("/exams/aissee?class=9");
+        assertThat(UpdateFeedService.dashboardLink("aissee", "Class V–VI")).isEqualTo("/exams/aissee");
+        assertThat(UpdateFeedService.dashboardLink("netarhat", "Class V")).isEqualTo("/exams/netarhat");
+        assertThat(UpdateFeedService.dashboardLink("jnvst", "Class V")).isEqualTo("/exams/jnvst");
+    }
+
+    @Test
     void rmsPracticeLeadsToItsPreparationPageForEachClass() {
         assertThat(UpdateFeedService.rmsPrepLink("rms-cet", "Class V")).isEqualTo("/exams/rms");
         assertThat(UpdateFeedService.rmsPrepLink("rms-cet", "Class VIII")).isEqualTo("/exams/rms?class=9");

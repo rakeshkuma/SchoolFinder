@@ -453,7 +453,7 @@ public class UpdateFeedService {
                     + (mocks > 0 ? " (" + mocks + (mocks == 1 ? " full mock test" : " full mock tests") + ")" : "")
                     + " with " + questions + " original practice questions with explanations, " + first.level() + " level."
                     + " Written by SchoolDhundo; not official questions.";
-            String link = DASHBOARD_EXAMS.contains(first.examSlug()) ? "/exams/" + first.examSlug()
+            String link = DASHBOARD_EXAMS.contains(first.examSlug()) ? dashboardLink(first.examSlug(), first.level())
                     : rmsPrepLink(first.examSlug(), first.level()) != null ? rmsPrepLink(first.examSlug(), first.level())
                     : "/exams/practice?exam=" + first.examSlug();
             items.add(new UpdateItem("practice:" + first.examSlug() + ":" + Integer.toHexString(first.level().hashCode()),
@@ -463,6 +463,11 @@ public class UpdateFeedService {
                     false, Origin.PRACTICE, first.examSlug()));
         }
         return items;
+    }
+
+    /** A preparation dashboard; AISSEE's Class IX sets (Class VIII level) open its Class 9 view. */
+    static String dashboardLink(String examSlug, String level) {
+        return "/exams/" + examSlug + ("aissee".equals(examSlug) && "Class VIII".equals(level) ? "?class=9" : "");
     }
 
     /**
