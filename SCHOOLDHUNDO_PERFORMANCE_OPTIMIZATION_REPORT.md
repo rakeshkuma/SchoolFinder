@@ -1,7 +1,7 @@
 # SchoolDhundo performance optimisation report — 5 Dec 2026
 
 Scope: measured audit of schooldhundo.in, then safe changes to the backend, frontend and images. No content, SEO
-metadata, URL, structured data, homepage design, Netarhat or JNVST answer-key change. **Not deployed yet.**
+metadata, URL, structured data, homepage design, Netarhat or JNVST answer-key change. **Deployed 5 Dec 2026 (commit 0462c98); live results in section 9.**
 
 ## 1. What was measured (baseline, live site)
 
@@ -125,3 +125,22 @@ classes (ApplicationContextIT, ChallengeIT, ExamApiIT, LeaderboardIT, MemberPrac
 PracticeAdminIT, PracticeApiIT, SearchApiIT, SeoBodyIT, SeoHeadIT, UpdatesIT, NotificationSyncIT,
 OpportunityNoticesIT, UpdateFeedServiceTest). The full backend suite (~500 tests, 7–40 min on this PC) was not run;
 CI runs it on push.
+
+## 9. Live results after deployment (5 Dec 2026)
+
+Same method as the baseline: in the browser on schooldhundo.in, warm connection, a cache-busting query so nginx's
+cache is bypassed, 7 requests each (median, range).
+
+| Endpoint | Before | After |
+|---|---|---|
+| `GET /api/v1/practice-sets` | 430–490 ms | **57 ms** (54–84) |
+| `GET /api/v1/updates` | 440–490 ms | **129 ms** (107–183) |
+| `GET /api/v1/stats` (unchanged; control) | 40–48 ms | 52 ms (50–55) |
+| `GET /api/v1/rankings/best` (unchanged; control) | ~205 ms | 198 ms (182–235) |
+
+- New main bundle and `hero-campus-400.webp` (15,374 bytes) are served.
+- The 11 pages of section 5 on the live site, compared with the pre-deploy capture: identical title, meta description,
+  robots, JSON-LD, headings, links and visible text, no console errors; canonical tags unchanged
+  (`https://schooldhundo.in/...`, checked in the raw HTML).
+- Not yet checked live: a practice set published or edited in admin appearing on the next request (needs the owner's
+  admin sign-in; covered by `PracticeApiIT.theListFollowsEveryChangeToThePublishedSets`).
