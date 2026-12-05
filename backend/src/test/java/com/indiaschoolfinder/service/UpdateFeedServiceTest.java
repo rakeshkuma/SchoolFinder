@@ -13,6 +13,13 @@ class UpdateFeedServiceTest {
     private static final LocalDate TODAY = LocalDate.of(2026, 11, 14);
 
     @Test
+    void rmsPracticeLeadsToItsPreparationPageForEachClass() {
+        assertThat(UpdateFeedService.rmsPrepLink("rms-cet", "Class V")).isEqualTo("/exams/rms");
+        assertThat(UpdateFeedService.rmsPrepLink("rms-cet", "Class VIII")).isEqualTo("/exams/rms?class=9");
+        assertThat(UpdateFeedService.rmsPrepLink("netarhat", "Class V")).isNull();
+    }
+
+    @Test
     void aDeadlineWithinTwoWeeksIsClosingSoonEvenWhenTheNoticeIsNew() {
         assertThat(UpdateFeedService.badge(TODAY, TODAY.minusDays(1), null, TODAY.plusDays(14), true, true)).isEqualTo(Badge.CLOSING_SOON);
         assertThat(UpdateFeedService.badge(TODAY, TODAY.minusDays(30), null, TODAY, true, true)).isEqualTo(Badge.CLOSING_SOON);

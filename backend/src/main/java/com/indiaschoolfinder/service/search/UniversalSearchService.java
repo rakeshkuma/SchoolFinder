@@ -826,6 +826,10 @@ public class UniversalSearchService {
                         "/exams/jnvst/2027-answer-keys", "jnvst jnv navodaya answer key set 2027 class 6"),
                 new HubPage(Category.PRACTICE, "JNVST Mental Ability practice", "Figure and reasoning questions",
                         "/exams/jnvst/mental-ability", "jnvst jnv navodaya mental ability reasoning figure practice"),
+                // The RMS CET preparation page has its own address beside the exam's guide (/exams/rms-cet).
+                new HubPage(Category.PRACTICE, "RMS CET mock tests: Class 6 and 9", "Rashtriya Military Schools practice and study plan",
+                        com.indiaschoolfinder.service.SeoHeadService.RMS_PREP,
+                        "rms cet rashtriya military school mock test practice preparation class 6 9 sample paper"),
                 new HubPage(Category.RANKING, "School rankings in India", "Rankings by state, city and board", "/rankings",
                         "best top ranking school"),
                 new HubPage(Category.RANKING, "Best boarding schools", "Boarding school rankings", "/rankings/boarding",

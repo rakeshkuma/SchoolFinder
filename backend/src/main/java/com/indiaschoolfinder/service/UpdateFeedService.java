@@ -454,6 +454,7 @@ public class UpdateFeedService {
                     + " with " + questions + " original practice questions with explanations, " + first.level() + " level."
                     + " Written by SchoolDhundo; not official questions.";
             String link = DASHBOARD_EXAMS.contains(first.examSlug()) ? "/exams/" + first.examSlug()
+                    : rmsPrepLink(first.examSlug(), first.level()) != null ? rmsPrepLink(first.examSlug(), first.level())
                     : "/exams/practice?exam=" + first.examSlug();
             items.add(new UpdateItem("practice:" + first.examSlug() + ":" + Integer.toHexString(first.level().hashCode()),
                     SiteUpdate.Category.PREP, name + " practice sets: " + first.level(), shorten(summary, 300), null,
@@ -462,6 +463,15 @@ public class UpdateFeedService {
                     false, Origin.PRACTICE, first.examSlug()));
         }
         return items;
+    }
+
+    /**
+     * RMS CET sets lead to their preparation page (/exams/rms, Class 9 at ?class=9: its Class IX sets are at Class VIII
+     * level), which has its own address beside the guide (/exams/rms-cet); null for other exams.
+     */
+    static String rmsPrepLink(String examSlug, String level) {
+        if (!SeoHeadService.RMS_GUIDE.equals("/exams/" + examSlug)) return null;
+        return SeoHeadService.RMS_PREP + ("Class VIII".equals(level) ? "?class=9" : "");
     }
 
     private static String shorten(String text, int max) {

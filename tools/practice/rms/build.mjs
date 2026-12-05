@@ -127,7 +127,7 @@ practice(pool6.gk, 25, 15, quiz(6, L6, 180, 'General Knowledge', 'सामा�
   practice(pool9.english.singles, 25, 15, (n, qs) => quiz(9, L9, 221, 'English', '', 'Paper I.')(n + 1, qs));
 }
 practice(pool9.hindi, 20, 15, quiz(9, L9, 240, 'Hindi', 'हिंदी', 'Paper I; questions in Hindi.'));
-practice(pool9.social, 25, 15, quiz(9, L9, 260, 'Social Science', '', 'Paper I: History, Social and Political Life, Resources and Development.'));
+practice(pool9.social, 25, 15, quiz(9, L9, 260, 'Social Science', '', 'Paper I, on the revised syllabus in the NTA corrigendum of 6 November 2026.'));
 practice(pool9.maths, 25, 15, quiz(9, L9, 280, 'Mathematics', '', 'Paper II, Class VIII standard, every answer worked out.'));
 practice(pool9.science, 25, 15, quiz(9, L9, 300, 'Science', '', 'Paper II, Class VIII standard.'));
 

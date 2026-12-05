@@ -27,7 +27,8 @@ into an empty database only. The builder does these checks:
 | `reasoning6.mjs` | Class VI Intelligence generators in English and Hindi. It also maps the reused AISSEE reasoning items onto bulletin topics. |
 | `maths6.mjs` | Class VI Mathematics generators in English and Hindi. It also maps the reused AISSEE maths items onto bulletin topics. |
 | `maths9.mjs` | Class IX Mathematics (Class VII–VIII standard), every answer computed |
-| `science9.mjs`, `social9.mjs` | Class IX Science and Social Science (NCERT Class VI–VIII facts) |
+| `science9.mjs` | Class IX Science (NCERT Class VI–VIII facts) |
+| `social9.mjs` | Class IX Social Science on the revised syllabus of NTA's corrigendum of 6 Nov 2026: the 15 chapters of NCERT "Exploring Society: India and Beyond", Parts 1 and 2 |
 | `hindi9.mjs` | Class IX Hindi grammar and vocabulary. The alankar examples are lines by public-domain poets. |
 | `build.mjs` | Pools, mocks (4 per class) and subject practice sets |
 
@@ -37,9 +38,11 @@ Each question's `chapter` is a syllabus topic named in the bulletin. The page's 
 
 | Source | Used for |
 | --- | --- |
-| NTA, RMS CET-2026 Final Information Bulletin: <https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/09/202609231286926518.pdf> | Pattern, marks, duration, qualifying marks, medium, syllabus topic lists (chapter 7) |
+| NTA, RMS CET-2026 Final Information Bulletin (23 Sep 2026 copy; the NTA page now links a 15 Oct 2026 upload, <https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/10/20261015369621797.pdf>): <https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/09/202609231286926518.pdf> | Pattern, marks, duration, qualifying marks, medium, syllabus topic lists (chapter 7) |
 | NTA, RMS CET-2026 draft bulletin: <https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/09/20260922549468635.pdf> | Cross-check of the pattern and of interview marks |
 | NTA, RMS CET-2026 FAQs: <https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/10/202610181525998791.pdf> | Cross-check of medium and pattern |
+| NTA, corrigendum of 6 Nov 2026 (Class IX Social Science syllabus revised): <https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/202611071460576263.pdf> | Class IX Social Science chapters (`social9.mjs`); other classes and subjects unchanged |
+| NTA, advance city intimation notice of 26 Nov 2026: <https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/20261126721409967.pdf> | Test date 13 December 2026 (Sunday), admission session 2027-28; admit cards "in due course" |
 | NTA RMS CET website: <https://exams.nta.nic.in/rmscet/> | Official notices; NTA displays the question papers and provisional answer keys here after the test |
 
 Facts from the bulletin:

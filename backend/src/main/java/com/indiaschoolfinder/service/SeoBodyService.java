@@ -197,6 +197,8 @@ public class SeoBodyService {
                 main = jnvstAnswerKey();
             } else if (p.equals(JnvstAnswerKeySets.PATH)) {
                 main = jnvstAnswerKeySets();
+            } else if (p.equals(SeoHeadService.RMS_PREP)) {
+                main = rmsPrep(heading, description);
             } else if ((m = EXAM_GUIDE.matcher(p)).matches()) {
                 main = exam(examService.get(m.group(1)), heading, description, false);
             } else if ((m = EXAM.matcher(p)).matches() && !EXAM_PAGES.contains(m.group(1))) {
@@ -1987,17 +1989,7 @@ public class SeoBodyService {
             h.append("</dl>");
         }
         examDates(h, e.currentDates());
-        for (var block : c.pattern()) {
-            h.append("<h2>").append(esc(block.title())).append("</h2><table><thead><tr><th>Section</th><th>Questions</th><th>Marks</th>")
-                    .append("<th>Time</th></tr></thead><tbody>");
-            for (var s : block.sections()) {
-                h.append("<tr><td>").append(esc(s.name())).append("</td><td>").append(s.questions() == null ? "–" : s.questions())
-                        .append("</td><td>").append(s.marks() == null ? "–" : s.marks()).append("</td><td>")
-                        .append(s.duration() == null ? "–" : esc(s.duration())).append("</td></tr>");
-            }
-            h.append("</tbody></table>");
-            list(h, null, block.notes());
-        }
+        patternTables(h, c);
         if (!prep) {
             list(h, "Eligibility", c.eligibility());
             if (!c.syllabus().isEmpty()) {
@@ -2033,7 +2025,56 @@ public class SeoBodyService {
             h.append("<p><a href=\"/exams/").append(e.slug()).append("\">").append(esc(e.shortName()))
                     .append(" practice questions, mock tests and study plan</a></p>");
         }
+        // The RMS CET guide keeps its address (/exams/rms-cet); its preparation page is /exams/rms.
+        if (SeoHeadService.RMS_GUIDE.equals("/exams/" + e.slug())) {
+            h.append("<p>").append(link(SeoHeadService.RMS_PREP, "RMS CET mock tests for Class 6 and Class 9, topic-wise practice and a study plan"))
+                    .append("</p>");
+        }
         return h.toString();
+    }
+
+    /**
+     * /exams/rms, the RMS CET preparation page (pages/RmsPrepPage.tsx: Class 6, and Class 9 at ?class=9, under one
+     * canonical address): the test's dates and pattern from the rms-cet exam record, every mock test and practice set
+     * of both classes, and links to the guide, the schools and NTA.
+     */
+    private String rmsPrep(String heading, String description) {
+        var d = examService.get(SeoHeadService.RMS_GUIDE.substring("/exams/".length()));
+        StringBuilder h = new StringBuilder();
+        crumbs(h, "/exams", "Exams");
+        heading(h, heading, description);
+        h.append("<p>Free practice for the Rashtriya Military Schools Common Entrance Test (RMS CET), Class 6 and Class 9: four full ")
+                .append("mock tests per class in the NTA pattern, topic-wise practice quizzes and a study plan. Every question is ")
+                .append("written by SchoolDhundo; none is an official or previous-year question.</p>");
+        examDates(h, d.exam().currentDates());
+        patternTables(h, d.content());
+        practiceSets(h, d.exam().slug());
+        h.append("<h2>More about RMS CET</h2><ul class=\"pr-list\"><li>")
+                .append(link(SeoHeadService.RMS_GUIDE, "RMS CET eligibility, age limit, fee, syllabus and selection")).append("</li><li>")
+                .append(link("/network/rashtriya-military-school", "The five Rashtriya Military Schools")).append("</li></ul>");
+        h.append("<h2>Official links</h2><ul class=\"pr-list\">");
+        d.content().officialLinks().forEach(l -> h.append("<li><a href=\"").append(esc(l.url())).append("\" rel=\"noopener\">")
+                .append(esc(l.label())).append("</a></li>"));
+        h.append("</ul>");
+        if (d.exam().lastVerifiedOn() != null) {
+            h.append("<p>Checked against these sources on ").append(time(d.exam().lastVerifiedOn())).append(".</p>");
+        }
+        return h.toString();
+    }
+
+    /** The exam's pattern: a table of sections per block, then the block's notes. */
+    private static void patternTables(StringBuilder h, com.indiaschoolfinder.dto.exam.ExamContent c) {
+        for (var block : c.pattern()) {
+            h.append("<h2>").append(esc(block.title())).append("</h2><table><thead><tr><th>Section</th><th>Questions</th><th>Marks</th>")
+                    .append("<th>Time</th></tr></thead><tbody>");
+            for (var s : block.sections()) {
+                h.append("<tr><td>").append(esc(s.name())).append("</td><td>").append(s.questions() == null ? "–" : s.questions())
+                        .append("</td><td>").append(s.marks() == null ? "–" : s.marks()).append("</td><td>")
+                        .append(s.duration() == null ? "–" : esc(s.duration())).append("</td></tr>");
+            }
+            h.append("</tbody></table>");
+            list(h, null, block.notes());
+        }
     }
 
     /** The link from the JNVST pages to the Mental Ability page, worded as people search for it. */

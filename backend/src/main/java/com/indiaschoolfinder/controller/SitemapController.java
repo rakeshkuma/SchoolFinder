@@ -259,6 +259,8 @@ public class SitemapController {
         for (Exam exam : exams) {
             url(xml, base + "/exams/" + exam.getSlug(), exam.getUpdatedAt());
             if (SeoHeadService.PREP_PAGES.contains(exam.getSlug())) url(xml, base + "/exams/" + exam.getSlug() + "/guide", exam.getUpdatedAt());
+            // The RMS CET preparation page has its own address beside the guide.
+            if (SeoHeadService.RMS_GUIDE.equals("/exams/" + exam.getSlug())) url(xml, base + SeoHeadService.RMS_PREP, exam.getUpdatedAt());
             if ("jnvst".equals(exam.getSlug())) {
                 // Dated by when its facts were last checked, the date the page shows.
                 url(xml, base + com.indiaschoolfinder.service.MentalAbilityPage.PATH,

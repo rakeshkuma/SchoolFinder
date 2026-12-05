@@ -1,6 +1,9 @@
-// RMS CET Class IX Social Science (Class VIII standard; English only). Original questions over the three areas the NTA
-// RMS CET-2026 bulletin lists — History ("Our Pasts"), Social and Political Life, and Resources and Development —
-// written from NCERT Class VII–VIII facts that do not change. `chapter` is the bulletin's area; `topic` is the theme.
+// RMS CET Class IX Social Science (Class VIII standard; English only). NTA's corrigendum of 6 Nov 2026 replaced the
+// bulletin's three areas with a revised syllabus: the 14 chapters of NCERT "Exploring Society: India and Beyond",
+// Parts 1 and 2 (CHAPTERS below, in NTA's wording). Original questions written from facts that do not change.
+// ROWS keep their old grouping; social9() files each question under a revised chapter by its topic (CHAPTER_OF, with
+// per-prompt exceptions) and leaves out topics outside the revised syllabus. NEW holds questions written for chapters
+// the old areas did not cover. `chapter` is the revised chapter; `topic` is the theme.
 // Rows: [topic, difficulty, prompt, correct, wrong1, wrong2, wrong3, why].
 import { E, H, M, make } from './util.mjs';
 
@@ -168,12 +171,127 @@ const ROWS = {
   ],
 };
 
+/** The revised syllabus (NTA corrigendum, 6 Nov 2026): Part 1, then Part 2. */
+const NR = 'Natural Resources and Their Use', RM = "Reshaping India's Political Map", MA = 'The Rise of the Marathas',
+  CE = 'The Colonial Era in India', UF = "Universal Franchise and India's Electoral System",
+  PS = 'The Parliamentary System: Legislature and Executive', FP = 'Factors of Production',
+  WG = 'World Geography: Some Glimpses', LR = "India's Long Road to Independence", CC = 'Cultural Currents: 13th to 17th Centuries',
+  AR = 'A Journey Through Indian Architecture', JU = 'The Role of the Judiciary in Our Society', CI = 'Citizenship: Rights and Duties',
+  DP = 'Dynamics of Population', UL = "India's Urban Landscape";
+export const CHAPTERS = [NR, RM, MA, CE, UF, PS, FP, WG, LR, CC, AR, JU, CI, DP, UL];
+
+/** Old topic → revised chapter; topics not listed are outside the revised syllabus and left out. */
+const CHAPTER_OF = {
+  Resources: NR, 'Land and soil': NR, Water: NR, Minerals: NR, Energy: NR, 'Natural vegetation and wildlife': NR, Agriculture: NR,
+  'The Delhi Sultans': RM, 'The Mughal Empire': RM, 'New kings and kingdoms': RM, 'Tribes and kingdoms': RM, 'Sources of history': RM,
+  'From trade to territory': CE, 'Ruling the countryside': CE, Tribals: CE, 'When people rebel: 1857': CE, 'Women, caste and reform': CE,
+  'Colonialism and education': CE, 'Democracy and elections': UF, Parliament: PS, 'State government': PS, Industries: FP,
+  'The national movement': LR, 'India after Independence': LR, 'Devotional paths': CC, 'Rulers and buildings': AR, 'The judiciary': JU,
+  'The Constitution': CI, 'Laws and rights': CI, Marginalisation: CI, 'Human resources': DP,
+};
+/** Exceptions by prompt: a chapter, or null to leave the question out. */
+const BY_PROMPT = {
+  'Shivaji was crowned as Chhatrapati in': MA,
+  'In 1917, Mahatma Gandhi led a movement of indigo farmers at': LR,
+  'People, with their knowledge and skills, are called a': FP,
+  'Farming, fishing and mining are': FP,
+  'Banking, transport and trade are': FP,
+  'A large city is looked after by a': UL,
+  'India has a federal system. This means': PS,
+  'The Constitution of India came into force on': CI,
+  'Who was the chairman of the Drafting Committee of the Constitution?': CI,
+  'Potti Sriramulu fasted for a separate state for speakers of': null,
+  'Pittsburgh, a famous steel city, is in': null,
+};
+
+/** Questions for chapters of the revised syllabus that the old areas did not cover. */
+const NEW = {
+  [MA]: [
+    ['Shivaji', M, 'Shivaji was crowned Chhatrapati at which fort?', 'Raigad', 'Sinhagad', 'Pratapgad', 'Shivneri', 'Shivaji was crowned at Raigad in 1674.'],
+    ['Shivaji', M, 'Shivaji was born in 1630 at the fort of', 'Shivneri', 'Raigad', 'Torna', 'Purandar', 'Shivneri fort, near Junnar in present-day Maharashtra, was his birthplace.'],
+    ['Maratha administration', M, 'Shivaji\'s council of eight ministers was called the', 'Ashtapradhan', 'Navaratna', 'Diwan-i-Am', 'Gram Sabha', 'The Ashtapradhan, a council of eight ministers, helped Shivaji govern.'],
+    ['Maratha administration', H, 'The Marathas collected a tax of one-fourth of the land revenue of an area. It was called', 'chauth', 'jizya', 'zakat', 'khiraj', 'Chauth means one-fourth; the Marathas also collected sardeshmukhi, an extra tenth.'],
+    ['Maratha administration', M, 'The chief minister of the Maratha state, who later became its real ruler, was called the', 'Peshwa', 'Subahdar', 'Mansabdar', 'Sarpanch', 'From the time of Balaji Vishwanath, the Peshwas held the real power of the Maratha state.'],
+    ['Maratha power', H, 'In the Third Battle of Panipat (1761), the Marathas were defeated by', 'Ahmad Shah Abdali', 'Nadir Shah', 'Babur', 'Robert Clive', 'Ahmad Shah Abdali of Afghanistan defeated the Marathas at Panipat in 1761.'],
+    ['Maratha power', M, 'Shivaji built sea forts and a navy. Which of these is one of his sea forts?', 'Sindhudurg', 'Golconda', 'Chittorgarh', 'Gwalior', 'Sindhudurg, built on an island off the Konkan coast, guarded the sea route.'],
+    ['Maratha power', H, 'The Treaty of Purandar (1665) was signed between Shivaji and the Mughal commander', 'Raja Jai Singh', 'Afzal Khan', 'Ibrahim Lodi', 'Robert Clive', 'Under it Shivaji handed over many forts to the Mughals.'],
+  ],
+  [UF]: [
+    ['Universal franchise', M, 'Universal adult franchise means that', 'every adult citizen can vote, whatever their religion, caste, gender, wealth or education', 'only educated adults can vote', 'only people who own land can vote', 'only men can vote', 'India gave the vote to every adult citizen from its first election.'],
+    ['Elections', M, 'India\'s first general elections were held in', '1951–52', '1947', '1950', '1962', 'Voting took place between October 1951 and February 1952.'],
+    ['Elections', H, 'Who was the first Chief Election Commissioner of India?', 'Sukumar Sen', 'T. N. Seshan', 'Dr B. R. Ambedkar', 'Dr Rajendra Prasad', 'Sukumar Sen conducted the first two general elections.'],
+    ['Elections', M, 'National Voters\' Day, the foundation day of the Election Commission, is observed on', '25 January', '26 January', '15 August', '2 October', 'The Election Commission was set up on 25 January 1950.'],
+    ['Elections', E, 'In elections, EVM stands for', 'Electronic Voting Machine', 'Election Vote Manager', 'Electoral Verification Method', 'Electronic Voter Map', 'Votes are recorded on Electronic Voting Machines.'],
+    ['Elections', M, 'After a person votes, indelible ink is put on the', 'left forefinger', 'right thumb', 'left thumb', 'right forefinger', 'The mark on the left forefinger shows that the person has voted.'],
+    ['Elections', M, 'The minimum age to contest an election to the Lok Sabha is', '25 years', '18 years', '21 years', '30 years', 'A candidate for the Lok Sabha must be at least 25 years old.'],
+    ['Elections', M, 'The NOTA option on a voting machine allows a voter to', 'reject all the candidates', 'vote twice', 'choose the Prime Minister directly', 'cancel the election', 'NOTA means "None of the Above".'],
+  ],
+  [PS]: [
+    ['The executive', H, 'The President of India is elected by', 'an electoral college of elected members of Parliament and of the State Legislative Assemblies', 'all voters directly', 'the Lok Sabha only', 'the Supreme Court', 'The election is indirect: elected MPs and MLAs vote.'],
+    ['Legislature', E, 'The presiding officer of the Lok Sabha is the', 'Speaker', 'President', 'Prime Minister', 'Chief Justice of India', 'The Speaker conducts the business of the Lok Sabha.'],
+    ['Legislature', M, 'The ex-officio Chairman of the Rajya Sabha is the', 'Vice-President of India', 'Speaker', 'President of India', 'Prime Minister', 'The Vice-President presides over the Rajya Sabha.'],
+    ['The executive', H, 'The Council of Ministers is collectively responsible to the', 'Lok Sabha', 'Rajya Sabha', 'Supreme Court', 'Election Commission', 'The government stays in office only while it has the support of the Lok Sabha.'],
+  ],
+  [FP]: [
+    ['Factors of production', M, 'The four factors of production are land, labour, capital and', 'entrepreneurship', 'advertising', 'transport', 'consumers', 'An entrepreneur brings the other three factors together.'],
+    ['Factors of production', M, 'Machines, tools and buildings used to produce goods are called', 'physical capital', 'land', 'labour', 'entrepreneurship', 'They are made by people and used again and again in production.'],
+    ['Factors of production', M, 'A person who brings land, labour and capital together and takes the risk of running a business is', 'an entrepreneur', 'a consumer', 'a labourer', 'a landlord', 'The entrepreneur organises production and bears the risk.'],
+    ['Factors of production', E, 'Human effort, physical or mental, used to produce goods and services is called', 'labour', 'land', 'capital', 'rent', 'Farm workers, teachers and engineers all supply labour.'],
+  ],
+  [WG]: [
+    ['Continents', E, 'The largest continent in the world is', 'Asia', 'Africa', 'North America', 'Europe', 'Asia is the largest continent by area and by population.'],
+    ['Continents', E, 'The smallest continent is', 'Australia', 'Europe', 'Antarctica', 'South America', 'Australia is both a country and the smallest continent.'],
+    ['Oceans', E, 'The largest ocean is the', 'Pacific Ocean', 'Atlantic Ocean', 'Indian Ocean', 'Arctic Ocean', 'The Pacific is the largest and deepest ocean.'],
+    ['Deserts', E, 'The Sahara, the largest hot desert in the world, is in', 'Africa', 'Asia', 'Australia', 'South America', 'The Sahara stretches across northern Africa.'],
+    ['Rivers', M, 'The river Nile flows into the', 'Mediterranean Sea', 'Red Sea', 'Atlantic Ocean', 'Indian Ocean', 'The Nile flows north through Egypt into the Mediterranean Sea.'],
+    ['Forests', M, 'Most of the Amazon rainforest lies in', 'Brazil', 'Egypt', 'Russia', 'Australia', 'The Amazon basin covers much of northern Brazil in South America.'],
+    ['Mountains', M, 'Mount Everest lies on the border of', 'Nepal and China', 'India and Pakistan', 'India and Bhutan', 'India and Nepal', 'Everest, the highest peak in the world, is on the Nepal–China (Tibet) border.'],
+    ['Mountains', M, 'The Andes mountains are in', 'South America', 'Africa', 'Europe', 'Australia', 'The Andes run along the western side of South America.'],
+    ['Latitudes and longitudes', E, 'The imaginary line at 0° latitude is the', 'Equator', 'Prime Meridian', 'Tropic of Cancer', 'Arctic Circle', 'The Equator divides the Earth into the Northern and Southern Hemispheres.'],
+    ['Latitudes and longitudes', M, 'The Prime Meridian (0° longitude) passes through', 'Greenwich, near London', 'Paris', 'New Delhi', 'Tokyo', 'Longitudes are measured east and west of Greenwich.'],
+  ],
+  [CC]: [
+    ['Bhakti', M, 'The Ramcharitmanas was written by', 'Tulsidas', 'Kabir', 'Surdas', 'Mirabai', 'Tulsidas wrote the Ramcharitmanas in Awadhi in the 16th century.'],
+  ],
+  [AR]: [
+    ['Temples', E, 'The Sun Temple at Konark is in', 'Odisha', 'Gujarat', 'Tamil Nadu', 'Karnataka', 'The Konark temple, shaped like a chariot of the Sun god, was built in the 13th century.'],
+    ['Rock-cut architecture', H, 'The Kailasa temple at Ellora, carved out of a single rock, was built under the', 'Rashtrakutas', 'Mughals', 'Mauryas', 'Delhi Sultans', 'It was cut from the rock in the 8th century under the Rashtrakuta king Krishna I.'],
+    ['Domes and tombs', H, 'The Gol Gumbaz, famous for its huge dome, is in', 'Vijayapura (Bijapur)', 'Agra', 'Hyderabad', 'Delhi', 'The Gol Gumbaz is the tomb of Muhammad Adil Shah of Bijapur.'],
+    ['Domes and tombs', M, 'The Charminar is in', 'Hyderabad', 'Lucknow', 'Jaipur', 'Agra', 'Muhammad Quli Qutb Shah built the Charminar in 1591.'],
+    ['Palaces', E, 'The Hawa Mahal is in', 'Jaipur', 'Udaipur', 'Jodhpur', 'Bhopal', 'The Hawa Mahal\'s many small windows let air flow through it.'],
+    ['Stupas', E, 'The Great Stupa at Sanchi is a monument of', 'Buddhism', 'Sikhism', 'Islam', 'Christianity', 'The stupa at Sanchi in Madhya Pradesh was begun in Ashoka\'s time.'],
+    ['Temples', M, 'In south Indian (Dravida) temples, the tall tower over the entrance gate is called a', 'gopuram', 'minaret', 'stupa', 'dome', 'Gopurams of temples such as Madurai\'s are covered with sculptures.'],
+  ],
+  [CI]: [
+    ['Fundamental duties', H, 'Fundamental Duties were added to the Constitution in', '1976', '1950', '1947', '1992', 'The 42nd Amendment of 1976 added them.'],
+    ['Fundamental duties', M, 'Which of these is a Fundamental Duty of a citizen of India?', 'To protect the natural environment', 'To join the army', 'To live in one\'s home state', 'To own land', 'Article 51A lists the duties, including protecting forests, lakes, rivers and wildlife.'],
+  ],
+  [DP]: [
+    ['Population change', E, 'The movement of people from one place to another to live is called', 'migration', 'census', 'density', 'literacy', 'People migrate for work, study, marriage or safety.'],
+    ['Population change', M, 'The natural growth rate of a population is the difference between the', 'birth rate and the death rate', 'birth rate and the sex ratio', 'literacy rate and the death rate', 'density and the area', 'Natural growth leaves out people moving in or out.'],
+    ['Population change', H, 'The birth rate is the number of live births in a year for every', '1,000 people', '100 people', '10 people', '1,00,000 people', 'Birth and death rates are counted per 1,000 people.'],
+    ['Population composition', M, 'The literacy rate is the percentage of people who', 'can read and write', 'live in towns', 'are over 60 years old', 'work in factories', 'In India, a person aged 7 or above who can read and write with understanding is counted as literate.'],
+  ],
+  [UL]: [
+    ['City government', M, 'The elected head of a Municipal Corporation is usually called the', 'Mayor', 'Sarpanch', 'Collector', 'Governor', 'Ward councillors elect the Mayor in most cities.'],
+    ['Urbanisation', M, 'The growth of towns and cities as people move from villages is called', 'urbanisation', 'afforestation', 'irrigation', 'deforestation', 'Cities grow as people come for jobs, education and services.'],
+    ['City government', M, 'A city is divided into smaller areas, each electing a councillor. These areas are called', 'wards', 'tehsils', 'gram sabhas', 'states', 'Each ward elects a councillor to the municipal body.'],
+    ['City services', E, 'Collecting garbage, lighting streets and supplying water in a city are the work of the', 'municipal body', 'Supreme Court', 'Election Commission', 'Gram Panchayat', 'Municipal corporations and councils provide these services.'],
+    ['Urbanisation', H, 'The Smart Cities Mission of the Government of India was launched in', '2015', '2005', '1991', '2020', 'It was launched in June 2015 to improve services in 100 cities.'],
+  ],
+};
+
 export function social9(r) {
   const out = [];
-  for (const [chapter, rows] of Object.entries(ROWS)) {
-    for (const [topic, difficulty, prompt, correct, w1, w2, w3, explanation] of rows) {
-      out.push(make(r, { section: S, chapter, topic, difficulty, prompt, correct, wrong: [w1, w2, w3], explanation }));
+  const add = (chapter, [topic, difficulty, prompt, correct, w1, w2, w3, explanation]) =>
+    out.push(make(r, { section: S, chapter, topic, difficulty, prompt, correct, wrong: [w1, w2, w3], explanation }));
+  for (const rows of Object.values(ROWS)) {
+    for (const row of rows) {
+      const chapter = row[2] in BY_PROMPT ? BY_PROMPT[row[2]] : CHAPTER_OF[row[0]];
+      if (chapter) add(chapter, row);
     }
   }
+  for (const [chapter, rows] of Object.entries(NEW)) rows.forEach((row) => add(chapter, row));
+  for (const c of CHAPTERS) if (!out.some((q) => q.chapter === c)) throw new Error(`Social Science: no question for ${c}`);
   return out;
 }

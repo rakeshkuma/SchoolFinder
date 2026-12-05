@@ -68,6 +68,11 @@ public class SeoHeadService {
     private static final Pattern EXAM_GUIDE = Pattern.compile("^/exams/([a-z0-9-]+)/guide/?$");
     /** Exams whose /exams/{slug} is a preparation dashboard, with the guide at /exams/{slug}/guide. */
     public static final java.util.Set<String> PREP_PAGES = java.util.Set.of("jnvst", "aissee", "netarhat");
+    /**
+     * The RMS CET preparation page and the exam's guide. The guide kept its address (/exams/rms-cet, an exam slug), so
+     * rms-cet is not in {@link #PREP_PAGES}; the two pages link to each other.
+     */
+    public static final String RMS_PREP = "/exams/rms", RMS_GUIDE = "/exams/rms-cet";
     private static final Pattern EXAM_CLASS = Pattern.compile("^/exams/class/(\\d{1,2})/?$");
     private static final Pattern EXAM_STATE = Pattern.compile("^/exams/state/([a-z0-9-]+)/?$");
     /** A practice set; progress, attempts and sessions under /exams/practice are private and handled first. */
@@ -141,8 +146,10 @@ public class SeoHeadService {
             page("/exams/finder", "Which entrance exams can my child take?", "Answer up to four questions (class, "
                     + "state, school type, boarding) to see which school entrance exams may fit and why. Confirm each rule in the official notice."),
             // The RMS CET preparation page; the exam's own guide stays at /exams/rms-cet (an exam slug).
-            page("/exams/rms", "RMS CET Class 6 and 9 Preparation: Free Mock Tests", "Rashtriya Military Schools CET practice: "
-                    + "Class 6 and Class 9 mock tests in the NTA pattern, topic-wise questions and a study plan. Our own questions."),
+            // Its terms are the mock-test and practice ones ("rms entrance exam practice for class 9", "rashtriya military school
+            // mock test"); "rms cet 2026" (2,400 a month) and the exam-date terms are the guide's (Ubersuggest, India, 5 Dec 2026).
+            page(RMS_PREP, "RMS CET Mock Test for Class 6 and 9: Free Practice", "Free RMS CET mock tests for Class 6 and Class 9 "
+                    + "in the NTA pattern: 200 questions in 150 minutes, topic-wise practice and a study plan. Original questions."),
             page("/exams/practice", "Free practice tests: entrance, Olympiad and school exams", "Original "
                     + "quizzes and timed mock tests for JNVST, AISSEE, Netarhat, Olympiads and school subjects, many in English and "
                     + "Hindi. Our own questions, not official."),
@@ -391,6 +398,10 @@ public class SeoHeadService {
                 String crumb = p.equals("/rankings") ? "Rankings" : "Notifications";
                 return tags(page[0] + " | " + SITE, description, baseUrl + p, null, false, List.of(
                         crumbs(listItem(1, "Home", baseUrl + "/"), listItem(2, crumb, baseUrl + p)), collection));
+            } else if (p.equals(RMS_PREP)) {
+                // Named as the page's visible breadcrumb (Home › Exams) and the menu ("Rashtriya Military Schools (RMS)") name it.
+                return tags(page[0] + " | " + SITE, description, baseUrl + p, null, false, crumbs(listItem(1, "Home", baseUrl + "/"),
+                        listItem(2, "Entrance exams", baseUrl + "/exams"), listItem(3, "RMS CET preparation", baseUrl + p)));
             } else if (p.startsWith("/rankings/")) {
                 return tags(page[0] + " | " + SITE, description, baseUrl + p, null, false,
                         crumbs(listItem(1, "Home", baseUrl + "/"), listItem(2, "Rankings", baseUrl + "/rankings"), listItem(3, page[0], baseUrl + p)));
@@ -1335,6 +1346,11 @@ public class SeoHeadService {
             // "aissee 2027 registration" has 1,000 searches a month and "aissee 2027 exam date" 260 (difficulty 15 and 5),
             // against 30 for "aissee 2027 syllabus" (Ubersuggest, India, 2 Dec 2026). The guide covers all of them.
             return examName(e) + ": exam date, registration, eligibility, syllabus";
+        }
+        if ("rms-cet".equals(e.slug())) {
+            // "rms cet 2026" has 2,400 searches a month, "rms entrance exam" 590 and "rms entrance exam 2026 date" 110;
+            // syllabus terms 50–90 each (Ubersuggest, India, 5 Dec 2026). Mock tests are the /exams/rms page's terms.
+            return examName(e) + ": exam date, eligibility, pattern, syllabus";
         }
         String covers = e.kind() == ExamKind.SELECTION_PROCESS ? ": eligibility, dates and admission steps"
                 : ": eligibility, dates, pattern and syllabus";

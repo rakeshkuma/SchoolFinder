@@ -1885,9 +1885,9 @@
     {
       "slug": "rms-cet",
       "shortName": "RMS CET",
-      "name": "Rashtriya Military Schools Common Entrance Test (CET) – Class VI & IX",
+      "name": "Rashtriya Military Schools Common Entrance Test (RMS CET) – Class VI & IX",
       "kind": "ENTRANCE_TEST",
-      "conductingAuthority": "Rashtriya Military Schools (Ministry of Defence)",
+      "conductingAuthority": "National Testing Agency (NTA) for the Rashtriya Military Schools (Ministry of Defence)",
       "scope": "NATIONAL",
       "stateCodes": [],
       "schoolTypes": [
@@ -1900,69 +1900,438 @@
         9
       ],
       "boarding": "BOARDING",
-      "applicationFree": null,
+      "applicationFree": false,
       "examMode": "PEN_PAPER",
-      "currentCycle": "RMS CET 2027-28",
+      "currentCycle": "RMS-CET-2026",
       "academicSession": "2027-28",
-      "summary": "An automated OMR-based common entrance test followed by interview. All admissions are as boarders — no day scholars. Applications are online (portal linked from the RMS website).",
+      "summary": "A pen-and-paper (OMR) entrance test conducted by the National Testing Agency for admission to Class VI and Class IX of the five Rashtriya Military Schools, followed by an interview and a medical examination. RMS CET-2026, for the 2027-28 session, is on 13 December 2026. All admissions are as boarders.",
       "content": {
-        "forSchools": "Rashtriya Military Schools at Chail, Ajmer, Belgaum, Bengaluru and Dholpur — boarding schools affiliated to CBSE",
+        "forSchools": "The five Rashtriya Military Schools: Chail (Himachal Pradesh), Ajmer and Dholpur (Rajasthan), and Belagavi (Belgaum) and Bengaluru (Karnataka). They are English-medium residential schools run by the Ministry of Defence.",
         "entryClassText": "Class VI and Class IX",
         "eligibility": [
-          "Class VI: not less than 10 and not more than 12 years as on 31 March of the year of admission.",
-          "Class IX: not less than 13 and not more than 15 years as on 31 March of the year of admission.",
-          "Admission against available vacancies; check the latest CET notification for whether girls are eligible (the RMS site’s admission page and its application link differ on this)."
+          "Class VI: 10 to 13 years as on 31 March 2027, that is, born between 1 April 2014 and 31 March 2017 (both days inclusive).",
+          "Class IX: 13 to 16 years as on 31 March 2027, that is, born between 1 April 2011 and 31 March 2014 (both days inclusive).",
+          "Wards of armed forces personnel killed in action get six months' relaxation in the upper age limit.",
+          "Seats, reservation and the other conditions of admission are in the NTA information bulletin."
         ],
         "pattern": [
           {
-            "title": "CET",
+            "title": "Class VI — 200 questions, 200 marks, 150 minutes",
             "sections": [
               {
-                "name": "OMR-based written test",
-                "questions": null,
-                "marks": null,
+                "name": "English",
+                "questions": 50,
+                "marks": 50,
                 "duration": null
               },
               {
-                "name": "Interview / medical",
-                "questions": null,
-                "marks": null,
+                "name": "Intelligence",
+                "questions": 50,
+                "marks": 50,
+                "duration": null
+              },
+              {
+                "name": "Mathematics",
+                "questions": 50,
+                "marks": 50,
+                "duration": null
+              },
+              {
+                "name": "General Knowledge",
+                "questions": 50,
+                "marks": 50,
                 "duration": null
               }
             ],
             "notes": [
-              "Subjects as listed in the CET notification."
+              "One mark a question; no negative marking.",
+              "English is qualifying (35%); Intelligence, Mathematics and General Knowledge need 40% each.",
+              "The paper is in English and Hindi, except the English section.",
+              "Interview: 20 marks."
+            ]
+          },
+          {
+            "title": "Class IX — 200 questions, 200 marks, 150 minutes",
+            "sections": [
+              {
+                "name": "Paper I: English",
+                "questions": 50,
+                "marks": 50,
+                "duration": null
+              },
+              {
+                "name": "Paper I: Hindi",
+                "questions": 20,
+                "marks": 20,
+                "duration": null
+              },
+              {
+                "name": "Paper I: Social Science",
+                "questions": 30,
+                "marks": 30,
+                "duration": null
+              },
+              {
+                "name": "Paper II: Mathematics",
+                "questions": 50,
+                "marks": 50,
+                "duration": null
+              },
+              {
+                "name": "Paper II: Science",
+                "questions": 50,
+                "marks": 50,
+                "duration": null
+              }
+            ],
+            "notes": [
+              "One mark a question; no negative marking. A candidate needs 50% in Paper I and 50% in Paper II.",
+              "The paper is in English only; the Hindi section is in Hindi.",
+              "Social Science follows the revised syllabus in NTA's corrigendum of 6 November 2026.",
+              "Interview: 50 marks."
             ]
           }
         ],
         "syllabus": [
           {
-            "area": "Scheme",
+            "area": "Class VI English",
             "topics": [
-              "As published in the latest CET notification"
+              "Comprehension Passages",
+              "Synonyms",
+              "Antonyms",
+              "Spelling Check",
+              "Singular/Plural",
+              "Gender",
+              "Collective Nouns",
+              "Noun and its kinds",
+              "Kinds of Pronouns",
+              "Adjective",
+              "Adverb",
+              "Articles",
+              "Preposition",
+              "Conjunction",
+              "Interjection",
+              "Verbs and Tense",
+              "Modals",
+              "Question Tags",
+              "Active/Passive Voice",
+              "Reported Speech",
+              "Affirmative/Interrogative",
+              "Sentences",
+              "Ordering of words",
+              "Error Correction",
+              "Confusion Words",
+              "Idioms & Phrases",
+              "Vocabulary",
+              "Rhyming Words"
+            ]
+          },
+          {
+            "area": "Class VI Intelligence",
+            "topics": [
+              "Series",
+              "Analogy",
+              "Classification",
+              "Coding-Decoding",
+              "Blood Relation",
+              "Clock and Calendar",
+              "Direction Sense",
+              "Ranking Test",
+              "Alphabetical Order",
+              "Inserting Number",
+              "Puzzle",
+              "Decision Making",
+              "Non-verbal reasoning"
+            ]
+          },
+          {
+            "area": "Class VI Mathematics",
+            "topics": [
+              "Number System",
+              "Operation on Numbers",
+              "Prime and Composite",
+              "LCM & HCF",
+              "Fractions",
+              "Fractional Numbers",
+              "Simplification",
+              "Mental Arithmetic",
+              "Pattern",
+              "Unitary Method",
+              "Ratio and Proportion",
+              "Percentage",
+              "Average",
+              "Profit and Loss",
+              "Simple Interest",
+              "Money",
+              "Time",
+              "Speed and Time",
+              "Weight",
+              "Capacity",
+              "Conversion of Units",
+              "Temperature",
+              "Roman Numerals",
+              "Measurement",
+              "Volume of Cube/Cuboid",
+              "Types of Angles",
+              "Plane Figures",
+              "Geometry Shapes",
+              "Circle",
+              "Data Handling"
+            ]
+          },
+          {
+            "area": "Class VI General Knowledge",
+            "topics": [
+              "States",
+              "UTs",
+              "Discover India",
+              "National Symbols",
+              "Historical Monuments",
+              "Important Dates",
+              "Books and Authors",
+              "Indian Literary and Cultural Awards",
+              "Literature, Art and Music",
+              "Food, Culture and Languages",
+              "Major Religions",
+              "Sports and Games",
+              "Our Defence Forces",
+              "International Organisations",
+              "Atomic Power Stations in India",
+              "Scientific Devices",
+              "Scientific World",
+              "Shape of Earth and Gravitation",
+              "Mapping the World",
+              "Mountain Terrain",
+              "Nature",
+              "Natural Calamities",
+              "Water Cycle",
+              "Water Experiments",
+              "Traditional Water Harvesting",
+              "Water Pollution and Microbial Diseases",
+              "Fossil Fuels",
+              "Cooking and Preserving",
+              "Taste and Digestion",
+              "Functions of Body Parts",
+              "Super Senses",
+              "Young Ones of Animals",
+              "Animals and Humans",
+              "Germination and Seed Dispersal",
+              "Life of Farmers",
+              "Tribal Communities and Forest Produce"
+            ]
+          },
+          {
+            "area": "Class IX English",
+            "topics": [
+              "Comprehension Passages",
+              "Synonyms",
+              "Antonyms",
+              "Spelling Check",
+              "Change of Number",
+              "Change of Gender",
+              "Noun and its kinds",
+              "Kinds of Pronouns",
+              "Adjective",
+              "Adverb",
+              "Determiners",
+              "Preposition",
+              "Conjunction",
+              "Interjection",
+              "Verbs and Tense",
+              "Subject-Verb Agreement",
+              "Question Tags",
+              "Active/Passive Voice",
+              "Reported Speech",
+              "Conditions",
+              "Phrases and Clauses",
+              "Para Jumbled",
+              "Error Correction",
+              "Confusion Words",
+              "Idioms & Phrases",
+              "Vocabulary"
+            ]
+          },
+          {
+            "area": "Class IX Hindi",
+            "topics": [
+              "संधि",
+              "समास",
+              "उपसर्ग एवं प्रत्यय",
+              "शब्द-भंडार",
+              "मुहावरे और लोकोक्तियाँ",
+              "लिंग",
+              "वचन",
+              "वर्ण-विचार",
+              "वर्तनी",
+              "शब्द विचार",
+              "संज्ञा",
+              "संज्ञा के विकार",
+              "सर्वनाम",
+              "विशेषण",
+              "क्रिया",
+              "काल",
+              "कारक",
+              "वाच्य",
+              "विराम-चिह्न",
+              "अलंकार",
+              "अविकारी शब्द-अव्यय",
+              "पद परिचय",
+              "अशुद्ध वाक्यों का संशोधन"
+            ]
+          },
+          {
+            "area": "Class IX Social Science (revised, 6 Nov 2026)",
+            "topics": [
+              "Natural Resources and Their Use",
+              "Reshaping India's Political Map",
+              "The Rise of the Marathas",
+              "The Colonial Era in India",
+              "Universal Franchise and India's Electoral System",
+              "The Parliamentary System: Legislature and Executive",
+              "Factors of Production",
+              "World Geography: Some Glimpses",
+              "India's Long Road to Independence",
+              "Cultural Currents: 13th to 17th Centuries",
+              "A Journey Through Indian Architecture",
+              "The Role of the Judiciary in Our Society",
+              "Citizenship: Rights and Duties",
+              "Dynamics of Population",
+              "India's Urban Landscape"
+            ]
+          },
+          {
+            "area": "Class IX Mathematics",
+            "topics": [
+              "Rational Numbers",
+              "Integers",
+              "Exponents",
+              "Squares and Square Roots",
+              "Cubes and Cube Roots",
+              "Algebraic Expressions and Identities",
+              "Factorisation",
+              "Linear Equations",
+              "Ratio",
+              "Unitary Method",
+              "Percentage",
+              "Profit and Loss",
+              "SI and CI",
+              "Direct and Inverse Proportion",
+              "Time and Work",
+              "Distance",
+              "Lines and Angles",
+              "Parallel Lines",
+              "Triangle Properties",
+              "Polygons",
+              "Quadrilaterals",
+              "Practical Geometry",
+              "Symmetry",
+              "Euler's Formula",
+              "Mensuration",
+              "Area of Circle",
+              "Area/Volume",
+              "Volume of Cube/Cuboid",
+              "Unit Conversion of Area/Volume",
+              "Average/Median/Mode",
+              "Data Handling",
+              "Pie Chart",
+              "Graphs",
+              "Probability",
+              "Divisibility",
+              "Roman Numerals",
+              "Temperature °C/°F"
+            ]
+          },
+          {
+            "area": "Class IX Science",
+            "topics": [
+              "Crop Production",
+              "Microorganisms",
+              "Cell",
+              "Reproduction in Plants/Animals/Organisms",
+              "Adolescence",
+              "Puberty",
+              "Endocrine Glands and Hormones",
+              "Nutrition in Plants",
+              "Transportation",
+              "Forests",
+              "Conservation of Plants and Animals",
+              "Force and Pressure",
+              "Friction",
+              "Types of Friction",
+              "Heat",
+              "Motion and Time",
+              "Sound and Light",
+              "Reflection and Dispersion of Light",
+              "Electric Current and its Effects",
+              "Chemical Effects of Current",
+              "Electroplating",
+              "Acids, Bases and Salts",
+              "Metals and Non-metals",
+              "Physical and Chemical Changes",
+              "Coal and Petroleum",
+              "Combustion and Flame",
+              "Synthetic Fibres and Plastics",
+              "Global Warming",
+              "Natural Phenomena"
             ]
           }
         ],
         "selection": [
-          "Merit in the CET, interview, medical fitness and reservation of vacancies as notified."
+          "Candidates who reach the qualifying marks in the written test are called for an interview (Class VI: 20 marks; Class IX: 50 marks) and a medical examination.",
+          "Admission is in order of merit against the vacancies notified for each school, as the bulletin sets out."
         ],
-        "fee": "Annual fee (revised, effective 2020-21): ₹12,000 (entitled OR category), ₹18,000 (JCO), ₹32,000 (non-entitled officers), ₹51,000 (non-entitled civilians); SC/ST pay 25% of their category fee; no tuition fee for wards of personnel killed in action.",
+        "fee": "₹1,000 (General and OBC-NCL); ₹750 (SC, ST and wards of armed forces personnel killed in action). Late fee ₹500 (21–25 October 2026).",
         "preparation": [
           {
-            "step": "Watch for the CET notification",
-            "detail": "It is published in Employment News and on the RMS website; registration is online."
+            "step": "Learn the pattern and the qualifying marks",
+            "detail": "Class VI needs 35% in English and 40% in each other section; Class IX needs 50% in each paper."
           },
           {
-            "step": "Prepare Mathematics, English, reasoning and GK",
-            "detail": "Use school textbooks of the class you are completing; practise OMR-style timed tests."
+            "step": "Practise in the exam pattern",
+            "detail": "Take full 200-question mocks in 150 minutes and mark answers as you would on an OMR sheet."
           },
           {
-            "step": "Prepare for interview and medical",
-            "detail": "Shortlisted candidates are interviewed; all admissions are residential."
+            "step": "Prepare for the interview and medical",
+            "detail": "Shortlisted candidates are interviewed and medically examined; all admissions are residential."
           }
         ],
         "documents": [],
         "faq": [
+          {
+            "question": "When is RMS CET 2026?",
+            "answer": "On 13 December 2026 (Sunday). NTA conducts it as a pen-and-paper (OMR) test for admission to Class VI and Class IX in the 2027-28 session. NTA released the advance exam-city slips on 26 November 2026 and issues admit cards separately on its RMS CET website.",
+            "guidance": false
+          },
+          {
+            "question": "What is the age limit for RMS CET Class 6 and Class 9?",
+            "answer": "Class 6: born between 1 April 2014 and 31 March 2017. Class 9: born between 1 April 2011 and 31 March 2014 (both days inclusive). Wards of armed forces personnel killed in action get six months' relaxation in the upper age limit.",
+            "guidance": false
+          },
+          {
+            "question": "What is the RMS CET exam pattern?",
+            "answer": "Both classes: 200 one-mark questions in 150 minutes, with no negative marking. Class 6: English, Intelligence, Mathematics and General Knowledge, 50 questions each. Class 9: Paper I (English 50, Hindi 20, Social Science 30) and Paper II (Mathematics 50, Science 50).",
+            "guidance": false
+          },
+          {
+            "question": "What are the qualifying marks in RMS CET?",
+            "answer": "Class 6: 35% in English and 40% in each of Intelligence, Mathematics and General Knowledge. Class 9: 50% in Paper I and 50% in Paper II. Then come an interview (20 marks for Class 6, 50 for Class 9) and a medical examination.",
+            "guidance": false
+          },
+          {
+            "question": "Has the RMS CET Class 9 Social Science syllabus changed?",
+            "answer": "Yes. NTA's corrigendum of 6 November 2026 replaced it with the chapters of NCERT's \"Exploring Society: India and Beyond\", Parts 1 and 2. The syllabus of other classes and subjects is unchanged.",
+            "guidance": false
+          },
+          {
+            "question": "Where can I find RMS CET previous year question papers?",
+            "answer": "We found no RMS CET previous-year paper on an official website. After the test, NTA displays the question papers and provisional answer keys on its RMS CET website for candidates to challenge. The practice questions on SchoolDhundo are written by us, not taken from past papers.",
+            "guidance": false
+          },
+          {
+            "question": "How many Rashtriya Military Schools are there?",
+            "answer": "Five: Chail in Himachal Pradesh, Ajmer and Dholpur in Rajasthan, and Belagavi (Belgaum) and Bengaluru in Karnataka.",
+            "guidance": false
+          },
           {
             "question": "Are day scholars admitted to Rashtriya Military Schools?",
             "answer": "No. All admissions are as boarders.",
@@ -1970,41 +2339,127 @@
           }
         ],
         "papers": [],
-        "papersNote": "The RMS website does not publish past question papers or answer keys, so none are listed.",
+        "papersNote": "No previous-year RMS CET paper was found on an official website. After the test, NTA displays the question papers and provisional answer keys on its RMS CET website; they will be linked here, not copied.",
         "officialLinks": [
           {
-            "label": "RMS admission procedure",
+            "label": "NTA RMS CET website (notices, admit card, answer keys)",
+            "url": "https://exams.nta.nic.in/rmscet/"
+          },
+          {
+            "label": "RMS CET-2026 information bulletin (NTA, PDF)",
+            "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/10/20261015369621797.pdf"
+          },
+          {
+            "label": "Corrigendum: revised Class IX Social Science syllabus (6 Nov 2026, PDF)",
+            "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/202611071460576263.pdf"
+          },
+          {
+            "label": "Advance exam-city intimation notice (26 Nov 2026, PDF)",
+            "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/20261126721409967.pdf"
+          },
+          {
+            "label": "Rashtriya Military Schools: admission procedure",
             "url": "https://www.rashtriyamilitaryschools.edu.in/admission.html"
-          },
-          {
-            "label": "RMS fee structure",
-            "url": "https://www.rashtriyamilitaryschools.edu.in/fee-structure.html"
-          },
-          {
-            "label": "RMS application portal",
-            "url": "https://apply-delhi.nielit.gov.in/"
           }
         ],
         "sources": [
           {
-            "label": "RMS admission procedure",
-            "url": "https://www.rashtriyamilitaryschools.edu.in/admission.html"
+            "label": "NTA public notice, 23 Sep 2026: applications, eligibility, fee and exam date",
+            "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/09/20260924964301053.pdf"
           },
           {
-            "label": "RMS fee structure",
-            "url": "https://www.rashtriyamilitaryschools.edu.in/fee-structure.html"
+            "label": "NTA RMS CET-2026 information bulletin",
+            "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/10/20261015369621797.pdf"
+          },
+          {
+            "label": "NTA corrigendum, 6 Nov 2026: Class IX Social Science syllabus",
+            "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/202611071460576263.pdf"
+          },
+          {
+            "label": "NTA notice, 26 Nov 2026: exam city intimation and exam date",
+            "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/20261126721409967.pdf"
           }
         ],
-        "languages": null,
+        "languages": "Class VI: English and Hindi (the English section in English). Class IX: English (the Hindi section in Hindi).",
         "applicationSteps": null,
-        "examDay": null
+        "examDay": [
+          "13 December 2026 (Sunday): one sitting of 150 minutes, pen and paper; answers are marked on an OMR sheet.",
+          "Take the admit card from the NTA RMS CET website; the exam-city slip is not an admit card."
+        ]
       },
       "displayOrder": 50,
-      "lastVerifiedOn": "2026-10-24",
+      "lastVerifiedOn": "2026-12-05",
       "verificationStatus": "VERIFIED",
       "published": true,
-      "dates": [],
-      "notices": []
+      "dates": [
+        {
+          "cycle": "RMS-CET-2026",
+          "kind": "APPLICATION_START",
+          "label": "Online applications opened",
+          "startsOn": "2026-09-23",
+          "endsOn": null,
+          "precision": "DAY",
+          "confirmed": true,
+          "note": null,
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/09/20260924964301053.pdf"
+        },
+        {
+          "cycle": "RMS-CET-2026",
+          "kind": "APPLICATION_END",
+          "label": "Last date to apply (5:00 p.m.) and pay the fee (11:50 p.m.)",
+          "startsOn": "2026-10-20",
+          "endsOn": null,
+          "precision": "DAY",
+          "confirmed": true,
+          "note": null,
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/09/20260924964301053.pdf"
+        },
+        {
+          "cycle": "RMS-CET-2026",
+          "kind": "LATE_APPLICATION_END",
+          "label": "Late applications with a ₹500 late fee",
+          "startsOn": "2026-10-21",
+          "endsOn": "2026-10-25",
+          "precision": "DAY",
+          "confirmed": true,
+          "note": null,
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/09/20260924964301053.pdf"
+        },
+        {
+          "cycle": "RMS-CET-2026",
+          "kind": "EXAM",
+          "label": "Entrance test (pen and paper, OMR)",
+          "startsOn": "2026-12-13",
+          "endsOn": null,
+          "precision": "DAY",
+          "confirmed": true,
+          "note": null,
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/20261126721409967.pdf"
+        }
+      ],
+      "notices": [
+        {
+          "cycle": "RMS-CET-2026",
+          "kind": "NOTIFICATION",
+          "title": "Inviting Online Application Form for Rashtriya Military School Common Entrance Test (RMS CET)-2026",
+          "publishedOn": "2026-09-23",
+          "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/09/20260924964301053.pdf"
+        },
+        {
+          "cycle": "RMS-CET-2026",
+          "kind": "OTHER",
+          "title": "Corrigendum regarding revision/change in the syllabus of Social Science for Class IX of the Rashtriya Military Schools (RMS) Examination",
+          "publishedOn": "2026-11-06",
+          "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/202611071460576263.pdf"
+        },
+        {
+          "cycle": "RMS-CET-2026",
+          "kind": "OTHER",
+          "title": "Advance Intimation of Examination City allotted to the applicants of the Rashtriya Military School Common Entrance Test (RMS CET)-2026",
+          "publishedOn": "2026-11-26",
+          "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/20261126721409967.pdf"
+        }
+      ]
     },
     {
       "slug": "emrs-odisha",

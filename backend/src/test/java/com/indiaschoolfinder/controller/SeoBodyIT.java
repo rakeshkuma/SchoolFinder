@@ -155,6 +155,15 @@ class SeoBodyIT extends AbstractIntegrationTest {
         assertThat(fetch("/api/v1/seo/body/exams/jnvst/guide")).contains("Is there a waiting list or second list?")
                 .contains("NVS does not release wait-lists");
         assertThat(fetch("/api/v1/seo/head/exams/jnvst/guide")).contains("\"name\":\"When will the JNVST 2027 result be announced?\"");
+        // RMS CET: the guide (/exams/rms-cet) has the NTA dates and links the preparation page (/exams/rms), which carries the
+        // dates, both classes' patterns and links back, without the eligibility that is on the guide.
+        assertThat(fetch("/api/v1/seo/body/exams/rms-cet")).contains("13 Dec 2026").contains("born between 1 April 2014 and 31 March 2017")
+                .contains("href=\"/exams/rms\">RMS CET mock tests for Class 6 and Class 9");
+        assertThat(fetch("/api/v1/seo/body/exams/rms")).contains("<h1>RMS CET Mock Test for Class 6 and 9: Free Practice</h1>")
+                .contains("Class IX — 200 questions").contains("href=\"/exams/rms-cet\"").contains("13 Dec 2026")
+                .doesNotContain("<h2>Eligibility</h2>");
+        assertThat(mockMvc.perform(get("/sitemaps/exams.xml")).andReturn().getResponse().getContentAsString())
+                .contains("/exams/rms</loc>").contains("/exams/rms-cet</loc>");
         // Fixed pages under /exams are not exams.
         assertThat(fetch("/api/v1/seo/body/exams/practice")).contains("<h1>").doesNotContain("Official links");
         // The hub and the class pages link every exam's guide (prep exams to their /guide), as the app lists them.

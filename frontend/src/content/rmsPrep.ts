@@ -13,7 +13,9 @@ export const RMS_GUIDE = '/exams/rms-cet';
 export const RMS_PATH = '/exams/rms';
 export const RMS_LEVEL_6 = 'Class V';
 export const RMS_LEVEL_9 = 'Class VIII';
-export const RMS_BULLETIN = 'https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/09/202609231286926518.pdf';
+/** The information bulletin NTA's RMS CET page links to (15 Oct 2026 upload; the pattern was read from the 23 Sep 2026 copy, see tools/practice/rms/README.md). */
+export const RMS_BULLETIN = 'https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/10/20261015369621797.pdf';
+const CORRIGENDUM = 'https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/202611071460576263.pdf';
 const FAQ = 'https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/10/202610181525998791.pdf';
 const NTA_RMS = 'https://exams.nta.nic.in/rmscet/';
 const CHECKED = '2026-12-05';
@@ -133,11 +135,24 @@ const SECTIONS_9: PrepSection[] = [
   {
     key: 'social', section: 'Social Science', icon: 'globe', tone: 'from-amber-600 to-amber-400',
     name: { en: 'Social Science (Paper I)', hi: 'सामाजिक विज्ञान (पेपर I)' }, questions: 30, marks: 30,
-    about: { en: 'History ("Our Pasts"), Social and Political Life, and Resources and Development, at NCERT Class VII–VIII level.', hi: 'इतिहास ("हमारे अतीत"), सामाजिक एवं राजनीतिक जीवन, तथा संसाधन और विकास, NCERT कक्षा 7–8 स्तर पर।' },
-    topics: [ch('History: Our Pasts', 'इतिहास: हमारे अतीत'), ch('Social and Political Life', 'सामाजिक एवं राजनीतिक जीवन'), ch('Resources and Development', 'संसाधन और विकास')],
+    about: {
+      en: 'The revised syllabus in NTA\'s corrigendum of 6 November 2026: the 15 chapters of NCERT "Exploring Society: India and Beyond", Parts 1 and 2.',
+      hi: 'NTA के 6 नवंबर 2026 के शुद्धिपत्र का संशोधित पाठ्यक्रम: NCERT "Exploring Society: India and Beyond" भाग 1 और 2 के 15 अध्याय।',
+    },
+    topics: [
+      ch('Natural Resources and Their Use', 'प्राकृतिक संसाधन और उनका उपयोग'), ch("Reshaping India's Political Map", 'भारत के राजनीतिक मानचित्र का पुनर्गठन'),
+      ch('The Rise of the Marathas', 'मराठों का उदय'), ch('The Colonial Era in India', 'भारत में औपनिवेशिक काल'),
+      ch("Universal Franchise and India's Electoral System", 'सार्वभौमिक मताधिकार और भारत की चुनाव प्रणाली'),
+      ch('The Parliamentary System: Legislature and Executive', 'संसदीय प्रणाली: विधायिका और कार्यपालिका'), ch('Factors of Production', 'उत्पादन के कारक'),
+      ch('World Geography: Some Glimpses', 'विश्व भूगोल: कुछ झलकियाँ'), ch("India's Long Road to Independence", 'स्वतंत्रता की ओर भारत की लंबी यात्रा'),
+      ch('Cultural Currents: 13th to 17th Centuries', 'सांस्कृतिक धाराएँ: 13वीं से 17वीं शताब्दी'), ch('A Journey Through Indian Architecture', 'भारतीय वास्तुकला की यात्रा'),
+      ch('The Role of the Judiciary in Our Society', 'हमारे समाज में न्यायपालिका की भूमिका'), ch('Citizenship: Rights and Duties', 'नागरिकता: अधिकार और कर्तव्य'),
+      ch('Dynamics of Population', 'जनसंख्या की गतिशीलता'), ch("India's Urban Landscape", 'भारत का नगरीय परिदृश्य'),
+    ],
     tips: [
-      { en: 'Make a timeline of dates from 1526 to 1950 and revise it often.', hi: '1526 से 1950 तक की तिथियों की समय-रेखा बनाइए और बार-बार दोहराइए।' },
-      { en: 'Learn which body does what: Parliament, the courts, the Election Commission and local government.', hi: 'कौन क्या करता है, सीखिए: संसद, न्यायालय, चुनाव आयोग और स्थानीय शासन।' },
+      { en: 'Read the revised syllabus on the NTA website: it replaced the bulletin\'s Social Science list for Class IX.', hi: 'NTA की वेबसाइट पर संशोधित पाठ्यक्रम पढ़िए: कक्षा 9 के सामाजिक विज्ञान में इसने बुलेटिन की सूची बदल दी है।' },
+      { en: 'Make a timeline from the Delhi Sultans to 1947 and revise it often.', hi: 'दिल्ली सल्तनत से 1947 तक की समय-रेखा बनाइए और बार-बार दोहराइए।' },
+      { en: 'Learn which body does what: Parliament, the President, the courts and the Election Commission.', hi: 'कौन क्या करता है, सीखिए: संसद, राष्ट्रपति, न्यायालय और चुनाव आयोग।' },
     ],
   },
   {
@@ -300,7 +315,7 @@ const config = (cls: 6 | 9): PrepConfig => ({
   guidePath: RMS_GUIDE,
   hindiFilter: false,
   bankLanguages: cls === 6 ? 'English + हिन्दी' : 'English',
-  docTitle: `RMS CET Class ${cls} Preparation: Free Mock Tests | Rashtriya Military Schools`,
+  docTitle: `RMS CET Mock Test for Class ${cls}: Free Practice | Rashtriya Military Schools`,
   breadcrumb: 'Rashtriya Military Schools (RMS)',
   firstMock: `rms-cet-class${cls}-mock-1`,
   T: text(cls),
@@ -311,7 +326,8 @@ const config = (cls: 6 | 9): PrepConfig => ({
   mockLine: (m, t) => `${m.questionCount} ${t(JT.questions)} · ${m.durationMinutes} min · 200 ${t(JT.marks)}`,
   links: [
     [NTA_RMS, { en: 'NTA RMS CET website (notices, admit card, answer keys)', hi: 'NTA की RMS CET वेबसाइट (सूचनाएँ, प्रवेश पत्र, उत्तर कुंजियाँ)' }],
-    [RMS_BULLETIN, { en: 'RMS CET-2026 final information bulletin (PDF)', hi: 'RMS CET-2026 अंतिम सूचना बुलेटिन (PDF)' }],
+    [RMS_BULLETIN, { en: 'RMS CET-2026 information bulletin (PDF)', hi: 'RMS CET-2026 सूचना बुलेटिन (PDF)' }],
+    [CORRIGENDUM, { en: 'Corrigendum: revised Class IX Social Science syllabus (6 Nov 2026, PDF)', hi: 'शुद्धिपत्र: कक्षा 9 सामाजिक विज्ञान का संशोधित पाठ्यक्रम (6 नवंबर 2026, PDF)' }],
     [FAQ, { en: 'RMS CET-2026 FAQs (PDF)', hi: 'RMS CET-2026 सामान्य प्रश्न (PDF)' }],
     ['https://nta.ac.in/', { en: 'National Testing Agency', hi: 'राष्ट्रीय परीक्षा एजेंसी (NTA)' }],
   ],
