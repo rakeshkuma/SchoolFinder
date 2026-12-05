@@ -45,6 +45,7 @@ const JnvstAnswerKeySetsPage = page(() => import('./pages/JnvstAnswerKeySetsPage
 const JnvstAnswerKeySetRedirect = page(() => import('./pages/JnvstAnswerKeySetsPage'), 'JnvstAnswerKeySetRedirect');
 const AisseePrepPage = page(() => import('./pages/AisseePrepPage'), 'AisseePrepPage');
 const NetarhatPrepPage = page(() => import('./pages/NetarhatPrepPage'), 'NetarhatPrepPage');
+const RmsPrepPage = page(() => import('./pages/RmsPrepPage'), 'RmsPrepPage');
 const ExamFinderPage = page(() => import('./pages/ExamToolsPages'), 'ExamFinderPage');
 const ExamCalendarPage = page(() => import('./pages/ExamToolsPages'), 'ExamCalendarPage');
 const ExamClassPage = page(() => import('./pages/ExamHubPages'), 'ExamClassPage');
@@ -237,6 +238,7 @@ export default function App() {
               <Route path="exams/jnvst/2027-answer-keys/:set" element={<JnvstAnswerKeySetRedirect />} />
               <Route path="exams/aissee" element={<AisseePrepPage />} />
               <Route path="exams/netarhat" element={<NetarhatPrepPage />} />
+              <Route path="exams/rms" element={<RmsPrepPage />} />
               <Route path="exams/:slug/guide" element={<ExamGuidePage />} />
               <Route path="exams/:slug" element={<ExamGuidePage />} />
               <Route path="boards/:code" element={<BoardPage />} />

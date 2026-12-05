@@ -85,6 +85,9 @@ class SeoHeadIT extends AbstractIntegrationTest {
         assertThat(head("/exams/practice/attempts/12")).contains("noindex");
         assertThat(head("/exams/practice/session")).contains("noindex");
         assertThat(head("/exams/practice")).doesNotContain("noindex").contains("Olympiad");
+        // The RMS CET preparation page is a page of its own, not an unknown exam slug "rms".
+        assertThat(head("/exams/rms")).doesNotContain("noindex").contains("RMS CET Class 6 and 9 Preparation")
+                .contains("href=\"http://localhost/exams/rms\"");
         // Fixed pages each have their own title and canonical address.
         assertThat(head("/about")).contains("<title>About SchoolDhundo | SchoolDhundo</title>")
                 .contains("href=\"http://localhost/about\"");

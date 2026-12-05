@@ -28,7 +28,7 @@ describe('Exam Prep menu', () => {
 
   it('offers the kept destinations once each, and none of the retired ones', () => {
     expect(links).toEqual([
-      '/exams/jnvst', '/exams/aissee', '/exams/netarhat', '/exams',
+      '/exams/jnvst', '/exams/aissee', '/exams/netarhat', '/exams/rms', '/exams',
       '/exams/olympiad',
       '/exams/practice', '/exams/practice/session?mode=DAILY&timer=1', '/exams/resources?type=QUESTION_PAPER',
       '/exams/practice/progress', '/exams/leaderboard',
@@ -42,7 +42,7 @@ describe('Exam Prep menu', () => {
   it('lays out two balanced columns, with no near-empty column', () => {
     const columns = panelColumns(examPrep.sections);
     expect(columns.map((c) => c.map((s) => s.title))).toEqual([['School entrance exams', 'Olympiads'], ['Practice & progress']]);
-    expect(columns.map((c) => c.reduce((n, s) => n + s.items.length, 0))).toEqual([5, 5]);
+    expect(columns.map((c) => c.reduce((n, s) => n + s.items.length, 0))).toEqual([6, 5]);
   });
 
   it('leaves the other menus one column per section', () => {

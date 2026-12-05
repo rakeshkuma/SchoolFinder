@@ -54,6 +54,14 @@ export interface PrepConfig {
   setPrefix?: string;
   /** shows how many practice topics the visitor has tried (the share of the syllabus covered) */
   coverage?: boolean;
+  /** 'chapter': the section chips are the questions' `chapter` names (the syllabus topics) rather than their `topic` */
+  chipsBy?: 'chapter';
+  /** where the exam's eligibility and dates guide is (default /exams/{exam}/guide) */
+  guidePath?: string;
+  /** false: practice started from the Hindi page does not ask for Hindi-only questions (an English-medium paper) */
+  hindiFilter?: boolean;
+  /** the languages the bank is in, shown under the question count (default "English + हिन्दी") */
+  bankLanguages?: string;
   docTitle: string;
   breadcrumb: string;
   firstMock: string;

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Icon } from '../components/common/Icon';
 import { ErrorState } from '../components/common/States';
@@ -27,6 +27,12 @@ const HERO = {
 } satisfies Record<string, Bi>;
 /** The bank section names a preparation section covers (one, or one per language variant). */
 const sectionsOf = (s: PrepSection) => s.variants?.map((v) => v.section) ?? [s.section];
+/** The name a section chip matches in a bank question: its syllabus chapter, or (by default) its topic. */
+const chipOf = (c: PrepConfig, q: PracticeBankQuestion) => (c.chipsBy === 'chapter' ? q.chapter : q.topic);
+/** The session filter for one chip. */
+const chipParam = (c: PrepConfig, name: string) => (c.chipsBy === 'chapter' ? { chapter: name } : { topic: name });
+/** The exam's eligibility and dates guide. */
+const guideOf = (c: PrepConfig) => c.guidePath ?? `/exams/${c.exam}/guide`;
 /** The link to /exams/class/{n}, where every exam for that class is compared side by side (as the server's HTML links it). */
 const compareClass = (n: number): Bi => ({
   en: `Compare every Class ${n} entrance exam`,
@@ -38,8 +44,9 @@ const compareClass = (n: number): Bi => ({
  * Questions, answers and scoring stay in the practice engine (answers never reach the browser before submission);
  * this page only links into it with the right filters. The eligibility and dates guide lives at /exams/{slug}/guide,
  * and old ?tab= links are sent there, the tab as the guide's #fragment (nginx does the same for a page load).
+ * `extra` is shown in the header under the language switch (the Class 6 / Class 9 switch of the RMS page).
  */
-export function ExamPrepPage({ config: c }: { config: PrepConfig }) {
+export function ExamPrepPage({ config: c, extra }: { config: PrepConfig; extra?: ReactNode }) {
   const location = useLocation();
   const [lang, setLang] = useLanguage();
   const t: Tr = (b) => b[lang];
@@ -62,7 +69,7 @@ export function ExamPrepPage({ config: c }: { config: PrepConfig }) {
   // An old /exams/{slug}?tab=… link meant a tab of the guide, which now has its own address (the tab as its fragment).
   const oldTab = sectionOf(new URLSearchParams(location.search).get('tab') ?? '');
   if (new URLSearchParams(location.search).has('tab')) {
-    return <Navigate to={oldTab ? examGuideSection(c.exam, oldTab) : `/exams/${c.exam}/guide`} replace />;
+    return <Navigate to={oldTab ? examGuideSection(c.exam, oldTab) : guideOf(c)} replace />;
   }
 
   const exam = detail.data?.exam;
@@ -87,7 +94,7 @@ export function ExamPrepPage({ config: c }: { config: PrepConfig }) {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link to={`/exams/practice/${c.firstMock}`} className="btn-accent">{t(T.startMock)}</Link>
               <Link to={sessionUrl({ mode: 'DAILY', timer: '1' })} className="btn bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20">{t(T.daily)}</Link>
-              <Link to={`/exams/${c.exam}/guide`} className="btn bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20">{t(T.guide)}</Link>
+              <Link to={guideOf(c)} className="btn bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20">{t(T.guide)}</Link>
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-2 text-sm" role="group" aria-label={t(T.language)}>
               <span className="text-brand-100">{t(T.language)}:</span>
@@ -98,6 +105,7 @@ export function ExamPrepPage({ config: c }: { config: PrepConfig }) {
                 </button>
               ))}
             </div>
+            {extra}
           </div>
           <div className="grid content-start gap-3 sm:grid-cols-2 lg:grid-cols-1">
             {steps.apply && (
@@ -151,7 +159,7 @@ export function ExamPrepPage({ config: c }: { config: PrepConfig }) {
               ))}
             </div>
             <p className="rounded-2xl bg-white/10 p-4 text-sm text-brand-100 ring-1 ring-white/15">
-              <span className="font-display text-xl font-bold text-white tabular-nums">{bank.data ? examBank.length : '–'}</span> {t(T.inBank)} · English + <span lang="hi">हिन्दी</span>
+              <span className="font-display text-xl font-bold text-white tabular-nums">{bank.data ? examBank.length : '–'}</span> {t(T.inBank)} · {c.bankLanguages ?? <>English + <span lang="hi">हिन्दी</span></>}
             </p>
           </div>
         </div>
@@ -213,7 +221,7 @@ export function ExamPrepPage({ config: c }: { config: PrepConfig }) {
                   </a>
                 </li>
               ))}
-              <li><Link to={`/exams/${c.exam}/guide`} className="link">{t(T.guide)}</Link></li>
+              <li><Link to={guideOf(c)} className="link">{t(T.guide)}</Link></li>
               <li><Link to={c.findSchools.to} className="link">{t(c.findSchools.label)}</Link></li>
               {(exam?.entryClasses ?? []).map((n) => (
                 <li key={n}><Link to={`/exams/class/${n}`} className="link">{t(compareClass(n))}</Link></li>
@@ -290,11 +298,11 @@ function Sections({ c, t, lang, bank, quizzes, sessionUrl, detail }: {
                 <p className="text-slate-700">{s.about[lang]}</p>
                 <ul className="flex flex-wrap gap-1.5">
                   {s.topics.filter((tp) => !tp.lang || tp.lang === lang).map((tp) => {
-                    const n = inSection.filter((q) => q.topic === tp.topic).length;
-                    const section = inSection.find((q) => q.topic === tp.topic)?.section ?? own[0];
+                    const n = inSection.filter((q) => chipOf(c, q) === tp.topic).length;
+                    const section = inSection.find((q) => chipOf(c, q) === tp.topic)?.section ?? own[0];
                     return (
                       <li key={tp.topic}>
-                        <Link to={sessionUrl({ mode: 'TOPIC', section, topic: tp.topic, count: String(Math.min(10, n || 10)) })}
+                        <Link to={sessionUrl({ mode: 'TOPIC', section, ...chipParam(c, tp.topic), count: String(Math.min(10, n || 10)) })}
                           className="chip bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700">
                           {tp.label[lang]}{n > 0 && <span className="ml-1 text-slate-400 tabular-nums">{n}</span>}
                         </Link>
@@ -352,11 +360,12 @@ function SmartPractice({ c, t, lang, bank, sessionUrl }: { c: PrepConfig; t: Tr;
   const [timed, setTimed] = useState(true);
   const options = c.sections.flatMap((s) => (s.variants ?? [{ section: s.section }]).map((v) => ({ s, section: v.section, label: v.label ? `${s.name[lang]} · ${t(v.label)}` : s.name[lang] })));
   const chosen = options.find((o) => o.section === section);
-  const topics = chosen ? chosen.s.topics.filter((tp) => bank.some((q) => q.section === section && q.topic === tp.topic)) : [];
-  const available = bank.filter((q) => (!section || q.section === section) && (!topic || q.topic === topic) && (!difficulty || q.difficulty === difficulty)).length;
+  const topics = chosen ? chosen.s.topics.filter((tp) => bank.some((q) => q.section === section && chipOf(c, q) === tp.topic)) : [];
+  const available = bank.filter((q) => (!section || q.section === section) && (!topic || chipOf(c, q) === topic) && (!difficulty || q.difficulty === difficulty)).length;
   const start = () => navigate(sessionUrl({
-    mode: 'TOPIC', section: section || undefined, topic: topic || undefined, difficulty: difficulty || undefined,
-    count: String(Math.max(1, Math.min(count, available))), timer: timed ? '1' : undefined, hindi: lang === 'hi' ? '1' : undefined,
+    mode: 'TOPIC', section: section || undefined, ...(topic ? chipParam(c, topic) : {}), difficulty: difficulty || undefined,
+    count: String(Math.max(1, Math.min(count, available))), timer: timed ? '1' : undefined,
+    hindi: lang === 'hi' && c.hindiFilter !== false ? '1' : undefined,
   }));
   const field = 'mt-1 block w-full input';
   return (

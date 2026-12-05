@@ -140,6 +140,9 @@ public class SeoHeadService {
                     + "exams: eligibility, dates, pattern, syllabus and official papers. Each links to the conducting body's notice."),
             page("/exams/finder", "Which entrance exams can my child take?", "Answer up to four questions (class, "
                     + "state, school type, boarding) to see which school entrance exams may fit and why. Confirm each rule in the official notice."),
+            // The RMS CET preparation page; the exam's own guide stays at /exams/rms-cet (an exam slug).
+            page("/exams/rms", "RMS CET Class 6 and 9 Preparation: Free Mock Tests", "Rashtriya Military Schools CET practice: "
+                    + "Class 6 and Class 9 mock tests in the NTA pattern, topic-wise questions and a study plan. Our own questions."),
             page("/exams/practice", "Free practice tests: entrance, Olympiad and school exams", "Original "
                     + "quizzes and timed mock tests for JNVST, AISSEE, Netarhat, Olympiads and school subjects, many in English and "
                     + "Hindi. Our own questions, not official."),
