@@ -4,7 +4,7 @@ category: ENTRANCE_EXAMS
 excerpt: AISSEE-2027 dates, age limits, the Class 6 and Class 9 pattern, qualifying marks and a practical preparation plan, based on NTA's official AISSEE-2027 information bulletin.
 tags: AISSEE, Sainik School, Class 6, Class 9, Entrance exam
 metaTitle: AISSEE 2027: Sainik School Exam Dates, Pattern, Preparation
-metaDescription: AISSEE 2027: apply by 2 Dec 2026, exam on 31 Jan 2027. Age limits, the Class 6 and 9 pattern, qualifying marks and a preparation plan.
+metaDescription: AISSEE 2027 is on 31 Jan 2027; admit cards are due on 25 Jan. Age limits, the Class 6 and 9 pattern, qualifying marks, free mock tests and a preparation plan.
 lastReviewedOn: 2026-11-25
 source: AISSEE-2027 information bulletin, National Testing Agency (PDF) | https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/202611031403322790.pdf | 2026-11-25
 source: NTA public notice of 3 November 2026 (AISSEE-2027 schedule) | https://nta.ac.in/Download/Notice/Notice_20261103151121.PDF | 2026-11-25
@@ -60,7 +60,7 @@ The exam is on paper: multiple-choice questions answered on an OMR sheet. There 
 | Intelligence | 25 | 50 |
 | General Knowledge | 25 | 50 |
 
-Mathematics carries 3 marks a question; the other subjects 2 marks. The Class 6 paper is offered in 13 languages: English, Hindi and 11 regional languages.
+Mathematics carries 3 marks a question; the other subjects 2 marks. The Class 6 paper is offered in 13 languages: English, Hindi and 11 regional languages. Our free [AISSEE Class 6 mock tests](/exams/aissee) follow this pattern.
 
 ### Class 9: 150 questions, 400 marks, 180 minutes
 
@@ -72,7 +72,7 @@ Mathematics carries 3 marks a question; the other subjects 2 marks. The Class 6 
 | General Science | 25 | 50 |
 | Social Science | 25 | 50 |
 
-Mathematics carries 4 marks a question; the other subjects 2 marks. The Class 9 paper is in English only.
+Mathematics carries 4 marks a question; the other subjects 2 marks. The Class 9 paper is in English only. Our free [AISSEE Class 9 mock tests](/exams/aissee?class=9) follow this pattern.
 
 ## Qualifying marks and selection
 
@@ -100,7 +100,7 @@ This is SchoolDhundo's guidance, built on the bulletin's pattern:
 6. **Solve past papers under exam timing.** NTA publishes final answer keys; practise in 150 or 180 minutes. With no negative marking, attempt every question.
 7. **Prepare for the medical.** A healthy routine and good eyesight checks before the exam avoid surprises later.
 
-Practise with free Class 6 mock tests on our [AISSEE preparation page](/exams/aissee), see the syllabus and official answer keys in the [AISSEE guide](/exams/aissee/guide), and find every Sainik School in the [Sainik School directory](/network/sainik-school).
+Practise with free full-length mock tests for [Class 6](/exams/aissee) and [Class 9](/exams/aissee?class=9) on our AISSEE preparation page, see the syllabus and official answer keys in the [AISSEE guide](/exams/aissee/guide), and find every Sainik School in the [Sainik School directory](/network/sainik-school).
 
 ## Key points to remember
 
