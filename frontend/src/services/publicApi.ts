@@ -295,6 +295,24 @@ export interface SchoolListItem {
   slug: string | null;
   imageUrl: string | null;
   imageCredit: string | null;
+  /** The fee the school publishes on its own website, where it does. */
+  fee?: SchoolListFee | null;
+}
+
+/** A fee exactly as a school publishes it: its own session, classes and period, with the page it came from. */
+export interface SchoolListFee {
+  session: string;
+  classes: string;
+  label: string;
+  min: number;
+  max: number;
+  per: 'MONTH' | 'QUARTER' | 'YEAR';
+  oneTime: number | null;
+  refundable: number | null;
+  refundableMax: number | null;
+  note: string | null;
+  sourceUrl: string;
+  checkedOn: string;
 }
 
 /** One published list: a publisher's list for one year, category and place. */
@@ -406,6 +424,10 @@ export interface BestPlace {
   /** Enough ranked or listed schools to be offered to search engines. */
   indexable: boolean;
   related: BestPlaceSummary[];
+  /** Schools in the place's own list that publish their fees. */
+  withFees?: number;
+  /** The lowest and highest of those fees, compared per month. */
+  feeRange?: { lowSchool: string; low: number; lowPer: SchoolListFee['per']; highSchool: string; high: number; highPer: SchoolListFee['per'] } | null;
 }
 
 export interface RankingSections {

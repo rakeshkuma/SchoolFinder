@@ -22,6 +22,8 @@ class RankingCatalogIT extends AbstractIntegrationTest {
     private static final String HEADER = "school_slug,publisher_code,ranking_name,ranking_year,category,scope,rank_position,state_rank,city_rank,score,max_score,rating,source_url,retrieved_date\n";
     private static final String TAIL = ",https://example.org/list,2026-10-01\n";
 
+    @org.springframework.beans.factory.annotation.Autowired com.indiaschoolfinder.config.SchoolListLoader listLoader;
+
     private String aaa;
     private String bbb;
     private String ccc;
@@ -151,6 +153,30 @@ class RankingCatalogIT extends AbstractIntegrationTest {
         // Bihar has one ranked school: still noindex, so no server content is sent for it.
         org.assertj.core.api.Assertions.assertThat(mockMvc.perform(get("/api/v1/seo/body/rankings/best-schools-in-bihar"))
                 .andReturn().getResponse().getContentAsString()).isEmpty();
+    }
+
+    @Test
+    void aCityWhoseSchoolsPublishFeesShowsThemWithTheirSources() throws Exception {
+        listLoader.run(null);
+        school("Eee Fee School", "HR", "Gurugram", "CBSE", "PRIVATE");
+        // "Sector 14, Gurugram" counts for Gurugram, so the whole of the city's own list (43 schools) is counted.
+        mockMvc.perform(get("/api/v1/rankings/best/gurugram"))
+                .andExpect(jsonPath("$.listed").value(org.hamcrest.Matchers.greaterThanOrEqualTo(43)))
+                .andExpect(jsonPath("$.indexable").value(true))
+                .andExpect(jsonPath("$.withFees").value(org.hamcrest.Matchers.greaterThan(0)))
+                .andExpect(jsonPath("$.feeRange.lowSchool").isNotEmpty()).andExpect(jsonPath("$.feeRange.highSchool").isNotEmpty());
+        String head = mockMvc.perform(get("/api/v1/seo/head/rankings/best-schools-in-gurugram")).andReturn().getResponse()
+                .getContentAsString(StandardCharsets.UTF_8);
+        assertThat(head).contains("<title>Best Schools in Gurugram (Gurgaon): Rankings &amp; Fees").contains("from their own fee pages")
+                .doesNotContain("noindex");
+        String page = mockMvc.perform(get("/api/v1/seo/body/rankings/best-schools-in-gurugram")).andReturn().getResponse()
+                .getContentAsString(StandardCharsets.UTF_8);
+        assertThat(page).contains("<dt>What are the fees of schools in Gurugram?</dt>").contains("publish their fees on their own websites")
+                .contains("rel=\"nofollow noopener\">School's fee page</a>").contains("Fees are as each school publishes them on its own website, checked ")
+                .contains("One-time charges: ");
+        // A place where no school publishes a fee keeps its title.
+        assertThat(mockMvc.perform(get("/api/v1/seo/head/rankings/best-schools-in-bihar")).andReturn().getResponse()
+                .getContentAsString(StandardCharsets.UTF_8)).doesNotContain("Fees").doesNotContain("fee");
     }
 
     @Test

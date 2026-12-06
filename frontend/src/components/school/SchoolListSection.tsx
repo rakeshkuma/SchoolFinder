@@ -6,12 +6,14 @@ import { useApi } from '../../hooks/useApi';
 import { schoolListService, type SchoolListItem } from '../../services/publicApi';
 import { CompareButton } from './CompareBar';
 import { SchoolImage } from './SchoolImage';
+import { feeOneTime, feeSummary } from '../../utils/schoolFees';
+import { formatDate } from '../../utils/format';
 
 const PAGE_SIZE = 24;
 
 const SCHOOL_LIST_NOTE = 'Listed A to Z. This is a guide to schools, not a ranking, so please confirm details with the school.';
 
-function SchoolListCard({ item }: { item: SchoolListItem }) {
+export function SchoolListCard({ item }: { item: SchoolListItem }) {
   const profile = item.slug ? `/schools/${item.slug}` : null;
   const image = <SchoolImage src={item.imageUrl} name={item.name} credit={item.imageCredit} zoom={false} small className="rounded-lg" />;
   return (
@@ -26,6 +28,15 @@ function SchoolListCard({ item }: { item: SchoolListItem }) {
           {item.board && <span className="chip bg-brand-50 text-xs font-semibold text-brand-800">{item.board}</span>}
           <span className="chip bg-slate-100 text-xs text-slate-700">{item.type}</span>
         </p>
+        {item.fee && (
+          <p className="mt-2 rounded-lg bg-amber-50 px-2 py-1.5 text-xs leading-relaxed text-slate-700">
+            <span className="font-semibold text-ink">{feeSummary(item.fee)}.</span>{' '}
+            {feeOneTime(item.fee)}{item.fee.note && ` ${item.fee.note}`}{' '}
+            <a href={item.fee.sourceUrl} target="_blank" rel="nofollow noopener noreferrer" className="link font-semibold">
+              School’s fee page<span className="sr-only"> for {item.name} (opens in a new tab)</span>
+            </a>
+          </p>
+        )}
         <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
           {profile && <Link to={profile} className="link text-xs font-semibold">View School Details</Link>}
           {item.websiteUrl && (
@@ -38,6 +49,11 @@ function SchoolListCard({ item }: { item: SchoolListItem }) {
       </div>
     </li>
   );
+}
+
+/** The date the fees on this page were checked, when any school on it shows one. */
+function feeChecked(items: SchoolListItem[]): string | undefined {
+  return items.find((i) => i.fee)?.fee?.checkedOn;
 }
 
 /** A compiled list of schools, kept visibly apart from published rankings: no numbers, A to Z, and labelled as a guide. */
@@ -70,7 +86,8 @@ export function SchoolListSection({ listKey, title, place }: { listKey: string; 
         empty={<EmptyState title={`No school called “${q ?? ''}” in this list.`}><button type="button" className="link" onClick={() => set({ lq: undefined })}>Show the whole list</button></EmptyState>}>
         {(data) => (
           <>
-            <p className="text-sm text-slate-600" aria-live="polite">{data.totalElements.toLocaleString('en-IN')} {data.totalElements === 1 ? 'school' : 'schools'}</p>
+            <p className="text-sm text-slate-600" aria-live="polite">{data.totalElements.toLocaleString('en-IN')} {data.totalElements === 1 ? 'school' : 'schools'}
+              {feeChecked(data.content) && ` · Fees are as each school publishes them on its own website, checked ${formatDate(feeChecked(data.content))}; confirm the current fee with the school.`}</p>
             <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">{data.content.map((item) => <SchoolListCard key={item.id} item={item} />)}</ul>
             <Pagination page={data.page} totalPages={data.totalPages} onChange={(p) => set({ lpage: p > 0 ? String(p) : undefined })} />
           </>

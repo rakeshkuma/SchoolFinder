@@ -35,8 +35,15 @@ public class BestPlacesService {
     /** One place: what is ranked and listed there, the latest ranking that covers it, and nearby places with data. */
     public record Place(Kind kind, String slug, String name, String stateCode, String stateName, String stateSlug, String city,
                         long ranked, long listed, long schools, String rankingSource, LocalDate checkedOn, boolean indexable,
-                        List<Related> related) {
+                        List<Related> related, int withFees, FeeRange feeRange) {
     }
+
+    /** The lowest and highest regular fee among the schools that publish one, each in the school's own period. */
+    public record FeeRange(String lowSchool, int low, String lowPer, String highSchool, int high, String highPer) {
+    }
+
+    /** A city's own compiled list is "city-" and the city's slug (city-gurugram). */
+    public static final String CITY_LIST_PREFIX = "city-";
 
     public record Related(String slug, String name, Kind kind, long ranked, long listed) {
     }
@@ -44,9 +51,18 @@ public class BestPlacesService {
     private final NamedParameterJdbcTemplate jdbc;
     private final LocationService locations;
 
-    public BestPlacesService(NamedParameterJdbcTemplate jdbc, LocationService locations) {
+    private final PublishedFees fees;
+
+    public BestPlacesService(NamedParameterJdbcTemplate jdbc, LocationService locations, PublishedFees fees) {
         this.jdbc = jdbc;
         this.locations = locations;
+        this.fees = fees;
+    }
+
+    private FeeRange feeRange(String listKey) {
+        List<PublishedFees.Named> r = fees.range(listKey);
+        if (r.isEmpty()) return null;
+        return new FeeRange(r.get(0).name(), r.get(0).fee().min(), r.get(0).fee().per(), r.get(1).name(), r.get(1).fee().max(), r.get(1).fee().per());
     }
 
     private record Counts(long ranked, long listed) {
@@ -70,15 +86,19 @@ public class BestPlacesService {
                 c.computeIfAbsent(cityKey(rs.getString(1), rs.getString(2)), k -> new long[2])[0] += n;
             }
         });
-        // List places read "Patna, Bihar" or "Noida, UP": the town is the part before the comma.
-        jdbc.query("SELECT i.state_code, trim(split_part(i.place, ',', 1)) AS town, count(DISTINCT lower(i.name)) FROM school_list_item i"
-                + " WHERE i.state_code IS NOT NULL GROUP BY i.state_code, town", rs -> {
-            long n = rs.getLong(3);
-            c.computeIfAbsent(rs.getString(1), k -> new long[2])[1] += n;
-            if (rs.getString(2) != null && !rs.getString(2).isBlank()) {
-                c.computeIfAbsent(cityKey(rs.getString(1), rs.getString(2)), k -> new long[2])[1] += n;
+        // List places read "Patna, Bihar", "Noida, UP" or "Sector 14, Gurugram": a school counts for every town its place
+        // names, and once in its state however many lists name it. Parts that are not towns ("UP", "Sector 14") match no page.
+        Map<String, java.util.Set<String>> listed = new HashMap<>();
+        jdbc.query("SELECT i.state_code, i.place, lower(i.name) FROM school_list_item i WHERE i.state_code IS NOT NULL", rs -> {
+            String state = rs.getString(1);
+            String name = rs.getString(3);
+            listed.computeIfAbsent(state, k -> new java.util.HashSet<>()).add(name);
+            if (rs.getString(2) == null) return;
+            for (String part : rs.getString(2).split("[,/]")) {
+                if (!part.isBlank()) listed.computeIfAbsent(cityKey(state, part.strip()), k -> new java.util.HashSet<>()).add(name);
             }
         });
+        listed.forEach((k, names) -> c.computeIfAbsent(k, x -> new long[2])[1] += names.size());
         Map<String, Counts> out = new HashMap<>();
         c.forEach((k, v) -> out.put(k, new Counts(v[0], v[1])));
         return out;
@@ -136,7 +156,7 @@ public class BestPlacesService {
                     .map(o -> new Related(o.slug(), o.name(), Kind.STATE, counts.get(o.code()).ranked(), counts.get(o.code()).listed()))
                     .sorted(Comparator.comparingLong((Related r) -> -(r.ranked() + r.listed()))).limit(6).forEach(related::add);
             return new Place(Kind.STATE, s.slug(), s.name(), s.code(), s.name(), s.slug(), null, n.ranked(), n.listed(), s.schoolCount(),
-                    n.ranked() > 0 ? source : null, n.ranked() > 0 ? checkedOn(s.code(), null) : null, n.total() >= MIN_TO_INDEX, related);
+                    n.ranked() > 0 ? source : null, n.ranked() > 0 ? checkedOn(s.code(), null) : null, n.total() >= MIN_TO_INDEX, related, 0, null);
         }
         IndiaCityDto city = cityBySlug(counts).get(wanted);
         if (city == null) {
@@ -151,7 +171,8 @@ public class BestPlacesService {
                 .sorted(Comparator.comparingLong((Related r) -> -(r.ranked() + r.listed()))).limit(8).forEach(related::add);
         return new Place(Kind.CITY, city.slug(), city.name(), city.stateCode(), city.stateName(), city.stateSlug(), city.name(),
                 n.ranked(), n.listed(), city.schoolCount(), n.ranked() > 0 ? source : null,
-                n.ranked() > 0 ? checkedOn(city.stateCode(), city.name()) : null, n.total() >= MIN_TO_INDEX, related);
+                n.ranked() > 0 ? checkedOn(city.stateCode(), city.name()) : null, n.total() >= MIN_TO_INDEX, related,
+                fees.forList(CITY_LIST_PREFIX + city.slug()).size(), feeRange(CITY_LIST_PREFIX + city.slug()));
     }
 
     /** "IIRF 2026": the latest verified academic ranking, as the page's heading year and attribution. */

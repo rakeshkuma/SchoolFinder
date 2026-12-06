@@ -1665,8 +1665,19 @@ public class SeoHeadService {
         String alias = PLACE_ALIASES.get(p.slug());
         String name = alias == null ? p.name() : p.name() + " (" + alias + ")";
         String where = p.kind() == BestPlacesService.Kind.CITY ? name + ", " + p.stateName() : name;
-        String title = "Best Schools in " + name + year + (alias == null ? ": Rankings & School Lists" : ": Rankings") + " | " + SITE;
+        // Fees are what people compare next ("best schools in gurgaon" results all lead with them); named only where schools publish them.
+        String title = "Best Schools in " + name + year + (p.withFees() > 0 ? ": Rankings & Fees" : alias == null ? ": Rankings & School Lists" : ": Rankings")
+                + " | " + SITE;
         StringBuilder description = new StringBuilder("Best schools in ").append(where).append(": ");
+        if (p.withFees() > 0) {
+            // Short, so the fees survive fitDescription: "…: 7 schools ranked in IIRF 2026, and fees for 12 schools from their own fee pages."
+            if (p.ranked() > 0) description.append(p.ranked()).append(p.ranked() == 1 ? " school" : " schools").append(" ranked in ")
+                    .append(p.rankingSource()).append(", and ");
+            description.append("fees for ").append(p.withFees()).append(p.withFees() == 1 ? " school from its own fee page" : " schools from their own fee pages")
+                    .append(". Each rank is the publisher's own; confirm fees with the school.");
+            String feeUrl = baseUrl + "/rankings/best-schools-in-" + p.slug();
+            return tags(title, description.toString(), feeUrl, null, !p.indexable(), bestPlaceCrumbs(p, baseUrl, feeUrl));
+        }
         if (p.ranked() > 0) {
             description.append(p.ranked()).append(p.ranked() == 1 ? " school" : " schools").append(" ranked in ").append(p.rankingSource());
             if (p.listed() > 0) description.append(" and ");
@@ -1675,6 +1686,10 @@ public class SeoHeadService {
         if (p.ranked() == 0 && p.listed() == 0) description.append("no published ranking yet");
         description.append(". Each rank is the publisher's own; compare schools and visit their official websites.");
         String url = baseUrl + "/rankings/best-schools-in-" + p.slug();
+        return tags(title, description.toString(), url, null, !p.indexable(), bestPlaceCrumbs(p, baseUrl, url));
+    }
+
+    private static Map<String, Object> bestPlaceCrumbs(BestPlacesService.Place p, String baseUrl, String url) {
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("@context", "https://schema.org");
         data.put("@type", "BreadcrumbList");
@@ -1682,7 +1697,7 @@ public class SeoHeadService {
                 Map.of("@type", "ListItem", "position", 1, "name", "Home", "item", baseUrl + "/"),
                 Map.of("@type", "ListItem", "position", 2, "name", "Rankings", "item", baseUrl + "/rankings"),
                 Map.of("@type", "ListItem", "position", 3, "name", "Best schools in " + p.name(), "item", url)));
-        return tags(title, description.toString(), url, null, !p.indexable(), data);
+        return data;
     }
 
     /** A directory view: its own title and the number of schools in it; a view without schools is not a page. */

@@ -1189,7 +1189,13 @@ public class SeoBodyService {
             var items = schoolLists.items(l.key(), town, 0, 60);
             if (items.content().isEmpty()) continue;
             h.append("<h2>").append(esc(town != null ? l.title() + ": " + town : l.title())).append("</h2>");
-            h.append("<p>An A-to-Z list, not a ranking.</p><ul class=\"pr-list\">");
+            h.append("<p>An A-to-Z list, not a ranking.");
+            if (items.content().stream().anyMatch(i -> i.fee() != null)) {
+                h.append(" Fees are as each school publishes them on its own website, checked ")
+                        .append(items.content().stream().filter(i -> i.fee() != null).findFirst().orElseThrow().fee().checkedOn().format(DAY))
+                        .append("; confirm the current fee with the school.");
+            }
+            h.append("</p><ul class=\"pr-list\">");
             for (var i : items.content()) {
                 h.append("<li>");
                 if (i.slug() != null) {
@@ -1200,6 +1206,12 @@ public class SeoBodyService {
                 String about = java.util.stream.Stream.of(i.place(), i.board()).filter(x -> x != null && !x.isBlank())
                         .collect(java.util.stream.Collectors.joining(" · "));
                 if (!about.isEmpty()) h.append(" <span>").append(esc(about)).append("</span>");
+                if (i.fee() != null) {
+                    String once = PublishedFees.oneTime(i.fee());
+                    h.append("<br><span>").append(esc(PublishedFees.summary(i.fee()) + "." + (once == null ? "" : " " + once)
+                            + (i.fee().note() == null || i.fee().note().isBlank() ? "" : " " + i.fee().note())))
+                            .append(" <a href=\"").append(esc(i.fee().sourceUrl())).append("\" rel=\"nofollow noopener\">School's fee page</a></span>");
+                }
                 h.append("</li>");
             }
             h.append("</ul>");
@@ -1221,6 +1233,11 @@ public class SeoBodyService {
                 + "), checked against the publisher's list, with each publisher's own rank and year."
                 : "No published ranking that we have checked covers " + p.name() + " yet, so no school here has a rank. The schools shown "
                 + "come from SchoolDhundo's A-to-Z lists, which are not rankings.");
+        if (p.feeRange() != null) {
+            BestPlacesService.FeeRange r = p.feeRange();
+            faq(h, "What are the fees of schools in " + p.name() + "?", PublishedFees.rangeAnswer(p.withFees(), r.lowSchool(), r.low(), r.lowPer(),
+                    r.highSchool(), r.high(), r.highPer()));
+        }
         faq(h, "Is there an official government ranking of schools in " + p.name() + "?", "No. Government data such as UDISE+ and "
                 + "PGI-D describes schools and states but does not rank individual schools. Rankings shown here come from independent publishers.");
         faq(h, "How many schools are listed in " + p.name() + "?", "SchoolDhundo's directory has " + count(p.schools()) + " schools in "

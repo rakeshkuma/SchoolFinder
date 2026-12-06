@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "lists": [
   {
    "key": "india-top",
@@ -245,7 +245,7 @@
      "stateCode": "HR",
      "board": "CBSE, IB",
      "type": "Day co-ed",
-     "website": "https://heritageschools.in"
+     "website": "https://www.heritagexperiential.org"
     },
     {
      "name": "Jamnabai Narsee School",
@@ -2717,7 +2717,7 @@
      "stateCode": "HR",
      "board": "CBSE, IB",
      "type": "Day co-ed",
-     "website": "https://heritageschools.in"
+     "website": "https://www.heritagexperiential.org"
     },
     {
      "name": "Delhi Public School, Sector 45",
@@ -4445,7 +4445,7 @@
      "stateCode": "HR",
      "board": "CBSE, IB",
      "type": "Day co-ed",
-     "website": "https://heritageschools.in"
+     "website": "https://www.heritagexperiential.org"
     },
     {
      "name": "Podar International School",

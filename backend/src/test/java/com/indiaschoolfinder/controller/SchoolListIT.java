@@ -59,4 +59,34 @@ class SchoolListIT extends AbstractIntegrationTest {
         mockMvc.perform(get("/api/v1/school-lists/board-cambridge").param("q", "hebron")).andExpect(jsonPath("$.content[0].slug").isNotEmpty());
         mockMvc.perform(get("/api/v1/school-lists/board-cambridge").param("q", "kasiga")).andExpect(jsonPath("$.content[0].slug").doesNotExist());
     }
+
+    @Test
+    void aSchoolOfTheSameNameInAnotherTownIsNotLinked() throws Exception {
+        // The Gurugram list's "DAV Public School, Sector 14" once opened the Faridabad school of that name.
+        // The directory knows Gurugram from its other schools, as the live directory does.
+        school("Another School", "HR", "Gurugram");
+        school("D A V Public School, Sector 14", "HR", "Faridabad");
+        service.match();
+        mockMvc.perform(get("/api/v1/school-lists/city-gurugram").param("q", "DAV Public School, Sector 14"))
+                .andExpect(jsonPath("$.content[0].slug").doesNotExist());
+        // The Gurugram school of that name is the one it opens.
+        school("DAV Public School Sector 14", "HR", "Gurugram");
+        service.match();
+        mockMvc.perform(get("/api/v1/school-lists/city-gurugram").param("q", "DAV Public School, Sector 14"))
+                .andExpect(jsonPath("$.content[0].slug").isNotEmpty());
+        // Ooty and Ootacamund are one town.
+        school("Good Shepherd International School", "TN", "Ootacamund");
+        service.match();
+        mockMvc.perform(get("/api/v1/school-lists/board-ib").param("q", "good shepherd")).andExpect(jsonPath("$.content[0].slug").isNotEmpty());
+    }
+
+    @Test
+    void aSchoolThatPublishesItsFeeShowsItWithItsSource() throws Exception {
+        mockMvc.perform(get("/api/v1/school-lists/city-gurugram").param("q", "ridge valley"))
+                .andExpect(jsonPath("$.content[0].fee.per").value("QUARTER"))
+                .andExpect(jsonPath("$.content[0].fee.session").value("2026-27"))
+                .andExpect(jsonPath("$.content[0].fee.sourceUrl").value("https://ridgevalleyschool.org/fee-structure"))
+                .andExpect(jsonPath("$.content[0].fee.checkedOn").value("2026-12-06"));
+        mockMvc.perform(get("/api/v1/school-lists/city-gurugram").param("q", "amity")).andExpect(jsonPath("$.content[0].fee").doesNotExist());
+    }
 }

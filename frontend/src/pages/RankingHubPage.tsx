@@ -12,6 +12,7 @@ import { useApi } from '../hooks/useApi';
 import { NETWORK_PAGES } from '../content/networks';
 import { locationService, rankingService, schoolListService, schoolService, type BestPlaceSummary, type RankingEdition, type RankingRow, type RankingTableParams, type SchoolListSummary } from '../services/publicApi';
 import type { Faq } from '../utils/schoolFaq';
+import { feeRangeAnswer } from '../utils/schoolFees';
 import { NotFoundPage } from './InfoPages';
 import { DirectoryCategoryPage, DirectoryPlacesPage } from './RankingDirectory';
 import type { BoardingType, SchoolType } from '../types/api';
@@ -490,14 +491,16 @@ export function BestPlacePage() {
     { question: `How are schools in ${p.name} ranked here?`, answer: p.ranked > 0
       ? `SchoolDhundo does not rank schools itself on this page. It shows ranks from published rankings (${p.rankingSource}), checked against the publisher’s list, with each publisher’s own rank and year.`
       : `No published ranking that we have checked covers ${p.name} yet, so no school here has a rank. The schools shown come from SchoolDhundo’s A-to-Z lists, which are not rankings.` },
+    ...(p.feeRange && p.withFees ? [{ question: `What are the fees of schools in ${p.name}?`, answer: feeRangeAnswer(p.withFees, p.feeRange) }] : []),
     { question: `Is there an official government ranking of schools in ${p.name}?`, answer: 'No. Government data such as UDISE+ and PGI-D describes schools and states but does not rank individual schools. Rankings shown here come from independent publishers.' },
     { question: `How many schools are listed in ${p.name}?`, answer: `SchoolDhundo’s directory has ${p.schools.toLocaleString('en-IN')} schools in ${p.name}, each linked to its official source. Most are not in any published ranking.` },
   ];
   return (
-    <RankingShell title={`Best Schools in ${p.name}${year}`} heading={`Best Schools in ${p.name}${year}`}
-      subtitle={p.kind === 'CITY' ? `${p.name}, ${p.stateName}. Published school rankings and school lists, with every rank as its publisher printed it.`
+    <RankingShell title={`Best Schools in ${p.name}${year}${p.withFees ? ': Rankings & Fees' : ''}`} heading={`Best Schools in ${p.name}${year}`}
+      subtitle={p.kind === 'CITY' ? `${p.name}, ${p.stateName}. Published school rankings and school lists, with every rank as its publisher printed it${p.withFees ? ', and fees as each school publishes them' : ''}.`
         : `${p.name}. Published school rankings and school lists, with every rank as its publisher printed it.`}
-      description={`Best schools in ${p.name}: published rankings and school lists, with sources.`}
+      description={p.withFees ? `Best schools in ${p.name}: published rankings, school lists and the fees ${p.withFees} schools publish on their own websites, with sources.`
+        : `Best schools in ${p.name}: published rankings and school lists, with sources.`}
       crumbs={[{ to: '/rankings/states', label: 'State & City' }, { to: `/rankings/best-schools-in-${p.slug}`, label: p.name }]}>
       <section className="card grid gap-px overflow-hidden bg-slate-100 p-0 sm:grid-cols-3" aria-label="At a glance">
         {[
