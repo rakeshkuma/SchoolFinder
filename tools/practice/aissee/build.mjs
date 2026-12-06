@@ -9,6 +9,7 @@ import { GK } from './gk.mjs';
 import { intelligenceSet } from './intelligence.mjs';
 import { ENGLISH, ENGLISH_PASSAGES, HINDI, HINDI_PASSAGES } from './language.mjs';
 import { mathsSet } from './maths.mjs';
+import { ENGLISH_MORE, ENGLISH_PASSAGES_MORE, GK_MORE, HINDI_MORE, HINDI_PASSAGES_MORE } from './mocks345.mjs';
 
 const file = process.argv[2];
 if (!file) throw new Error('usage: node build.mjs <path/to/practice.json>');
@@ -94,6 +95,27 @@ for (let n = 1; n <= 2; n++) {
   add(`aissee-class6-hindi-${n}`, 'QUIZ', `AISSEE कक्षा 6 भाषा अभ्यास ${n} — हिंदी (Language practice — Hindi)`,
     `एक अपठित गद्यांश पर 5 प्रश्न और पर्यायवाची, विलोम, मुहावरे, शब्द-भंडार, संज्ञा, शब्द-भेद, काल, वाक्य, शब्द-क्रम, वर्तनी, लिंग, वचन, भ्रामक शब्द और तुकांत शब्दों पर 20 प्रश्न। हिंदी माध्यम से भाषा खंड देने वाले विद्यार्थियों के लिए। SchoolDhundo द्वारा लिखे गए; ये आधिकारिक या पिछले वर्षों के प्रश्न नहीं हैं।`,
     250 + n, hindiSet(n - 1, 'h'), 30, 2);
+}
+
+// Full mocks 3–5 (added 6 Dec 2026), built after every earlier set so those stay exactly as they were. Their GK and
+// language questions are the rows no earlier set used plus new rows (mocks345.mjs); Mathematics and Intelligence come
+// from the same generators, so nothing repeats an earlier set.
+const unused = (rows, sets, n) => rows.filter((_, i) => Math.floor(i / sets) >= n);
+const GK_POOL = [...unused(GK, GK_SETS, 25), ...GK_MORE];
+const EN_POOL = [...unused(ENGLISH, LANG_SETS, 20), ...ENGLISH_MORE];
+const HI_POOL = [...unused(HINDI, LANG_SETS, 20), ...HINDI_MORE];
+for (const [n, medium, k] of [[3, 'English', 0], [4, 'Hindi', 0], [5, 'English', 1]]) {
+  const hindi = medium === 'Hindi';
+  const p = passage(hindi ? HINDI_PASSAGES_MORE[k] : ENGLISH_PASSAGES_MORE[k], hindi ? HI_SECTION : EN_SECTION, hindi, (i) => `q${i + 1}`);
+  const rows = hindi ? spread(HI_POOL, k, 1, 20) : spread(EN_POOL, k, 2, 20);
+  const lang = [...p.questions, ...rows.map((row, i) => langRow(row, `q${i + 6}`, hindi ? HI_SECTION : EN_SECTION, hindi))];
+  const gk = spread(GK_POOL, n - 3, 3, 25).map((row, i) => gkRow(row, `q${i + 1}`));
+  const qs = [...lang, ...mathsSet(r, 100 + n, seenMaths, 50, 'q'), ...intelligenceSet(r, 100 + n, seenInt, 25, 'q'), ...gk]
+    .map((q, i) => ({ ...q, id: `q${i + 1}` }));
+  if (qs.length !== 125) throw new Error(`mock ${n}: ${qs.length}`);
+  add(`aissee-class6-mock-${n}`, 'MOCK', `AISSEE Class VI full mock test ${n} — ${medium}-medium language section (पूर्ण मॉक टेस्ट ${n})`,
+    `A full-length paper in the Class VI pattern shown on SchoolDhundo: 125 questions, 300 marks, 150 minutes — Language 25, Mathematics 50 (3 marks each), Intelligence 25 and General Knowledge 25 (2 marks each). The language section is in ${medium}, as the real test is answered in the medium you choose; the other sections can be read in English or Hindi. No marks are taken off for wrong answers. ${ORIGINAL}`,
+    200 + n, { passages: [p.passage], questions: qs }, 150, 2, { Mathematics: 3 });
 }
 
 for (const s of sets) {
