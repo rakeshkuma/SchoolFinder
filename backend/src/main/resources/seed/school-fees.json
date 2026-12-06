@@ -466,6 +466,36 @@
    "refundableMax": null,
    "note": "Toddler to K2 ₹50,966 a quarter. The fee sheet lists classes up to Grade VIII. Transport and cafeteria extra.",
    "source": "https://mris.edu.in/wp-content/uploads/2026/06/MRIS-21C-1.pdf"
+  },
+  {
+   "list": "state-up",
+   "name": "City Montessori School",
+   "session": "2026-27",
+   "classes": "Class I to XII",
+   "label": "Monthly composite fee",
+   "min": 6370,
+   "max": 12300,
+   "per": "MONTH",
+   "oneTime": 14200,
+   "refundable": null,
+   "refundableMax": null,
+   "note": "Session runs July 2026 to June 2027; 12 months' fees are paid in 8 instalments. Admission fee ₹15,000–17,000 from Class VI. Security money ₹5,000 on admission. Montessori to KG ₹4,780 a month.",
+   "source": "https://cmseducation.org/fee-structure/"
+  },
+  {
+   "list": "state-up",
+   "name": "Delhi Public School, Eldeco",
+   "session": "2026-27",
+   "classes": "Class I to XII",
+   "label": "Composite fee",
+   "min": 26465,
+   "max": 33175,
+   "per": "QUARTER",
+   "oneTime": 30000,
+   "refundable": null,
+   "refundableMax": null,
+   "note": "PG to Prep ₹24,480 a quarter. Class XI-XII admission fee ₹35,000.",
+   "source": "https://www.dpseldeco.com/fee-structure-dps-eldeco"
   }
  ]
 }

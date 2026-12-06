@@ -205,6 +205,14 @@ class RankingCatalogIT extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.feeRange.low").value(9020)).andExpect(jsonPath("$.feeRange.lowPer").value("MONTH"))
                 .andExpect(jsonPath("$.feeRange.highSchool").value("Manav Rachna International School, Sector 14"))
                 .andExpect(jsonPath("$.feeRange.high").value(71295)).andExpect(jsonPath("$.feeRange.highPer").value("QUARTER"));
+        // Lucknow: two fees, the lowest and highest both at City Montessori School (compared per month).
+        school("Lko Fee School", "UP", "Lucknow", "CBSE", "PRIVATE");
+        mockMvc.perform(get("/api/v1/rankings/best/lucknow"))
+                .andExpect(jsonPath("$.withFees").value(2))
+                .andExpect(jsonPath("$.feeRange.lowSchool").value("City Montessori School"))
+                .andExpect(jsonPath("$.feeRange.highSchool").value("City Montessori School"));
+        assertThat(mockMvc.perform(get("/api/v1/seo/body/rankings/best-schools-in-lucknow")).andReturn().getResponse()
+                .getContentAsString(StandardCharsets.UTF_8)).contains("₹6,370 a month to ₹12,300 a month, both at City Montessori School");
     }
 
     @Test

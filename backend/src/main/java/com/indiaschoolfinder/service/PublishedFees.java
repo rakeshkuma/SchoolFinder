@@ -124,6 +124,11 @@ public class PublishedFees {
             return "One school on this page publishes its fee on its own website: " + lowSchool + ", " + fee
                     + ", in the classes it lists; one-time admission charges are extra. Its card shows the fee, session and source.";
         }
+        if (lowSchool.equals(highSchool)) {
+            return schools + " schools on this page publish their fees on their own websites. Their regular fees run from "
+                    + rupees(low) + per(lowPer) + " to " + rupees(high) + per(highPer) + ", both at " + lowSchool
+                    + ", in the classes each school lists; one-time admission charges are extra. Each school's card shows its fee, session and source.";
+        }
         return schools + " schools on this page publish their fees on their own websites. Their regular fees run from "
                 + rupees(low) + per(lowPer) + " at " + lowSchool + " to " + rupees(high) + per(highPer) + " at " + highSchool
                 + ", in the classes each school lists; one-time admission charges are extra. Each school's card shows its fee, session and source.";

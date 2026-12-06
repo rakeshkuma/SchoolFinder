@@ -74,6 +74,8 @@ class PublishedFeesTest {
         assertThat(PublishedFees.rangeAnswer(1, "P", 36300, "QUARTER", "P", 37800, "QUARTER"))
                 .isEqualTo("One school on this page publishes its fee on its own website: P, ₹36,300 a quarter to ₹37,800 a quarter,"
                         + " in the classes it lists; one-time admission charges are extra. Its card shows the fee, session and source.");
+        assertThat(PublishedFees.rangeAnswer(2, "C", 6370, "MONTH", "C", 12300, "MONTH"))
+                .startsWith("2 schools on this page publish their fees on their own websites. Their regular fees run from ₹6,370 a month to ₹12,300 a month, both at C, in the classes");
         assertThat(PublishedFees.rangeAnswer(3, "B", 30000, "QUARTER", "C", 240000, "YEAR"))
                 .startsWith("3 schools on this page publish their fees on their own websites. Their regular fees run from ₹30,000 a quarter at B to ₹2,40,000 a year at C");
     }
