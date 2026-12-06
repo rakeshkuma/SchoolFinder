@@ -661,6 +661,36 @@
    "refundableMax": null,
    "note": "Paid in two instalments. One-time charges are admission ₹65,000 and joining kit ₹30,000. An imprest account for personal expenses (₹20,000 on admission, ₹50,000 a term) and excursions are extra.",
    "source": "https://www.vdjs.edu.in/wp-content/uploads/2026/09/Fee-Structure-27-28.pdf"
+  },
+  {
+   "list": "state-up",
+   "name": "Delhi Public School, Varanasi",
+   "session": "2027-28",
+   "classes": "Nursery to XII",
+   "label": "Composite fee + exam fee",
+   "min": 33573,
+   "max": 41457,
+   "per": "QUARTER",
+   "oneTime": 71000,
+   "refundable": null,
+   "refundableMax": null,
+   "note": "Nursery to UKG ₹33,573, Class I to V ₹34,557, Class VI to X ₹36,528 and Class XI to XII ₹41,457 a quarter, paid through ECS. Form and prospectus ₹1,500 and admission ₹69,500 are non-refundable. Transport extra.",
+   "source": "https://dpsvaranasi.com/admissions/enroll_now"
+  },
+  {
+   "list": "state-up",
+   "name": "Delhi Public School, Kalyanpur",
+   "session": "2027-28",
+   "classes": "Playgroup to XII",
+   "label": "Quarterly fee",
+   "min": 32250,
+   "max": 39525,
+   "per": "QUARTER",
+   "oneTime": 31000,
+   "refundable": null,
+   "refundableMax": null,
+   "note": "Playgroup to IV ₹32,250, V to VIII ₹33,075, IX to X ₹34,600 and XI to XII ₹36,650–39,525 a quarter (science costs more). Registration ₹1,000; admission ₹30,000 (₹35,000 for XI to XII).",
+   "source": "https://dpskalyanpur.com/fee-structure-page-kalyanpur"
   }
  ]
 }

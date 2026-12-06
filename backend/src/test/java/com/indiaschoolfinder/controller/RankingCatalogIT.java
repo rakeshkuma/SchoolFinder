@@ -236,6 +236,12 @@ class RankingCatalogIT extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.feeRange.lowSchool").value("Vidya Devi Jindal School"));
         assertThat(mockMvc.perform(get("/api/v1/seo/body/rankings/best-schools-in-hisar")).andReturn().getResponse()
                 .getContentAsString(StandardCharsets.UTF_8)).contains("One school on this page publishes its fee");
+        // Varanasi: DPS Varanasi's quarterly fee, and only Varanasi's schools.
+        school("Vns Fee School", "UP", "Varanasi", "CBSE", "PRIVATE");
+        mockMvc.perform(get("/api/v1/rankings/best/varanasi"))
+                .andExpect(jsonPath("$.withFees").value(1))
+                .andExpect(jsonPath("$.feeRange.lowSchool").value("Delhi Public School, Varanasi"))
+                .andExpect(jsonPath("$.feeRange.low").value(33573)).andExpect(jsonPath("$.feeRange.lowPer").value("QUARTER"));
     }
 
     @Test
