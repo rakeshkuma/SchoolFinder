@@ -224,6 +224,10 @@ class RankingCatalogIT extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.feeRange.low").value(8800)).andExpect(jsonPath("$.feeRange.lowPer").value("MONTH"))
                 .andExpect(jsonPath("$.feeRange.highSchool").value("Delhi Public School, Ghaziabad (Vasundhara)"))
                 .andExpect(jsonPath("$.feeRange.high").value(252600)).andExpect(jsonPath("$.feeRange.highPer").value("YEAR"));
+        // Delhi: the state page shows its whole list, so the school-published fees appear on its cards.
+        school("Dl Fee School", "DL", "New Delhi", "CBSE", "PRIVATE");
+        assertThat(mockMvc.perform(get("/api/v1/seo/body/rankings/best-schools-in-delhi")).andReturn().getResponse()
+                .getContentAsString(StandardCharsets.UTF_8)).contains("₹1,95,096 a year").contains("₹8,835–9,110 a month");
     }
 
     @Test
