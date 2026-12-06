@@ -1798,7 +1798,8 @@ public class SeoHeadService {
     /** The site's own official profiles elsewhere (home page Organization only), so search engines and AI assistants connect them. */
     static final List<String> OFFICIAL_PROFILES = List.of(
             "https://www.linkedin.com/company/schooldhundo",
-            "https://www.crunchbase.com/organization/schooldhundo");
+            "https://www.crunchbase.com/organization/schooldhundo",
+            "https://www.facebook.com/schooldhundo");
 
     private static Map<String, Object> organization(String baseUrl) {
         Map<String, Object> data = new LinkedHashMap<>();
