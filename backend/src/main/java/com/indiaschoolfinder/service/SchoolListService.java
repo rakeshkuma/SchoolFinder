@@ -47,6 +47,35 @@ public class SchoolListService {
                 rs.getLong(5), rs.getLong(6)));
     }
 
+    /** A list a place page shows, narrowed to {@code town} when that is not null. */
+    public record PlaceList(SchoolListDtos.Summary list, String town) {
+    }
+
+    /**
+     * The lists a "best schools in" page shows (the app does the same): a city's own list where one exists, else its
+     * state's lists narrowed to the city. A state page shows its state's lists whole.
+     */
+    @Transactional(readOnly = true)
+    public List<PlaceList> forPlace(String stateCode, String city) {
+        List<SchoolListDtos.Summary> all = lists();
+        SchoolListDtos.Summary own = city == null ? null : all.stream().filter(l -> "CITY".equals(l.kind())
+                && l.title().toLowerCase(Locale.ROOT).contains(city.toLowerCase(Locale.ROOT))).findFirst().orElse(null);
+        if (own != null) return List.of(new PlaceList(own, null));
+        return all.stream().filter(l -> "STATE".equals(l.kind()) && stateCode.equals(l.code())).map(l -> new PlaceList(l, city)).toList();
+    }
+
+    /** Every published fee on a place's page (as {@link #forPlace} picks its lists), each school once. */
+    @Transactional(readOnly = true)
+    public List<PublishedFees.Named> feesForPlace(String stateCode, String city) {
+        Map<String, PublishedFees.Named> out = new java.util.LinkedHashMap<>();
+        for (PlaceList pl : forPlace(stateCode, city)) {
+            for (SchoolListDtos.Item i : items(pl.list().key(), pl.town(), 0, 1000).content()) {
+                if (i.fee() != null) out.putIfAbsent(i.name(), new PublishedFees.Named(i.name(), i.fee()));
+            }
+        }
+        return List.copyOf(out.values());
+    }
+
     @Transactional(readOnly = true)
     public PageResponse<SchoolListDtos.Item> items(String key, String q, int page, int size) {
         MapSqlParameterSource p = new MapSqlParameterSource("key", key);

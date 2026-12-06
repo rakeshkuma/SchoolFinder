@@ -180,6 +180,26 @@ class RankingCatalogIT extends AbstractIntegrationTest {
     }
 
     @Test
+    void aCityWithoutItsOwnListShowsTheFeesOfItsStateListNarrowedToTheCity() throws Exception {
+        listLoader.run(null);
+        school("Noi Fee School", "UP", "Noida", "CBSE", "PRIVATE");
+        // Noida's page shows the Uttar Pradesh list narrowed to Noida (Greater Noida too); 14 of those schools publish fees.
+        mockMvc.perform(get("/api/v1/rankings/best/noida"))
+                .andExpect(jsonPath("$.withFees").value(14))
+                .andExpect(jsonPath("$.feeRange.lowSchool").value("Vishwa Bharati Public School, Noida"))
+                .andExpect(jsonPath("$.feeRange.low").value(9393)).andExpect(jsonPath("$.feeRange.lowPer").value("MONTH"))
+                .andExpect(jsonPath("$.feeRange.highSchool").value("Pathways School Noida"))
+                .andExpect(jsonPath("$.feeRange.high").value(379000)).andExpect(jsonPath("$.feeRange.highPer").value("QUARTER"));
+        assertThat(mockMvc.perform(get("/api/v1/seo/head/rankings/best-schools-in-noida")).andReturn().getResponse()
+                .getContentAsString(StandardCharsets.UTF_8)).contains("<title>Best Schools in Noida").contains("Rankings &amp; Fees");
+        String page = mockMvc.perform(get("/api/v1/seo/body/rankings/best-schools-in-noida")).andReturn().getResponse()
+                .getContentAsString(StandardCharsets.UTF_8);
+        assertThat(page).contains("<dt>What are the fees of schools in Noida?</dt>").contains("14 schools on this page publish their fees")
+                .contains("Tuition fee 2027-28: ₹36,300–37,800 a quarter (Nursery to IX and XI)")
+                .contains("https://www.pathwaysnoida.edu.in/fee-1-12");
+    }
+
+    @Test
     void topTabsFollowThePublishersRanksAndOnlyGroupsWithDataAreOffered() throws Exception {
         upload(list(), "ALL_OR_NOTHING");
         approveLatestJob();

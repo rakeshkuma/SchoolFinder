@@ -71,6 +71,9 @@ class PublishedFeesTest {
         assertThat(fees.forList("city-x")).extracting(PublishedFees.Named::name).containsExactly("A", "B", "C");
         assertThat(fees.forItem("city-x", "B")).isPresent();
         assertThat(fees.forItem("city-y", "B")).isEmpty();
+        assertThat(PublishedFees.rangeAnswer(1, "P", 36300, "QUARTER", "P", 37800, "QUARTER"))
+                .isEqualTo("One school on this page publishes its fee on its own website: P, ₹36,300 a quarter to ₹37,800 a quarter,"
+                        + " in the classes it lists; one-time admission charges are extra. Its card shows the fee, session and source.");
         assertThat(PublishedFees.rangeAnswer(3, "B", 30000, "QUARTER", "C", 240000, "YEAR"))
                 .startsWith("3 schools on this page publish their fees on their own websites. Their regular fees run from ₹30,000 a quarter at B to ₹2,40,000 a year at C");
     }

@@ -74,7 +74,11 @@ public class PublishedFees {
 
     /** The lowest and highest fees in a list, compared per month: [lowest, highest]. Empty without fees. */
     public List<Named> range(String listKey) {
-        List<Named> all = forList(listKey);
+        return range(forList(listKey));
+    }
+
+    /** The lowest and highest of these fees, compared per month: [lowest, highest]. Empty without fees. */
+    public static List<Named> range(List<Named> all) {
         if (all.isEmpty()) return List.of();
         Named low = all.stream().min(Comparator.comparingDouble(n -> monthly(n.fee().min(), n.fee().per()))).orElseThrow();
         Named high = all.stream().max(Comparator.comparingDouble(n -> monthly(n.fee().max(), n.fee().per()))).orElseThrow();
@@ -115,6 +119,11 @@ public class PublishedFees {
 
     /** The answer to "What are the fees of schools in {place}?", from the fees schools publish. */
     public static String rangeAnswer(int schools, String lowSchool, int low, String lowPer, String highSchool, int high, String highPer) {
+        if (schools == 1) {
+            String fee = low == high && lowPer.equals(highPer) ? rupees(low) + per(lowPer) : rupees(low) + per(lowPer) + " to " + rupees(high) + per(highPer);
+            return "One school on this page publishes its fee on its own website: " + lowSchool + ", " + fee
+                    + ", in the classes it lists; one-time admission charges are extra. Its card shows the fee, session and source.";
+        }
         return schools + " schools on this page publish their fees on their own websites. Their regular fees run from "
                 + rupees(low) + per(lowPer) + " at " + lowSchool + " to " + rupees(high) + per(highPer) + " at " + highSchool
                 + ", in the classes each school lists; one-time admission charges are extra. Each school's card shows its fee, session and source.";

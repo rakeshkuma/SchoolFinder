@@ -34,5 +34,9 @@ export function feeOneTime(f: SchoolListFee): string | null {
 
 /** The answer to "What are the fees of schools in {place}?". */
 export function feeRangeAnswer(schools: number, r: { lowSchool: string; low: number; lowPer: SchoolListFee['per']; highSchool: string; high: number; highPer: SchoolListFee['per'] }): string {
+  if (schools === 1) {
+    const fee = r.low === r.high && r.lowPer === r.highPer ? `${rupees(r.low)}${perText(r.lowPer)}` : `${rupees(r.low)}${perText(r.lowPer)} to ${rupees(r.high)}${perText(r.highPer)}`;
+    return `One school on this page publishes its fee on its own website: ${r.lowSchool}, ${fee}, in the classes it lists; one-time admission charges are extra. Its card shows the fee, session and source.`;
+  }
   return `${schools} schools on this page publish their fees on their own websites. Their regular fees run from ${rupees(r.low)}${perText(r.lowPer)} at ${r.lowSchool} to ${rupees(r.high)}${perText(r.highPer)} at ${r.highSchool}, in the classes each school lists; one-time admission charges are extra. Each school's card shows its fee, session and source.`;
 }

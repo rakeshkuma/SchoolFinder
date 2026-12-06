@@ -1179,13 +1179,9 @@ public class SeoBodyService {
         }
 
         // A city shows its own city list where one exists, else its state's lists narrowed to the city (as the app does).
-        List<com.indiaschoolfinder.dto.common.SchoolListDtos.Summary> all = schoolLists.lists();
-        var own = city ? all.stream().filter(l -> "CITY".equals(l.kind()) && p.city() != null
-                && l.title().toLowerCase(Locale.ROOT).contains(p.city().toLowerCase(Locale.ROOT))).findFirst().orElse(null) : null;
-        List<com.indiaschoolfinder.dto.common.SchoolListDtos.Summary> lists = own != null ? List.of(own)
-                : all.stream().filter(l -> "STATE".equals(l.kind()) && p.stateCode().equals(l.code())).toList();
-        for (var l : lists) {
-            String town = own == null && city ? p.city() : null;
+        for (var pl : schoolLists.forPlace(p.stateCode(), city ? p.city() : null)) {
+            var l = pl.list();
+            String town = pl.town();
             var items = schoolLists.items(l.key(), town, 0, 60);
             if (items.content().isEmpty()) continue;
             h.append("<h2>").append(esc(town != null ? l.title() + ": " + town : l.title())).append("</h2>");

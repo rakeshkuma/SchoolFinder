@@ -25,6 +25,8 @@ describe('school fees', () => {
     expect(feeOneTime({ ...fee, oneTime: null, refundable: null })).toBeNull();
     expect(feeOneTime({ ...fee, oneTime: null })).toBe('Refundable deposit: ₹10,000.');
     expect(feeOneTime({ ...fee, refundable: null })).toBe('One-time charges: ₹30,500.');
+    expect(feeRangeAnswer(1, { lowSchool: 'P', low: 9000, lowPer: 'MONTH', highSchool: 'P', high: 9000, highPer: 'MONTH' }))
+      .toBe('One school on this page publishes its fee on its own website: P, ₹9,000 a month, in the classes it lists; one-time admission charges are extra. Its card shows the fee, session and source.');
     expect(feeRangeAnswer(3, { lowSchool: 'B', low: 30000, lowPer: 'QUARTER', highSchool: 'C', high: 240000, highPer: 'YEAR' }))
       .toMatch(/^3 schools on this page publish their fees on their own websites\. Their regular fees run from ₹30,000 a quarter at B to ₹2,40,000 a year at C/);
   });

@@ -42,25 +42,22 @@ public class BestPlacesService {
     public record FeeRange(String lowSchool, int low, String lowPer, String highSchool, int high, String highPer) {
     }
 
-    /** A city's own compiled list is "city-" and the city's slug (city-gurugram). */
-    public static final String CITY_LIST_PREFIX = "city-";
-
     public record Related(String slug, String name, Kind kind, long ranked, long listed) {
     }
 
     private final NamedParameterJdbcTemplate jdbc;
     private final LocationService locations;
 
-    private final PublishedFees fees;
+    private final SchoolListService schoolLists;
 
-    public BestPlacesService(NamedParameterJdbcTemplate jdbc, LocationService locations, PublishedFees fees) {
+    public BestPlacesService(NamedParameterJdbcTemplate jdbc, LocationService locations, SchoolListService schoolLists) {
         this.jdbc = jdbc;
         this.locations = locations;
-        this.fees = fees;
+        this.schoolLists = schoolLists;
     }
 
-    private FeeRange feeRange(String listKey) {
-        List<PublishedFees.Named> r = fees.range(listKey);
+    private static FeeRange feeRange(List<PublishedFees.Named> onPage) {
+        List<PublishedFees.Named> r = PublishedFees.range(onPage);
         if (r.isEmpty()) return null;
         return new FeeRange(r.get(0).name(), r.get(0).fee().min(), r.get(0).fee().per(), r.get(1).name(), r.get(1).fee().max(), r.get(1).fee().per());
     }
@@ -169,10 +166,12 @@ public class BestPlacesService {
         cityBySlug(counts).values().stream().filter(c -> c.stateCode().equals(city.stateCode()) && !c.slug().equals(city.slug()))
                 .map(c -> { Counts k = counts.get(cityKey(c.stateCode(), c.name())); return new Related(c.slug(), c.name(), Kind.CITY, k.ranked(), k.listed()); })
                 .sorted(Comparator.comparingLong((Related r) -> -(r.ranked() + r.listed()))).limit(8).forEach(related::add);
+        // Fees are those on the page: the city's own list, or its state's lists narrowed to the city (Noida).
+        List<PublishedFees.Named> onPage = schoolLists.feesForPlace(city.stateCode(), city.name());
         return new Place(Kind.CITY, city.slug(), city.name(), city.stateCode(), city.stateName(), city.stateSlug(), city.name(),
                 n.ranked(), n.listed(), city.schoolCount(), n.ranked() > 0 ? source : null,
                 n.ranked() > 0 ? checkedOn(city.stateCode(), city.name()) : null, n.total() >= MIN_TO_INDEX, related,
-                fees.forList(CITY_LIST_PREFIX + city.slug()).size(), feeRange(CITY_LIST_PREFIX + city.slug()));
+                onPage.size(), feeRange(onPage));
     }
 
     /** "IIRF 2026": the latest verified academic ranking, as the page's heading year and attribution. */
