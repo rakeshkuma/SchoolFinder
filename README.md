@@ -2,6 +2,8 @@
 
 **Discover Schools. Compare Fees. Prepare for Success.**
 
+Live site: [schooldhundo.in](https://schooldhundo.in/)
+
 A full-stack school discovery platform for all 28 states and 8 union territories of India: search, compare and
 evaluate schools with **source-linked** fees, admissions, facilities, locations and a transparent, evidence-based
 ranking. (Formerly *Delhi School Finder*; the code, packages, artifacts and default database names now use
