@@ -46,6 +46,16 @@ class SchoolListIT extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.content[0].name").value("Hebron School"))
                 .andExpect(jsonPath("$.content[5].name").value("Unison World School"));
         mockMvc.perform(get("/api/v1/school-lists/board-cambridge").param("q", "ooty")).andExpect(jsonPath("$.totalElements").value(1));
+        // A search matches from the start of a word: Agra's schools, never Prayagraj's; Greater Noida still counts as Noida.
+        mockMvc.perform(get("/api/v1/school-lists/state-up").param("q", "agra"))
+                .andExpect(jsonPath("$.content[?(@.place =~ /.*Prayagraj.*/)]").isEmpty())
+                .andExpect(jsonPath("$.content[?(@.name == 'Delhi Public School, Agra')]").isNotEmpty());
+        mockMvc.perform(get("/api/v1/school-lists/state-up").param("q", "noida"))
+                .andExpect(jsonPath("$.content[?(@.place =~ /.*Greater Noida.*/)]").isNotEmpty());
+        // Punctuation is taken literally.
+        mockMvc.perform(get("/api/v1/school-lists/state-up").param("q", "st. mary"))
+                .andExpect(jsonPath("$.content[?(@.name == 'St. Mary\\'s Academy, Meerut')]").isNotEmpty());
+        mockMvc.perform(get("/api/v1/school-lists/state-up").param("q", "(")).andExpect(status().isOk());
         mockMvc.perform(get("/api/v1/school-lists/no-such-list")).andExpect(status().isNotFound());
     }
 

@@ -84,8 +84,10 @@ public class SchoolListService {
         p.addValue("list", id);
         String where = " WHERE i.list_id = :list";
         if (q != null) {
-            where += " AND (lower(i.name) LIKE :q OR lower(i.place) LIKE :q)";
-            p.addValue("q", "%" + q.strip().toLowerCase(Locale.ROOT).replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%");
+            // From the start of a word, so a town matches its own places ("Sikandra, Agra", "Greater Noida") but not another
+            // town that merely contains its letters ("Prayagraj" for Agra).
+            where += " AND (lower(i.name) ~ :q OR lower(i.place) ~ :q)";
+            p.addValue("q", wordStart(q));
         }
         Long total = jdbc.queryForObject("SELECT count(*) FROM school_list_item i" + where, p, Long.class);
         p.addValue("limit", size).addValue("offset", (long) page * size);
@@ -237,6 +239,12 @@ public class SchoolListService {
 
     private static Long single(List<Candidate> candidates) {
         return candidates.size() == 1 ? candidates.get(0).id() : null;
+    }
+
+    /** A PostgreSQL pattern for {@code q} starting a word; every character other than a letter, digit or space is literal. */
+    static String wordStart(String q) {
+        String term = q.strip().toLowerCase(Locale.ROOT).replaceAll("([^\\p{IsAlphabetic}\\p{IsDigit} ])", "\\\\$1");
+        return "(^|[^[:alnum:]])" + term;
     }
 
     private static String lower(String s) {
