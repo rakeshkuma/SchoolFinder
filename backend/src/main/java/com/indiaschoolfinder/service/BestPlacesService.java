@@ -174,6 +174,44 @@ public class BestPlacesService {
                 onPage.size(), feeRange(onPage));
     }
 
+    /**
+     * The day each page's content last changed, by slug, as far as the data records it: the latest check of a ranking
+     * shown on the page, or the day the fees it shows were read, whichever is later. Pages with neither are left out
+     * (the sitemap then gives them no date).
+     */
+    @Transactional(readOnly = true)
+    public Map<String, LocalDate> lastChanged() {
+        Map<String, LocalDate> verified = new HashMap<>();
+        jdbc.query("SELECT s.state_code, s.city, max(r.last_verified_date) FROM ranking_source r JOIN school s ON s.id = r.school_id"
+                + " WHERE " + PUBLIC + " GROUP BY s.state_code, s.city", rs -> {
+            LocalDate d = rs.getObject(3, LocalDate.class);
+            if (d == null) return;
+            verified.merge(rs.getString(1), d, BestPlacesService::later);
+            if (rs.getString(2) != null) verified.merge(cityKey(rs.getString(1), rs.getString(2)), d, BestPlacesService::later);
+        });
+        Map<String, Counts> counts = counts();
+        Map<String, LocalDate> out = new HashMap<>();
+        for (StateDto s : locations.states()) {
+            if (counts.getOrDefault(s.code(), new Counts(0, 0)).total() == 0) continue;
+            LocalDate d = later(verified.get(s.code()), feesRead(s.code(), null));
+            if (d != null) out.put(s.slug(), d);
+        }
+        cityBySlug(counts).values().forEach(c -> {
+            LocalDate d = later(verified.get(cityKey(c.stateCode(), c.name())), feesRead(c.stateCode(), c.name()));
+            if (d != null) out.put(c.slug(), d);
+        });
+        return out;
+    }
+
+    private LocalDate feesRead(String stateCode, String city) {
+        return schoolLists.feesForPlace(stateCode, city).stream().map(n -> n.fee().checkedOn())
+                .filter(java.util.Objects::nonNull).max(Comparator.naturalOrder()).orElse(null);
+    }
+
+    private static LocalDate later(LocalDate a, LocalDate b) {
+        return a == null ? b : b == null ? a : a.isAfter(b) ? a : b;
+    }
+
     /** "IIRF 2026": the latest verified academic ranking, as the page's heading year and attribution. */
     private String latestSource() {
         List<String> rows = jdbc.queryForList("""

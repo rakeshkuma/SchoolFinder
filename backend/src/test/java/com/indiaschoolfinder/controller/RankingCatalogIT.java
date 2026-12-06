@@ -197,6 +197,9 @@ class RankingCatalogIT extends AbstractIntegrationTest {
         assertThat(page).contains("<dt>What are the fees of schools in Noida?</dt>").contains("14 schools on this page publish their fees")
                 .contains("Tuition fee 2027-28: ₹36,300–37,800 a quarter (Nursery to IX and XI)")
                 .contains("https://www.pathwaysnoida.edu.in/fee-1-12");
+        // The sitemap dates the page by the day its fees were read (the seed's checked date, shown on the page).
+        String sitemap = mockMvc.perform(get("/sitemaps/pages.xml")).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertThat(sitemap).containsPattern("/rankings/best-schools-in-noida</loc><lastmod>\\d{4}-\\d{2}-\\d{2}</lastmod>");
         // Faridabad: the Haryana list narrowed to Faridabad; five schools publish fees.
         school("Fbd Fee School", "HR", "Faridabad", "CBSE", "PRIVATE");
         mockMvc.perform(get("/api/v1/rankings/best/faridabad"))

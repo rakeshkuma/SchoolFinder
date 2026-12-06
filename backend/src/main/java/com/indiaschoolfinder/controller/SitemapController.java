@@ -186,8 +186,13 @@ public class SitemapController {
             url(xml, base + "/rankings/schools-by-city", null);
         }
         // "Best schools in" pages only where enough schools are ranked or listed (the same rule as their noindex).
+        // Each with the day its rankings were last checked or its fees read, so crawlers and IndexNow see what changed.
+        var changed = bestPlaces.lastChanged();
         bestPlaces.all().stream().filter(r -> r.ranked() + r.listed() >= com.indiaschoolfinder.service.BestPlacesService.MIN_TO_INDEX)
-                .forEach(r -> url(xml, base + "/rankings/best-schools-in-" + r.slug(), null));
+                .forEach(r -> {
+                    java.time.LocalDate d = changed.get(r.slug());
+                    url(xml, base + "/rankings/best-schools-in-" + r.slug(), d == null ? null : d.atStartOfDay(ZoneOffset.UTC).toInstant());
+                });
         for (String board : schoolRepository.boardCodesWithSchools()) {
             if (!"OTHER".equals(board)) { // "Other / multiple curricula" is not a meaningful directory page
                 url(xml, base + "/boards/" + board, null);
