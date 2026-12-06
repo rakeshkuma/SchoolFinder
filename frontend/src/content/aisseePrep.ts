@@ -360,8 +360,8 @@ const T_9: PrepTexts = {
   eyebrow: { en: 'AISSEE Class IX preparation', hi: 'AISSEE कक्षा 9 की तैयारी' },
   title: { en: 'AISSEE Class 9 Mock Test and Preparation 2027', hi: 'AISSEE कक्षा 9 मॉक टेस्ट और तैयारी 2027' },
   subtitle: {
-    en: 'Free practice for the Class IX paper of the All India Sainik Schools Entrance Examination: original questions on every topic in the NTA bulletin, two full mock tests in the 150-question pattern, and a study plan.',
-    hi: 'अखिल भारतीय सैनिक स्कूल प्रवेश परीक्षा के कक्षा 9 प्रश्न-पत्र की मुफ़्त तैयारी: NTA बुलेटिन के हर विषय पर मौलिक प्रश्न, 150 प्रश्नों के पैटर्न में दो पूर्ण मॉक टेस्ट और अध्ययन योजना।',
+    en: 'Free practice for the Class IX paper of the All India Sainik Schools Entrance Examination: original questions on every topic in the NTA bulletin, five full mock tests in the 150-question pattern, and a study plan.',
+    hi: 'अखिल भारतीय सैनिक स्कूल प्रवेश परीक्षा के कक्षा 9 प्रश्न-पत्र की मुफ़्त तैयारी: NTA बुलेटिन के हर विषय पर मौलिक प्रश्न, 150 प्रश्नों के पैटर्न में पाँच पूर्ण मॉक टेस्ट और अध्ययन योजना।',
   },
   pattern: { en: 'Class IX exam pattern', hi: 'कक्षा 9 का परीक्षा पैटर्न' },
   patternNote: {

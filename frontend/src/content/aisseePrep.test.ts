@@ -31,9 +31,9 @@ describe('AISSEE Class IX preparation page', () => {
     }
   });
 
-  it('has two full mock tests in the bulletin pattern: 150 questions in section order, 400 marks, 180 minutes, no negative marking', () => {
+  it('has five full mock tests in the bulletin pattern: 150 questions in section order, 400 marks, 180 minutes, no negative marking', () => {
     const mocks = built.filter((s) => s.kind === 'MOCK');
-    expect(mocks.map((m) => m.slug)).toEqual(['aissee-class9-mock-1', 'aissee-class9-mock-2']);
+    expect(mocks.map((m) => m.slug)).toEqual([1, 2, 3, 4, 5].map((n) => `aissee-class9-mock-${n}`));
     expect(mocks[0].slug).toBe(AISSEE_PREP_9.firstMock);
     for (const m of mocks) {
       expect([m.durationMinutes, m.marksPerQuestion, m.negativeMarks]).toEqual([180, 2, 0]);

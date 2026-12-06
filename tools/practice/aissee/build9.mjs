@@ -2,6 +2,7 @@
 // AISSEE-2027 information bulletin (para 4.4.3.2; topics in Appendix III) — and writes them into practice.json:
 //   Mathematics 50 (4 marks each), Intelligence 25, English 25, General Science 25, Social Science 25 (2 marks each):
 //   150 questions, 400 marks, 180 minutes, English only, no negative marking.
+// Mocks 3–5 (6 Dec 2026) are built after every earlier set, so those come out exactly as before.
 // Replaces only the sets it makes (aissee-class9-mock-N and the subject practice sets numbered from 2); the five
 // earlier Class IX quizzes (aissee-class9-*-1) and every Class VI set are not touched.
 // Pools: see class9.mjs and maths9extra.mjs. English and most General Science questions are the RMS Class IX bank's
@@ -13,6 +14,7 @@ import { english9 } from '../rms/english.mjs';
 import { maths9Set } from '../rms/maths9.mjs';
 import { assertUnique, interleave } from '../rms/util.mjs';
 import { aisseeScience9, aisseeSocial9, intelligenceChapter } from './class9.mjs';
+import { aisseeFamily9More, aisseePassages9More, aisseeSocial9More } from './class9more.mjs';
 import { intelligenceSet } from './intelligence.mjs';
 import { aisseeMathsExtra } from './maths9extra.mjs';
 
@@ -79,13 +81,14 @@ const add = (slug, kind, title, description, order, content, minutes, sectionMar
 };
 
 // ---- Mocks, in the bulletin's section order: A Mathematics, B Intelligence, C English, D General Science, E Social Science ----
-for (let n = 1; n <= MOCKS; n++) {
+const mock = (n) => {
   const eng = withPassage(20, `mock ${n} English`);
   add(`mock-${n}`, 'MOCK', `AISSEE Class IX full mock test ${n}`,
     `A full-length paper in the AISSEE-2027 Class IX pattern of the NTA information bulletin: 150 questions, 400 marks, 180 minutes — Mathematics 50 (4 marks each), Intelligence 25, English 25, General Science 25 and Social Science 25 (2 marks each). English only, no negative marking, topics from Appendix III of the bulletin. ${ORIGINAL}`,
     300 + n, { passages: eng.passages, questions: [...take(pool.maths, 50, 'maths'), ...take(pool.intelligence, 25, 'intelligence'), ...eng.questions, ...take(pool.science, 25, 'science'), ...take(pool.social, 25, 'social')] },
     180, { Mathematics: 4 });
-}
+};
+for (let n = 1; n <= MOCKS; n++) mock(n);
 
 // ---- Subject practice sets (numbered from 2: each subject already has a short quiz 1) ----
 const chapters = (qs) => [...new Set(qs.map((q) => q.chapter))].slice(0, 6).join(', ');
@@ -110,6 +113,29 @@ practice('intelligence', 'Intelligence', 'intelligence', 320, 2, 'Verbal and fig
 practice('science', 'General Science', 'science', 340, 3, 'Class VIII standard.');
 practice('social', 'Social Science', 'social', 350, 2, 'History, geography, civics and economics from NCERT Classes 6 to 8.');
 
+// ---- Full mocks 3–5 (6 Dec 2026): what the pools have left, topped up from fresh draws that skip every question used ----
+// They also skip every question of the other AISSEE sets in the file (Class VI and the Class IX quizzes numbered 1),
+// which the earlier mocks did not check.
+const qKey = (q) => (q.figure && q.optionFigures ? figureKey(q) : `${q.prompt}|${[...q.options].sort().join('|')}`);
+const made = new Set([...sets.map((s) => s.slug), ...[3, 4, 5].map((n) => `${PREFIX}mock-${n}`)]);
+const elsewhere = new Set(data.sets.filter((s) => s.examSlug === 'aissee' && !made.has(s.slug)).flatMap((s) => s.content.questions.map(qKey)));
+const fresh = {
+  maths: interleave(r, [
+    ...repeat(3, (i) => maths9Set(r, 600 + i, seenM, 25)).flat().filter((q) => !NOT_IN_APPENDIX_III.has(q.chapter)),
+    ...repeat(2, (i) => aisseeMathsExtra(r, 600 + i, seenX, 25)).flat(),
+  ]),
+  intelligence: interleave(r, repeat(10, (i) => intelligenceSet(r, 600 + i, seenI, 25, 'x')).flat()
+    .filter((q) => !(q.figure && q.optionFigures && pageExamples.has(figureKey(q))))
+    .map(({ hi, ...q }) => intelligenceChapter(q))),
+};
+for (const key of ['maths', 'intelligence']) pool[key] = interleave(r, [...pool[key], ...fresh[key]]);
+pool.intelligence = interleave(r, [...pool.intelligence, ...aisseeFamily9More(r)]);
+pool.social = interleave(r, [...pool.social, ...aisseeSocial9More(r)]);
+for (const key of Object.keys(pool)) pool[key] = pool[key].filter((q) => !elsewhere.has(qKey(q)));
+english.singles = english.singles.filter((q) => !elsewhere.has(qKey(q)));
+english.passages.push(...aisseePassages9More(r));
+for (let n = MOCKS + 1; n <= 5; n++) mock(n);
+
 // ---- Checks ----
 const MOCK_SECTIONS = { Mathematics: 50, Intelligence: 25, English: 25, 'General Science': 25, 'Social Science': 25 };
 for (const s of sets) {
@@ -128,7 +154,7 @@ for (const s of sets) {
 }
 const prompts = new Map();
 for (const s of sets) for (const q of s.content.questions) {
-  const k = q.figure && q.optionFigures ? figureKey(q) : `${q.prompt}|${[...q.options].sort().join('|')}`;
+  const k = qKey(q);
   if (prompts.has(k)) throw new Error(`repeated question in ${prompts.get(k)} and ${s.slug}: ${q.prompt.slice(0, 60)}`);
   prompts.set(k, s.slug);
 }
