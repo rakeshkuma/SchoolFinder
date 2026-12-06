@@ -482,8 +482,12 @@ export function BestPlacePage() {
   const year = p.rankingSource ? ` ${p.rankingSource.split(' ').pop()}` : '';
   // A city page shows its own city list where one exists, else its state's list narrowed to the city.
   const ownCity = p.kind === 'CITY' ? (lists.data ?? []).find((l) => l.kind === 'CITY' && l.title.toLowerCase().includes((p.city ?? '').toLowerCase())) : undefined;
+  const stateLists = (lists.data ?? []).filter((l) => l.kind === 'STATE' && l.code === p.stateCode);
+  // No city or state list (Bengaluru, Pune): every list's schools in the state, each once, narrowed to the city (as the server does).
+  const nearby = lists.data && !ownCity && stateLists.length === 0 && p.kind === 'CITY' && p.city && p.listed > 0
+    ? [{ list: { key: `nearby-${p.stateCode}`, title: 'Well-known schools' }, place: p.city }] : [];
   const placeLists = ownCity ? [{ list: ownCity, place: undefined }]
-    : (lists.data ?? []).filter((l) => l.kind === 'STATE' && l.code === p.stateCode).map((l) => ({ list: l, place: p.kind === 'CITY' ? p.city ?? undefined : undefined }));
+    : stateLists.length ? stateLists.map((l) => ({ list: l, place: p.kind === 'CITY' ? p.city ?? undefined : undefined })) : nearby;
   const names = (top.data?.content ?? []).map((r) => `${r.schoolName} (${rankText(p.kind === 'CITY' ? r.cityRank ?? r.nationalRank : r.stateRank ?? r.nationalRank)})`);
   const directory = p.kind === 'CITY' ? `/states/${p.stateSlug}/city/${p.slug}` : `/states/${p.stateSlug}`;
   const faqs: Faq[] = [
@@ -498,7 +502,7 @@ export function BestPlacePage() {
   return (
     <RankingShell title={`Best Schools in ${p.name}${year}${p.withFees ? ': Rankings & Fees' : ''}`} heading={`Best Schools in ${p.name}${year}`}
       subtitle={p.kind === 'CITY' ? `${p.name}, ${p.stateName}. Published school rankings and school lists, with every rank as its publisher printed it${p.withFees ? ', and fees as each school publishes them' : ''}.`
-        : `${p.name}. Published school rankings and school lists, with every rank as its publisher printed it.`}
+        : `${p.name}. Published school rankings and school lists, with every rank as its publisher printed it${p.withFees ? ', and fees as each school publishes them' : ''}.`}
       description={p.withFees ? `Best schools in ${p.name}: published rankings, school lists and the fees ${p.withFees} schools publish on their own websites, with sources.`
         : `Best schools in ${p.name}: published rankings and school lists, with sources.`}
       crumbs={[{ to: '/rankings/states', label: 'State & City' }, { to: `/rankings/best-schools-in-${p.slug}`, label: p.name }]}>

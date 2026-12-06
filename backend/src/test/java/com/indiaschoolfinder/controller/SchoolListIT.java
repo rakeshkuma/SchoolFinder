@@ -60,6 +60,20 @@ class SchoolListIT extends AbstractIntegrationTest {
     }
 
     @Test
+    void aStateWithoutAListGathersEveryListsSchoolsOnce() throws Exception {
+        // Bishop Cotton Boys' School is on the India, CISCE and boarding lists: one card, from the start of "Bengaluru".
+        mockMvc.perform(get("/api/v1/school-lists/nearby-KA").param("q", "bengaluru").param("size", "100"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[?(@.name == \"Bishop Cotton Boys' School\")]").value(org.hamcrest.Matchers.hasSize(1)))
+                .andExpect(jsonPath("$.content[?(@.name == 'Rashtriya Military School, Bengaluru')]").isNotEmpty())
+                .andExpect(jsonPath("$.content[?(@.place =~ /.*Patna.*/)]").isEmpty());
+        // A city with neither its own list nor a state list gets the gathered list; a Jharkhand town keeps Jharkhand's.
+        assertThat(service.forPlace("KA", "Bengaluru")).singleElement().satisfies(pl -> assertThat(pl.list().key()).isEqualTo("nearby-KA"));
+        assertThat(service.forPlace("JH", "Ranchi")).singleElement().satisfies(pl -> assertThat(pl.list().key()).isEqualTo("state-jh"));
+        assertThat(service.forPlace("KA", null)).isEmpty();
+    }
+
+    @Test
     void aProfileLinksOnlyWhenExactlyOneSchoolFits() throws Exception {
         school("HEBRON SCHOOL", "TN", "Ooty");
         // Two spellings of one name in a state: neither school is linked.

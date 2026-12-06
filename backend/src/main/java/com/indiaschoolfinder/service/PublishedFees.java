@@ -58,6 +58,11 @@ public class PublishedFees {
         return Optional.ofNullable(byItem.get(listKey + "\n" + name));
     }
 
+    /** The fee a school publishes, whichever list carries it (the same school can sit on several lists). */
+    public Optional<SchoolListDtos.Fee> forName(String name) {
+        return byItem.entrySet().stream().filter(e -> e.getKey().endsWith("\n" + name)).map(Map.Entry::getValue).findFirst();
+    }
+
     /** Every published fee in a list, in the list's A-to-Z order. */
     public List<Named> forList(String listKey) {
         return byList.getOrDefault(listKey, List.of()).stream().sorted(Comparator.comparing(n -> n.name().toLowerCase(Locale.ROOT))).toList();

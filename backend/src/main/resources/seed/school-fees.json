@@ -691,6 +691,36 @@
    "refundableMax": null,
    "note": "Playgroup to IV ₹32,250, V to VIII ₹33,075, IX to X ₹34,600 and XI to XII ₹36,650–39,525 a quarter (science costs more). Registration ₹1,000; admission ₹30,000 (₹35,000 for XI to XII).",
    "source": "https://dpskalyanpur.com/fee-structure-page-kalyanpur"
+  },
+  {
+   "list": "state-br",
+   "name": "Radiant International School",
+   "session": "2026-27",
+   "classes": "Nursery to XII",
+   "label": "Tuition fee",
+   "min": 20370,
+   "max": 27360,
+   "per": "QUARTER",
+   "oneTime": 17750,
+   "refundable": null,
+   "refundableMax": null,
+   "note": "Nursery to UKG ₹20,370, Class 1 to 5 ₹26,490 and Class 6 to XII ₹27,360 a quarter, deducted monthly by NACH. Registration ₹1,000; admission and development after the school's discount ₹16,750 (Nursery to UKG), ₹35,500 (1 to 5), ₹71,000 (6 to 10) or ₹46,000 (XI). Lab charges for XI to XII and transport extra.",
+   "source": "https://radiantpatna.com/files/fee_structure_2026-27_nur_12.pdf"
+  },
+  {
+   "list": "india-top",
+   "name": "The Orchid School",
+   "session": "2027-28",
+   "classes": "Nursery to XII",
+   "label": "Yearly fee",
+   "min": 144000,
+   "max": 240500,
+   "per": "YEAR",
+   "oneTime": 76000,
+   "refundable": null,
+   "refundableMax": null,
+   "note": "Nursery and Jr. KG ₹1,44,000, Sr. KG ₹1,56,000, I to V ₹2,05,500, VI to VIII ₹2,23,000, IX to X ₹2,40,500, XI ₹1,72,500 and XII ₹1,54,000 a year, in four instalments (40%, 20%, 20%, 20%). Admission ₹75,000 (non-refundable) and brochure ₹1,000.",
+   "source": "https://theorchidschool.org/admissions/"
   }
  ]
 }

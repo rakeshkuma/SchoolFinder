@@ -174,8 +174,9 @@ class RankingCatalogIT extends AbstractIntegrationTest {
         assertThat(page).contains("<dt>What are the fees of schools in Gurugram?</dt>").contains("publish their fees on their own websites")
                 .contains("rel=\"nofollow noopener\">School's fee page</a>").contains("Fees are as each school publishes them on its own website, checked ")
                 .contains("One-time charges: ");
-        // A place where no school publishes a fee keeps its title.
-        assertThat(mockMvc.perform(get("/api/v1/seo/head/rankings/best-schools-in-bihar")).andReturn().getResponse()
+        // A place where no school publishes a fee keeps its title (Jharkhand: its list publishes none).
+        school("Jh Fee School", "JH", "Ranchi", "CBSE", "PRIVATE");
+        assertThat(mockMvc.perform(get("/api/v1/seo/head/rankings/best-schools-in-jharkhand")).andReturn().getResponse()
                 .getContentAsString(StandardCharsets.UTF_8)).doesNotContain("Fees").doesNotContain("fee");
     }
 
@@ -229,6 +230,16 @@ class RankingCatalogIT extends AbstractIntegrationTest {
         assertThat(mockMvc.perform(get("/api/v1/seo/body/rankings/best-schools-in-delhi")).andReturn().getResponse()
                 .getContentAsString(StandardCharsets.UTF_8)).contains("₹1,95,096 a year").contains("₹8,835–9,110 a month")
                 .contains("₹2,28,000–3,66,000 a quarter"); // past the 60th school A to Z: the whole list is on the page
+        // A state page counts the fees on its lists as a city page does; Jharkhand's list publishes none, so its page is unchanged.
+        mockMvc.perform(get("/api/v1/rankings/best/delhi"))
+                .andExpect(jsonPath("$.kind").value("STATE"))
+                .andExpect(jsonPath("$.withFees").value(7))
+                .andExpect(jsonPath("$.feeRange.lowSchool").value("Laxman Public School"));
+        assertThat(mockMvc.perform(get("/api/v1/seo/body/rankings/best-schools-in-delhi")).andReturn().getResponse()
+                .getContentAsString(StandardCharsets.UTF_8)).contains("What are the fees of schools in Delhi?");
+        mockMvc.perform(get("/api/v1/rankings/best/jharkhand"))
+                .andExpect(jsonPath("$.withFees").value(0))
+                .andExpect(jsonPath("$.feeRange").doesNotExist());
         // Hisar: one school publishes its fee, so the page uses the one-school wording.
         school("Hsr Fee School", "HR", "Hisar", "CBSE", "PRIVATE");
         mockMvc.perform(get("/api/v1/rankings/best/hisar"))

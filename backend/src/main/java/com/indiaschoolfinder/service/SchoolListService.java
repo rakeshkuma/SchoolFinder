@@ -61,8 +61,14 @@ public class SchoolListService {
         SchoolListDtos.Summary own = city == null ? null : all.stream().filter(l -> "CITY".equals(l.kind())
                 && l.title().toLowerCase(Locale.ROOT).contains(city.toLowerCase(Locale.ROOT))).findFirst().orElse(null);
         if (own != null) return List.of(new PlaceList(own, null));
-        return all.stream().filter(l -> "STATE".equals(l.kind()) && stateCode.equals(l.code())).map(l -> new PlaceList(l, city)).toList();
+        List<PlaceList> state = all.stream().filter(l -> "STATE".equals(l.kind()) && stateCode.equals(l.code())).map(l -> new PlaceList(l, city)).toList();
+        if (!state.isEmpty() || city == null) return state;
+        // No city or state list (Bengaluru, Pune): the schools every other list places in the state, each once, narrowed to the city.
+        return List.of(new PlaceList(new SchoolListDtos.Summary(NEARBY + stateCode, "NEARBY", stateCode, "Well-known schools", 0, 0), city));
     }
+
+    /** The key of the virtual list of every list's schools in one state, each once: {@code nearby-KA}. */
+    public static final String NEARBY = "nearby-";
 
     /** Every published fee on a place's page (as {@link #forPlace} picks its lists), each school once. */
     @Transactional(readOnly = true)
@@ -78,6 +84,7 @@ public class SchoolListService {
 
     @Transactional(readOnly = true)
     public PageResponse<SchoolListDtos.Item> items(String key, String q, int page, int size) {
+        if (key.startsWith(NEARBY)) return nearby(key, q, page, size);
         MapSqlParameterSource p = new MapSqlParameterSource("key", key);
         Long id = jdbc.query("SELECT id FROM school_list WHERE list_key = :key", p, rs -> rs.next() ? rs.getLong(1) : null);
         if (id == null) throw new ResourceNotFoundException("School list", key);
@@ -97,19 +104,53 @@ public class SchoolListService {
                 + where + " ORDER BY lower(i.name), i.id LIMIT :limit OFFSET :offset", p, (rs, n) -> new SchoolListDtos.Item(rs.getLong("id"), rs.getString("name"),
                 rs.getString("place"), rs.getString("board_label"), rs.getString("type_label"), rs.getString("website"), (Long) rs.getObject("school_id"),
                 rs.getString("slug"), null, null, fees.forItem(key, rs.getString("name")).orElse(null)));
+        return page(withCovers(rows), total, page, size);
+    }
+
+    /**
+     * Every list's schools in one state ({@code nearby-KA}), each name once, A to Z: what a city page shows when neither the
+     * city nor its state has a list. A school's fee comes from whichever list carries it.
+     */
+    private PageResponse<SchoolListDtos.Item> nearby(String key, String q, int page, int size) {
+        String state = key.substring(NEARBY.length()).toUpperCase(Locale.ROOT);
+        MapSqlParameterSource p = new MapSqlParameterSource("state", state);
+        String where = " WHERE i.state_code = :state";
+        if (q != null) {
+            where += " AND (lower(i.name) ~ :q OR lower(i.place) ~ :q)";
+            p.addValue("q", wordStart(q));
+        }
+        Long total = jdbc.queryForObject("SELECT count(DISTINCT lower(i.name)) FROM school_list_item i" + where, p, Long.class);
+        p.addValue("limit", size).addValue("offset", (long) page * size);
+        // One row per name: the one linked to a profile first, then the earliest list.
+        List<SchoolListDtos.Item> rows = jdbc.query("""
+                SELECT * FROM (SELECT DISTINCT ON (lower(i.name)) i.id, i.name, i.place, i.board_label, i.type_label,
+                    coalesce(i.website_url, s.website_url) AS website, s.id AS school_id, s.slug
+                  FROM school_list_item i LEFT JOIN school s ON s.id = i.school_id AND s.active"""
+                + where + " ORDER BY lower(i.name), s.id IS NULL, i.list_id, i.id) x ORDER BY lower(name), id LIMIT :limit OFFSET :offset", p,
+                (rs, n) -> new SchoolListDtos.Item(rs.getLong("id"), rs.getString("name"), rs.getString("place"), rs.getString("board_label"),
+                        rs.getString("type_label"), rs.getString("website"), (Long) rs.getObject("school_id"), rs.getString("slug"), null, null,
+                        fees.forName(rs.getString("name")).orElse(null)));
+        return page(withCovers(rows), total, page, size);
+    }
+
+    private static PageResponse<SchoolListDtos.Item> page(List<SchoolListDtos.Item> rows, Long total, int page, int size) {
+        long count = total == null ? 0 : total;
+        int pages = (int) Math.ceil((double) count / size);
+        return new PageResponse<>(rows, page, size, count, pages, page == 0, page + 1 >= pages);
+    }
+
+    /** Each linked school's logo, where it may be shown. */
+    private List<SchoolListDtos.Item> withCovers(List<SchoolListDtos.Item> rows) {
         List<Long> ids = rows.stream().map(SchoolListDtos.Item::schoolId).filter(java.util.Objects::nonNull).toList();
         Map<Long, SchoolImage> covers = new HashMap<>();
         if (!ids.isEmpty()) {
             images.findGalleryImagesForSchools(ids, ImageType.LOGO, ImagePermission.PUBLISHABLE).forEach(i -> covers.putIfAbsent(i.getSchoolId(), i));
         }
-        List<SchoolListDtos.Item> withImages = rows.stream().map(r -> {
+        return rows.stream().map(r -> {
             SchoolImage c = r.schoolId() == null ? null : covers.get(r.schoolId());
             return c == null || c.isIllustrative() ? r : new SchoolListDtos.Item(r.id(), r.name(), r.place(), r.board(), r.type(), r.websiteUrl(), r.schoolId(), r.slug(),
                     c.getThumbnailUrl() != null ? c.getThumbnailUrl() : c.getUrl(), c.getCredit(), r.fee());
         }).toList();
-        long count = total == null ? 0 : total;
-        int pages = (int) Math.ceil((double) count / size);
-        return new PageResponse<>(withImages, page, size, count, pages, page == 0, page + 1 >= pages);
     }
 
     /** Replaces a list's items with the seed's; school links are set again by {@link #match()}. */

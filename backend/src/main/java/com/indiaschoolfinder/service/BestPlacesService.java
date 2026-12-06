@@ -152,8 +152,11 @@ public class BestPlacesService {
             locations.states().stream().filter(o -> !o.code().equals(s.code()) && counts.containsKey(o.code()))
                     .map(o -> new Related(o.slug(), o.name(), Kind.STATE, counts.get(o.code()).ranked(), counts.get(o.code()).listed()))
                     .sorted(Comparator.comparingLong((Related r) -> -(r.ranked() + r.listed()))).limit(6).forEach(related::add);
+            // A state page shows its state's lists whole, so its fees are every published fee on them (none on Jharkhand's).
+            List<PublishedFees.Named> onPage = schoolLists.feesForPlace(s.code(), null);
             return new Place(Kind.STATE, s.slug(), s.name(), s.code(), s.name(), s.slug(), null, n.ranked(), n.listed(), s.schoolCount(),
-                    n.ranked() > 0 ? source : null, n.ranked() > 0 ? checkedOn(s.code(), null) : null, n.total() >= MIN_TO_INDEX, related, 0, null);
+                    n.ranked() > 0 ? source : null, n.ranked() > 0 ? checkedOn(s.code(), null) : null, n.total() >= MIN_TO_INDEX, related,
+                    onPage.size(), feeRange(onPage));
         }
         IndiaCityDto city = cityBySlug(counts).get(wanted);
         if (city == null) {
