@@ -1795,6 +1795,9 @@ public class SeoHeadService {
      */
     static final List<String> ALTERNATE_NAMES = List.of("School Dhundo", "schooldhundo.in");
 
+    /** The site's own official profiles elsewhere (home page Organization only), so search engines and AI assistants connect them. */
+    static final List<String> OFFICIAL_PROFILES = List.of("https://www.linkedin.com/company/schooldhundo");
+
     private static Map<String, Object> organization(String baseUrl) {
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("@context", "https://schema.org");
@@ -1808,6 +1811,7 @@ public class SeoHeadService {
         // How information is chosen, checked and corrected (the editorial policy page links the corrections policy).
         data.put("publishingPrinciples", baseUrl + "/editorial-policy");
         data.put("contactPoint", Map.of("@type", "ContactPoint", "contactType", "customer support", "url", baseUrl + "/contact"));
+        data.put("sameAs", OFFICIAL_PROFILES);
         return data;
     }
 

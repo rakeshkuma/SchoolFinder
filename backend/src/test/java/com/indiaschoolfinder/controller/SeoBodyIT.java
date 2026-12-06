@@ -408,7 +408,8 @@ class SeoBodyIT extends AbstractIntegrationTest {
                 .contains("\"@id\":\"http://localhost/#organization\"").contains("\"@id\":\"http://localhost/#website\"")
                 .contains("\"alternateName\":[\"School Dhundo\",\"schooldhundo.in\"]")
                 .contains("\"publisher\":{\"@id\":\"http://localhost/#organization\"}")
-                .contains("\"publishingPrinciples\":\"http://localhost/editorial-policy\"");
+                .contains("\"publishingPrinciples\":\"http://localhost/editorial-policy\"")
+                .contains("\"sameAs\":[\"https://www.linkedin.com/company/schooldhundo\"]");
 
         // A published notice appears in the home page's first paint, as a link with its date.
         jdbc.execute("TRUNCATE site_update RESTART IDENTITY CASCADE"); // with the posts of job notices (V47)
