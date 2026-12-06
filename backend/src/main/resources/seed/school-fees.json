@@ -496,6 +496,51 @@
    "refundableMax": null,
    "note": "PG to Prep ₹24,480 a quarter. Class XI-XII admission fee ₹35,000.",
    "source": "https://www.dpseldeco.com/fee-structure-dps-eldeco"
+  },
+  {
+   "list": "state-up",
+   "name": "Delhi Public School, Indirapuram",
+   "session": "2026-27",
+   "classes": "Class I to XII",
+   "label": "Quarterly fee (tuition + exam)",
+   "min": 44410,
+   "max": 48528,
+   "per": "QUARTER",
+   "oneTime": 76500,
+   "refundable": null,
+   "refundableMax": null,
+   "note": "Nursery to UKG ₹47,028 a quarter. Includes a ₹1,500 quarterly exam fee from Class III. Registration ₹1,500 and admission ₹75,000 are non-refundable.",
+   "source": "https://www.dpsindirapuram.com/page/dps-school-fee-structure"
+  },
+  {
+   "list": "state-up",
+   "name": "Delhi Public School, Ghaziabad (Vasundhara)",
+   "session": "2026-27",
+   "classes": "Class I to XII",
+   "label": "Annual tuition fee (paid quarterly)",
+   "min": 223200,
+   "max": 252600,
+   "per": "YEAR",
+   "oneTime": 43500,
+   "refundable": null,
+   "refundableMax": null,
+   "note": "Pre-Nursery to KG ₹2,11,800 a year. Class XI-XII admission fee ₹30,000. Transport extra.",
+   "source": "https://www.dpsgs.org/vasundhara/content/fee-structure"
+  },
+  {
+   "list": "state-up",
+   "name": "The Cambridge School, Indirapuram",
+   "session": "2026-27",
+   "classes": "Class I to XII",
+   "label": "Composite fee",
+   "min": 8800,
+   "max": 9750,
+   "per": "MONTH",
+   "oneTime": 36000,
+   "refundable": 10000,
+   "refundableMax": null,
+   "note": "Nursery to Upper Prep ₹9,750 a month. Paid quarterly in advance. Bus and exam fees extra. From the school’s sheet for all students dated 30 Jan 2026.",
+   "source": "https://ip.cambridgeschool.edu.in/wp-content/uploads/sites/16/2026/01/fee-structure-upload-JAN-30.pdf"
   }
  ]
 }

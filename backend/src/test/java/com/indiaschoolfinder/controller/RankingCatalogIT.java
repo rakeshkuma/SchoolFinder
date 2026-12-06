@@ -216,6 +216,14 @@ class RankingCatalogIT extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.feeRange.highSchool").value("City Montessori School"));
         assertThat(mockMvc.perform(get("/api/v1/seo/body/rankings/best-schools-in-lucknow")).andReturn().getResponse()
                 .getContentAsString(StandardCharsets.UTF_8)).contains("₹6,370 a month to ₹12,300 a month, both at City Montessori School");
+        // Ghaziabad: monthly, quarterly and yearly fees compared per month (₹8,800, ₹14,803, ₹21,050).
+        school("Gzb Fee School", "UP", "Ghaziabad", "CBSE", "PRIVATE");
+        mockMvc.perform(get("/api/v1/rankings/best/ghaziabad"))
+                .andExpect(jsonPath("$.withFees").value(3))
+                .andExpect(jsonPath("$.feeRange.lowSchool").value("The Cambridge School, Indirapuram"))
+                .andExpect(jsonPath("$.feeRange.low").value(8800)).andExpect(jsonPath("$.feeRange.lowPer").value("MONTH"))
+                .andExpect(jsonPath("$.feeRange.highSchool").value("Delhi Public School, Ghaziabad (Vasundhara)"))
+                .andExpect(jsonPath("$.feeRange.high").value(252600)).andExpect(jsonPath("$.feeRange.highPer").value("YEAR"));
     }
 
     @Test
