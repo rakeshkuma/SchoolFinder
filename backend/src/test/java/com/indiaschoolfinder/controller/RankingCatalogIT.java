@@ -228,6 +228,13 @@ class RankingCatalogIT extends AbstractIntegrationTest {
         school("Dl Fee School", "DL", "New Delhi", "CBSE", "PRIVATE");
         assertThat(mockMvc.perform(get("/api/v1/seo/body/rankings/best-schools-in-delhi")).andReturn().getResponse()
                 .getContentAsString(StandardCharsets.UTF_8)).contains("₹1,95,096 a year").contains("₹8,835–9,110 a month");
+        // Hisar: one school publishes its fee, so the page uses the one-school wording.
+        school("Hsr Fee School", "HR", "Hisar", "CBSE", "PRIVATE");
+        mockMvc.perform(get("/api/v1/rankings/best/hisar"))
+                .andExpect(jsonPath("$.withFees").value(1))
+                .andExpect(jsonPath("$.feeRange.lowSchool").value("Vidya Devi Jindal School"));
+        assertThat(mockMvc.perform(get("/api/v1/seo/body/rankings/best-schools-in-hisar")).andReturn().getResponse()
+                .getContentAsString(StandardCharsets.UTF_8)).contains("One school on this page publishes its fee");
     }
 
     @Test

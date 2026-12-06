@@ -631,6 +631,36 @@
    "refundableMax": null,
    "note": "Pre-school ₹9,054 a month. Term fee ₹614-635 once a year. Bus ₹2,950 a month, optional.",
    "source": "https://laxmanpublicschool.com/wp-content/uploads/2026/10/Fee-Structured-for-2026-27.pdf"
+  },
+  {
+   "list": "state-dl",
+   "name": "The British School",
+   "session": "2026-27",
+   "classes": "Years 1 to 13",
+   "label": "Term fee (four terms a year)",
+   "min": 228000,
+   "max": 366000,
+   "per": "QUARTER",
+   "oneTime": 805000,
+   "refundable": 228000,
+   "refundableMax": 366000,
+   "note": "Nursery and Reception ₹2,59,000 a term. One-time charges are registration ₹30,000, development ₹6,25,000 (₹1,56,250 for Years 12-13) and admission ₹1,50,000. Deposit equals one term’s fee. Society fee ₹5,000 a year per family; bus and meals extra.",
+   "source": "https://www.british-school.org/wp-content/uploads/2026/06/Fee-Schedule-for-2026-27.pdf"
+  },
+  {
+   "list": "state-hr",
+   "name": "Vidya Devi Jindal School",
+   "session": "2027-28",
+   "classes": "Class IV to XII",
+   "label": "School fee (boarding)",
+   "min": 560500,
+   "max": 651000,
+   "per": "YEAR",
+   "oneTime": 95000,
+   "refundable": 50000,
+   "refundableMax": null,
+   "note": "Paid in two instalments. One-time charges are admission ₹65,000 and joining kit ₹30,000. An imprest account for personal expenses (₹20,000 on admission, ₹50,000 a term) and excursions are extra.",
+   "source": "https://www.vdjs.edu.in/wp-content/uploads/2026/09/Fee-Structure-27-28.pdf"
   }
  ]
 }
