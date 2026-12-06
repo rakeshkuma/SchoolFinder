@@ -180,7 +180,7 @@ class RankingCatalogIT extends AbstractIntegrationTest {
     }
 
     @Test
-    void aCityWithoutItsOwnListShowsTheFeesOfItsStateListNarrowedToTheCity() throws Exception {
+    void citiesWithoutTheirOwnListShowTheFeesOfTheirStateListNarrowedToTheCity() throws Exception {
         listLoader.run(null);
         school("Noi Fee School", "UP", "Noida", "CBSE", "PRIVATE");
         // Noida's page shows the Uttar Pradesh list narrowed to Noida (Greater Noida too); 14 of those schools publish fees.
@@ -197,6 +197,14 @@ class RankingCatalogIT extends AbstractIntegrationTest {
         assertThat(page).contains("<dt>What are the fees of schools in Noida?</dt>").contains("14 schools on this page publish their fees")
                 .contains("Tuition fee 2027-28: ₹36,300–37,800 a quarter (Nursery to IX and XI)")
                 .contains("https://www.pathwaysnoida.edu.in/fee-1-12");
+        // Faridabad: the Haryana list narrowed to Faridabad; five schools publish fees.
+        school("Fbd Fee School", "HR", "Faridabad", "CBSE", "PRIVATE");
+        mockMvc.perform(get("/api/v1/rankings/best/faridabad"))
+                .andExpect(jsonPath("$.withFees").value(5))
+                .andExpect(jsonPath("$.feeRange.lowSchool").value("DAV Public School, Sector 14, Faridabad"))
+                .andExpect(jsonPath("$.feeRange.low").value(9020)).andExpect(jsonPath("$.feeRange.lowPer").value("MONTH"))
+                .andExpect(jsonPath("$.feeRange.highSchool").value("Manav Rachna International School, Sector 14"))
+                .andExpect(jsonPath("$.feeRange.high").value(71295)).andExpect(jsonPath("$.feeRange.highPer").value("QUARTER"));
     }
 
     @Test
