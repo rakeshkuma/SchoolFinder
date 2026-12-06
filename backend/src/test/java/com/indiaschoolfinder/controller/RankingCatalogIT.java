@@ -227,7 +227,8 @@ class RankingCatalogIT extends AbstractIntegrationTest {
         // Delhi: the state page shows its whole list, so the school-published fees appear on its cards.
         school("Dl Fee School", "DL", "New Delhi", "CBSE", "PRIVATE");
         assertThat(mockMvc.perform(get("/api/v1/seo/body/rankings/best-schools-in-delhi")).andReturn().getResponse()
-                .getContentAsString(StandardCharsets.UTF_8)).contains("₹1,95,096 a year").contains("₹8,835–9,110 a month");
+                .getContentAsString(StandardCharsets.UTF_8)).contains("₹1,95,096 a year").contains("₹8,835–9,110 a month")
+                .contains("₹2,28,000–3,66,000 a quarter"); // past the 60th school A to Z: the whole list is on the page
         // Hisar: one school publishes its fee, so the page uses the one-school wording.
         school("Hsr Fee School", "HR", "Hisar", "CBSE", "PRIVATE");
         mockMvc.perform(get("/api/v1/rankings/best/hisar"))

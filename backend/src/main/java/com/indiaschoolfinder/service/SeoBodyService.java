@@ -1182,7 +1182,8 @@ public class SeoBodyService {
         for (var pl : schoolLists.forPlace(p.stateCode(), city ? p.city() : null)) {
             var l = pl.list();
             String town = pl.town();
-            var items = schoolLists.items(l.key(), town, 0, 60);
+            // Up to 100, so every school (and every published fee) on a state's list reaches the page; no list is longer.
+            var items = schoolLists.items(l.key(), town, 0, 100);
             if (items.content().isEmpty()) continue;
             h.append("<h2>").append(esc(town != null ? l.title() + ": " + town : l.title())).append("</h2>");
             h.append("<p>An A-to-Z list, not a ranking.");
