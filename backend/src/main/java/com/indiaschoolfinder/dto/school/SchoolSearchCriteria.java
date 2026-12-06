@@ -41,6 +41,8 @@ public record SchoolSearchCriteria(
         @DecimalMin("0") BigDecimal minAnnualFee,
         @DecimalMin("0") BigDecimal maxAnnualFee,
         @AcademicYear String feeAcademicYear,
+        /* true = has a published official annual fee for any year (the one shown as annualFeeFrom); false = has none */
+        Boolean hasFee,
         AdmissionStatus admissionStatus,
         @DecimalMin("1") @DecimalMax("5") BigDecimal minRating,
         /* true = boarding (source states a hostel); false = day schools (source states no hostel) */
@@ -70,7 +72,15 @@ public record SchoolSearchCriteria(
     public static SchoolSearchCriteria ofQuery(String q) {
         return new SchoolSearchCriteria(q, null, null, null, null, null, null, null, null, null, null, null, null,
                 null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
-                null, null, null, null);
+                null, null, null, null, null);
+    }
+
+    /** A free-text query with the filters the site-wide search box can read from it; any of them may be null. */
+    public static SchoolSearchCriteria ofSearch(String q, String state, String district, String city, String board,
+                                                SchoolType schoolType, SchoolNetwork network, Boolean boarding) {
+        return new SchoolSearchCriteria(q, null, null, state, district, city, null, board, schoolType, null, network, null,
+                null, null, null, null, null, null, null, null, null, null, null, null, boarding, null, null, null, null,
+                null, null, null, null, null, null);
     }
 
     public int pageOrDefault() {

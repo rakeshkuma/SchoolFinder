@@ -1,5 +1,4 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { authService } from '../services/adminApi';
 import { setUnauthorizedListener, tokenStore } from '../services/http';
 import type { AdminRole } from '../types/api';
 
@@ -56,6 +55,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [session, logout]);
 
   const login = useCallback(async (username: string, password: string) => {
+    // The admin API module is only needed here, so it is not part of the code every visitor downloads.
+    const { authService } = await import('../services/adminApi');
     const token = await authService.login(username, password);
     tokenStore.set(token.accessToken);
     const next: Session = {
