@@ -1069,7 +1069,7 @@ public class SeoBodyService {
                     "Residential schools under the Ministry of Defence. Admission to Classes VI and IX is through the Rashtriya Military "
                             + "Schools Common Entrance Test (RMS CET).",
                     "https://rashtriyamilitaryschools.edu.in/", "Rashtriya Military Schools",
-                    "/exams/rms-cet", "RMS CET eligibility, dates and syllabus", "/boarding/government", "Government boarding schools in India"},
+                    "/exams/rms", "RMS CET Class 6 and 9 preparation: free mock tests", "/exams/rms-cet", "RMS CET eligibility, dates and syllabus"},
             "kendriya-vidyalaya", new String[]{"Kendriya Vidyalayas",
                     "Central government schools run by Kendriya Vidyalaya Sangathan under the Ministry of Education, affiliated to CBSE. "
                             + "They are predominantly day schools, not boarding schools.",
@@ -2497,7 +2497,7 @@ public class SeoBodyService {
 
     /**
      * A school's entrance exam as {label, its page here, its guide or null}, as the app's entranceExamInfo names them; null for
-     * the school's own test, which has no page. JNVST, AISSEE and Netarhat have a preparation page with the guide under it.
+     * the school's own test, which has no page. JNVST, AISSEE, Netarhat and RMS CET have a preparation page and a guide.
      */
     static String[] examRoute(com.indiaschoolfinder.enums.EntranceExam exam) {
         if (exam == null) return null;
@@ -2505,7 +2505,7 @@ public class SeoBodyService {
             case JNVST -> new String[]{"JNVST", "/exams/jnvst", "/exams/jnvst/guide"};
             case AISSEE -> new String[]{"AISSEE", "/exams/aissee", "/exams/aissee/guide"};
             case NETARHAT -> new String[]{"Netarhat entrance", "/exams/netarhat", "/exams/netarhat/guide"};
-            case RMS_CET -> new String[]{"RMS CET", "/exams/rms-cet", null};
+            case RMS_CET -> new String[]{"RMS CET", "/exams/rms", "/exams/rms-cet"};
             case RIMC -> new String[]{"RIMC entrance", "/exams/rimc", null};
             case SCHOOL_TEST -> null;
         };

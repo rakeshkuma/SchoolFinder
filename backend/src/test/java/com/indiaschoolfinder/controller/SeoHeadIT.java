@@ -286,6 +286,7 @@ class SeoHeadIT extends AbstractIntegrationTest {
 
     @Test
     void jnvstHasAPreparationPageAndAGuide() throws Exception {
+        ensurePracticeSeed();
         Integer present = jdbc.queryForObject("SELECT count(*) FROM exam WHERE slug = 'jnvst'", Integer.class);
         if (present == null || present == 0) {
             mockMvc.perform(post("/api/v1/admin/exams/import").header("Authorization", editorToken())
@@ -319,5 +320,16 @@ class SeoHeadIT extends AbstractIntegrationTest {
                 // The whole description fits, so it is never cut short, and the exam date stays in it (25 Nov 2026).
                 .doesNotContain("…").contains("6 Dec 2026");
         assertThat(head("/exams/netarhat/guide")).contains("href=\"http://localhost/exams/netarhat/guide\"").doesNotContain("noindex");
+    }
+
+    /** Loads the shipped practice catalogue unless it is there: other test classes clear it, whatever the order. */
+    private void ensurePracticeSeed() throws Exception {
+        Integer present = jdbc.queryForObject("SELECT count(*) FROM practice_set WHERE slug = 'aissee-class9-mock-10'", Integer.class);
+        if (present == null || present == 0) {
+            mockMvc.perform(post("/api/v1/admin/practice-sets/import").header("Authorization", editorToken())
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(new ClassPathResource("seed/practice.json").getContentAsString(StandardCharsets.UTF_8)))
+                    .andExpect(status().isOk());
+        }
     }
 }

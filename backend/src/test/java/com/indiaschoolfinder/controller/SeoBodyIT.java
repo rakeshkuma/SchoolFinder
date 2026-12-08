@@ -136,6 +136,7 @@ class SeoBodyIT extends AbstractIntegrationTest {
 
     @Test
     void examGuidesAndPreparationPagesCarryTheirContent() throws Exception {
+        ensurePracticeSeed();
         mockMvc.perform(post("/api/v1/admin/exams/import").header("Authorization", editorToken())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(new org.springframework.core.io.ClassPathResource("seed/exams.json").getContentAsString(java.nio.charset.StandardCharsets.UTF_8)))
@@ -493,7 +494,22 @@ class SeoBodyIT extends AbstractIntegrationTest {
                 .contains("<h2>Admission and network</h2>").contains("href=\"/network/sainik-school\">All Sainik Schools</a>");
         // Every network has its page; an unknown one is the app's "page not found", with no content.
         assertThat(fetch("/api/v1/seo/body/network/kendriya-vidyalaya")).contains("href=\"https://kvsangathan.nic.in/\"");
+        // The RMS network links its preparation page (mock tests) and the exam's guide.
+        assertThat(fetch("/api/v1/seo/body/network/rashtriya-military-school"))
+                .contains("href=\"/exams/rms\">RMS CET Class 6 and 9 preparation: free mock tests</a>")
+                .contains("href=\"/exams/rms-cet\">RMS CET eligibility, dates and syllabus</a>");
         assertThat(fetch("/api/v1/seo/body/network/no-such-network")).isEmpty();
         assertThat(fetch("/api/v1/seo/head/network/no-such-network")).contains("noindex").doesNotContain("canonical");
+    }
+
+    /** Loads the shipped practice catalogue unless it is there: other test classes clear it, whatever the order. */
+    private void ensurePracticeSeed() throws Exception {
+        Integer present = jdbc.queryForObject("SELECT count(*) FROM practice_set WHERE slug = 'aissee-class9-mock-10'", Integer.class);
+        if (present == null || present == 0) {
+            mockMvc.perform(post("/api/v1/admin/practice-sets/import").header("Authorization", editorToken())
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(new org.springframework.core.io.ClassPathResource("seed/practice.json").getContentAsString(java.nio.charset.StandardCharsets.UTF_8)))
+                    .andExpect(status().isOk());
+        }
     }
 }
