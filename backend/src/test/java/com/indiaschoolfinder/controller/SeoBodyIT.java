@@ -161,7 +161,13 @@ class SeoBodyIT extends AbstractIntegrationTest {
                 .contains("href=\"/exams/rms\">RMS CET mock tests for Class 6 and Class 9");
         assertThat(fetch("/api/v1/seo/body/exams/rms")).contains("<h1>RMS CET Mock Test for Class 6 and 9: Free Practice</h1>")
                 .contains("Class IX — 200 questions").contains("href=\"/exams/rms-cet\"").contains("13 Dec 2026")
-                .doesNotContain("<h2>Eligibility</h2>");
+                .doesNotContain("<h2>Eligibility</h2>")
+                // What each class offers is counted from the published sets (ten mocks and ten tests a subject per class).
+                .contains("Class 6 (questions in English and Hindi): 10 full mock tests, 40 subject-wise tests and 3,000 questions")
+                .contains("Class 9 (in English, as the Class IX paper is): 10 full mock tests").contains("lang=\"hi\"")
+                .doesNotContain("four full mock tests");
+        assertThat(fetch("/api/v1/seo/body/exams/aissee")).contains("Class 6 (questions in English and Hindi; the language section in either medium): 10 full mock tests")
+                .contains("सैनिक स्कूल प्रवेश परीक्षा (AISSEE)");
         assertThat(mockMvc.perform(get("/sitemaps/exams.xml")).andReturn().getResponse().getContentAsString())
                 .contains("/exams/rms</loc>").contains("/exams/rms-cet</loc>");
         // Fixed pages under /exams are not exams.

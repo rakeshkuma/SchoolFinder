@@ -325,6 +325,7 @@ public class SeoHeadService {
     private final MentalAbilityPage mentalAbilityPage;
     private final JnvstAnswerKeyPage jnvstAnswerKeyPage;
     private final JnvstAnswerKeySets jnvstAnswerKeySets;
+    private final PracticeService practiceService;
 
     public SeoHeadService(SchoolService schoolService, LocationService locationService,
                           EducationBoardRepository boardRepository, SchoolRepository schoolRepository,
@@ -334,7 +335,9 @@ public class SeoHeadService {
                           SchoolFaqService faqService, FeeService feeService, AdmissionService admissionService,
                           com.indiaschoolfinder.repository.SchoolFacilityRepository facilityRepository,
                           OlympiadPages olympiadPages, NoticeService notices, MentalAbilityPage mentalAbilityPage,
-                          JnvstAnswerKeyPage jnvstAnswerKeyPage, JnvstAnswerKeySets jnvstAnswerKeySets) {
+                          JnvstAnswerKeyPage jnvstAnswerKeyPage, JnvstAnswerKeySets jnvstAnswerKeySets,
+                          PracticeService practiceService) {
+        this.practiceService = practiceService;
         this.mentalAbilityPage = mentalAbilityPage;
         this.jnvstAnswerKeyPage = jnvstAnswerKeyPage;
         this.jnvstAnswerKeySets = jnvstAnswerKeySets;
@@ -399,6 +402,7 @@ public class SeoHeadService {
                 return tags(page[0] + " | " + SITE, description, baseUrl + p, null, false, List.of(
                         crumbs(listItem(1, "Home", baseUrl + "/"), listItem(2, crumb, baseUrl + p)), collection));
             } else if (p.equals(RMS_PREP)) {
+                description = rmsPrepDescription(description);
                 // Named as the page's visible breadcrumb (Home › Exams) and the menu ("Rashtriya Military Schools (RMS)") name it.
                 return tags(page[0] + " | " + SITE, description, baseUrl + p, null, false, crumbs(listItem(1, "Home", baseUrl + "/"),
                         listItem(2, "Entrance exams", baseUrl + "/exams"), listItem(3, "RMS CET preparation", baseUrl + p)));
@@ -1545,6 +1549,19 @@ public class SeoHeadService {
                 + meta("name", "twitter:description", c.description()) + meta("name", "twitter:image", image);
     }
 
+    /**
+     * The RMS CET preparation page's description with the number of published full mock tests of each class (both classes
+     * are on one canonical address); the fixed wording when no set is published.
+     */
+    String rmsPrepDescription(String fallback) {
+        List<com.indiaschoolfinder.dto.practice.PracticeSetSummaryDto> sets = practiceService.list("rms-cet", null);
+        PrepCounts six = PrepCounts.of(sets, "rms-cet-class6-"), nine = PrepCounts.of(sets, "rms-cet-class9-");
+        if (six.mocks() == 0 || nine.mocks() == 0) return fallback;
+        String d = "Free RMS CET mock tests: " + six.mocks() + " for Class 6, " + nine.mocks() + " for Class 9 in the NTA pattern (200 questions, "
+                + "150 min), " + (six.tests() + nine.tests()) + " subject-wise tests. Original questions.";
+        return d.length() <= DESCRIPTION_MAX ? d : fallback;
+    }
+
     /** A Class VI preparation dashboard (JNVST, AISSEE, Netarhat): practice, mock tests and the study plan. */
     private String prepPage(ExamDetailDto detail, String baseUrl) {
         ExamSummaryDto e = detail.exam();
@@ -1555,7 +1572,12 @@ public class SeoHeadService {
                 // "aissee mock test class 9" (320 a month, difficulty 11, no practice page in the results; 2026-12-05).
                 // Class 9 is the same page at ?class=9 (one canonical address).
                 title = "AISSEE 2027 Mock Test for Class 6 and 9: Free Practice";
-                offer = "Free AISSEE (Sainik School) mock tests: Class 6 in English and Hindi, Class 9 in the 150-question pattern.";
+                // The number of mocks is counted from the published sets, so the description follows the bank.
+                List<com.indiaschoolfinder.dto.practice.PracticeSetSummaryDto> sets = practiceService.list("aissee", null);
+                int six = PrepCounts.of(sets, "aissee-class6-").mocks(), nine = PrepCounts.of(sets, "aissee-class9-").mocks();
+                offer = six > 0 && nine > 0
+                        ? "Free AISSEE (Sainik School) mock tests: " + six + " for Class 6 in English and Hindi, " + nine + " for Class 9, and subject-wise tests."
+                        : "Free AISSEE (Sainik School) mock tests: Class 6 in English and Hindi, Class 9 in the 150-question pattern.";
                 dateLabel = "Entrance exam";
             }
             case "netarhat" -> {

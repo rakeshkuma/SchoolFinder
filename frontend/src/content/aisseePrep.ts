@@ -166,8 +166,8 @@ const T: PrepTexts = {
     hi: 'एक OMR प्रश्न-पत्र। गणित के हर प्रश्न पर 3 अंक और बाकी खंडों में 2-2 अंक; गलत उत्तर पर अंक नहीं कटते। प्रश्न-पत्र द्विभाषी है और भाषा खंड आपके चुने माध्यम में होता है।',
   },
   mocksHelp: {
-    en: '125 questions, 300 marks, 150 minutes, in the order of the pattern above. Mock 1 has the language section in English, mock 2 in Hindi; the other sections can be read in either language at any time.',
-    hi: '125 प्रश्न, 300 अंक, 150 मिनट, ऊपर दिए पैटर्न के क्रम में। मॉक 1 में भाषा खंड अंग्रेज़ी में, मॉक 2 में हिंदी में है; बाकी खंड कभी भी किसी भी भाषा में पढ़े जा सकते हैं।',
+    en: '125 questions, 300 marks, 150 minutes, in the order of the pattern above. The title of each mock says whether its language section is in English or in Hindi (the mocks alternate); the other sections can be read in either language at any time.',
+    hi: '125 प्रश्न, 300 अंक, 150 मिनट, ऊपर दिए पैटर्न के क्रम में। हर मॉक के शीर्षक में लिखा है कि उसका भाषा खंड अंग्रेज़ी में है या हिंदी में (मॉक बारी-बारी से हैं); बाकी खंड कभी भी किसी भी भाषा में पढ़े जा सकते हैं।',
   },
   roadmapHelp: { en: 'A plan for about twelve weeks. Start wherever you are; the stages can overlap.', hi: 'लगभग बारह सप्ताह की योजना। जहाँ हैं वहीं से शुरू कीजिए; चरण साथ-साथ चल सकते हैं।' },
   progress: { en: 'Your AISSEE progress', hi: 'आपकी AISSEE प्रगति' },
@@ -219,6 +219,7 @@ export const AISSEE_PREP: PrepConfig = {
   sections: SECTIONS,
   roadmap: ROADMAP,
   heroStats: [[125, JT.questions], [300, JT.marks], ['150 min', JT.minutes]],
+  setCounts: true,
   examDateFallback: { en: 'Not announced yet', hi: 'अभी घोषित नहीं' },
   mockLine: (m, t) => `${m.questionCount} ${t(JT.questions)} · ${m.durationMinutes} min · 300 ${t(JT.marks)}`,
   links: [
@@ -360,8 +361,8 @@ const T_9: PrepTexts = {
   eyebrow: { en: 'AISSEE Class IX preparation', hi: 'AISSEE कक्षा 9 की तैयारी' },
   title: { en: 'AISSEE Class 9 Mock Test and Preparation 2027', hi: 'AISSEE कक्षा 9 मॉक टेस्ट और तैयारी 2027' },
   subtitle: {
-    en: 'Free practice for the Class IX paper of the All India Sainik Schools Entrance Examination: original questions on every topic in the NTA bulletin, five full mock tests in the 150-question pattern, and a study plan.',
-    hi: 'अखिल भारतीय सैनिक स्कूल प्रवेश परीक्षा के कक्षा 9 प्रश्न-पत्र की मुफ़्त तैयारी: NTA बुलेटिन के हर विषय पर मौलिक प्रश्न, 150 प्रश्नों के पैटर्न में पाँच पूर्ण मॉक टेस्ट और अध्ययन योजना।',
+    en: 'Free practice for the Class IX paper of the All India Sainik Schools Entrance Examination: original questions on every topic in the NTA bulletin, full mock tests in the 150-question pattern, subject-wise tests and a study plan.',
+    hi: 'अखिल भारतीय सैनिक स्कूल प्रवेश परीक्षा के कक्षा 9 प्रश्न-पत्र की मुफ़्त तैयारी: NTA बुलेटिन के हर विषय पर मौलिक प्रश्न, 150 प्रश्नों के पैटर्न में पूर्ण मॉक टेस्ट, विषयवार टेस्ट और अध्ययन योजना।',
   },
   pattern: { en: 'Class IX exam pattern', hi: 'कक्षा 9 का परीक्षा पैटर्न' },
   patternNote: {

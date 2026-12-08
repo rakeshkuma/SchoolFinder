@@ -28,9 +28,9 @@ describe.each([
     }
   });
 
-  it('has four full mock tests in the bulletin pattern: 200 questions in section order, 150 minutes, 1 mark, no negative marking', () => {
+  it('has ten full mock tests in the bulletin pattern: 200 questions in section order, 150 minutes, 1 mark, no negative marking', () => {
     const mocks = sets.filter((s) => s.kind === 'MOCK');
-    expect(mocks).toHaveLength(4);
+    expect(mocks).toHaveLength(10);
     expect(mocks[0].slug).toBe(c.firstMock);
     for (const m of mocks) {
       expect([m.durationMinutes, m.marksPerQuestion, m.negativeMarks]).toEqual([150, 1, 0]);

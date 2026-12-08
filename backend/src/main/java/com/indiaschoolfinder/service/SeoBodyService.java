@@ -110,6 +110,7 @@ public class SeoBodyService {
     private final BlogService blogService;
     private final ExamService examService;
     private final com.indiaschoolfinder.repository.PracticeSetRepository practiceSets;
+    private final PracticeService practiceService;
     private final PlaceSummaryService placeSummary;
     private final BestPlacesService bestPlaces;
     private final SchoolListService schoolLists;
@@ -130,7 +131,9 @@ public class SeoBodyService {
                           AdmissionService admissions, NoticeService notices, ReferenceDataService referenceData,
                           MentalAbilityPage mentalAbilityPage, JnvstAnswerKeyPage jnvstAnswerKeyPage,
                           JnvstAnswerKeySets jnvstAnswerKeySets,
-                          com.indiaschoolfinder.notifications.NotificationSyncStatusService syncStatus) {
+                          com.indiaschoolfinder.notifications.NotificationSyncStatusService syncStatus,
+                          PracticeService practiceService) {
+        this.practiceService = practiceService;
         this.syncStatus = syncStatus;
         this.mentalAbilityPage = mentalAbilityPage;
         this.jnvstAnswerKeyPage = jnvstAnswerKeyPage;
@@ -1988,6 +1991,10 @@ public class SeoBodyService {
             h.append("<p class=\"pr-lead\">").append(description).append("</p>");
         }
         if (prep) {
+            if (e.slug().equals("aissee")) {
+                classCounts(h, "aissee", new String[][] {{"aissee-class6-", "Class 6 (questions in English and Hindi; the language section in either medium)"},
+                        {"aissee-class9-", "Class 9 (in English, as the Class IX paper is)"}}, "सैनिक स्कूल प्रवेश परीक्षा (AISSEE)");
+            }
             practiceSets(h, e.slug());
             mentalAbilityLink(h, e.slug());
             h.append("<p><a href=\"/exams/").append(e.slug()).append("/guide\">").append(esc(e.shortName()))
@@ -2057,9 +2064,11 @@ public class SeoBodyService {
         StringBuilder h = new StringBuilder();
         crumbs(h, "/exams", "Exams");
         heading(h, heading, description);
-        h.append("<p>Free practice for the Rashtriya Military Schools Common Entrance Test (RMS CET), Class 6 and Class 9: four full ")
-                .append("mock tests per class in the NTA pattern, topic-wise practice quizzes and a study plan. Every question is ")
+        h.append("<p>Free practice for the Rashtriya Military Schools Common Entrance Test (RMS CET), Class 6 and Class 9: full ")
+                .append("mock tests in the NTA pattern, subject-wise tests, topic-wise practice and a study plan. Every question is ")
                 .append("written by SchoolDhundo; none is an official or previous-year question.</p>");
+        classCounts(h, "rms-cet", new String[][] {{"rms-cet-class6-", "Class 6 (questions in English and Hindi)"},
+                {"rms-cet-class9-", "Class 9 (in English, as the Class IX paper is)"}}, "राष्ट्रीय मिलिट्री स्कूल प्रवेश परीक्षा (RMS CET)");
         examDates(h, d.exam().currentDates());
         patternTables(h, d.content());
         practiceSets(h, d.exam().slug());
@@ -2363,6 +2372,24 @@ public class SeoBodyService {
         h.append("<li><a href=\"/exams/practice/").append(s[0]).append("\">").append(esc((String) s[1])).append("</a>");
         if (s[3] != null) h.append(" <span>").append(s[3]).append(" min</span>");
         h.append("</li>");
+    }
+
+    /** What each class of a preparation page offers, counted from the published sets: "Class 6: 10 full mock tests, …". */
+    private void classCounts(StringBuilder h, String exam, String[][] classes, String hindiName) {
+        List<com.indiaschoolfinder.dto.practice.PracticeSetSummaryDto> sets = practiceService.list(exam, null);
+        StringBuilder items = new StringBuilder();
+        for (String[] c : classes) {
+            PrepCounts n = PrepCounts.of(sets, c[0]);
+            if (n.questions() > 0) items.append("<li>").append(esc(c[1])).append(": ").append(n.phrase()).append("</li>");
+        }
+        if (items.isEmpty()) return;
+        h.append("<h2>What is here</h2><ul class=\"pr-list\">").append(items).append("</ul>");
+        // The Class 6 practice is also in Hindi (the page has a Hindi switch); said in Hindi for people who search in Hindi.
+        int mocks6 = PrepCounts.of(sets, classes[0][0]).mocks();
+        if (mocks6 > 0) {
+            h.append("<p lang=\"hi\">").append(hindiName).append(" की मुफ़्त तैयारी: कक्षा 6 के ").append(mocks6)
+                    .append(" पूर्ण मॉक टेस्ट और विषयवार टेस्ट, हिंदी और अंग्रेज़ी में।</p>");
+        }
     }
 
     /** The exam's published practice sets, mock tests first, linked by title (the questions themselves are not loaded). */

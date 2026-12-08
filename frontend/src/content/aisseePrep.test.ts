@@ -8,9 +8,9 @@ type Set = { slug: string; examSlug: string; kind: string; level: string; durati
 
 const here = import.meta.url; // a variable, so Vite does not turn the URL below into an asset import
 const all: Set[] = JSON.parse(readFileSync(new URL('../../../backend/src/main/resources/seed/practice.json', here), 'utf8')).sets;
-// The sets tools/practice/aissee/build9.mjs makes: the mocks and the practice sets numbered from 2 (quiz 1 of each
-// subject is older and has no syllabus chapters).
-const built = all.filter((s) => /^aissee-class9-(mock-\d+|[a-z]+-[2-9])$/.test(s.slug));
+// The sets tools/practice/aissee/build9.mjs and tools/practice/expand10/build.mjs make: the mocks and the practice
+// sets numbered from 2 (quiz 1 of each subject is older and has no syllabus chapters).
+const built = all.filter((s) => /^aissee-class9-(mock-\d+|[a-z]+-([2-9]|\d{2,}))$/.test(s.slug));
 const questions = built.flatMap((s) => s.content.questions);
 const ORDER = ['Mathematics', 'Intelligence', 'English', 'General Science', 'Social Science'];
 const COUNTS = [50, 25, 25, 25, 25];
@@ -31,9 +31,9 @@ describe('AISSEE Class IX preparation page', () => {
     }
   });
 
-  it('has five full mock tests in the bulletin pattern: 150 questions in section order, 400 marks, 180 minutes, no negative marking', () => {
+  it('has ten full mock tests in the bulletin pattern: 150 questions in section order, 400 marks, 180 minutes, no negative marking', () => {
     const mocks = built.filter((s) => s.kind === 'MOCK');
-    expect(mocks.map((m) => m.slug)).toEqual([1, 2, 3, 4, 5].map((n) => `aissee-class9-mock-${n}`));
+    expect(mocks.map((m) => m.slug)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `aissee-class9-mock-${n}`));
     expect(mocks[0].slug).toBe(AISSEE_PREP_9.firstMock);
     for (const m of mocks) {
       expect([m.durationMinutes, m.marksPerQuestion, m.negativeMarks]).toEqual([180, 2, 0]);

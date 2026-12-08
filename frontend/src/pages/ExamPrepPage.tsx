@@ -24,6 +24,8 @@ const HERO = {
   result: { en: 'Result expected by', hi: 'परिणाम अपेक्षित' },
   resultOn: { en: 'Result', hi: 'परिणाम' },
   held: { en: 'held on', hi: 'आयोजित' },
+  fullMocks: { en: 'full mock tests', hi: 'पूर्ण मॉक टेस्ट' },
+  subjectTests: { en: 'subject-wise tests', hi: 'विषयवार टेस्ट' },
 } satisfies Record<string, Bi>;
 /** The bank section names a preparation section covers (one, or one per language variant). */
 const sectionsOf = (s: PrepSection) => s.variants?.map((v) => v.section) ?? [s.section];
@@ -160,6 +162,12 @@ export function ExamPrepPage({ config: c, extra }: { config: PrepConfig; extra?:
             </div>
             <p className="rounded-2xl bg-white/10 p-4 text-sm text-brand-100 ring-1 ring-white/15">
               <span className="font-display text-xl font-bold text-white tabular-nums">{bank.data ? examBank.length : '–'}</span> {t(T.inBank)} · {c.bankLanguages ?? <>English + <span lang="hi">हिन्दी</span></>}
+              {c.setCounts && sets.data && (
+                <span className="mt-1 block" data-testid="set-counts">
+                  <span className="font-display text-xl font-bold text-white tabular-nums">{mocks.length}</span> {t(HERO.fullMocks)} ·{' '}
+                  <span className="font-display text-xl font-bold text-white tabular-nums">{quizzes.length}</span> {t(HERO.subjectTests)}
+                </span>
+              )}
             </p>
           </div>
         </div>

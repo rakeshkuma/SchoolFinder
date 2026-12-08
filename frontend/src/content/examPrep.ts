@@ -62,6 +62,8 @@ export interface PrepConfig {
   hindiFilter?: boolean;
   /** the languages the bank is in, shown under the question count (default "English + हिन्दी") */
   bankLanguages?: string;
+  /** show the number of full mock tests and subject-wise tests, counted from the published sets, in the header */
+  setCounts?: boolean;
   docTitle: string;
   breadcrumb: string;
   firstMock: string;

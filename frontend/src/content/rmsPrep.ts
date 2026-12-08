@@ -254,12 +254,12 @@ const text = (cls: 6 | 9): PrepTexts => ({
   title: { en: `Rashtriya Military Schools CET: Class ${cls} Preparation`, hi: `राष्ट्रीय मिलिट्री स्कूल CET: कक्षा ${cls} की तैयारी` },
   subtitle: cls === 6
     ? {
-      en: 'Free practice for the Rashtriya Military Schools Common Entrance Test (Class VI): original questions in English and Hindi, four full mock tests in the NTA pattern, topic-wise practice and a study plan.',
-      hi: 'राष्ट्रीय मिलिट्री स्कूल सामान्य प्रवेश परीक्षा (कक्षा 6) की मुफ़्त तैयारी: अंग्रेज़ी और हिंदी में मौलिक प्रश्न, NTA पैटर्न में चार पूर्ण मॉक टेस्ट, विषय-बिंदुवार अभ्यास और अध्ययन योजना।',
+      en: 'Free practice for the Rashtriya Military Schools Common Entrance Test (Class VI): original questions in English and Hindi, full mock tests and subject-wise tests in the NTA pattern, topic-wise practice and a study plan.',
+      hi: 'राष्ट्रीय मिलिट्री स्कूल सामान्य प्रवेश परीक्षा (कक्षा 6) की मुफ़्त तैयारी: अंग्रेज़ी और हिंदी में मौलिक प्रश्न, NTA पैटर्न में पूर्ण मॉक टेस्ट और विषयवार टेस्ट, विषय-बिंदुवार अभ्यास और अध्ययन योजना।',
     }
     : {
-      en: 'Free practice for the Rashtriya Military Schools Common Entrance Test (Class IX): original Class VIII-level questions, four full mock tests in the NTA pattern (Paper I and Paper II), topic-wise practice and a study plan.',
-      hi: 'राष्ट्रीय मिलिट्री स्कूल सामान्य प्रवेश परीक्षा (कक्षा 9) की मुफ़्त तैयारी: कक्षा 8 स्तर के मौलिक प्रश्न, NTA पैटर्न (पेपर I और पेपर II) में चार पूर्ण मॉक टेस्ट, विषय-बिंदुवार अभ्यास और अध्ययन योजना।',
+      en: 'Free practice for the Rashtriya Military Schools Common Entrance Test (Class IX): original Class VIII-level questions, full mock tests in the NTA pattern (Paper I and Paper II), subject-wise tests, topic-wise practice and a study plan.',
+      hi: 'राष्ट्रीय मिलिट्री स्कूल सामान्य प्रवेश परीक्षा (कक्षा 9) की मुफ़्त तैयारी: कक्षा 8 स्तर के मौलिक प्रश्न, NTA पैटर्न (पेपर I और पेपर II) में पूर्ण मॉक टेस्ट, विषयवार टेस्ट, विषय-बिंदुवार अभ्यास और अध्ययन योजना।',
     },
   examIn: { en: 'Entrance test (RMS CET-2026)', hi: 'प्रवेश परीक्षा (RMS CET-2026)' },
   pattern: { en: `Class ${cls === 6 ? 'VI' : 'IX'} exam pattern`, hi: `कक्षा ${cls} का परीक्षा पैटर्न` },
@@ -315,6 +315,7 @@ const config = (cls: 6 | 9): PrepConfig => ({
   guidePath: RMS_GUIDE,
   hindiFilter: false,
   bankLanguages: cls === 6 ? 'English + हिन्दी' : 'English',
+  setCounts: true,
   docTitle: `RMS CET Mock Test for Class ${cls}: Free Practice | Rashtriya Military Schools`,
   breadcrumb: 'Rashtriya Military Schools (RMS)',
   firstMock: `rms-cet-class${cls}-mock-1`,

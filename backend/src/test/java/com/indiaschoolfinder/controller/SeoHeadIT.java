@@ -87,7 +87,7 @@ class SeoHeadIT extends AbstractIntegrationTest {
         assertThat(head("/exams/practice")).doesNotContain("noindex").contains("Olympiad");
         // The RMS CET preparation page is a page of its own, not an unknown exam slug "rms".
         assertThat(head("/exams/rms")).doesNotContain("noindex").contains("<title>RMS CET Mock Test for Class 6 and 9: Free Practice</title>")
-                .contains("\"name\":\"RMS CET preparation\"")
+                .contains("\"name\":\"RMS CET preparation\"").contains("Free RMS CET mock tests: 10 for Class 6, 10 for Class 9 in the NTA pattern")
                 .contains("href=\"http://localhost/exams/rms\"");
         // Fixed pages each have their own title and canonical address.
         assertThat(head("/about")).contains("<title>About SchoolDhundo | SchoolDhundo</title>")
@@ -310,6 +310,7 @@ class SeoHeadIT extends AbstractIntegrationTest {
             assertThat(guideBody).contains("Checked against these sources on <time datetime=\"" + checked + "\">");
         }
         assertThat(head("/exams/aissee")).contains("<title>AISSEE 2027 Mock Test for Class 6 and 9: Free Practice</title>")
+                .contains("10 for Class 6 in English and Hindi, 10 for Class 9")
                 .contains("href=\"http://localhost/exams/aissee\"").doesNotContain("noindex");
         assertThat(head("/exams/aissee/guide")).contains("AISSEE 2027: exam date, registration, eligibility, syllabus")
                 .contains("href=\"http://localhost/exams/aissee/guide\"").doesNotContain("noindex");
