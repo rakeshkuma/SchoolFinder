@@ -150,6 +150,12 @@ fi
 sudo systemctl enable nginx >/dev/null
 sudo systemctl reload nginx || sudo systemctl restart nginx
 
+# Keep the backend's working memory in RAM: with the default swappiness (60) this 1 GB server moved idle Java heap
+# into swap (11 Dec 2026: 421 MB of swap used, 173 MB of it Java's) and a GC touching it pauses. 10 makes the kernel
+# drop file cache first. Undo by deleting the file and running sudo sysctl vm.swappiness=60.
+echo "vm.swappiness=10" | sudo tee /etc/sysctl.d/99-schooldhundo.conf >/dev/null
+sudo sysctl -q -p /etc/sysctl.d/99-schooldhundo.conf || true
+
 say "Configuring Caddy (HTTPS) for $DOMAIN"
 # Written to a new file and checked before it replaces the live one: a reload with a broken file keeps the old config,
 # but the restart fallback below would start Caddy with nothing working.
