@@ -29,7 +29,7 @@ import { NotFoundPage } from './InfoPages';
 import { classFromSlug, OLYMPIAD_DESCRIPTION, OLYMPIAD_DOC_TITLE, OLYMPIAD_PATH, olympiadClassHeading, olympiadClassPath, olympiadSetHeading } from '../content/olympiad';
 import { classOf, OlympiadPractice, olympiadSessionText } from './OlympiadPractice';
 import { examGuideSection } from '../utils/sectionAddress';
-import { ANSWER_KEY_SETS_PATH } from '../content/jnvstLinks';
+import { ANSWER_KEY_SETS_PATH, jnvstSetTitle } from '../content/jnvstLinks';
 
 /** Shown wherever practice questions appear: they are this site's own, never the exam body's. */
 export const PRACTICE_LABEL = 'SchoolDhundo Practice Questions';
@@ -672,7 +672,7 @@ export function PracticeTestPage() {
   const { slug = '' } = useParams();
   const state = useApi(() => practiceService.get(slug), [slug]);
   const heading = state.data?.set.category === 'OLYMPIAD' ? olympiadSetHeading(slug, state.data.set.level) : null;
-  useDocumentTitle(heading ?? (state.data ? `${state.data.set.title} — practice` : 'Practice test'));
+  useDocumentTitle(heading ?? (state.data ? jnvstSetTitle(slug) ?? `${state.data.set.title} — practice` : 'Practice test'));
   const sitting = useMemo<Sitting | null>(() => {
     if (!state.data) return null;
     const { set, questions, passages } = state.data;

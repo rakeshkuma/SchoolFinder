@@ -10,6 +10,22 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 /** Title length (Google shows about 60 characters) and the network page addresses. */
 class SeoHeadTitleTest {
 
+    /** The same examples as frontend/src/content/jnvstPrep.test.ts, so the app and the server give one title. */
+    @Test
+    void jnvstPracticeSetsAreTitledAsParentsSearchWithinSixtyCharacters() {
+        assertThat(SeoHeadService.jnvstSetTitle("jnvst-mock-1")).isEqualTo("Free Navodaya Mock Test 1, Class 6 – नवोदय मॉक टेस्ट");
+        assertThat(SeoHeadService.jnvstSetTitle("jnvst-mat-6")).isEqualTo("Navodaya Mental Ability Test 6, Class 6 – मानसिक योग्यता");
+        assertThat(SeoHeadService.jnvstSetTitle("jnvst-arithmetic-7")).isEqualTo("Navodaya Maths Test 7, Class 6 (Arithmetic) – अंकगणित");
+        assertThat(SeoHeadService.jnvstSetTitle("jnvst-evs-4")).isEqualTo("Navodaya EVS Test 4, Class 6 – पर्यावरण अध्ययन");
+        assertThat(SeoHeadService.jnvstSetTitle("jnvst-language-3")).isEqualTo("Navodaya Language Test 3, Class 6 – भाषा");
+        // Older sets with other names, and other exams, keep their own titles.
+        assertThat(SeoHeadService.jnvstSetTitle("jnvst-reading-1")).isNull();
+        assertThat(SeoHeadService.jnvstSetTitle("aissee-class6-mock-1")).isNull();
+        for (String slug : java.util.List.of("jnvst-mock-10", "jnvst-mat-10", "jnvst-arithmetic-10", "jnvst-evs-10", "jnvst-language-10")) {
+            assertThat(SeoHeadService.jnvstSetTitle(slug).length()).as(slug).isLessThanOrEqualTo(SeoHeadService.TITLE_MAX);
+        }
+    }
+
     @Test
     void featuredBoardingPagesMatchTheAppAndFitSearchResults() throws java.io.IOException {
         java.nio.file.Path app = java.nio.file.Path.of("../frontend/src/content/boarding.ts");

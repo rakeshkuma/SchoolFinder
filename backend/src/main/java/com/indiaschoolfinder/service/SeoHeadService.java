@@ -917,6 +917,27 @@ public class SeoHeadService {
         }
     }
 
+    private static final Pattern JNVST_SET = Pattern.compile("^jnvst-(mock|mat|arithmetic|evs|language)-(\\d{1,2})$");
+
+    /**
+     * The title of a JNVST practice set, worded as parents search ("navodaya mock test class 6", 320 a month, and the Hindi
+     * "नवोदय मॉक टेस्ट"; Ubersuggest, India, Dec 2026). The app sets the same title (content/jnvstLinks.ts jnvstSetTitle);
+     * both are tested with the same examples. Null for other sets. In Search Console (28 days to 11 Dec 2026) only
+     * jnvst-mock-2 was shown at all, 12 times, under its set title.
+     */
+    static String jnvstSetTitle(String slug) {
+        java.util.regex.Matcher m = JNVST_SET.matcher(slug == null ? "" : slug);
+        if (!m.matches()) return null;
+        String n = m.group(2);
+        return switch (m.group(1)) {
+            case "mock" -> "Free Navodaya Mock Test " + n + ", Class 6 – नवोदय मॉक टेस्ट";
+            case "mat" -> "Navodaya Mental Ability Test " + n + ", Class 6 – मानसिक योग्यता";
+            case "arithmetic" -> "Navodaya Maths Test " + n + ", Class 6 (Arithmetic) – अंकगणित";
+            case "evs" -> "Navodaya EVS Test " + n + ", Class 6 – पर्यावरण अध्ययन";
+            default -> "Navodaya Language Test " + n + ", Class 6 – भाषा";
+        };
+    }
+
     private String practiceSet(com.indiaschoolfinder.entity.PracticeSet set, String baseUrl) {
         String url = baseUrl + "/exams/practice/" + set.getSlug();
         boolean hindi = set.getContent().questions().stream().anyMatch(q -> q.hi() != null);
@@ -924,7 +945,8 @@ public class SeoHeadService {
         int count = set.getContent().questions().size();
         String olympiad = set.getCategory() == com.indiaschoolfinder.entity.PracticeSet.Category.OLYMPIAD
                 ? OlympiadPages.setName(set.getSlug(), set.getLevel()) : null;
-        String title = olympiad == null ? set.getTitle() : OlympiadPages.setHeading(set.getSlug(), set.getLevel());
+        String jnvst = jnvstSetTitle(set.getSlug());
+        String title = olympiad != null ? OlympiadPages.setHeading(set.getSlug(), set.getLevel()) : jnvst != null ? jnvst : set.getTitle();
         String description = olympiad == null
                 ? practiceDescription(set.getSlug(), set.getDescription(), practiceFacts(count,
                         practiceExam(set), sections, set.getLevel(), set.getDurationMinutes(), hindi))

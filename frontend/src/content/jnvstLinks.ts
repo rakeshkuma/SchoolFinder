@@ -27,3 +27,21 @@ export const ANSWER_KEY_SETS_LINK: Bi = {
   en: 'Navodaya (JNVST) answer key 2027: Class 6, sets A to J (28 November 2026), with solutions and a marks calculator',
   hi: 'नवोदय (JNVST) उत्तर-कुंजी 2027: कक्षा 6, सेट A से J (28 नवंबर 2026), हल और अंक कैलकुलेटर के साथ',
 };
+
+/**
+ * The page title of a JNVST practice set, worded as parents search ("navodaya mock test class 6", 320 a month, and the
+ * Hindi "नवोदय मॉक टेस्ट"; Ubersuggest, India, Dec 2026): Navodaya first, the class, then the Hindi name. The server
+ * sends the same title (SeoHeadService.jnvstSetTitle); both are tested with the same examples. Null for other sets.
+ */
+export function jnvstSetTitle(slug: string): string | null {
+  const m = /^jnvst-(mock|mat|arithmetic|evs|language)-(\d{1,2})$/.exec(slug);
+  if (!m) return null;
+  const n = m[2];
+  switch (m[1]) {
+    case 'mock': return `Free Navodaya Mock Test ${n}, Class 6 – नवोदय मॉक टेस्ट`;
+    case 'mat': return `Navodaya Mental Ability Test ${n}, Class 6 – मानसिक योग्यता`;
+    case 'arithmetic': return `Navodaya Maths Test ${n}, Class 6 (Arithmetic) – अंकगणित`;
+    case 'evs': return `Navodaya EVS Test ${n}, Class 6 – पर्यावरण अध्ययन`;
+    default: return `Navodaya Language Test ${n}, Class 6 – भाषा`;
+  }
+}

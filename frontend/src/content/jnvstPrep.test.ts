@@ -83,3 +83,20 @@ describe('JNVST preparation page FAQ', () => {
     expect(JNVST_PREP.docTitle).not.toMatch(/20\d\d/);
   });
 });
+
+describe('JNVST practice set titles', () => {
+  it('match the server (SeoHeadTitleTest uses the same examples) and fit in 60 characters', async () => {
+    const { jnvstSetTitle } = await import('./jnvstLinks');
+    expect(jnvstSetTitle('jnvst-mock-1')).toBe('Free Navodaya Mock Test 1, Class 6 – नवोदय मॉक टेस्ट');
+    expect(jnvstSetTitle('jnvst-mat-6')).toBe('Navodaya Mental Ability Test 6, Class 6 – मानसिक योग्यता');
+    expect(jnvstSetTitle('jnvst-arithmetic-7')).toBe('Navodaya Maths Test 7, Class 6 (Arithmetic) – अंकगणित');
+    expect(jnvstSetTitle('jnvst-evs-4')).toBe('Navodaya EVS Test 4, Class 6 – पर्यावरण अध्ययन');
+    expect(jnvstSetTitle('jnvst-language-3')).toBe('Navodaya Language Test 3, Class 6 – भाषा');
+    expect(jnvstSetTitle('jnvst-reading-1')).toBeNull();
+    expect(jnvstSetTitle('aissee-class6-mock-1')).toBeNull();
+    for (const s of sets) {
+      const t = jnvstSetTitle(s.slug);
+      if (t) expect(t.length, s.slug).toBeLessThanOrEqual(60);
+    }
+  });
+});
