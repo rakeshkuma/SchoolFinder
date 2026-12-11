@@ -200,6 +200,33 @@ export function completeQuestion(r) {
   return build('complete', 'Geometrical figure completion', 'MEDIUM', [problem], false, o, (L) => `समस्या आकृति में त्रिभुज की एक भुजा है। आकृति ${L} ठीक दोनों लुप्त भुजाएँ उनकी जगह पर जोड़ती है, जिससे त्रिभुज बंद हो जाता है। बाकी उलटी हैं, उनमें एक ही भुजा है, या पहले से मौजूद भुजा दोहराई गई है।`);
 }
 
+/**
+ * Harder figure completion (used only when completeQuestion has no new questions left): a square with both diagonals,
+ * or with a centre cross, drawn with one side and one inner line missing. Both must be found.
+ */
+export function completeHardQuestion(r) {
+  const family = pick(r, ['diag', 'cross']);
+  const names = ['top', 'right', 'bottom', 'left'];
+  const NAME_HI = { top: 'ऊपरी', right: 'दाईं', bottom: 'निचली', left: 'बाईं' };
+  const k = int(r, 0, 3), side = names[k], opposite = names[(k + 2) % 4];
+  const lines = family === 'diag'
+    ? [{ s: S('line', 50, 50, 85, 45), en: 'top-left to bottom-right diagonal', hi: 'ऊपर-बाएँ से नीचे-दाएँ वाला विकर्ण' },
+      { s: S('line', 50, 50, 85, -45), en: 'bottom-left to top-right diagonal', hi: 'नीचे-बाएँ से ऊपर-दाएँ वाला विकर्ण' }]
+    : [{ s: S('line', 50, 50, 60, 0), en: 'side-to-side middle line', hi: 'बीच की आड़ी रेखा' },
+      { s: S('line', 50, 50, 60, 90), en: 'top-to-bottom middle line', hi: 'बीच की खड़ी रेखा' }];
+  const m = int(r, 0, 1), gone = lines[m], there = lines[1 - m];
+  const extra = pick(r, [[], [S('circle', 50, 50, 18)], [S('square', 50, 50, 16, 45)]]);
+  const kept = names.filter((n) => n !== side);
+  const whole = family === 'diag' ? 'a square with both diagonals' : 'a square with a centre cross';
+  const problem = fig(`${whole}, with the ${side} side and the ${gone.en} missing`, [...kept.map((n) => SQ[n]), there.s, ...extra]);
+  const correct = fig(`the ${side} side and the ${gone.en}`, [SQ[side], gone.s]);
+  const wrong = [fig(`the ${side} side only`, [SQ[side]]), fig(`the ${side} side and the ${there.en} again`, [SQ[side], there.s]),
+    fig(`the ${opposite} side and the ${gone.en}`, [SQ[opposite], gone.s])];
+  const o = options(r, correct, wrong, (L) => `The figure should be ${whole}. Two parts are missing: the ${side} side and the ${gone.en}. Only figure ${L} adds both, in place; the others leave a gap, repeat the line already drawn, or add the wrong side.`);
+  const wholeHi = family === 'diag' ? 'दोनों विकर्णों वाला वर्ग' : 'बीच में क्रॉस वाला वर्ग';
+  return build('complete', 'Geometrical figure completion', 'HARD', [problem], false, o, (L) => `आकृति ${wholeHi} होनी चाहिए। दो भाग लुप्त हैं: ${NAME_HI[side]} भुजा और ${gone.hi}। केवल आकृति ${L} दोनों को सही जगह जोड़ती है; बाकी में कमी रह जाती है, पहले से बनी रेखा दोहराई गई है, या ग़लत भुजा जोड़ी गई है।`);
+}
+
 // ── Part IV: mirror and water images ─────────────────────────────────────────────────────────────────────────────
 export function mirrorQuestion(r, onlyWater = false) {
   const isWater = onlyWater || r() < 0.4; // the forced form is used only by the later top-up sets, so earlier sets keep their draws
@@ -398,18 +425,25 @@ const PARTS = [patternQuestion, seriesQuestion, completeQuestion, mirrorQuestion
 /**
  * 20 questions in the official order: four from each of the five parts, each new to the bank (by its figures).
  * {@code avoid}: an optional test for questions that must not be used either (such as a page's worked examples).
+ * {@code harder}: when true, a part whose questions have run out falls back to its harder maker of the same topic
+ * (figure series: two rules at once), so later mocks still get new questions; earlier sets are unaffected.
  */
-export function matSet(r, seen, prefix = 'm', avoid = null) {
+export function matSet(r, seen, prefix = 'm', avoid = null, harder = false) {
   const out = [];
   let n = 0;
+  const FALLBACK = new Map([[seriesQuestion, twoRuleSeriesQuestion], [completeQuestion, completeHardQuestion]]);
   for (const make of PARTS) {
     for (let i = 0; i < 4; i++) {
       let q;
-      for (let tries = 0; tries < 60; tries++) {
-        q = make(r);
-        const k = key(q);
-        if (!seen.has(k) && !(avoid && avoid(q))) { seen.add(k); break; }
-        q = null;
+      const makers = harder && FALLBACK.has(make) ? [make, FALLBACK.get(make)] : [make];
+      for (const m of makers) {
+        for (let tries = 0; tries < 60; tries++) {
+          q = m(r);
+          const k = key(q);
+          if (!seen.has(k) && !(avoid && avoid(q))) { seen.add(k); break; }
+          q = null;
+        }
+        if (q) break;
       }
       if (!q) throw new Error(`mat: could not make a new question for part ${PARTS.indexOf(make) + 1}`);
       out.push({ id: `${prefix}${++n}`, ...q });

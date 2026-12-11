@@ -56,7 +56,7 @@ describe('JNVST question bank', () => {
 
   it('keeps every full mock in the official pattern: 20 + 20 + 20 + 20 in order, 2 hours, 1.25 marks, no negative marking', () => {
     const mocks = sets.filter((s) => s.kind === 'MOCK');
-    expect(mocks.map((m) => m.slug)).toEqual([1, 2, 3, 4, 5].map((n) => `jnvst-mock-${n}`));
+    expect(mocks.map((m) => m.slug)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `jnvst-mock-${n}`));
     const order = ['Mental Ability', 'Environmental Studies', 'Arithmetic', 'Language'].flatMap((x) => Array(20).fill(x));
     for (const m of mocks) {
       expect(m.content.questions.map((q) => q.section)).toEqual(order);

@@ -7,6 +7,9 @@ import { check, fixed, rng, shuffleFixed } from '../netarhat/core.mjs';
 import { arithmeticSet, hardArithmeticSet, topicArithmeticSet } from './arithmetic.mjs';
 import { EVS, EVS_PASSAGES } from './evs.mjs';
 import { EVS_EXTRA, EVS_PASSAGES_EXTRA, LANGUAGE_EXTRA } from './extra.mjs';
+import { EVS_EXTRA2, EVS_PASSAGES_EXTRA2 } from './extra2-evs.mjs';
+import { LANGUAGE_EXTRA2_A } from './extra2-language-a.mjs';
+import { LANGUAGE_EXTRA2_B } from './extra2-language-b.mjs';
 import { PASSAGES } from './language.mjs';
 import { alphaNumHardQuestion, alphaNumQuestion, matSet, mirrorQuestion, topicMatSet, twoRuleSeriesQuestion } from './mat.mjs';
 
@@ -191,6 +194,55 @@ for (let n = 1; n <= LANGUAGE_QUIZZES; n++) {
       const block = passageBlock(p, 'Language', 'Reading comprehension', (i) => `q${b * 5 + i + 1}`);
       language.passages.push(block.passage);
       language.questions.push(...block.questions);
+    });
+    const ordered = [...mat, ...evsMcqs, ...evsPassage.questions, ...arithmetic, ...language.questions].map((q, i) => ({ ...q, id: `q${i + 1}` }));
+    ordered.forEach(check);
+    if (ordered.length !== 80) throw new Error(`jnvst-mock-${n}: ${ordered.length} questions`);
+    sets.push({
+      slug: `jnvst-mock-${n}`, examSlug: 'jnvst', category: 'ENTRANCE', kind: 'MOCK', level: 'Class V',
+      title: `JNVST Class VI full mock test ${n} (पूर्ण मॉक टेस्ट ${n})`,
+      description: `A full-length paper in the structure of the official JNVST 2027 Class VI test: 80 questions for 100 marks in 2 hours — Mental Ability (20, figure-based) and EVS (20, with a passage), Arithmetic (20) and Language (20, four passages). 1.25 marks per correct answer, no negative marking; the real test needs 14 marks in Section 1 and 7 each in the other two. In English and Hindi. ${ORIGINAL}`,
+      durationMinutes: 120, marksPerQuestion: MARKS, negativeMarks: 0, displayOrder: 100 + n, published: true, reviewedOn: '2026-12-11',
+      content: { passages: [evsPassage.passage, ...language.passages], questions: ordered },
+    });
+  }
+}
+
+// ── Full mocks 6–10 (added 11 Dec 2026), after mocks 3–5. All EVS and Language content is new (extra2-*.mjs); a
+// passage question may carry its own difficulty (the inference questions are HARD). Mental Ability falls back to the
+// harder figure-series and figure-completion makers once the usual ones have no new questions left. ───────────────
+{
+  const figKey = (q) => `${(q.figure ?? []).map((x) => JSON.stringify(x.shapes)).join()}|${(q.optionFigures ?? []).map((x) => JSON.stringify(x.shapes)).sort().join()}`;
+  const pageFile = new URL('../../../backend/src/main/resources/content/jnvst-mental-ability.json', import.meta.url);
+  const onPage = new Set(JSON.parse(readFileSync(pageFile, 'utf8')).examples.filter((x) => x.optionFigures).map(figKey));
+  const block = (p, section, topic, idOf) => {
+    const [pid, title, text, hiTitle, hiText, qs] = p;
+    const questions = qs.map(([en, enOpts, hi, hiOpts, answer, enWhy, hiWhy, level], i) => ({
+      ...shuffleFixed(r, fixed({ id: idOf(i), section, topic, difficulty: level ?? (i < 3 ? 'EASY' : 'MEDIUM'), prompt: en, options: enOpts, answer, explanation: enWhy, hi: { prompt: hi, options: hiOpts, explanation: hiWhy } })),
+      passageId: pid,
+    }));
+    return { passage: { id: pid, title, text, hi: { title: hiTitle, text: hiText } }, questions };
+  };
+  const MORE = 5;
+  const dealt = Array.from({ length: MORE }, () => []);
+  let k = 0;
+  for (const area of ['Natural world', 'Human body', 'Science in daily life', 'Social surroundings']) {
+    EVS_EXTRA2.filter((row) => row[0] === area).forEach((row) => dealt[k++ % MORE].push(row));
+  }
+  const languagePool = [...LANGUAGE_EXTRA2_A, ...LANGUAGE_EXTRA2_B];
+  if (k !== 75 || dealt.some((d) => d.length !== 15)) throw new Error(`mocks 6–10 need 75 EVS rows, have ${k}`);
+  if (languagePool.length !== 20 || EVS_PASSAGES_EXTRA2.length !== MORE) throw new Error('mocks 6–10 need 20 Language and 5 EVS passages');
+  for (let j = 0; j < MORE; j++) {
+    const n = 6 + j;
+    const mat = matSet(r, seenMat, 'q', (q) => onPage.has(figKey(q)), true);
+    const evsMcqs = dealt[j].map((row, i) => evsRow(row, `q${i + 1}`));
+    const evsPassage = block(EVS_PASSAGES_EXTRA2[j], 'Environmental Studies', 'Reading passage (EVS)', (i) => `q${16 + i}`);
+    const arithmetic = arithmeticSet(r, 100 + n, seenArithmetic, 'q');
+    const language = { passages: [], questions: [] };
+    languagePool.slice(j * 4, j * 4 + 4).forEach((p, b) => {
+      const x = block(p, 'Language', 'Reading comprehension', (i) => `q${b * 5 + i + 1}`);
+      language.passages.push(x.passage);
+      language.questions.push(...x.questions);
     });
     const ordered = [...mat, ...evsMcqs, ...evsPassage.questions, ...arithmetic, ...language.questions].map((q, i) => ({ ...q, id: `q${i + 1}` }));
     ordered.forEach(check);
