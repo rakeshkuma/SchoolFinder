@@ -59877,6 +59877,526 @@
       }
     },
     {
+      "slug": "jnvst-arithmetic-7",
+      "examSlug": "jnvst",
+      "category": "ENTRANCE",
+      "kind": "QUIZ",
+      "level": "Class V",
+      "title": "JNVST Arithmetic practice 7: harder problems (कठिन प्रश्न)",
+      "description": "20 harder, two-step problems on the prospectus topics: bells ringing together (LCM), the largest divisor leaving a remainder (HCF), a path inside a garden, a square with a rectangle's perimeter, averages, place values, clock angles at half past and pictographs with half symbols. For students who already score well in practice sets 1 to 6; the real section allows 30 minutes. In English and Hindi, every answer worked out. Written by SchoolDhundo for practice; these are not official or previous-year questions.",
+      "durationMinutes": 30,
+      "marksPerQuestion": 1.25,
+      "negativeMarks": 0,
+      "displayOrder": 137,
+      "published": true,
+      "reviewedOn": "2026-11-12",
+      "content": {
+        "questions": [
+          {
+            "id": "a1",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "HARD",
+            "prompt": "Three school bells ring every 12, 18 and 5 minutes. They ring together at 8:00 a.m. When will they next ring together?",
+            "options": [
+              "11:00 a.m.",
+              "8:35 a.m.",
+              "8:36 a.m.",
+              "11:05 a.m."
+            ],
+            "answer": 0,
+            "explanation": "They ring together again after the LCM of 12, 18 and 5, which is 180 minutes. 8:00 a.m. + 180 minutes = 11:00 a.m.",
+            "hi": {
+              "prompt": "स्कूल की तीन घंटियाँ हर 12, 18 और 5 मिनट पर बजती हैं। वे सुबह 8:00 बजे एक साथ बजती हैं। वे फिर एक साथ कब बजेंगी?",
+              "options": [
+                "सुबह 11:00 बजे",
+                "सुबह 8:35 बजे",
+                "सुबह 8:36 बजे",
+                "सुबह 11:05 बजे"
+              ],
+              "explanation": "वे 12, 18 और 5 के ल.स. (LCM) = 180 मिनट बाद फिर साथ बजेंगी। सुबह 8:00 + 180 मिनट = सुबह 11:00 बजे।"
+            }
+          },
+          {
+            "id": "a2",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "HARD",
+            "prompt": "What is the largest number that divides 257 and 211 leaving a remainder of 4 in each case?",
+            "options": [
+              "1",
+              "27",
+              "46",
+              "23"
+            ],
+            "answer": 3,
+            "explanation": "Take the remainder away first: 257 − 4 = 253 and 211 − 4 = 207. The largest number dividing both is their HCF, 23; it is bigger than 4, so the remainder is 4 each time.",
+            "hi": {
+              "prompt": "वह सबसे बड़ी संख्या कौन-सी है जिससे 257 और 211 को भाग देने पर हर बार 4 शेष बचे?",
+              "options": [
+                "1",
+                "27",
+                "46",
+                "23"
+              ],
+              "explanation": "पहले शेष घटाइए: 257 − 4 = 253 और 211 − 4 = 207। दोनों को विभाजित करने वाली सबसे बड़ी संख्या उनका म.स. (HCF) 23 है; यह 4 से बड़ी है, इसलिए हर बार शेष 4 बचता है।"
+            }
+          },
+          {
+            "id": "a3",
+            "section": "Arithmetic",
+            "topic": "Perimeter and area",
+            "difficulty": "HARD",
+            "prompt": "A rectangular garden is 24 m long and 13 m wide. A path 1 m wide runs all round it on the inside. What is the area of the path?",
+            "options": [
+              "36 sq m",
+              "74 sq m",
+              "70 sq m",
+              "242 sq m"
+            ],
+            "answer": 2,
+            "explanation": "The path takes 1 m from each side, so the part inside it is (24 − 2) × (13 − 2) = 22 × 11 = 242 sq m. Path = 312 − 242 = 70 sq m.",
+            "hi": {
+              "prompt": "एक आयताकार बगीचा 24 मी लंबा और 13 मी चौड़ा है। उसके अंदर चारों ओर 1 मी चौड़ा रास्ता है। रास्ते का क्षेत्रफल क्या है?",
+              "options": [
+                "36 वर्ग मी",
+                "74 वर्ग मी",
+                "70 वर्ग मी",
+                "242 वर्ग मी"
+              ],
+              "explanation": "रास्ता हर ओर से 1 मी लेता है, इसलिए अंदर का भाग (24 − 2) × (13 − 2) = 22 × 11 = 242 वर्ग मी है। रास्ता = 312 − 242 = 70 वर्ग मी।"
+            }
+          },
+          {
+            "id": "a4",
+            "section": "Arithmetic",
+            "topic": "Perimeter and area",
+            "difficulty": "HARD",
+            "prompt": "A square has the same perimeter as a rectangle 25 cm long and 15 cm wide. What is the area of the square?",
+            "options": [
+              "375 sq cm",
+              "80 sq cm",
+              "1,600 sq cm",
+              "400 sq cm"
+            ],
+            "answer": 3,
+            "explanation": "Perimeter of the rectangle = 2 × (25 + 15) = 80 cm. Side of the square = 80 ÷ 4 = 20 cm. Area = 20 × 20 = 400 sq cm.",
+            "hi": {
+              "prompt": "एक वर्ग का परिमाप 25 सेमी लंबे और 15 सेमी चौड़े आयत के परिमाप के बराबर है। वर्ग का क्षेत्रफल क्या है?",
+              "options": [
+                "375 वर्ग सेमी",
+                "80 वर्ग सेमी",
+                "1,600 वर्ग सेमी",
+                "400 वर्ग सेमी"
+              ],
+              "explanation": "आयत का परिमाप = 2 × (25 + 15) = 80 सेमी। वर्ग की भुजा = 80 ÷ 4 = 20 सेमी। क्षेत्रफल = 20 × 20 = 400 वर्ग सेमी।"
+            }
+          },
+          {
+            "id": "a5",
+            "section": "Arithmetic",
+            "topic": "Four operations",
+            "difficulty": "HARD",
+            "prompt": "The average of 7 numbers is 43. When one number is taken away, the average of the rest is 47. Which number was taken away?",
+            "options": [
+              "301",
+              "19",
+              "282",
+              "26"
+            ],
+            "answer": 1,
+            "explanation": "Sum of all 7 = 7 × 43 = 301. Sum of the other 6 = 6 × 47 = 282. The number taken away = 301 − 282 = 19.",
+            "hi": {
+              "prompt": "7 संख्याओं का औसत 43 है। एक संख्या हटाने पर बाकी संख्याओं का औसत 47 हो जाता है। कौन-सी संख्या हटाई गई?",
+              "options": [
+                "301",
+                "19",
+                "282",
+                "26"
+              ],
+              "explanation": "सभी 7 का योग = 7 × 43 = 301। बाकी 6 का योग = 6 × 47 = 282। हटाई गई संख्या = 301 − 282 = 19।"
+            }
+          },
+          {
+            "id": "a6",
+            "section": "Arithmetic",
+            "topic": "Number system",
+            "difficulty": "HARD",
+            "prompt": "What is the difference between the place values of the two 5s in 6,35,050?",
+            "options": [
+              "5,050",
+              "5,000",
+              "4,950",
+              "450"
+            ],
+            "answer": 2,
+            "explanation": "The 5s stand for 5,000 and 50. Difference = 5,000 − 50 = 4,950. (Their face values are both 5, so those differ by 0.)",
+            "hi": {
+              "prompt": "6,35,050 में दोनों 5 के स्थानीय मानों का अंतर क्या है?",
+              "options": [
+                "5,050",
+                "5,000",
+                "4,950",
+                "450"
+              ],
+              "explanation": "दोनों 5 के स्थानीय मान 5,000 और 50 हैं। अंतर = 5,000 − 50 = 4,950। (दोनों का जातीय मान 5 है, इसलिए उनका अंतर 0 है।)"
+            }
+          },
+          {
+            "id": "a7",
+            "section": "Arithmetic",
+            "topic": "Angles and directions",
+            "difficulty": "HARD",
+            "prompt": "What is the smaller angle between the hour hand and the minute hand of a clock at 9:30?",
+            "options": [
+              "90°",
+              "135°",
+              "105°",
+              "255°"
+            ],
+            "answer": 2,
+            "explanation": "The minute hand points at 6, which is 180° from 12. The hour hand is half-way between 9 and 10: 9 × 30° + 15° = 285° from 12. The angle between them is 105°.",
+            "hi": {
+              "prompt": "घड़ी में 9:30 बजे घंटे और मिनट की सुइयों के बीच छोटा कोण कितना है?",
+              "options": [
+                "90°",
+                "135°",
+                "105°",
+                "255°"
+              ],
+              "explanation": "मिनट की सुई 6 पर है, जो 12 से 180° है। घंटे की सुई 9 और 10 के ठीक बीच में है: 9 × 30° + 15° = 12 से 285°। दोनों के बीच का कोण 105° है।"
+            }
+          },
+          {
+            "id": "a8",
+            "section": "Arithmetic",
+            "topic": "Data handling",
+            "difficulty": "HARD",
+            "prompt": "In a pictograph of children who came to the library, one ☺ stands for 6 children. Monday has 4 and a half ☺ and Tuesday has 2 ☺. How many more children came on Monday than Tuesday?",
+            "options": [
+              "12",
+              "2.5",
+              "18",
+              "15"
+            ],
+            "answer": 3,
+            "explanation": "Half a ☺ is 3 children. Monday: 4 × 6 + 3 = 27. Tuesday: 2 × 6 = 12. Difference = 27 − 12 = 15.",
+            "hi": {
+              "prompt": "पुस्तकालय आए बच्चों के एक चित्रालेख में एक ☺ = 6 बच्चे। सोमवार के 4 और आधा ☺ हैं और मंगलवार के 2 ☺ हैं। सोमवार में मंगलवार से कितने अधिक बच्चे आए?",
+              "options": [
+                "12",
+                "2.5",
+                "18",
+                "15"
+              ],
+              "explanation": "आधा ☺ = 3 बच्चे। सोमवार: 4 × 6 + 3 = 27। मंगलवार: 2 × 6 = 12। अंतर = 27 − 12 = 15।"
+            }
+          },
+          {
+            "id": "a9",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "HARD",
+            "prompt": "Three school bells ring every 12, 6 and 4 minutes. They ring together at 8:00 a.m. When will they next ring together?",
+            "options": [
+              "8:12 a.m.",
+              "8:22 a.m.",
+              "8:16 a.m.",
+              "8:24 a.m."
+            ],
+            "answer": 0,
+            "explanation": "They ring together again after the LCM of 12, 6 and 4, which is 12 minutes. 8:00 a.m. + 12 minutes = 8:12 a.m.",
+            "hi": {
+              "prompt": "स्कूल की तीन घंटियाँ हर 12, 6 और 4 मिनट पर बजती हैं। वे सुबह 8:00 बजे एक साथ बजती हैं। वे फिर एक साथ कब बजेंगी?",
+              "options": [
+                "सुबह 8:12 बजे",
+                "सुबह 8:22 बजे",
+                "सुबह 8:16 बजे",
+                "सुबह 8:24 बजे"
+              ],
+              "explanation": "वे 12, 6 और 4 के ल.स. (LCM) = 12 मिनट बाद फिर साथ बजेंगी। सुबह 8:00 + 12 मिनट = सुबह 8:12 बजे।"
+            }
+          },
+          {
+            "id": "a10",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "HARD",
+            "prompt": "What is the largest number that divides 72 and 82 leaving a remainder of 2 in each case?",
+            "options": [
+              "10",
+              "2",
+              "12",
+              "20"
+            ],
+            "answer": 0,
+            "explanation": "Take the remainder away first: 72 − 2 = 70 and 82 − 2 = 80. The largest number dividing both is their HCF, 10; it is bigger than 2, so the remainder is 2 each time.",
+            "hi": {
+              "prompt": "वह सबसे बड़ी संख्या कौन-सी है जिससे 72 और 82 को भाग देने पर हर बार 2 शेष बचे?",
+              "options": [
+                "10",
+                "2",
+                "12",
+                "20"
+              ],
+              "explanation": "पहले शेष घटाइए: 72 − 2 = 70 और 82 − 2 = 80। दोनों को विभाजित करने वाली सबसे बड़ी संख्या उनका म.स. (HCF) 10 है; यह 2 से बड़ी है, इसलिए हर बार शेष 2 बचता है।"
+            }
+          },
+          {
+            "id": "a11",
+            "section": "Arithmetic",
+            "topic": "Perimeter and area",
+            "difficulty": "HARD",
+            "prompt": "A rectangular garden is 21 m long and 15 m wide. A path 2 m wide runs all round it on the inside. What is the area of the path?",
+            "options": [
+              "68 sq m",
+              "144 sq m",
+              "187 sq m",
+              "128 sq m"
+            ],
+            "answer": 3,
+            "explanation": "The path takes 2 m from each side, so the part inside it is (21 − 4) × (15 − 4) = 17 × 11 = 187 sq m. Path = 315 − 187 = 128 sq m.",
+            "hi": {
+              "prompt": "एक आयताकार बगीचा 21 मी लंबा और 15 मी चौड़ा है। उसके अंदर चारों ओर 2 मी चौड़ा रास्ता है। रास्ते का क्षेत्रफल क्या है?",
+              "options": [
+                "68 वर्ग मी",
+                "144 वर्ग मी",
+                "187 वर्ग मी",
+                "128 वर्ग मी"
+              ],
+              "explanation": "रास्ता हर ओर से 2 मी लेता है, इसलिए अंदर का भाग (21 − 4) × (15 − 4) = 17 × 11 = 187 वर्ग मी है। रास्ता = 315 − 187 = 128 वर्ग मी।"
+            }
+          },
+          {
+            "id": "a12",
+            "section": "Arithmetic",
+            "topic": "Perimeter and area",
+            "difficulty": "HARD",
+            "prompt": "A square has the same perimeter as a rectangle 23 cm long and 17 cm wide. What is the area of the square?",
+            "options": [
+              "400 sq cm",
+              "391 sq cm",
+              "80 sq cm",
+              "1,600 sq cm"
+            ],
+            "answer": 0,
+            "explanation": "Perimeter of the rectangle = 2 × (23 + 17) = 80 cm. Side of the square = 80 ÷ 4 = 20 cm. Area = 20 × 20 = 400 sq cm.",
+            "hi": {
+              "prompt": "एक वर्ग का परिमाप 23 सेमी लंबे और 17 सेमी चौड़े आयत के परिमाप के बराबर है। वर्ग का क्षेत्रफल क्या है?",
+              "options": [
+                "400 वर्ग सेमी",
+                "391 वर्ग सेमी",
+                "80 वर्ग सेमी",
+                "1,600 वर्ग सेमी"
+              ],
+              "explanation": "आयत का परिमाप = 2 × (23 + 17) = 80 सेमी। वर्ग की भुजा = 80 ÷ 4 = 20 सेमी। क्षेत्रफल = 20 × 20 = 400 वर्ग सेमी।"
+            }
+          },
+          {
+            "id": "a13",
+            "section": "Arithmetic",
+            "topic": "Four operations",
+            "difficulty": "HARD",
+            "prompt": "The average of 7 numbers is 27. When one number is taken away, the average of the rest is 30. Which number was taken away?",
+            "options": [
+              "189",
+              "180",
+              "9",
+              "16"
+            ],
+            "answer": 2,
+            "explanation": "Sum of all 7 = 7 × 27 = 189. Sum of the other 6 = 6 × 30 = 180. The number taken away = 189 − 180 = 9.",
+            "hi": {
+              "prompt": "7 संख्याओं का औसत 27 है। एक संख्या हटाने पर बाकी संख्याओं का औसत 30 हो जाता है। कौन-सी संख्या हटाई गई?",
+              "options": [
+                "189",
+                "180",
+                "9",
+                "16"
+              ],
+              "explanation": "सभी 7 का योग = 7 × 27 = 189। बाकी 6 का योग = 6 × 30 = 180। हटाई गई संख्या = 189 − 180 = 9।"
+            }
+          },
+          {
+            "id": "a14",
+            "section": "Arithmetic",
+            "topic": "Number system",
+            "difficulty": "HARD",
+            "prompt": "What is the difference between the place values of the two 7s in 1,72,790?",
+            "options": [
+              "70,700",
+              "70,000",
+              "69,300",
+              "6,300"
+            ],
+            "answer": 2,
+            "explanation": "The 7s stand for 70,000 and 700. Difference = 70,000 − 700 = 69,300. (Their face values are both 7, so those differ by 0.)",
+            "hi": {
+              "prompt": "1,72,790 में दोनों 7 के स्थानीय मानों का अंतर क्या है?",
+              "options": [
+                "70,700",
+                "70,000",
+                "69,300",
+                "6,300"
+              ],
+              "explanation": "दोनों 7 के स्थानीय मान 70,000 और 700 हैं। अंतर = 70,000 − 700 = 69,300। (दोनों का जातीय मान 7 है, इसलिए उनका अंतर 0 है।)"
+            }
+          },
+          {
+            "id": "a15",
+            "section": "Arithmetic",
+            "topic": "Angles and directions",
+            "difficulty": "HARD",
+            "prompt": "What is the smaller angle between the hour hand and the minute hand of a clock at 7:30?",
+            "options": [
+              "30°",
+              "75°",
+              "45°",
+              "315°"
+            ],
+            "answer": 2,
+            "explanation": "The minute hand points at 6, which is 180° from 12. The hour hand is half-way between 7 and 8: 7 × 30° + 15° = 225° from 12. The angle between them is 45°.",
+            "hi": {
+              "prompt": "घड़ी में 7:30 बजे घंटे और मिनट की सुइयों के बीच छोटा कोण कितना है?",
+              "options": [
+                "30°",
+                "75°",
+                "45°",
+                "315°"
+              ],
+              "explanation": "मिनट की सुई 6 पर है, जो 12 से 180° है। घंटे की सुई 7 और 8 के ठीक बीच में है: 7 × 30° + 15° = 12 से 225°। दोनों के बीच का कोण 45° है।"
+            }
+          },
+          {
+            "id": "a16",
+            "section": "Arithmetic",
+            "topic": "Data handling",
+            "difficulty": "HARD",
+            "prompt": "In a pictograph of children who came to the library, one ☺ stands for 6 children. Monday has 6 and a half ☺ and Tuesday has 5 ☺. How many more children came on Monday than Tuesday?",
+            "options": [
+              "6",
+              "9",
+              "1.5",
+              "12"
+            ],
+            "answer": 1,
+            "explanation": "Half a ☺ is 3 children. Monday: 6 × 6 + 3 = 39. Tuesday: 5 × 6 = 30. Difference = 39 − 30 = 9.",
+            "hi": {
+              "prompt": "पुस्तकालय आए बच्चों के एक चित्रालेख में एक ☺ = 6 बच्चे। सोमवार के 6 और आधा ☺ हैं और मंगलवार के 5 ☺ हैं। सोमवार में मंगलवार से कितने अधिक बच्चे आए?",
+              "options": [
+                "6",
+                "9",
+                "1.5",
+                "12"
+              ],
+              "explanation": "आधा ☺ = 3 बच्चे। सोमवार: 6 × 6 + 3 = 39। मंगलवार: 5 × 6 = 30। अंतर = 39 − 30 = 9।"
+            }
+          },
+          {
+            "id": "a17",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "HARD",
+            "prompt": "Three school bells ring every 6, 18 and 10 minutes. They ring together at 8:00 a.m. When will they next ring together?",
+            "options": [
+              "9:30 a.m.",
+              "8:34 a.m.",
+              "8:18 a.m.",
+              "9:36 a.m."
+            ],
+            "answer": 0,
+            "explanation": "They ring together again after the LCM of 6, 18 and 10, which is 90 minutes. 8:00 a.m. + 90 minutes = 9:30 a.m.",
+            "hi": {
+              "prompt": "स्कूल की तीन घंटियाँ हर 6, 18 और 10 मिनट पर बजती हैं। वे सुबह 8:00 बजे एक साथ बजती हैं। वे फिर एक साथ कब बजेंगी?",
+              "options": [
+                "सुबह 9:30 बजे",
+                "सुबह 8:34 बजे",
+                "सुबह 8:18 बजे",
+                "सुबह 9:36 बजे"
+              ],
+              "explanation": "वे 6, 18 और 10 के ल.स. (LCM) = 90 मिनट बाद फिर साथ बजेंगी। सुबह 8:00 + 90 मिनट = सुबह 9:30 बजे।"
+            }
+          },
+          {
+            "id": "a18",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "HARD",
+            "prompt": "What is the largest number that divides 165 and 117 leaving a remainder of 5 in each case?",
+            "options": [
+              "3",
+              "16",
+              "21",
+              "32"
+            ],
+            "answer": 1,
+            "explanation": "Take the remainder away first: 165 − 5 = 160 and 117 − 5 = 112. The largest number dividing both is their HCF, 16; it is bigger than 5, so the remainder is 5 each time.",
+            "hi": {
+              "prompt": "वह सबसे बड़ी संख्या कौन-सी है जिससे 165 और 117 को भाग देने पर हर बार 5 शेष बचे?",
+              "options": [
+                "3",
+                "16",
+                "21",
+                "32"
+              ],
+              "explanation": "पहले शेष घटाइए: 165 − 5 = 160 और 117 − 5 = 112। दोनों को विभाजित करने वाली सबसे बड़ी संख्या उनका म.स. (HCF) 16 है; यह 5 से बड़ी है, इसलिए हर बार शेष 5 बचता है।"
+            }
+          },
+          {
+            "id": "a19",
+            "section": "Arithmetic",
+            "topic": "Perimeter and area",
+            "difficulty": "HARD",
+            "prompt": "A rectangular garden is 28 m long and 24 m wide. A path 1 m wide runs all round it on the inside. What is the area of the path?",
+            "options": [
+              "51 sq m",
+              "104 sq m",
+              "100 sq m",
+              "572 sq m"
+            ],
+            "answer": 2,
+            "explanation": "The path takes 1 m from each side, so the part inside it is (28 − 2) × (24 − 2) = 26 × 22 = 572 sq m. Path = 672 − 572 = 100 sq m.",
+            "hi": {
+              "prompt": "एक आयताकार बगीचा 28 मी लंबा और 24 मी चौड़ा है। उसके अंदर चारों ओर 1 मी चौड़ा रास्ता है। रास्ते का क्षेत्रफल क्या है?",
+              "options": [
+                "51 वर्ग मी",
+                "104 वर्ग मी",
+                "100 वर्ग मी",
+                "572 वर्ग मी"
+              ],
+              "explanation": "रास्ता हर ओर से 1 मी लेता है, इसलिए अंदर का भाग (28 − 2) × (24 − 2) = 26 × 22 = 572 वर्ग मी है। रास्ता = 672 − 572 = 100 वर्ग मी।"
+            }
+          },
+          {
+            "id": "a20",
+            "section": "Arithmetic",
+            "topic": "Perimeter and area",
+            "difficulty": "HARD",
+            "prompt": "A square has the same perimeter as a rectangle 30 cm long and 4 cm wide. What is the area of the square?",
+            "options": [
+              "289 sq cm",
+              "120 sq cm",
+              "68 sq cm",
+              "1,156 sq cm"
+            ],
+            "answer": 0,
+            "explanation": "Perimeter of the rectangle = 2 × (30 + 4) = 68 cm. Side of the square = 68 ÷ 4 = 17 cm. Area = 17 × 17 = 289 sq cm.",
+            "hi": {
+              "prompt": "एक वर्ग का परिमाप 30 सेमी लंबे और 4 सेमी चौड़े आयत के परिमाप के बराबर है। वर्ग का क्षेत्रफल क्या है?",
+              "options": [
+                "289 वर्ग सेमी",
+                "120 वर्ग सेमी",
+                "68 वर्ग सेमी",
+                "1,156 वर्ग सेमी"
+              ],
+              "explanation": "आयत का परिमाप = 2 × (30 + 4) = 68 सेमी। वर्ग की भुजा = 68 ÷ 4 = 17 सेमी। क्षेत्रफल = 17 × 17 = 289 वर्ग सेमी।"
+            }
+          }
+        ],
+        "passages": []
+      }
+    },
+    {
       "slug": "aissee-class6-mock-1",
       "examSlug": "aissee",
       "category": "ENTRANCE",

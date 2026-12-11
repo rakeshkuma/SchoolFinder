@@ -151,7 +151,9 @@ sudo systemctl enable nginx >/dev/null
 sudo systemctl reload nginx || sudo systemctl restart nginx
 
 say "Configuring Caddy (HTTPS) for $DOMAIN"
-sudo tee /etc/caddy/Caddyfile >/dev/null <<EOF
+# Written to a new file and checked before it replaces the live one: a reload with a broken file keeps the old config,
+# but the restart fallback below would start Caddy with nothing working.
+sudo tee /etc/caddy/Caddyfile.new >/dev/null <<EOF
 $DOMAIN {
     encode gzip
     reverse_proxy 127.0.0.1:8081 {
@@ -160,10 +162,17 @@ $DOMAIN {
     header Strict-Transport-Security "max-age=31536000; includeSubDomains"
 }
 
-www.$DOMAIN {
+# http://www goes straight to https://$DOMAIN in one hop (Caddy's own HTTPS redirect went to https://www first: 2 hops).
+www.$DOMAIN, http://www.$DOMAIN {
     redir https://$DOMAIN{uri} permanent
 }
 EOF
+if sudo caddy validate --config /etc/caddy/Caddyfile.new --adapter caddyfile >/dev/null 2>&1; then
+  sudo mv /etc/caddy/Caddyfile.new /etc/caddy/Caddyfile
+else
+  say "WARNING: the new Caddyfile does not validate; keeping the current one"
+  sudo rm -f /etc/caddy/Caddyfile.new
+fi
 sudo systemctl enable caddy >/dev/null
 sudo systemctl reload caddy || sudo systemctl restart caddy
 

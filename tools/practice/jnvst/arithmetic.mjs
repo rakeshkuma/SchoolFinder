@@ -516,4 +516,96 @@ export function topicArithmeticSet(r, plan, seen, prefix = 'a') {
   return out;
 }
 
+/**
+ * Harder, multi-step problems on the same nine topics (difficulty HARD), for the "harder problems" set. Kept apart from
+ * GENERATORS so the earlier sets, which walk GENERATORS with the seeded generator, keep exactly the questions they had.
+ */
+const clock = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+export const HARD_GENERATORS = [
+  // Bells: the next time they ring together is the LCM of the gaps
+  (r) => {
+    const [a, b, c] = shuffleDigits(r, [4, 5, 6, 8, 9, 10, 12, 15, 18, 20]).slice(0, 3).map(Number);
+    const L = lcm(lcm(a, b), c);
+    if (L > 180 || L === a * b * c) return null;
+    const at = (m) => 8 * 60 + m;
+    const wrongMins = [a + b + c, lcm(a, b), L + Math.min(a, b, c), Math.max(a, b, c) * 2, L / 2].filter((m) => Number.isInteger(m) && m !== L && at(m) < 12 * 60);
+    return { topic: 'Factors and multiples', difficulty: H, correct: at(L), wrong: wrongMins.map(at), fmt: (t) => `${clock(t)} a.m.`, hiFmt: (t) => `सुबह ${clock(t)} बजे`,
+      en: [`Three school bells ring every ${a}, ${b} and ${c} minutes. They ring together at 8:00 a.m. When will they next ring together?`, `They ring together again after the LCM of ${a}, ${b} and ${c}, which is ${L} minutes. 8:00 a.m. + ${L} minutes = ${clock(at(L))} a.m.`],
+      hi: [`स्कूल की तीन घंटियाँ हर ${a}, ${b} और ${c} मिनट पर बजती हैं। वे सुबह 8:00 बजे एक साथ बजती हैं। वे फिर एक साथ कब बजेंगी?`, `वे ${a}, ${b} और ${c} के ल.स. (LCM) = ${L} मिनट बाद फिर साथ बजेंगी। सुबह 8:00 + ${L} मिनट = सुबह ${clock(at(L))} बजे।`] };
+  },
+  // The largest number that divides two numbers leaving the same remainder: HCF of (number − remainder)
+  (r) => {
+    const g = int(r, 6, 25), p = int(r, 3, 12), q = int(r, 3, 12), rem = int(r, 1, Math.min(5, g - 1));
+    if (p === q || gcd(p, q) !== 1) return null;
+    const x = g * p + rem, y = g * q + rem;
+    return { topic: 'Factors and multiples', difficulty: H, correct: g, wrong: [gcd(x, y), g + rem, g * 2, g - rem, rem],
+      en: [`What is the largest number that divides ${x} and ${y} leaving a remainder of ${rem} in each case?`, `Take the remainder away first: ${x} − ${rem} = ${g * p} and ${y} − ${rem} = ${g * q}. The largest number dividing both is their HCF, ${g}; it is bigger than ${rem}, so the remainder is ${rem} each time.`],
+      hi: [`वह सबसे बड़ी संख्या कौन-सी है जिससे ${x} और ${y} को भाग देने पर हर बार ${rem} शेष बचे?`, `पहले शेष घटाइए: ${x} − ${rem} = ${g * p} और ${y} − ${rem} = ${g * q}। दोनों को विभाजित करने वाली सबसे बड़ी संख्या उनका म.स. (HCF) ${g} है; यह ${rem} से बड़ी है, इसलिए हर बार शेष ${rem} बचता है।`] };
+  },
+  // A path of width w along the inside of a rectangular garden
+  (r) => {
+    const L = int(r, 20, 40), B = int(r, 12, L - 2), w = pick(r, [1, 2]);
+    const inner = (L - 2 * w) * (B - 2 * w), path = L * B - inner;
+    return { topic: 'Perimeter and area', difficulty: H, correct: path, wrong: [L * B - (L - w) * (B - w), 2 * (L + B) * w, inner, path + 4 * w * w], fmt: (x) => `${inr(x)} sq m`, hiFmt: (x) => `${inr(x)} वर्ग मी`,
+      en: [`A rectangular garden is ${L} m long and ${B} m wide. A path ${w} m wide runs all round it on the inside. What is the area of the path?`, `The path takes ${w} m from each side, so the part inside it is (${L} − ${2 * w}) × (${B} − ${2 * w}) = ${L - 2 * w} × ${B - 2 * w} = ${inr(inner)} sq m. Path = ${inr(L * B)} − ${inr(inner)} = ${inr(path)} sq m.`],
+      hi: [`एक आयताकार बगीचा ${L} मी लंबा और ${B} मी चौड़ा है। उसके अंदर चारों ओर ${w} मी चौड़ा रास्ता है। रास्ते का क्षेत्रफल क्या है?`, `रास्ता हर ओर से ${w} मी लेता है, इसलिए अंदर का भाग (${L} − ${2 * w}) × (${B} − ${2 * w}) = ${L - 2 * w} × ${B - 2 * w} = ${inr(inner)} वर्ग मी है। रास्ता = ${inr(L * B)} − ${inr(inner)} = ${inr(path)} वर्ग मी।`] };
+  },
+  // A square with the same perimeter as a rectangle
+  (r) => {
+    const l = int(r, 8, 30), b = int(r, 4, l - 2);
+    if ((l + b) % 2) return null;
+    const side = (l + b) / 2, area = side * side;
+    return { topic: 'Perimeter and area', difficulty: H, correct: area, wrong: [l * b, 2 * (l + b), (l + b) * (l + b), area + side], fmt: (x) => `${inr(x)} sq cm`, hiFmt: (x) => `${inr(x)} वर्ग सेमी`,
+      en: [`A square has the same perimeter as a rectangle ${l} cm long and ${b} cm wide. What is the area of the square?`, `Perimeter of the rectangle = 2 × (${l} + ${b}) = ${2 * (l + b)} cm. Side of the square = ${2 * (l + b)} ÷ 4 = ${side} cm. Area = ${side} × ${side} = ${inr(area)} sq cm.`],
+      hi: [`एक वर्ग का परिमाप ${l} सेमी लंबे और ${b} सेमी चौड़े आयत के परिमाप के बराबर है। वर्ग का क्षेत्रफल क्या है?`, `आयत का परिमाप = 2 × (${l} + ${b}) = ${2 * (l + b)} सेमी। वर्ग की भुजा = ${2 * (l + b)} ÷ 4 = ${side} सेमी। क्षेत्रफल = ${side} × ${side} = ${inr(area)} वर्ग सेमी।`] };
+  },
+  // Average: one number taken away
+  (r) => {
+    const n = int(r, 5, 8), A = int(r, 20, 60), d = pick(r, [-6, -5, -4, -3, -2, 2, 3, 4, 5, 6]), B = A + d, x = n * A - (n - 1) * B;
+    if (x <= 0) return null;
+    return { topic: 'Four operations', difficulty: H, correct: x, wrong: [n * A, (n - 1) * B, x + n, Math.abs(A - B) * n, A],
+      fmt: inr,
+      en: [`The average of ${n} numbers is ${A}. When one number is taken away, the average of the rest is ${B}. Which number was taken away?`, `Sum of all ${n} = ${n} × ${A} = ${n * A}. Sum of the other ${n - 1} = ${n - 1} × ${B} = ${(n - 1) * B}. The number taken away = ${n * A} − ${(n - 1) * B} = ${x}.`],
+      hi: [`${n} संख्याओं का औसत ${A} है। एक संख्या हटाने पर बाकी संख्याओं का औसत ${B} हो जाता है। कौन-सी संख्या हटाई गई?`, `सभी ${n} का योग = ${n} × ${A} = ${n * A}। बाकी ${n - 1} का योग = ${n - 1} × ${B} = ${(n - 1) * B}। हटाई गई संख्या = ${n * A} − ${(n - 1) * B} = ${x}।`] };
+  },
+  // Difference between the place values of the same digit used twice
+  (r) => {
+    const d = int(r, 2, 9), i = int(r, 3, 5), j = int(r, 0, i - 2);
+    const digits = Array.from({ length: 6 }, (_, k) => (k === i || k === j ? d : null));
+    for (let k = 0; k < 6; k++) if (digits[k] === null) { let v; do v = int(r, k === 5 ? 1 : 0, 9); while (v === d); digits[k] = v; }
+    const n = digits.reduce((s, v, k) => s + v * 10 ** k, 0), big = d * 10 ** i, small = d * 10 ** j, diff = big - small;
+    return { topic: 'Number system', difficulty: H, correct: diff, wrong: [big + small, big, d * 10 ** (i - 1) - small, 0], fmt: inr,
+      en: [`What is the difference between the place values of the two ${d}s in ${inr(n)}?`, `The ${d}s stand for ${inr(big)} and ${inr(small)}. Difference = ${inr(big)} − ${inr(small)} = ${inr(diff)}. (Their face values are both ${d}, so those differ by 0.)`],
+      hi: [`${inr(n)} में दोनों ${d} के स्थानीय मानों का अंतर क्या है?`, `दोनों ${d} के स्थानीय मान ${inr(big)} और ${inr(small)} हैं। अंतर = ${inr(big)} − ${inr(small)} = ${inr(diff)}। (दोनों का जातीय मान ${d} है, इसलिए उनका अंतर 0 है।)`] };
+  },
+  // Clock at half past: the hour hand has moved half-way to the next number
+  (r) => {
+    const h = int(r, 1, 11), raw = Math.abs(30 * h + 15 - 180), deg = Math.min(raw, 360 - raw);
+    const naive = Math.min(Math.abs(30 * h - 180), 360 - Math.abs(30 * h - 180));
+    return { topic: 'Angles and directions', difficulty: H, correct: deg, wrong: [naive, deg + 30, 360 - deg, deg + 15, Math.abs(deg - 30)], fmt: (x) => `${x}°`,
+      en: [`What is the smaller angle between the hour hand and the minute hand of a clock at ${h}:30?`, `The minute hand points at 6, which is 180° from 12. The hour hand is half-way between ${h} and ${h + 1}: ${h} × 30° + 15° = ${30 * h + 15}° from 12. The angle between them is ${deg}°.`],
+      hi: [`घड़ी में ${h}:30 बजे घंटे और मिनट की सुइयों के बीच छोटा कोण कितना है?`, `मिनट की सुई 6 पर है, जो 12 से 180° है। घंटे की सुई ${h} और ${h + 1} के ठीक बीच में है: ${h} × 30° + 15° = 12 से ${30 * h + 15}°। दोनों के बीच का कोण ${deg}° है।`] };
+  },
+  // Pictograph with half symbols
+  (r) => {
+    const k = pick(r, [4, 6, 8, 10]), p = int(r, 3, 7), q = int(r, 2, p);
+    const a = (p + 0.5) * k, b = q * k, more = a - b;
+    const [en1, hi1] = pick(r, [['Class A', 'कक्षा A'], ['Red House', 'लाल सदन'], ['Monday', 'सोमवार']]);
+    const [en2, hi2] = en1 === 'Class A' ? ['Class B', 'कक्षा B'] : en1 === 'Red House' ? ['Blue House', 'नीला सदन'] : ['Tuesday', 'मंगलवार'];
+    return { topic: 'Data handling', difficulty: H, correct: more, wrong: [(p - q) * k, p + 0.5 - q, (p + 1 - q) * k, a + b], fmt: inr,
+      en: [`In a pictograph of children who came to the library, one ☺ stands for ${k} children. ${en1} has ${p} and a half ☺ and ${en2} has ${q} ☺. How many more children came on ${en1} than ${en2}?`.replace('came on Class', 'came from Class').replace('came on Red', 'came from Red').replace('than Class', 'than from Class').replace('than Blue', 'than from Blue'), `Half a ☺ is ${k / 2} children. ${en1}: ${p} × ${k} + ${k / 2} = ${a}. ${en2}: ${q} × ${k} = ${b}. Difference = ${a} − ${b} = ${more}.`],
+      hi: [`पुस्तकालय आए बच्चों के एक चित्रालेख में एक ☺ = ${k} बच्चे। ${hi1} के ${p} और आधा ☺ हैं और ${hi2} के ${q} ☺ हैं। ${hi1} में ${hi2} से कितने अधिक बच्चे आए?`, `आधा ☺ = ${k / 2} बच्चे। ${hi1}: ${p} × ${k} + ${k / 2} = ${a}। ${hi2}: ${q} × ${k} = ${b}। अंतर = ${a} − ${b} = ${more}।`] };
+  },
+];
+
+/** count harder problems, the HARD generators taking turns, each new to the bank. */
+export function hardArithmeticSet(r, seen, count, prefix = 'a') {
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const gen = HARD_GENERATORS[i % HARD_GENERATORS.length];
+    out.push(unique(seen, () => { let q = null; while (!q) q = build(r, gen, `${prefix}${i + 1}`); return q; }, 200));
+  }
+  return out;
+}
+
 export const ARITHMETIC_TOPICS = ['Number system', 'Four operations', 'Factors and multiples', 'Fractions', 'Measurement', 'Simplification', 'Perimeter and area', 'Angles and directions', 'Data handling'];

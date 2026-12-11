@@ -4,7 +4,7 @@
 // Usage: node tools/practice/jnvst/build.mjs backend/src/main/resources/seed/practice.json
 import { readFileSync, writeFileSync } from 'node:fs';
 import { check, fixed, rng, shuffleFixed } from '../netarhat/core.mjs';
-import { arithmeticSet, topicArithmeticSet } from './arithmetic.mjs';
+import { arithmeticSet, hardArithmeticSet, topicArithmeticSet } from './arithmetic.mjs';
 import { EVS, EVS_PASSAGES } from './evs.mjs';
 import { PASSAGES } from './language.mjs';
 import { alphaNumQuestion, matSet, mirrorQuestion, topicMatSet } from './mat.mjs';
@@ -132,6 +132,14 @@ for (let n = 1; n <= LANGUAGE_QUIZZES; n++) {
   quiz('jnvst-arithmetic-6', 'JNVST Arithmetic practice 6: factors, simplification, data handling (गुणनखंड, सरलीकरण, आँकड़े)',
     `20 questions on three prospectus topics that students find hardest: factors and multiples (HCF, LCM, primes, divisibility), simplification with brackets and the order of operations, and reading bar graphs, tables and pictographs. The real section allows 30 minutes. In English and Hindi, every answer worked out. ${ORIGINAL}`,
     136, { questions, passages: [] });
+}
+
+{
+  const questions = hardArithmeticSet(r, seenArithmetic, 20, 'a');
+  questions.forEach(check);
+  quiz('jnvst-arithmetic-7', 'JNVST Arithmetic practice 7: harder problems (कठिन प्रश्न)',
+    `20 harder, two-step problems on the prospectus topics: bells ringing together (LCM), the largest divisor leaving a remainder (HCF), a path inside a garden, a square with a rectangle's perimeter, averages, place values, clock angles at half past and pictographs with half symbols. For students who already score well in practice sets 1 to 6; the real section allows 30 minutes. In English and Hindi, every answer worked out. ${ORIGINAL}`,
+    137, { questions, passages: [] });
 }
 
 // Every set must be fully bilingual, and no bank id may repeat inside a set.
