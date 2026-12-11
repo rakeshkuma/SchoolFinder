@@ -321,6 +321,78 @@ export function alphaNumQuestion(r) {
   return build('alnum', 'Number and letter patterns', difficulty, [grid], false, o, explainHi);
 }
 
+// ── Harder questions (HARD), for the "harder Mental Ability" set: two rules at once, or a step that grows ─────────
+// Separate makers, so the sets built before them keep exactly the questions they had.
+
+/** Figure series where two things change together: an arrow turns, and a dot moves round the corners or dots are added. */
+export function twoRuleSeriesQuestion(r) {
+  const step = pick(r, [45, 90, -45, -90]), base = pick(r, [0, 45, 90, 180]);
+  const at = (n) => norm(base + step * n);
+  const turnEn = `${Math.abs(step)}° ${step > 0 ? 'clockwise' : 'anticlockwise'}`, turnHi = `${Math.abs(step)}° ${step > 0 ? 'दक्षिणावर्त' : 'वामावर्त'}`;
+  if (r() < 0.5) {
+    const corners = [[22, 22], [78, 22], [78, 78], [22, 78]], names = ['top-left', 'top-right', 'bottom-right', 'bottom-left'];
+    const cw = r() < 0.5, start = int(r, 0, 3);
+    const c = (n) => (((start + (cw ? n : -n)) % 4) + 4) % 4;
+    const f = (a, k) => fig(`arrow pointing ${dir(at(a))}, dot in the ${names[c(k)]} corner`,
+      [S('square', 50, 50, 90), S('arrow', 50, 50, 40, at(a)), S('dot', corners[c(k)][0], corners[c(k)][1], 9, 0, true)]);
+    const o = options(r, f(3, 3), [f(3, 2), f(2, 3), f(4, 4)],
+      (L) => `Two things change together. The arrow turns ${turnEn} each time, so it next points ${dir(at(3))}; the dot moves one corner ${cw ? 'clockwise' : 'anticlockwise'}, so it is next in the ${names[c(3)]} corner. Only figure ${L} has both.`);
+    return build('series', 'Figure series', 'HARD', [f(0, 0), f(1, 1), f(2, 2)], true, o,
+      (L) => `दो बातें साथ बदलती हैं। तीर हर बार ${turnHi} घूमता है और बिंदु हर बार एक कोना ${cw ? 'दक्षिणावर्त' : 'वामावर्त'} खिसकता है। दोनों बातें केवल आकृति ${L} में सही हैं।`);
+  }
+  const startDots = int(r, 1, 2);
+  const dots = (n) => Array.from({ length: n }, (_, j) => S('dot', 50 + (j - (n - 1) / 2) * 12, 84, 7, 0, true));
+  const f = (a, n) => fig(`arrow pointing ${dir(at(a))} with ${n} dot${n === 1 ? "" : "s"} below`, [S('square', 50, 50, 92), S('arrow', 50, 42, 40, at(a)), ...dots(n)]);
+  const o = options(r, f(3, startDots + 3), [f(3, startDots + 2), f(2, startDots + 3), f(4, startDots + 4)],
+    (L) => `Two things change together. The arrow turns ${turnEn} each time, so it next points ${dir(at(3))}, and one dot is added each time, so there are ${startDots + 3} dots. Only figure ${L} has both.`);
+  return build('series', 'Figure series', 'HARD', [f(0, startDots), f(1, startDots + 1), f(2, startDots + 2)], true, o,
+    (L) => `दो बातें साथ बदलती हैं। तीर हर बार ${turnHi} घूमता है और हर बार एक बिंदु जुड़ता है, इसलिए ${startDots + 3} बिंदु होंगे। दोनों बातें केवल आकृति ${L} में सही हैं।`);
+}
+
+/** Number and letter patterns whose step grows: 3, 5, 8, 12 (+2, +3, +4); A, C, F, J; each number twice the last plus one. */
+export function alphaNumHardQuestion(r) {
+  const missing = int(r, 0, 3);
+  const rule = pick(r, ['growing', 'letters', 'doubleplus']);
+  const order = [0, 1, 3, 2]; // the parts in clockwise order from the top-left
+  let seq, explain, explainHi;
+  if (rule === 'growing') {
+    const a = int(r, 2, 20), k = int(r, 1, 4);
+    seq = [a, a + k, a + 2 * k + 1, a + 3 * k + 3];
+    explain = `the number grows by ${k}, then ${k + 1}, then ${k + 2}: ${seq.join(', ')}`;
+    explainHi = `संख्या पहले ${k}, फिर ${k + 1}, फिर ${k + 2} बढ़ती है: ${seq.join(', ')}`;
+  } else if (rule === 'letters') {
+    const k = int(r, 1, 3), s = int(r, 1, 26 - (3 * k + 3));
+    seq = [s, s + k, s + 2 * k + 1, s + 3 * k + 3].map(LETTER);
+    explain = `each letter is ${k}, then ${k + 1}, then ${k + 2} places further on in the alphabet: ${seq.join(', ')}`;
+    explainHi = `हर अक्षर अंग्रेज़ी वर्णमाला में पहले ${k}, फिर ${k + 1}, फिर ${k + 2} स्थान आगे है: ${seq.join(', ')}`;
+  } else {
+    const a = int(r, 1, 10);
+    seq = [a, 2 * a + 1, 4 * a + 3, 8 * a + 7];
+    explain = `each number is twice the one before plus 1: ${seq.join(', ')}`;
+    explainHi = `हर संख्या पिछली की दुगुनी से 1 अधिक है: ${seq.join(', ')}`;
+  }
+  const cells = [];
+  order.forEach((part, i) => { cells[part] = seq[i]; });
+  const want = cells[missing], pos = order.indexOf(missing);
+  let wrong;
+  if (typeof want === 'number') {
+    // The slip of keeping the step constant (12 → 11 in 3, 5, 8, 12), then one more or less.
+    const steady = pos >= 2 ? seq[pos - 1] + (seq[pos - 1] - seq[pos - 2]) : pos === 1 ? seq[0] + (seq[3] - seq[2]) : seq[1] - (seq[2] - seq[1]);
+    wrong = [steady, want + 1, want - 1, want + 2, want - 2, want * 2, want + 3, want + 4].filter((v) => v > 0 && v < 1000 && v !== want);
+  } else {
+    const n = want.charCodeAt(0) - 64;
+    wrong = [n - 1, n + 1, n - 2, n + 2, n + 3, n - 3].filter((v) => v >= 1 && v <= 26).map(LETTER);
+  }
+  wrong = [...new Set(wrong.map(String))].filter((v) => v !== String(want)).slice(0, 3);
+  const shown = cells.map((v, i) => (i === missing ? null : v));
+  const grid = fig(`A square divided into four parts. Top row: ${shown[0] ?? 'empty'}, ${shown[1] ?? 'empty'}; bottom row: ${shown[2] ?? 'empty'}, ${shown[3] ?? 'empty'}. The ${QNAME[missing]} part is empty.`,
+    [S('square', 50, 50, 88), S('line', 50, 50, 88, 0), S('line', 50, 50, 88, 90), ...Q.flatMap(([x, y], i) => (i === missing ? [] : [TXT(cells[i], x, y, 20)]))]);
+  const tile = (v) => fig(String(v), [TXT(v, 50, 50, String(v).length > 2 ? 34 : 44)]);
+  const o = options(r, tile(want), wrong.map(tile), (L) => `Going clockwise from the top-left, ${explain}. The ${QNAME[missing]} part needs ${want}: figure ${L}.`);
+  return build('alnum', 'Number and letter patterns', 'HARD', [grid], false, o,
+    (L) => `ऊपर-बाएँ से दक्षिणावर्त चलने पर ${explainHi}। ${QNAME_HI[missing]} भाग में ${want} चाहिए: आकृति ${L}।`);
+}
+
 const PARTS = [patternQuestion, seriesQuestion, completeQuestion, mirrorQuestion, embeddedQuestion];
 
 /** 20 questions in the official order: four from each of the five parts, each new to the bank (by its figures). */

@@ -60397,6 +60397,4888 @@
       }
     },
     {
+      "slug": "jnvst-mat-7",
+      "examSlug": "jnvst",
+      "category": "ENTRANCE",
+      "kind": "QUIZ",
+      "level": "Class V",
+      "title": "JNVST Mental Ability practice 7: harder patterns and series (कठिन पैटर्न और श्रेणी)",
+      "description": "20 harder questions from Parts I and II: number and letter patterns whose step grows (3, 5, 8, 12; A, C, F, J; twice the last plus one), then figure series where two things change at once (an arrow turns while a dot moves or more dots are added). For students who already score well in practice sets 1 to 6. Instructions in English and Hindi. Written by SchoolDhundo for practice; these are not official or previous-year questions.",
+      "durationMinutes": 30,
+      "marksPerQuestion": 1.25,
+      "negativeMarks": 0,
+      "displayOrder": 117,
+      "published": true,
+      "reviewedOn": "2026-11-12",
+      "content": {
+        "questions": [
+          {
+            "id": "m1",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "HARD",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 2,
+            "explanation": "Going clockwise from the top-left, each number is twice the one before plus 1: 3, 7, 15, 31. The top-right part needs 7: figure C.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: 3, empty; bottom row: 31, 15. The top-right part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "3"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "31"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "15"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "6",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "6"
+                  }
+                ]
+              },
+              {
+                "alt": "19",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "19"
+                  }
+                ]
+              },
+              {
+                "alt": "7",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "7"
+                  }
+                ]
+              },
+              {
+                "alt": "8",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "8"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "ऊपर-बाएँ से दक्षिणावर्त चलने पर हर संख्या पिछली की दुगुनी से 1 अधिक है: 3, 7, 15, 31। ऊपर-दाएँ भाग में 7 चाहिए: आकृति C।"
+            }
+          },
+          {
+            "id": "m2",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "HARD",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 2,
+            "explanation": "Going clockwise from the top-left, each number is twice the one before plus 1: 7, 15, 31, 63. The bottom-left part needs 63: figure C.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: 7, 15; bottom row: empty, 31. The bottom-left part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "7"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "15"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "31"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "64",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "64"
+                  }
+                ]
+              },
+              {
+                "alt": "47",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "47"
+                  }
+                ]
+              },
+              {
+                "alt": "63",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "63"
+                  }
+                ]
+              },
+              {
+                "alt": "62",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "62"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "ऊपर-बाएँ से दक्षिणावर्त चलने पर हर संख्या पिछली की दुगुनी से 1 अधिक है: 7, 15, 31, 63। नीचे-बाएँ भाग में 63 चाहिए: आकृति C।"
+            }
+          },
+          {
+            "id": "m3",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "HARD",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 1,
+            "explanation": "Going clockwise from the top-left, the number grows by 1, then 2, then 3: 9, 10, 12, 15. The top-left part needs 9: figure B.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: empty, 10; bottom row: 15, 12. The top-left part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "10"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "15"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "12"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "10",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "10"
+                  }
+                ]
+              },
+              {
+                "alt": "9",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "9"
+                  }
+                ]
+              },
+              {
+                "alt": "11",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "11"
+                  }
+                ]
+              },
+              {
+                "alt": "8",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "8"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "ऊपर-बाएँ से दक्षिणावर्त चलने पर संख्या पहले 1, फिर 2, फिर 3 बढ़ती है: 9, 10, 12, 15। ऊपर-बाएँ भाग में 9 चाहिए: आकृति B।"
+            }
+          },
+          {
+            "id": "m4",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "HARD",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 1,
+            "explanation": "Going clockwise from the top-left, each number is twice the one before plus 1: 1, 3, 7, 15. The bottom-left part needs 15: figure B.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: 1, 3; bottom row: empty, 7. The bottom-left part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "1"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "3"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "7"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "11",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "11"
+                  }
+                ]
+              },
+              {
+                "alt": "15",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "15"
+                  }
+                ]
+              },
+              {
+                "alt": "16",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "16"
+                  }
+                ]
+              },
+              {
+                "alt": "14",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "14"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "ऊपर-बाएँ से दक्षिणावर्त चलने पर हर संख्या पिछली की दुगुनी से 1 अधिक है: 1, 3, 7, 15। नीचे-बाएँ भाग में 15 चाहिए: आकृति B।"
+            }
+          },
+          {
+            "id": "m5",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "HARD",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 0,
+            "explanation": "Going clockwise from the top-left, each number is twice the one before plus 1: 2, 5, 11, 23. The top-left part needs 2: figure A.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: empty, 5; bottom row: 23, 11. The top-left part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "5"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "23"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "11"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "2",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "2"
+                  }
+                ]
+              },
+              {
+                "alt": "4",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "4"
+                  }
+                ]
+              },
+              {
+                "alt": "1",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "1"
+                  }
+                ]
+              },
+              {
+                "alt": "3",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "3"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "ऊपर-बाएँ से दक्षिणावर्त चलने पर हर संख्या पिछली की दुगुनी से 1 अधिक है: 2, 5, 11, 23। ऊपर-बाएँ भाग में 2 चाहिए: आकृति A।"
+            }
+          },
+          {
+            "id": "m6",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "HARD",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 0,
+            "explanation": "Going clockwise from the top-left, the number grows by 4, then 5, then 6: 16, 20, 25, 31. The bottom-left part needs 31: figure A.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: 16, 20; bottom row: empty, 25. The bottom-left part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "16"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "20"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "25"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "31",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "31"
+                  }
+                ]
+              },
+              {
+                "alt": "33",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "33"
+                  }
+                ]
+              },
+              {
+                "alt": "30",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "30"
+                  }
+                ]
+              },
+              {
+                "alt": "32",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "32"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "ऊपर-बाएँ से दक्षिणावर्त चलने पर संख्या पहले 4, फिर 5, फिर 6 बढ़ती है: 16, 20, 25, 31। नीचे-बाएँ भाग में 31 चाहिए: आकृति A।"
+            }
+          },
+          {
+            "id": "m7",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "HARD",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 0,
+            "explanation": "Going clockwise from the top-left, each letter is 1, then 2, then 3 places further on in the alphabet: E, F, H, K. The top-right part needs F: figure A.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: E, empty; bottom row: K, H. The top-right part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "E"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "K"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "H"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "F",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "F"
+                  }
+                ]
+              },
+              {
+                "alt": "G",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "G"
+                  }
+                ]
+              },
+              {
+                "alt": "D",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "D"
+                  }
+                ]
+              },
+              {
+                "alt": "E",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "E"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "ऊपर-बाएँ से दक्षिणावर्त चलने पर हर अक्षर अंग्रेज़ी वर्णमाला में पहले 1, फिर 2, फिर 3 स्थान आगे है: E, F, H, K। ऊपर-दाएँ भाग में F चाहिए: आकृति A।"
+            }
+          },
+          {
+            "id": "m8",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "HARD",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 2,
+            "explanation": "Going clockwise from the top-left, each letter is 2, then 3, then 4 places further on in the alphabet: P, R, U, Y. The top-left part needs P: figure C.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: empty, R; bottom row: Y, U. The top-left part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "R"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "Y"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "U"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "Q",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "Q"
+                  }
+                ]
+              },
+              {
+                "alt": "O",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "O"
+                  }
+                ]
+              },
+              {
+                "alt": "P",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "P"
+                  }
+                ]
+              },
+              {
+                "alt": "N",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "N"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "ऊपर-बाएँ से दक्षिणावर्त चलने पर हर अक्षर अंग्रेज़ी वर्णमाला में पहले 2, फिर 3, फिर 4 स्थान आगे है: P, R, U, Y। ऊपर-बाएँ भाग में P चाहिए: आकृति C।"
+            }
+          },
+          {
+            "id": "m9",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "HARD",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 3,
+            "explanation": "Going clockwise from the top-left, each letter is 1, then 2, then 3 places further on in the alphabet: P, Q, S, V. The bottom-left part needs V: figure D.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: P, Q; bottom row: empty, S. The bottom-left part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "P"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "Q"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "S"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "W",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "W"
+                  }
+                ]
+              },
+              {
+                "alt": "U",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "U"
+                  }
+                ]
+              },
+              {
+                "alt": "T",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "T"
+                  }
+                ]
+              },
+              {
+                "alt": "V",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "V"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "ऊपर-बाएँ से दक्षिणावर्त चलने पर हर अक्षर अंग्रेज़ी वर्णमाला में पहले 1, फिर 2, फिर 3 स्थान आगे है: P, Q, S, V। नीचे-बाएँ भाग में V चाहिए: आकृति D।"
+            }
+          },
+          {
+            "id": "m10",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "HARD",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 3,
+            "explanation": "Going clockwise from the top-left, each number is twice the one before plus 1: 9, 19, 39, 79. The bottom-right part needs 39: figure D.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: 9, 19; bottom row: 79, empty. The bottom-right part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "9"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "19"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "79"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "29",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "29"
+                  }
+                ]
+              },
+              {
+                "alt": "40",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "40"
+                  }
+                ]
+              },
+              {
+                "alt": "38",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "38"
+                  }
+                ]
+              },
+              {
+                "alt": "39",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "39"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "ऊपर-बाएँ से दक्षिणावर्त चलने पर हर संख्या पिछली की दुगुनी से 1 अधिक है: 9, 19, 39, 79। नीचे-दाएँ भाग में 39 चाहिए: आकृति D।"
+            }
+          },
+          {
+            "id": "m11",
+            "section": "Mental Ability",
+            "topic": "Figure series",
+            "difficulty": "HARD",
+            "prompt": "The problem figures form a series. Which answer figure comes in the blank space as the fourth figure?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 0,
+            "explanation": "Two things change together. The arrow turns 90° clockwise each time, so it next points up-left, and one dot is added each time, so there are 4 dots. Only figure A has both.",
+            "figure": [
+              {
+                "alt": "arrow pointing up-right with 1 dot below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": 45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 50,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-right with 2 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": 135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 44,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 56,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-left with 3 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": -135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 38,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 50,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 62,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": true,
+            "optionFigures": [
+              {
+                "alt": "arrow pointing up-left with 4 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": -45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 32,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 44,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 56,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 68,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-left with 4 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": -135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 32,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 44,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 56,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 68,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing up-left with 3 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": -45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 38,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 50,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 62,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing up-right with 5 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": 45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 26,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 38,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 50,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 62,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 74,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृतियाँ एक श्रेणी बनाती हैं। चौथी आकृति के रिक्त स्थान पर कौन-सी उत्तर आकृति आएगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "दो बातें साथ बदलती हैं। तीर हर बार 90° दक्षिणावर्त घूमता है और हर बार एक बिंदु जुड़ता है, इसलिए 4 बिंदु होंगे। दोनों बातें केवल आकृति A में सही हैं।"
+            }
+          },
+          {
+            "id": "m12",
+            "section": "Mental Ability",
+            "topic": "Figure series",
+            "difficulty": "HARD",
+            "prompt": "The problem figures form a series. Which answer figure comes in the blank space as the fourth figure?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 3,
+            "explanation": "Two things change together. The arrow turns 90° anticlockwise each time, so it next points down-right, and one dot is added each time, so there are 4 dots. Only figure D has both.",
+            "figure": [
+              {
+                "alt": "arrow pointing up-right with 1 dot below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": 45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 50,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing up-left with 2 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": -45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 44,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 56,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-left with 3 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": -135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 38,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 50,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 62,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": true,
+            "optionFigures": [
+              {
+                "alt": "arrow pointing down-left with 4 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": -135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 32,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 44,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 56,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 68,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-right with 3 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": 135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 38,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 50,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 62,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing up-right with 5 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": 45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 26,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 38,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 50,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 62,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 74,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-right with 4 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": 135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 32,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 44,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 56,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 68,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृतियाँ एक श्रेणी बनाती हैं। चौथी आकृति के रिक्त स्थान पर कौन-सी उत्तर आकृति आएगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "दो बातें साथ बदलती हैं। तीर हर बार 90° वामावर्त घूमता है और हर बार एक बिंदु जुड़ता है, इसलिए 4 बिंदु होंगे। दोनों बातें केवल आकृति D में सही हैं।"
+            }
+          },
+          {
+            "id": "m13",
+            "section": "Mental Ability",
+            "topic": "Figure series",
+            "difficulty": "HARD",
+            "prompt": "The problem figures form a series. Which answer figure comes in the blank space as the fourth figure?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 0,
+            "explanation": "Two things change together. The arrow turns 90° anticlockwise each time, so it next points down-right, and one dot is added each time, so there are 5 dots. Only figure A has both.",
+            "figure": [
+              {
+                "alt": "arrow pointing up-right with 2 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": 45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 44,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 56,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing up-left with 3 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": -45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 38,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 50,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 62,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-left with 4 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": -135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 32,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 44,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 56,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 68,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": true,
+            "optionFigures": [
+              {
+                "alt": "arrow pointing down-right with 5 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": 135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 26,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 38,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 50,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 62,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 74,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-left with 5 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": -135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 26,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 38,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 50,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 62,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 74,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-right with 4 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": 135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 32,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 44,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 56,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 68,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing up-right with 6 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": 45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 20,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 32,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 44,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 56,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 68,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 80,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृतियाँ एक श्रेणी बनाती हैं। चौथी आकृति के रिक्त स्थान पर कौन-सी उत्तर आकृति आएगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "दो बातें साथ बदलती हैं। तीर हर बार 90° वामावर्त घूमता है और हर बार एक बिंदु जुड़ता है, इसलिए 5 बिंदु होंगे। दोनों बातें केवल आकृति A में सही हैं।"
+            }
+          },
+          {
+            "id": "m14",
+            "section": "Mental Ability",
+            "topic": "Figure series",
+            "difficulty": "HARD",
+            "prompt": "The problem figures form a series. Which answer figure comes in the blank space as the fourth figure?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 2,
+            "explanation": "Two things change together. The arrow turns 45° clockwise each time, so it next points down-left; the dot moves one corner anticlockwise, so it is next in the bottom-left corner. Only figure C has both.",
+            "figure": [
+              {
+                "alt": "arrow pointing right, dot in the bottom-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-right, dot in the top-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down, dot in the top-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 180,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": true,
+            "optionFigures": [
+              {
+                "alt": "arrow pointing left, dot in the bottom-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": -90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-left, dot in the top-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": -135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-left, dot in the bottom-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": -135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down, dot in the bottom-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 180,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृतियाँ एक श्रेणी बनाती हैं। चौथी आकृति के रिक्त स्थान पर कौन-सी उत्तर आकृति आएगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "दो बातें साथ बदलती हैं। तीर हर बार 45° दक्षिणावर्त घूमता है और बिंदु हर बार एक कोना वामावर्त खिसकता है। दोनों बातें केवल आकृति C में सही हैं।"
+            }
+          },
+          {
+            "id": "m15",
+            "section": "Mental Ability",
+            "topic": "Figure series",
+            "difficulty": "HARD",
+            "prompt": "The problem figures form a series. Which answer figure comes in the blank space as the fourth figure?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 0,
+            "explanation": "Two things change together. The arrow turns 90° anticlockwise each time, so it next points down; the dot moves one corner clockwise, so it is next in the bottom-right corner. Only figure A has both.",
+            "figure": [
+              {
+                "alt": "arrow pointing right, dot in the bottom-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing up, dot in the top-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing left, dot in the top-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": -90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": true,
+            "optionFigures": [
+              {
+                "alt": "arrow pointing down, dot in the bottom-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 180,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing right, dot in the bottom-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing left, dot in the bottom-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": -90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down, dot in the top-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 180,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृतियाँ एक श्रेणी बनाती हैं। चौथी आकृति के रिक्त स्थान पर कौन-सी उत्तर आकृति आएगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "दो बातें साथ बदलती हैं। तीर हर बार 90° वामावर्त घूमता है और बिंदु हर बार एक कोना दक्षिणावर्त खिसकता है। दोनों बातें केवल आकृति A में सही हैं।"
+            }
+          },
+          {
+            "id": "m16",
+            "section": "Mental Ability",
+            "topic": "Figure series",
+            "difficulty": "HARD",
+            "prompt": "The problem figures form a series. Which answer figure comes in the blank space as the fourth figure?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 3,
+            "explanation": "Two things change together. The arrow turns 90° anticlockwise each time, so it next points left; the dot moves one corner anticlockwise, so it is next in the bottom-left corner. Only figure D has both.",
+            "figure": [
+              {
+                "alt": "arrow pointing down, dot in the bottom-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 180,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing right, dot in the top-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing up, dot in the top-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": true,
+            "optionFigures": [
+              {
+                "alt": "arrow pointing down, dot in the bottom-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 180,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing left, dot in the top-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": -90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing up, dot in the bottom-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing left, dot in the bottom-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": -90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृतियाँ एक श्रेणी बनाती हैं। चौथी आकृति के रिक्त स्थान पर कौन-सी उत्तर आकृति आएगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "दो बातें साथ बदलती हैं। तीर हर बार 90° वामावर्त घूमता है और बिंदु हर बार एक कोना वामावर्त खिसकता है। दोनों बातें केवल आकृति D में सही हैं।"
+            }
+          },
+          {
+            "id": "m17",
+            "section": "Mental Ability",
+            "topic": "Figure series",
+            "difficulty": "HARD",
+            "prompt": "The problem figures form a series. Which answer figure comes in the blank space as the fourth figure?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 1,
+            "explanation": "Two things change together. The arrow turns 45° clockwise each time, so it next points down; the dot moves one corner anticlockwise, so it is next in the top-right corner. Only figure B has both.",
+            "figure": [
+              {
+                "alt": "arrow pointing up-right, dot in the top-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing right, dot in the bottom-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-right, dot in the bottom-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": true,
+            "optionFigures": [
+              {
+                "alt": "arrow pointing down, dot in the bottom-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 180,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down, dot in the top-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 180,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-right, dot in the top-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-left, dot in the top-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": -135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृतियाँ एक श्रेणी बनाती हैं। चौथी आकृति के रिक्त स्थान पर कौन-सी उत्तर आकृति आएगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "दो बातें साथ बदलती हैं। तीर हर बार 45° दक्षिणावर्त घूमता है और बिंदु हर बार एक कोना वामावर्त खिसकता है। दोनों बातें केवल आकृति B में सही हैं।"
+            }
+          },
+          {
+            "id": "m18",
+            "section": "Mental Ability",
+            "topic": "Figure series",
+            "difficulty": "HARD",
+            "prompt": "The problem figures form a series. Which answer figure comes in the blank space as the fourth figure?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 2,
+            "explanation": "Two things change together. The arrow turns 90° clockwise each time, so it next points up; the dot moves one corner anticlockwise, so it is next in the top-right corner. Only figure C has both.",
+            "figure": [
+              {
+                "alt": "arrow pointing right, dot in the top-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down, dot in the bottom-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 180,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing left, dot in the bottom-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": -90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": true,
+            "optionFigures": [
+              {
+                "alt": "arrow pointing right, dot in the top-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing up, dot in the bottom-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing up, dot in the top-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing left, dot in the top-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": -90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृतियाँ एक श्रेणी बनाती हैं। चौथी आकृति के रिक्त स्थान पर कौन-सी उत्तर आकृति आएगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "दो बातें साथ बदलती हैं। तीर हर बार 90° दक्षिणावर्त घूमता है और बिंदु हर बार एक कोना वामावर्त खिसकता है। दोनों बातें केवल आकृति C में सही हैं।"
+            }
+          },
+          {
+            "id": "m19",
+            "section": "Mental Ability",
+            "topic": "Figure series",
+            "difficulty": "HARD",
+            "prompt": "The problem figures form a series. Which answer figure comes in the blank space as the fourth figure?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 3,
+            "explanation": "Two things change together. The arrow turns 45° clockwise each time, so it next points up-left; the dot moves one corner anticlockwise, so it is next in the top-left corner. Only figure D has both.",
+            "figure": [
+              {
+                "alt": "arrow pointing down, dot in the bottom-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 180,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-left, dot in the bottom-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": -135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing left, dot in the top-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": -90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": true,
+            "optionFigures": [
+              {
+                "alt": "arrow pointing up-left, dot in the top-right corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": -45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing left, dot in the top-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": -90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing up, dot in the bottom-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing up-left, dot in the top-left corner",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 90,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 50,
+                    "size": 40,
+                    "rotate": -45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृतियाँ एक श्रेणी बनाती हैं। चौथी आकृति के रिक्त स्थान पर कौन-सी उत्तर आकृति आएगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "दो बातें साथ बदलती हैं। तीर हर बार 45° दक्षिणावर्त घूमता है और बिंदु हर बार एक कोना वामावर्त खिसकता है। दोनों बातें केवल आकृति D में सही हैं।"
+            }
+          },
+          {
+            "id": "m20",
+            "section": "Mental Ability",
+            "topic": "Figure series",
+            "difficulty": "HARD",
+            "prompt": "The problem figures form a series. Which answer figure comes in the blank space as the fourth figure?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 2,
+            "explanation": "Two things change together. The arrow turns 45° clockwise each time, so it next points down, and one dot is added each time, so there are 5 dots. Only figure C has both.",
+            "figure": [
+              {
+                "alt": "arrow pointing up-right with 2 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": 45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 44,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 56,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing right with 3 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 38,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 50,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 62,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-right with 4 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": 135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 32,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 44,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 56,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 68,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": true,
+            "optionFigures": [
+              {
+                "alt": "arrow pointing down with 4 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": 180,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 32,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 44,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 56,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 68,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-right with 5 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": 135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 26,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 38,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 50,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 62,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 74,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down with 5 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": 180,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 26,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 38,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 50,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 62,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 74,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              },
+              {
+                "alt": "arrow pointing down-left with 6 dots below",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 92,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "arrow",
+                    "x": 50,
+                    "y": 42,
+                    "size": 40,
+                    "rotate": -135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 20,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 32,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 44,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 56,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 68,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 80,
+                    "y": 84,
+                    "size": 7,
+                    "rotate": 0,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृतियाँ एक श्रेणी बनाती हैं। चौथी आकृति के रिक्त स्थान पर कौन-सी उत्तर आकृति आएगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "दो बातें साथ बदलती हैं। तीर हर बार 45° दक्षिणावर्त घूमता है और हर बार एक बिंदु जुड़ता है, इसलिए 5 बिंदु होंगे। दोनों बातें केवल आकृति C में सही हैं।"
+            }
+          }
+        ],
+        "passages": []
+      }
+    },
+    {
+      "slug": "jnvst-arithmetic-8",
+      "examSlug": "jnvst",
+      "category": "ENTRANCE",
+      "kind": "QUIZ",
+      "level": "Class V",
+      "title": "JNVST Arithmetic practice 8: harder problems 2 (कठिन प्रश्न 2)",
+      "description": "20 more harder, two-step problems of the same eight kinds as practice set 7, with new numbers: LCM and HCF word problems, areas of paths and squares, averages, place values, clock angles and pictographs. The real section allows 30 minutes. In English and Hindi, every answer worked out. Written by SchoolDhundo for practice; these are not official or previous-year questions.",
+      "durationMinutes": 30,
+      "marksPerQuestion": 1.25,
+      "negativeMarks": 0,
+      "displayOrder": 138,
+      "published": true,
+      "reviewedOn": "2026-11-12",
+      "content": {
+        "questions": [
+          {
+            "id": "a1",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "HARD",
+            "prompt": "Three school bells ring every 5, 6 and 12 minutes. They ring together at 8:00 a.m. When will they next ring together?",
+            "options": [
+              "9:00 a.m.",
+              "8:23 a.m.",
+              "8:30 a.m.",
+              "9:05 a.m."
+            ],
+            "answer": 0,
+            "explanation": "They ring together again after the LCM of 5, 6 and 12, which is 60 minutes. 8:00 a.m. + 60 minutes = 9:00 a.m.",
+            "hi": {
+              "prompt": "स्कूल की तीन घंटियाँ हर 5, 6 और 12 मिनट पर बजती हैं। वे सुबह 8:00 बजे एक साथ बजती हैं। वे फिर एक साथ कब बजेंगी?",
+              "options": [
+                "सुबह 9:00 बजे",
+                "सुबह 8:23 बजे",
+                "सुबह 8:30 बजे",
+                "सुबह 9:05 बजे"
+              ],
+              "explanation": "वे 5, 6 और 12 के ल.स. (LCM) = 60 मिनट बाद फिर साथ बजेंगी। सुबह 8:00 + 60 मिनट = सुबह 9:00 बजे।"
+            }
+          },
+          {
+            "id": "a2",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "HARD",
+            "prompt": "What is the largest number that divides 293 and 125 leaving a remainder of 5 in each case?",
+            "options": [
+              "1",
+              "29",
+              "48",
+              "24"
+            ],
+            "answer": 3,
+            "explanation": "Take the remainder away first: 293 − 5 = 288 and 125 − 5 = 120. The largest number dividing both is their HCF, 24; it is bigger than 5, so the remainder is 5 each time.",
+            "hi": {
+              "prompt": "वह सबसे बड़ी संख्या कौन-सी है जिससे 293 और 125 को भाग देने पर हर बार 5 शेष बचे?",
+              "options": [
+                "1",
+                "29",
+                "48",
+                "24"
+              ],
+              "explanation": "पहले शेष घटाइए: 293 − 5 = 288 और 125 − 5 = 120। दोनों को विभाजित करने वाली सबसे बड़ी संख्या उनका म.स. (HCF) 24 है; यह 5 से बड़ी है, इसलिए हर बार शेष 5 बचता है।"
+            }
+          },
+          {
+            "id": "a3",
+            "section": "Arithmetic",
+            "topic": "Perimeter and area",
+            "difficulty": "HARD",
+            "prompt": "A rectangular garden is 31 m long and 23 m wide. A path 1 m wide runs all round it on the inside. What is the area of the path?",
+            "options": [
+              "53 sq m",
+              "108 sq m",
+              "609 sq m",
+              "104 sq m"
+            ],
+            "answer": 3,
+            "explanation": "The path takes 1 m from each side, so the part inside it is (31 − 2) × (23 − 2) = 29 × 21 = 609 sq m. Path = 713 − 609 = 104 sq m.",
+            "hi": {
+              "prompt": "एक आयताकार बगीचा 31 मी लंबा और 23 मी चौड़ा है। उसके अंदर चारों ओर 1 मी चौड़ा रास्ता है। रास्ते का क्षेत्रफल क्या है?",
+              "options": [
+                "53 वर्ग मी",
+                "108 वर्ग मी",
+                "609 वर्ग मी",
+                "104 वर्ग मी"
+              ],
+              "explanation": "रास्ता हर ओर से 1 मी लेता है, इसलिए अंदर का भाग (31 − 2) × (23 − 2) = 29 × 21 = 609 वर्ग मी है। रास्ता = 713 − 609 = 104 वर्ग मी।"
+            }
+          },
+          {
+            "id": "a4",
+            "section": "Arithmetic",
+            "topic": "Perimeter and area",
+            "difficulty": "HARD",
+            "prompt": "A square has the same perimeter as a rectangle 19 cm long and 9 cm wide. What is the area of the square?",
+            "options": [
+              "171 sq cm",
+              "56 sq cm",
+              "784 sq cm",
+              "196 sq cm"
+            ],
+            "answer": 3,
+            "explanation": "Perimeter of the rectangle = 2 × (19 + 9) = 56 cm. Side of the square = 56 ÷ 4 = 14 cm. Area = 14 × 14 = 196 sq cm.",
+            "hi": {
+              "prompt": "एक वर्ग का परिमाप 19 सेमी लंबे और 9 सेमी चौड़े आयत के परिमाप के बराबर है। वर्ग का क्षेत्रफल क्या है?",
+              "options": [
+                "171 वर्ग सेमी",
+                "56 वर्ग सेमी",
+                "784 वर्ग सेमी",
+                "196 वर्ग सेमी"
+              ],
+              "explanation": "आयत का परिमाप = 2 × (19 + 9) = 56 सेमी। वर्ग की भुजा = 56 ÷ 4 = 14 सेमी। क्षेत्रफल = 14 × 14 = 196 वर्ग सेमी।"
+            }
+          },
+          {
+            "id": "a5",
+            "section": "Arithmetic",
+            "topic": "Four operations",
+            "difficulty": "HARD",
+            "prompt": "The average of 7 numbers is 33. When one number is taken away, the average of the rest is 37. Which number was taken away?",
+            "options": [
+              "9",
+              "231",
+              "222",
+              "16"
+            ],
+            "answer": 0,
+            "explanation": "Sum of all 7 = 7 × 33 = 231. Sum of the other 6 = 6 × 37 = 222. The number taken away = 231 − 222 = 9.",
+            "hi": {
+              "prompt": "7 संख्याओं का औसत 33 है। एक संख्या हटाने पर बाकी संख्याओं का औसत 37 हो जाता है। कौन-सी संख्या हटाई गई?",
+              "options": [
+                "9",
+                "231",
+                "222",
+                "16"
+              ],
+              "explanation": "सभी 7 का योग = 7 × 33 = 231। बाकी 6 का योग = 6 × 37 = 222। हटाई गई संख्या = 231 − 222 = 9।"
+            }
+          },
+          {
+            "id": "a6",
+            "section": "Arithmetic",
+            "topic": "Number system",
+            "difficulty": "HARD",
+            "prompt": "What is the difference between the place values of the two 9s in 7,79,490?",
+            "options": [
+              "9,090",
+              "9,000",
+              "8,910",
+              "810"
+            ],
+            "answer": 2,
+            "explanation": "The 9s stand for 9,000 and 90. Difference = 9,000 − 90 = 8,910. (Their face values are both 9, so those differ by 0.)",
+            "hi": {
+              "prompt": "7,79,490 में दोनों 9 के स्थानीय मानों का अंतर क्या है?",
+              "options": [
+                "9,090",
+                "9,000",
+                "8,910",
+                "810"
+              ],
+              "explanation": "दोनों 9 के स्थानीय मान 9,000 और 90 हैं। अंतर = 9,000 − 90 = 8,910। (दोनों का जातीय मान 9 है, इसलिए उनका अंतर 0 है।)"
+            }
+          },
+          {
+            "id": "a7",
+            "section": "Arithmetic",
+            "topic": "Angles and directions",
+            "difficulty": "HARD",
+            "prompt": "What is the smaller angle between the hour hand and the minute hand of a clock at 1:30?",
+            "options": [
+              "150°",
+              "165°",
+              "135°",
+              "225°"
+            ],
+            "answer": 2,
+            "explanation": "The minute hand points at 6, which is 180° from 12. The hour hand is half-way between 1 and 2: 1 × 30° + 15° = 45° from 12. The angle between them is 135°.",
+            "hi": {
+              "prompt": "घड़ी में 1:30 बजे घंटे और मिनट की सुइयों के बीच छोटा कोण कितना है?",
+              "options": [
+                "150°",
+                "165°",
+                "135°",
+                "225°"
+              ],
+              "explanation": "मिनट की सुई 6 पर है, जो 12 से 180° है। घंटे की सुई 1 और 2 के ठीक बीच में है: 1 × 30° + 15° = 12 से 45°। दोनों के बीच का कोण 135° है।"
+            }
+          },
+          {
+            "id": "a8",
+            "section": "Arithmetic",
+            "topic": "Data handling",
+            "difficulty": "HARD",
+            "prompt": "In a pictograph of children who came to the library, one ☺ stands for 10 children. Monday has 3 and a half ☺ and Tuesday has 2 ☺. How many more children came on Monday than Tuesday?",
+            "options": [
+              "15",
+              "10",
+              "1.5",
+              "20"
+            ],
+            "answer": 0,
+            "explanation": "Half a ☺ is 5 children. Monday: 3 × 10 + 5 = 35. Tuesday: 2 × 10 = 20. Difference = 35 − 20 = 15.",
+            "hi": {
+              "prompt": "पुस्तकालय आए बच्चों के एक चित्रालेख में एक ☺ = 10 बच्चे। सोमवार के 3 और आधा ☺ हैं और मंगलवार के 2 ☺ हैं। सोमवार में मंगलवार से कितने अधिक बच्चे आए?",
+              "options": [
+                "15",
+                "10",
+                "1.5",
+                "20"
+              ],
+              "explanation": "आधा ☺ = 5 बच्चे। सोमवार: 3 × 10 + 5 = 35। मंगलवार: 2 × 10 = 20। अंतर = 35 − 20 = 15।"
+            }
+          },
+          {
+            "id": "a9",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "HARD",
+            "prompt": "Three school bells ring every 9, 6 and 8 minutes. They ring together at 8:00 a.m. When will they next ring together?",
+            "options": [
+              "8:23 a.m.",
+              "8:18 a.m.",
+              "9:18 a.m.",
+              "9:12 a.m."
+            ],
+            "answer": 3,
+            "explanation": "They ring together again after the LCM of 9, 6 and 8, which is 72 minutes. 8:00 a.m. + 72 minutes = 9:12 a.m.",
+            "hi": {
+              "prompt": "स्कूल की तीन घंटियाँ हर 9, 6 और 8 मिनट पर बजती हैं। वे सुबह 8:00 बजे एक साथ बजती हैं। वे फिर एक साथ कब बजेंगी?",
+              "options": [
+                "सुबह 8:23 बजे",
+                "सुबह 8:18 बजे",
+                "सुबह 9:18 बजे",
+                "सुबह 9:12 बजे"
+              ],
+              "explanation": "वे 9, 6 और 8 के ल.स. (LCM) = 72 मिनट बाद फिर साथ बजेंगी। सुबह 8:00 + 72 मिनट = सुबह 9:12 बजे।"
+            }
+          },
+          {
+            "id": "a10",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "HARD",
+            "prompt": "What is the largest number that divides 123 and 55 leaving a remainder of 4 in each case?",
+            "options": [
+              "1",
+              "21",
+              "17",
+              "34"
+            ],
+            "answer": 2,
+            "explanation": "Take the remainder away first: 123 − 4 = 119 and 55 − 4 = 51. The largest number dividing both is their HCF, 17; it is bigger than 4, so the remainder is 4 each time.",
+            "hi": {
+              "prompt": "वह सबसे बड़ी संख्या कौन-सी है जिससे 123 और 55 को भाग देने पर हर बार 4 शेष बचे?",
+              "options": [
+                "1",
+                "21",
+                "17",
+                "34"
+              ],
+              "explanation": "पहले शेष घटाइए: 123 − 4 = 119 और 55 − 4 = 51। दोनों को विभाजित करने वाली सबसे बड़ी संख्या उनका म.स. (HCF) 17 है; यह 4 से बड़ी है, इसलिए हर बार शेष 4 बचता है।"
+            }
+          },
+          {
+            "id": "a11",
+            "section": "Arithmetic",
+            "topic": "Perimeter and area",
+            "difficulty": "HARD",
+            "prompt": "A rectangular garden is 23 m long and 14 m wide. A path 1 m wide runs all round it on the inside. What is the area of the path?",
+            "options": [
+              "36 sq m",
+              "74 sq m",
+              "70 sq m",
+              "252 sq m"
+            ],
+            "answer": 2,
+            "explanation": "The path takes 1 m from each side, so the part inside it is (23 − 2) × (14 − 2) = 21 × 12 = 252 sq m. Path = 322 − 252 = 70 sq m.",
+            "hi": {
+              "prompt": "एक आयताकार बगीचा 23 मी लंबा और 14 मी चौड़ा है। उसके अंदर चारों ओर 1 मी चौड़ा रास्ता है। रास्ते का क्षेत्रफल क्या है?",
+              "options": [
+                "36 वर्ग मी",
+                "74 वर्ग मी",
+                "70 वर्ग मी",
+                "252 वर्ग मी"
+              ],
+              "explanation": "रास्ता हर ओर से 1 मी लेता है, इसलिए अंदर का भाग (23 − 2) × (14 − 2) = 21 × 12 = 252 वर्ग मी है। रास्ता = 322 − 252 = 70 वर्ग मी।"
+            }
+          },
+          {
+            "id": "a12",
+            "section": "Arithmetic",
+            "topic": "Perimeter and area",
+            "difficulty": "HARD",
+            "prompt": "A square has the same perimeter as a rectangle 22 cm long and 14 cm wide. What is the area of the square?",
+            "options": [
+              "308 sq cm",
+              "72 sq cm",
+              "324 sq cm",
+              "1,296 sq cm"
+            ],
+            "answer": 2,
+            "explanation": "Perimeter of the rectangle = 2 × (22 + 14) = 72 cm. Side of the square = 72 ÷ 4 = 18 cm. Area = 18 × 18 = 324 sq cm.",
+            "hi": {
+              "prompt": "एक वर्ग का परिमाप 22 सेमी लंबे और 14 सेमी चौड़े आयत के परिमाप के बराबर है। वर्ग का क्षेत्रफल क्या है?",
+              "options": [
+                "308 वर्ग सेमी",
+                "72 वर्ग सेमी",
+                "324 वर्ग सेमी",
+                "1,296 वर्ग सेमी"
+              ],
+              "explanation": "आयत का परिमाप = 2 × (22 + 14) = 72 सेमी। वर्ग की भुजा = 72 ÷ 4 = 18 सेमी। क्षेत्रफल = 18 × 18 = 324 वर्ग सेमी।"
+            }
+          },
+          {
+            "id": "a13",
+            "section": "Arithmetic",
+            "topic": "Four operations",
+            "difficulty": "HARD",
+            "prompt": "The average of 7 numbers is 28. When one number is taken away, the average of the rest is 23. Which number was taken away?",
+            "options": [
+              "196",
+              "138",
+              "58",
+              "65"
+            ],
+            "answer": 2,
+            "explanation": "Sum of all 7 = 7 × 28 = 196. Sum of the other 6 = 6 × 23 = 138. The number taken away = 196 − 138 = 58.",
+            "hi": {
+              "prompt": "7 संख्याओं का औसत 28 है। एक संख्या हटाने पर बाकी संख्याओं का औसत 23 हो जाता है। कौन-सी संख्या हटाई गई?",
+              "options": [
+                "196",
+                "138",
+                "58",
+                "65"
+              ],
+              "explanation": "सभी 7 का योग = 7 × 28 = 196। बाकी 6 का योग = 6 × 23 = 138। हटाई गई संख्या = 196 − 138 = 58।"
+            }
+          },
+          {
+            "id": "a14",
+            "section": "Arithmetic",
+            "topic": "Number system",
+            "difficulty": "HARD",
+            "prompt": "What is the difference between the place values of the two 3s in 3,21,573?",
+            "options": [
+              "3,00,003",
+              "3,00,000",
+              "29,997",
+              "2,99,997"
+            ],
+            "answer": 3,
+            "explanation": "The 3s stand for 3,00,000 and 3. Difference = 3,00,000 − 3 = 2,99,997. (Their face values are both 3, so those differ by 0.)",
+            "hi": {
+              "prompt": "3,21,573 में दोनों 3 के स्थानीय मानों का अंतर क्या है?",
+              "options": [
+                "3,00,003",
+                "3,00,000",
+                "29,997",
+                "2,99,997"
+              ],
+              "explanation": "दोनों 3 के स्थानीय मान 3,00,000 और 3 हैं। अंतर = 3,00,000 − 3 = 2,99,997। (दोनों का जातीय मान 3 है, इसलिए उनका अंतर 0 है।)"
+            }
+          },
+          {
+            "id": "a15",
+            "section": "Arithmetic",
+            "topic": "Angles and directions",
+            "difficulty": "HARD",
+            "prompt": "What is the smaller angle between the hour hand and the minute hand of a clock at 4:30?",
+            "options": [
+              "60°",
+              "75°",
+              "315°",
+              "45°"
+            ],
+            "answer": 3,
+            "explanation": "The minute hand points at 6, which is 180° from 12. The hour hand is half-way between 4 and 5: 4 × 30° + 15° = 135° from 12. The angle between them is 45°.",
+            "hi": {
+              "prompt": "घड़ी में 4:30 बजे घंटे और मिनट की सुइयों के बीच छोटा कोण कितना है?",
+              "options": [
+                "60°",
+                "75°",
+                "315°",
+                "45°"
+              ],
+              "explanation": "मिनट की सुई 6 पर है, जो 12 से 180° है। घंटे की सुई 4 और 5 के ठीक बीच में है: 4 × 30° + 15° = 12 से 135°। दोनों के बीच का कोण 45° है।"
+            }
+          },
+          {
+            "id": "a16",
+            "section": "Arithmetic",
+            "topic": "Data handling",
+            "difficulty": "HARD",
+            "prompt": "In a pictograph of children who came to the library, one ☺ stands for 6 children. Monday has 7 and a half ☺ and Tuesday has 4 ☺. How many more children came on Monday than Tuesday?",
+            "options": [
+              "18",
+              "21",
+              "3.5",
+              "24"
+            ],
+            "answer": 1,
+            "explanation": "Half a ☺ is 3 children. Monday: 7 × 6 + 3 = 45. Tuesday: 4 × 6 = 24. Difference = 45 − 24 = 21.",
+            "hi": {
+              "prompt": "पुस्तकालय आए बच्चों के एक चित्रालेख में एक ☺ = 6 बच्चे। सोमवार के 7 और आधा ☺ हैं और मंगलवार के 4 ☺ हैं। सोमवार में मंगलवार से कितने अधिक बच्चे आए?",
+              "options": [
+                "18",
+                "21",
+                "3.5",
+                "24"
+              ],
+              "explanation": "आधा ☺ = 3 बच्चे। सोमवार: 7 × 6 + 3 = 45। मंगलवार: 4 × 6 = 24। अंतर = 45 − 24 = 21।"
+            }
+          },
+          {
+            "id": "a17",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "HARD",
+            "prompt": "Three school bells ring every 18, 10 and 5 minutes. They ring together at 8:00 a.m. When will they next ring together?",
+            "options": [
+              "8:33 a.m.",
+              "9:35 a.m.",
+              "9:30 a.m.",
+              "8:36 a.m."
+            ],
+            "answer": 2,
+            "explanation": "They ring together again after the LCM of 18, 10 and 5, which is 90 minutes. 8:00 a.m. + 90 minutes = 9:30 a.m.",
+            "hi": {
+              "prompt": "स्कूल की तीन घंटियाँ हर 18, 10 और 5 मिनट पर बजती हैं। वे सुबह 8:00 बजे एक साथ बजती हैं। वे फिर एक साथ कब बजेंगी?",
+              "options": [
+                "सुबह 8:33 बजे",
+                "सुबह 9:35 बजे",
+                "सुबह 9:30 बजे",
+                "सुबह 8:36 बजे"
+              ],
+              "explanation": "वे 18, 10 और 5 के ल.स. (LCM) = 90 मिनट बाद फिर साथ बजेंगी। सुबह 8:00 + 90 मिनट = सुबह 9:30 बजे।"
+            }
+          },
+          {
+            "id": "a18",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "HARD",
+            "prompt": "What is the largest number that divides 179 and 279 leaving a remainder of 4 in each case?",
+            "options": [
+              "1",
+              "29",
+              "50",
+              "25"
+            ],
+            "answer": 3,
+            "explanation": "Take the remainder away first: 179 − 4 = 175 and 279 − 4 = 275. The largest number dividing both is their HCF, 25; it is bigger than 4, so the remainder is 4 each time.",
+            "hi": {
+              "prompt": "वह सबसे बड़ी संख्या कौन-सी है जिससे 179 और 279 को भाग देने पर हर बार 4 शेष बचे?",
+              "options": [
+                "1",
+                "29",
+                "50",
+                "25"
+              ],
+              "explanation": "पहले शेष घटाइए: 179 − 4 = 175 और 279 − 4 = 275। दोनों को विभाजित करने वाली सबसे बड़ी संख्या उनका म.स. (HCF) 25 है; यह 4 से बड़ी है, इसलिए हर बार शेष 4 बचता है।"
+            }
+          },
+          {
+            "id": "a19",
+            "section": "Arithmetic",
+            "topic": "Perimeter and area",
+            "difficulty": "HARD",
+            "prompt": "A rectangular garden is 34 m long and 32 m wide. A path 1 m wide runs all round it on the inside. What is the area of the path?",
+            "options": [
+              "65 sq m",
+              "128 sq m",
+              "132 sq m",
+              "960 sq m"
+            ],
+            "answer": 1,
+            "explanation": "The path takes 1 m from each side, so the part inside it is (34 − 2) × (32 − 2) = 32 × 30 = 960 sq m. Path = 1,088 − 960 = 128 sq m.",
+            "hi": {
+              "prompt": "एक आयताकार बगीचा 34 मी लंबा और 32 मी चौड़ा है। उसके अंदर चारों ओर 1 मी चौड़ा रास्ता है। रास्ते का क्षेत्रफल क्या है?",
+              "options": [
+                "65 वर्ग मी",
+                "128 वर्ग मी",
+                "132 वर्ग मी",
+                "960 वर्ग मी"
+              ],
+              "explanation": "रास्ता हर ओर से 1 मी लेता है, इसलिए अंदर का भाग (34 − 2) × (32 − 2) = 32 × 30 = 960 वर्ग मी है। रास्ता = 1,088 − 960 = 128 वर्ग मी।"
+            }
+          },
+          {
+            "id": "a20",
+            "section": "Arithmetic",
+            "topic": "Perimeter and area",
+            "difficulty": "HARD",
+            "prompt": "A square has the same perimeter as a rectangle 27 cm long and 25 cm wide. What is the area of the square?",
+            "options": [
+              "675 sq cm",
+              "104 sq cm",
+              "2,704 sq cm",
+              "676 sq cm"
+            ],
+            "answer": 3,
+            "explanation": "Perimeter of the rectangle = 2 × (27 + 25) = 104 cm. Side of the square = 104 ÷ 4 = 26 cm. Area = 26 × 26 = 676 sq cm.",
+            "hi": {
+              "prompt": "एक वर्ग का परिमाप 27 सेमी लंबे और 25 सेमी चौड़े आयत के परिमाप के बराबर है। वर्ग का क्षेत्रफल क्या है?",
+              "options": [
+                "675 वर्ग सेमी",
+                "104 वर्ग सेमी",
+                "2,704 वर्ग सेमी",
+                "676 वर्ग सेमी"
+              ],
+              "explanation": "आयत का परिमाप = 2 × (27 + 25) = 104 सेमी। वर्ग की भुजा = 104 ÷ 4 = 26 सेमी। क्षेत्रफल = 26 × 26 = 676 वर्ग सेमी।"
+            }
+          }
+        ],
+        "passages": []
+      }
+    },
+    {
       "slug": "aissee-class6-mock-1",
       "examSlug": "aissee",
       "category": "ENTRANCE",

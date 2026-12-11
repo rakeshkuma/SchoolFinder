@@ -7,7 +7,7 @@ import { check, fixed, rng, shuffleFixed } from '../netarhat/core.mjs';
 import { arithmeticSet, hardArithmeticSet, topicArithmeticSet } from './arithmetic.mjs';
 import { EVS, EVS_PASSAGES } from './evs.mjs';
 import { PASSAGES } from './language.mjs';
-import { alphaNumQuestion, matSet, mirrorQuestion, topicMatSet } from './mat.mjs';
+import { alphaNumHardQuestion, alphaNumQuestion, matSet, mirrorQuestion, topicMatSet, twoRuleSeriesQuestion } from './mat.mjs';
 
 const file = process.argv[2];
 if (!file) throw new Error('usage: node build.mjs <path/to/practice.json>');
@@ -140,6 +140,23 @@ for (let n = 1; n <= LANGUAGE_QUIZZES; n++) {
   quiz('jnvst-arithmetic-7', 'JNVST Arithmetic practice 7: harder problems (कठिन प्रश्न)',
     `20 harder, two-step problems on the prospectus topics: bells ringing together (LCM), the largest divisor leaving a remainder (HCF), a path inside a garden, a square with a rectangle's perimeter, averages, place values, clock angles at half past and pictographs with half symbols. For students who already score well in practice sets 1 to 6; the real section allows 30 minutes. In English and Hindi, every answer worked out. ${ORIGINAL}`,
     137, { questions, passages: [] });
+}
+
+{
+  const patterns = topicMatSet(r, seenMat, alphaNumHardQuestion, 10, 'm');
+  const series = topicMatSet(r, seenMat, twoRuleSeriesQuestion, 10, 'm', 11);
+  const questions = [...patterns, ...series];
+  questions.forEach(check);
+  quiz('jnvst-mat-7', 'JNVST Mental Ability practice 7: harder patterns and series (कठिन पैटर्न और श्रेणी)',
+    `20 harder questions from Parts I and II: number and letter patterns whose step grows (3, 5, 8, 12; A, C, F, J; twice the last plus one), then figure series where two things change at once (an arrow turns while a dot moves or more dots are added). For students who already score well in practice sets 1 to 6. Instructions in English and Hindi. ${ORIGINAL}`,
+    117, { questions, passages: [] });
+}
+{
+  const questions = hardArithmeticSet(r, seenArithmetic, 20, 'a');
+  questions.forEach(check);
+  quiz('jnvst-arithmetic-8', 'JNVST Arithmetic practice 8: harder problems 2 (कठिन प्रश्न 2)',
+    `20 more harder, two-step problems of the same eight kinds as practice set 7, with new numbers: LCM and HCF word problems, areas of paths and squares, averages, place values, clock angles and pictographs. The real section allows 30 minutes. In English and Hindi, every answer worked out. ${ORIGINAL}`,
+    138, { questions, passages: [] });
 }
 
 // Every set must be fully bilingual, and no bank id may repeat inside a set.

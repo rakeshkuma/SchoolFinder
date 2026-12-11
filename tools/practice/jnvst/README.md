@@ -19,6 +19,8 @@ node tools/practice/jnvst/build.mjs backend/src/main/resources/seed/practice.jso
 | `jnvst-mat-6` | Top-up (11 Dec 2026): 12 number and letter pattern questions ("Including Alphabetical and number patterns", Part I of the prospectus) and 8 water images |
 | `jnvst-arithmetic-6` | Top-up (11 Dec 2026): factors and multiples 7, simplification 7, data handling 6 |
 | `jnvst-arithmetic-7` | Harder problems (11 Dec 2026): two-step questions from `HARD_GENERATORS` (LCM, HCF with remainder, path area, equal perimeters, averages, place values, clock at half past, pictographs with half symbols) |
+| `jnvst-mat-7` | Harder Mental Ability (11 Dec 2026): 10 number and letter patterns with a growing step (`alphaNumHardQuestion`), 10 figure series with two rules at once (`twoRuleSeriesQuestion`) |
+| `jnvst-arithmetic-8` | Harder problems 2 (11 Dec 2026): 20 more from `HARD_GENERATORS` |
 
 Marks: 1.25 per correct answer, no negative marking (prospectus section 6).
 
