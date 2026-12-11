@@ -31,12 +31,28 @@ public class AchievementService {
     static final int ACCURACY_PERCENT = 90;
 
     /** A badge's rule. Thresholds suit the questions the bank really has, so every badge can be earned. */
-    private record Rule(String code, String title, String description, String group, int target, String exam, String category) {
+    private record Rule(String code, String title, String description, String group, int target, String exam, String category,
+                        Set<String> sections) {
+
+        /** Whether a correctly answered question counts towards this badge. */
+        boolean counts(String exam, String category, String section) {
+            if (sections != null) return section != null && sections.contains(section);
+            return this.exam != null ? this.exam.equals(exam) : this.category.equals(category);
+        }
     }
 
     private static Rule rule(String code, String title, String description, String group, int target) {
-        return new Rule(code, title, description, group, target, null, null);
+        return new Rule(code, title, description, group, target, null, null, null);
     }
+
+    private static Rule examRule(String code, String title, String description, int target, String exam, String category) {
+        return new Rule(code, title, description, "Exams", target, exam, category, null);
+    }
+
+    /** Subject badges count questions from every exam whose section is one of these names. */
+    static final Set<String> MATHEMATICS_SECTIONS = Set.of("Mathematics", "Arithmetic", "IOQM-style Mathematics");
+    static final Set<String> MENTAL_ABILITY_SECTIONS = Set.of("Mental Ability", "Intelligence", "Logical Reasoning");
+    static final int SUBJECT_TARGET = 50;
 
     private static final List<Rule> RULES = List.of(
             rule("FIRST_TEST", "First test completed", "Finish your first practice test.", "Getting started", 1),
@@ -49,10 +65,16 @@ public class AchievementService {
                     "Reach " + ACCURACY_PERCENT + "% accuracy over at least " + ACCURACY_MIN_ANSWERED + " answered questions, not counting retakes.",
                     "Practice", ACCURACY_MIN_ANSWERED),
             rule("NETARHAT_CHALLENGE", "Netarhat challenge finisher", "Finish a Netarhat challenge.", "Exams", 1),
-            new Rule("NETARHAT_CHAMPION", "Netarhat practice champion", "Get 100 different Netarhat questions right.", "Exams", 100, "netarhat", null),
-            new Rule("JNVST_CHAMPION", "JNVST practice champion", "Get 50 different JNVST questions right.", "Exams", 50, "jnvst", null),
-            new Rule("AISSEE_CHAMPION", "AISSEE practice champion", "Get 50 different AISSEE questions right.", "Exams", 50, "aissee", null),
-            new Rule("OLYMPIAD_PERFORMER", "Olympiad performer", "Get 10 different Olympiad questions right.", "Exams", 10, null, "OLYMPIAD"),
+            examRule("NETARHAT_CHAMPION", "Netarhat practice champion", "Get 100 different Netarhat questions right.", 100, "netarhat", null),
+            examRule("JNVST_CHAMPION", "JNVST practice champion", "Get 50 different JNVST questions right.", 50, "jnvst", null),
+            examRule("AISSEE_CHAMPION", "AISSEE practice champion", "Get 50 different AISSEE questions right.", 50, "aissee", null),
+            examRule("OLYMPIAD_PERFORMER", "Olympiad performer", "Get 10 different Olympiad questions right.", 10, null, "OLYMPIAD"),
+            new Rule("MATHEMATICS_MASTER", "Mathematics master",
+                    "Get " + SUBJECT_TARGET + " different Mathematics or Arithmetic questions right, in any exam.", "Subjects",
+                    SUBJECT_TARGET, null, null, MATHEMATICS_SECTIONS),
+            new Rule("MENTAL_ABILITY_CHAMPION", "Mental ability champion",
+                    "Get " + SUBJECT_TARGET + " different Mental Ability, Intelligence or Reasoning questions right, in any exam.", "Subjects",
+                    SUBJECT_TARGET, null, null, MENTAL_ABILITY_SECTIONS),
             rule("TOP_10", "Top 10 performer",
                     "Reach the all-time top 10, once at least " + TOP_10_MIN_FIELD + " students are ranked.", "Rankings", 0),
             rule("TOP_100", "Top 100 performer",
@@ -202,18 +224,22 @@ public class AchievementService {
         return new Outcome(reached, current);
     }
 
-    /** Exam badges count different questions answered correctly, so retakes add nothing. */
+    /**
+     * Exam and subject badges count different questions answered correctly, so retakes add nothing. Points earned before
+     * the ledger recorded subjects (V29) have no section and count only towards exam badges.
+     */
     private void fromPoints(long participantId, Outcome o) {
-        List<Rule> examRules = RULES.stream().filter(r -> r.exam() != null || r.category() != null).toList();
+        List<Rule> examRules = RULES.stream().filter(r -> r.exam() != null || r.category() != null || r.sections() != null).toList();
         jdbc.query("""
-                SELECT exam_slug, category, min(earned_at) FROM points_ledger WHERE participant_id = ?
+                SELECT exam_slug, category, max(section), min(earned_at) FROM points_ledger WHERE participant_id = ?
                 GROUP BY question_id, exam_slug, category ORDER BY min(earned_at)""", rs -> {
             String exam = rs.getString(1);
             String category = rs.getString(2);
+            String section = rs.getString(3);
             for (Rule r : examRules) {
-                if (r.exam() != null ? !r.exam().equals(exam) : !r.category().equals(category)) continue;
+                if (!r.counts(exam, category, section)) continue;
                 int n = o.current().merge(r.code(), 1, Integer::sum);
-                if (n == r.target()) o.reached().putIfAbsent(r.code(), rs.getTimestamp(3).toInstant());
+                if (n == r.target()) o.reached().putIfAbsent(r.code(), rs.getTimestamp(4).toInstant());
             }
         }, participantId);
     }

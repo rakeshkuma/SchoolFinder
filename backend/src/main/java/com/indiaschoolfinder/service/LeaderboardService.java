@@ -47,7 +47,8 @@ public class LeaderboardService {
             + " || ' ' || upper(left(split_part(p.nickname, ' ', 2), 1)) || '.' ELSE p.nickname END)";
     /** Badges worth showing beside a name, most notable first; the getting-started ones are left to the badges page. */
     static final List<String> NOTABLE_BADGES = List.of("TOP_10", "TOP_100", "ACCURACY_CHAMPION", "STREAK_30", "STREAK_7",
-            "JNVST_CHAMPION", "AISSEE_CHAMPION", "NETARHAT_CHAMPION", "OLYMPIAD_PERFORMER", "TESTS_50", "TESTS_10");
+            "MATHEMATICS_MASTER", "MENTAL_ABILITY_CHAMPION", "JNVST_CHAMPION", "AISSEE_CHAMPION", "NETARHAT_CHAMPION",
+            "OLYMPIAD_PERFORMER", "TESTS_50", "TESTS_10");
     /** Rank movement compares with the same ranking this long ago. */
     static final java.time.Duration MOVEMENT_WINDOW = java.time.Duration.ofDays(7);
     private static final int TREND_SIZE = 8;

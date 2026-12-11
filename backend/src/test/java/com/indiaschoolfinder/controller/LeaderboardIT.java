@@ -189,4 +189,50 @@ class LeaderboardIT extends AbstractIntegrationTest {
         mockMvc.perform(get("/api/v1/leaderboard").param("period", "WEEK"))
                 .andExpect(jsonPath("$.rows[0].movement").doesNotExist()).andExpect(jsonPath("$.rows[0].newEntry").value(false));
     }
+
+    /** Questions of one exam and section, in a fixed order. */
+    private List<String> bySection(String exam, String section, int n) {
+        return practice.bankIndex().entrySet().stream()
+                .filter(e -> exam.equals(e.getValue().set().getExamSlug()) && section.equals(e.getValue().question().section()))
+                .map(Map.Entry::getKey).sorted().limit(n).toList();
+    }
+
+    private List<String> badgesOf(String nickname) {
+        return jdbc.queryForList("""
+                SELECT a.code FROM participant_achievement a JOIN participant p ON p.id = a.participant_id
+                WHERE p.nickname = ? ORDER BY a.code""", String.class, nickname);
+    }
+
+    @Test
+    void subjectBadgesCountDifferentQuestionsRightAcrossExams() throws Exception {
+        String ravi = join("Ravi Maths", "BR", "ADULT", true);
+        List<String> arithmetic = bySection("jnvst", "Arithmetic", 25);
+        List<String> mathematics = bySection("aissee", "Mathematics", 25);
+        List<String> mental = bySection("jnvst", "Mental Ability", 50);
+        org.assertj.core.api.Assertions.assertThat(arithmetic).hasSize(25);
+        org.assertj.core.api.Assertions.assertThat(mathematics).hasSize(25);
+        org.assertj.core.api.Assertions.assertThat(mental).hasSize(50);
+
+        take(ravi, arithmetic, 25);
+        take(ravi, arithmetic, 25);                     // a retake adds nothing
+        take(ravi, mathematics.subList(0, 24), 24);     // 49 different maths questions right
+        take(ravi, mental.subList(0, 25), 25);
+        take(ravi, mental.subList(25, 50), 24);         // 49 mental ability questions right, one wrong
+        org.assertj.core.api.Assertions.assertThat(badgesOf("Ravi Maths"))
+                .doesNotContain("MATHEMATICS_MASTER", "MENTAL_ABILITY_CHAMPION");
+
+        take(ravi, mathematics.subList(24, 25), 1);     // the 50th, from another exam
+        take(ravi, mental.subList(49, 50), 1);          // the one missed, now right
+        org.assertj.core.api.Assertions.assertThat(badgesOf("Ravi Maths"))
+                .contains("MATHEMATICS_MASTER", "MENTAL_ABILITY_CHAMPION", "JNVST_CHAMPION");
+        mockMvc.perform(get("/api/v1/leaderboard"))
+                // 149 of 150 right also earns accuracy, which comes first
+                .andExpect(jsonPath("$.rows[0].badges[0]").value("ACCURACY_CHAMPION"))
+                .andExpect(jsonPath("$.rows[0].badges[1]").value("MATHEMATICS_MASTER"))
+                .andExpect(jsonPath("$.rows[0].badges[2]").value("MENTAL_ABILITY_CHAMPION"))
+                .andExpect(jsonPath("$.rows[0].badges[3]").value("JNVST_CHAMPION"));
+        mockMvc.perform(get("/api/v1/leaderboard/achievements"))
+                .andExpect(jsonPath("$[?(@.code == 'MATHEMATICS_MASTER')].target").value(50))
+                .andExpect(jsonPath("$[?(@.code == 'MENTAL_ABILITY_CHAMPION')].group").value("Subjects"));
+    }
 }

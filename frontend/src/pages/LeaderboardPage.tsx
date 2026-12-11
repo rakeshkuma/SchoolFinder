@@ -74,7 +74,8 @@ const testsWord = (n: number) => `${n} ${n === 1 ? 'test' : 'tests'}`;
 /** Badge codes shown beside a name, with a short label; the full rules are on the badges page. */
 export const BADGE_LABELS: Record<string, string> = {
   TOP_10: 'Top 10 performer', TOP_100: 'Top 100 performer', ACCURACY_CHAMPION: 'Accuracy champion',
-  STREAK_30: '30-day streak', STREAK_7: 'Consistent learner', JNVST_CHAMPION: 'JNVST champion',
+  STREAK_30: '30-day streak', STREAK_7: 'Consistent learner', MATHEMATICS_MASTER: 'Mathematics master',
+  MENTAL_ABILITY_CHAMPION: 'Mental ability champion', JNVST_CHAMPION: 'JNVST champion',
   AISSEE_CHAMPION: 'AISSEE champion', NETARHAT_CHAMPION: 'Netarhat champion', OLYMPIAD_PERFORMER: 'Olympiad performer',
   TESTS_50: '50 tests', TESTS_10: '10 tests',
 };

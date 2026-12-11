@@ -64,6 +64,8 @@ describe('rank movement, tags and trend', () => {
     expect(tagsFor(row({ movement: RISING_STAR, badges: ['STREAK_7', 'UNKNOWN'] }))).toEqual(['Rising star', 'Consistent learner']);
     expect(tagsFor(row({ movement: RISING_STAR - 1, badges: ['TOP_10'] }))).toEqual(['Top 10 performer']);
     expect(tagsFor(row({}))).toEqual([]);
+    expect(tagsFor(row({ badges: ['MATHEMATICS_MASTER', 'MENTAL_ABILITY_CHAMPION'] })))
+      .toEqual(['Mathematics master', 'Mental ability champion']);
   });
 
   it('measures improvement from the first recent score to the latest', () => {
