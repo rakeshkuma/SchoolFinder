@@ -395,8 +395,11 @@ export function alphaNumHardQuestion(r) {
 
 const PARTS = [patternQuestion, seriesQuestion, completeQuestion, mirrorQuestion, embeddedQuestion];
 
-/** 20 questions in the official order: four from each of the five parts, each new to the bank (by its figures). */
-export function matSet(r, seen, prefix = 'm') {
+/**
+ * 20 questions in the official order: four from each of the five parts, each new to the bank (by its figures).
+ * {@code avoid}: an optional test for questions that must not be used either (such as a page's worked examples).
+ */
+export function matSet(r, seen, prefix = 'm', avoid = null) {
   const out = [];
   let n = 0;
   for (const make of PARTS) {
@@ -405,7 +408,7 @@ export function matSet(r, seen, prefix = 'm') {
       for (let tries = 0; tries < 60; tries++) {
         q = make(r);
         const k = key(q);
-        if (!seen.has(k)) { seen.add(k); break; }
+        if (!seen.has(k) && !(avoid && avoid(q))) { seen.add(k); break; }
         q = null;
       }
       if (!q) throw new Error(`mat: could not make a new question for part ${PARTS.indexOf(make) + 1}`);

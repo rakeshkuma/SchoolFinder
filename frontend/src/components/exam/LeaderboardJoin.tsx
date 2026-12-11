@@ -77,7 +77,7 @@ export function ParticipantForm({ profile, member, submitLabel, onSubmit }: {
           <span className="label">Nickname</span>
           <input className="input" required minLength={3} maxLength={24} value={form.nickname} autoComplete="off"
             onChange={(e) => set('nickname', e.target.value)} placeholder="e.g. Star Learner" />
-          <span className="mt-1 block text-xs text-slate-500">Shown instead of your name. Please don’t use your real full name.</span>
+          <span className="mt-1 block text-xs text-slate-500">Shown instead of your name. Please don’t use your real full name. Others see only the first word and the next word’s first letter (“Star L.”).</span>
         </label>
         <label className="block">
           <span className="label">State or union territory</span>

@@ -21,6 +21,7 @@ node tools/practice/jnvst/build.mjs backend/src/main/resources/seed/practice.jso
 | `jnvst-arithmetic-7` | Harder problems (11 Dec 2026): two-step questions from `HARD_GENERATORS` (LCM, HCF with remainder, path area, equal perimeters, averages, place values, clock at half past, pictographs with half symbols) |
 | `jnvst-mat-7` | Harder Mental Ability (11 Dec 2026): 10 number and letter patterns with a growing step (`alphaNumHardQuestion`), 10 figure series with two rules at once (`twoRuleSeriesQuestion`) |
 | `jnvst-arithmetic-8` | Harder problems 2 (11 Dec 2026): 20 more from `HARD_GENERATORS` |
+| `jnvst-mock-3..5` | Full papers 3–5 (11 Dec 2026), same pattern as mocks 1–2. EVS: the 9 rows no earlier set used plus 36 new rows and 3 new passages from `extra.mjs`, dealt so each mock covers all four areas; Language: the one unused passage plus 11 new ones from `extra.mjs` |
 
 Marks: 1.25 per correct answer, no negative marking (prospectus section 6).
 

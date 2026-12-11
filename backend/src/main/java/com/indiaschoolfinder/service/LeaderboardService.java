@@ -38,6 +38,19 @@ public class LeaderboardService {
             + "OR (p.age_band = 'MINOR' AND p.guardian_consent_at IS NOT NULL)))";
     /** A test that counts towards streaks and badges: at least half answered, and not flagged as too fast or untimed. */
     static final String COUNTED = "(attempted > 0 AND attempted * 2 >= total AND (review_flag IS NULL OR review_flag = 'DAILY_REPEAT'))";
+    /**
+     * The name others see: a nickname's first word and the next word's initial ("Asha Kumari" becomes "Asha K."),
+     * since children often type their real name. A second word that does not start with a letter ("Learner 4821") is
+     * kept, as it names nobody. Search matches this, so a full name cannot be confirmed by searching for it.
+     */
+    static final String PUBLIC_NAME = "(CASE WHEN split_part(p.nickname, ' ', 2) ~ '^[[:alpha:]]' THEN split_part(p.nickname, ' ', 1)"
+            + " || ' ' || upper(left(split_part(p.nickname, ' ', 2), 1)) || '.' ELSE p.nickname END)";
+    /** Badges worth showing beside a name, most notable first; the getting-started ones are left to the badges page. */
+    static final List<String> NOTABLE_BADGES = List.of("TOP_10", "TOP_100", "ACCURACY_CHAMPION", "STREAK_30", "STREAK_7",
+            "JNVST_CHAMPION", "AISSEE_CHAMPION", "NETARHAT_CHAMPION", "OLYMPIAD_PERFORMER", "TESTS_50", "TESTS_10");
+    /** Rank movement compares with the same ranking this long ago. */
+    static final java.time.Duration MOVEMENT_WINDOW = java.time.Duration.ofDays(7);
+    private static final int TREND_SIZE = 8;
 
     /** A student's all-time place among everyone ranked. */
     public record Position(int rank, long participants) {
@@ -73,8 +86,58 @@ public class LeaderboardService {
     public LeaderboardDtos.Page page(Filter f, int page, int size, Long meParticipantId) {
         Instant from = from(f.period());
         MapSqlParameterSource params = new MapSqlParameterSource("from", Timestamp.from(from));
-        String ranked = f.test() != null ? testSql(f, params) : rankedSql(f, params);
-        return render(ranked, params, f.period(), from, f.q(), page, size, meParticipantId);
+        String ranked = f.test() != null ? testSql(f, params, false) : rankedSql(f, params, false);
+        java.util.function.Function<Set<Long>, Map<Long, Integer>> previous = f.period() == Period.ALL ? ids -> previousRanks(f, ids) : null;
+        return render(ranked, params, f.period(), from, f.q(), page, size, meParticipantId, previous, f);
+    }
+
+    /** Ranks a week ago in the same all-time view, for the given students; those not ranked then are absent. */
+    private Map<Long, Integer> previousRanks(Filter f, Set<Long> ids) {
+        Map<Long, Integer> out = new HashMap<>();
+        if (ids.isEmpty()) return out;
+        MapSqlParameterSource params = new MapSqlParameterSource("from", Timestamp.from(Instant.EPOCH))
+                .addValue("until", Timestamp.from(Instant.now(clock).minus(MOVEMENT_WINDOW)));
+        String ranked = f.test() != null ? testSql(f, params, true) : rankedSql(f, params, true);
+        jdbc.query(ranked + " SELECT id, rnk FROM ranked WHERE id IN (:ids)", params.addValue("ids", ids),
+                rs -> { out.put(rs.getLong(1), rs.getInt(2)); });
+        return out;
+    }
+
+    /** Notable badges per student, most notable first. */
+    private Map<Long, List<String>> badges(Set<Long> ids) {
+        Map<Long, List<String>> out = new HashMap<>();
+        if (ids.isEmpty()) return out;
+        jdbc.query("SELECT participant_id, code FROM participant_achievement WHERE participant_id IN (:ids) AND code IN (:codes)",
+                new MapSqlParameterSource("ids", ids).addValue("codes", NOTABLE_BADGES),
+                rs -> { out.computeIfAbsent(rs.getLong(1), k -> new ArrayList<>()).add(rs.getString(2)); });
+        out.values().forEach(l -> l.sort(java.util.Comparator.comparingInt(NOTABLE_BADGES::indexOf)));
+        return out;
+    }
+
+    /**
+     * The student's latest scores as percentages, oldest first, and their best ever: sittings of the test in a test view,
+     * otherwise counted tests (in the view's exam, if it has one).
+     */
+    private Trend trend(Filter f, long me) {
+        MapSqlParameterSource params = new MapSqlParameterSource("me", me).addValue("limit", TREND_SIZE);
+        String scored;
+        if (f.test() != null) {
+            params.addValue("test", f.test());
+            scored = "SELECT created_at, round(100 * marks / max_marks)::int AS pct FROM practice_attempt WHERE participant_id = :me"
+                    + " AND set_slug = :test AND mode = 'SET' AND review_flag IS NULL AND marks IS NOT NULL AND max_marks > 0";
+        } else {
+            scored = "SELECT created_at, round(100.0 * correct / total)::int AS pct FROM practice_attempt WHERE participant_id = :me"
+                    + " AND total > 0 AND " + COUNTED;
+            if (f.exam() != null) { scored += " AND exam_slug = :exam"; params.addValue("exam", f.exam()); }
+        }
+        List<int[]> rows = jdbc.query("SELECT pct, max(pct) OVER () AS best FROM (" + scored + ") s ORDER BY created_at DESC LIMIT :limit",
+                params, (rs, i) -> new int[]{rs.getInt(1), rs.getInt(2)});
+        List<Integer> recent = new ArrayList<>();
+        for (int i = rows.size() - 1; i >= 0; i--) recent.add(rows.get(i)[0]);
+        return new Trend(recent, rows.isEmpty() ? null : rows.get(0)[1]);
+    }
+
+    private record Trend(List<Integer> recent, Integer best) {
     }
 
     /**
@@ -87,15 +150,17 @@ public class LeaderboardService {
         String ranked = "WITH b AS (SELECT DISTINCT ON (ca.participant_id) ca.participant_id, ca.score, ca.correct, ca.attempted,"
                 + " ca.duration_seconds, ca.submitted_at FROM challenge_attempt ca JOIN practice_attempt a ON a.id = ca.practice_attempt_id"
                 + " WHERE ca.challenge_id = :challenge AND a.review_flag IS NULL ORDER BY ca.participant_id, " + best + "),"
-                + " ranked AS (SELECT p.id, p.nickname, p.state_code, p.city, p.show_city, p.track, " + LISTED + " AS listed,"
+                + " ranked AS (SELECT p.id, p.nickname, " + PUBLIC_NAME + " AS public_name, p.state_code, p.city, p.show_city, p.track, " + LISTED + " AS listed,"
                 + " b.score AS points, 1 AS tests, b.correct, b.attempted," + NO_MARKS
                 + " RANK() OVER (ORDER BY " + order + ") AS rnk, ROW_NUMBER() OVER (ORDER BY " + order + ", p.id) AS pos"
                 + " FROM b JOIN participant p ON p.id = b.participant_id)";
-        return render(ranked, new MapSqlParameterSource("challenge", challengeId), Period.ALL, startsAt, null, page, size, meParticipantId);
+        return render(ranked, new MapSqlParameterSource("challenge", challengeId), Period.ALL, startsAt, null, page, size, meParticipantId,
+                null, null);
     }
 
     private LeaderboardDtos.Page render(String ranked, MapSqlParameterSource params, Period period, Instant from, String q,
-                                        int page, int size, Long meParticipantId) {
+                                        int page, int size, Long meParticipantId,
+                                        java.util.function.Function<Set<Long>, Map<Long, Integer>> previous, Filter trendFilter) {
         int pageSize = Math.max(1, Math.min(MAX_SIZE, size));
         int pageNo = Math.max(0, page);
         boolean searching = q != null && !q.isBlank();
@@ -105,7 +170,7 @@ public class LeaderboardService {
         params.addValue("limit", pageSize).addValue("offset", (long) pageNo * pageSize).addValue("me", meParticipantId == null ? -1L : meParticipantId);
         // One statement: the ranking is worked out once, for the total, the page, and the student with their neighbours.
         String sql = ranked + ", mine AS (SELECT pos FROM ranked WHERE id = :me)"
-                + (searching ? ", found AS (SELECT id, ROW_NUMBER() OVER (ORDER BY pos) AS n, count(*) OVER () AS matches FROM ranked WHERE listed AND lower(nickname) LIKE :q)" : "")
+                + (searching ? ", found AS (SELECT id, ROW_NUMBER() OVER (ORDER BY pos) AS n, count(*) OVER () AS matches FROM ranked WHERE listed AND lower(public_name) LIKE :q)" : "")
                 + " SELECT r.*, (SELECT count(*) FROM ranked) AS total, "
                 + (searching ? "(SELECT coalesce(max(matches), 0) FROM found)" : "0::bigint") + " AS matches,"
                 + (searching ? " EXISTS (SELECT 1 FROM found f WHERE f.id = r.id AND f.n > :offset AND f.n <= :offset + :limit)"
@@ -125,7 +190,7 @@ public class LeaderboardService {
         // Past the last page nothing comes back, so the totals need asking for on their own.
         Long participants = !fetched.isEmpty() ? (Long) totals[0] : jdbc.queryForObject(ranked + " SELECT count(*) FROM ranked", params, Long.class);
         Long matches = !searching ? participants : !fetched.isEmpty() ? (Long) totals[1]
-                : jdbc.queryForObject(ranked + " SELECT count(*) FROM ranked WHERE listed AND lower(nickname) LIKE :q", params, Long.class);
+                : jdbc.queryForObject(ranked + " SELECT count(*) FROM ranked WHERE listed AND lower(public_name) LIKE :q", params, Long.class);
 
         Raw me = meParticipantId == null ? null : fetched.stream().filter(r -> r.id == meParticipantId).findFirst().orElse(null);
         List<Raw> around = me == null ? List.of() : aroundOf(fetched, me.pos);
@@ -133,18 +198,19 @@ public class LeaderboardService {
         rows.forEach(r -> ids.add(r.id));
         around.forEach(r -> ids.add(r.id));
         if (me != null) ids.add(me.id);
-        Map<Long, Integer> streaks = streaks(ids);
+        Extras x = new Extras(streaks(ids), badges(ids), previous == null ? null : previous.apply(ids));
 
         List<Row> out = new ArrayList<>();
-        for (Raw r : rows) out.add(r.toRow(streaks, meParticipantId));
+        for (Raw r : rows) out.add(r.toRow(x, meParticipantId));
         LeaderboardDtos.MyRank mine = null;
         if (me != null) {
             long myPos = me.pos;
             Raw above = around.stream().filter(r -> r.pos < myPos).findFirst().orElse(null);
             Raw below = around.stream().filter(r -> r.pos > myPos).findFirst().orElse(null);
-            mine = new LeaderboardDtos.MyRank(me.toRow(streaks, meParticipantId),
-                    above == null ? null : above.toRow(streaks, meParticipantId),
-                    below == null ? null : below.toRow(streaks, meParticipantId));
+            Trend t = trendFilter == null ? new Trend(List.of(), null) : trend(trendFilter, me.id);
+            mine = new LeaderboardDtos.MyRank(me.toRow(x, meParticipantId),
+                    above == null ? null : above.toRow(x, meParticipantId),
+                    below == null ? null : below.toRow(x, meParticipantId), t.recent(), t.best());
         }
         return new LeaderboardDtos.Page(period, from, participants == null ? 0 : participants, matches == null ? 0 : matches,
                 pageNo, pageSize, out, mine);
@@ -197,7 +263,7 @@ public class LeaderboardService {
 
     private static String allTime(MapSqlParameterSource params) {
         params.addValue("from", Timestamp.from(Instant.EPOCH));
-        return rankedSql(new Filter(Period.ALL, null, null, null, false, null, null, null, null), params);
+        return rankedSql(new Filter(Period.ALL, null, null, null, false, null, null, null, null), params, false);
     }
 
     private static long elapsedMillis(long startedNanos) {
@@ -212,13 +278,15 @@ public class LeaderboardService {
      * time (for example a Divyang candidate's 40 minutes) are not pushed down. An attempt is eligible only if it is a
      * sitting of that whole published set (mode SET, every question one of the set's own, as many as the set has), at
      * least half of it answered, and not flagged for review. Retakes cannot raise a rank beyond the best real score.
+     * {@code before}: only attempts before :until count (the ranking as it stood then).
      */
-    private static String testSql(Filter f, MapSqlParameterSource params) {
+    private static String testSql(Filter f, MapSqlParameterSource params, boolean before) {
         params.addValue("test", f.test()).addValue("prefix", f.test() + "/");
         StringBuilder who = new StringBuilder();
         appendWho(f, params, who);
         String eligible = " FROM practice_attempt a WHERE a.set_slug = :test AND a.participant_id IS NOT NULL AND a.mode = 'SET'"
-                + " AND a.created_at >= :from AND a.review_flag IS NULL AND a.marks IS NOT NULL AND a.max_marks > 0"
+                + " AND a.created_at >= :from" + (before ? " AND a.created_at < :until" : "")
+                + " AND a.review_flag IS NULL AND a.marks IS NOT NULL AND a.max_marks > 0"
                 + " AND a.total = (SELECT n FROM size) AND a.attempted * 2 >= a.total"
                 + " AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements_text(a.responses -> 'questionIds') qid"
                 + " WHERE left(qid, length(:prefix)) <> :prefix)";
@@ -228,7 +296,7 @@ public class LeaderboardService {
                 + " b AS (SELECT DISTINCT ON (a.participant_id) a.participant_id, a.marks, a.max_marks, a.correct, a.attempted,"
                 + " a.duration_seconds, a.created_at" + eligible + " ORDER BY a.participant_id, " + best + "),"
                 + " n AS (SELECT a.participant_id, count(*) AS tests" + eligible + " GROUP BY a.participant_id),"
-                + " ranked AS (SELECT p.id, p.nickname, p.state_code, p.city, p.show_city, p.track, " + LISTED + " AS listed,"
+                + " ranked AS (SELECT p.id, p.nickname, " + PUBLIC_NAME + " AS public_name, p.state_code, p.city, p.show_city, p.track, " + LISTED + " AS listed,"
                 + " 0::bigint AS points, n.tests, b.correct, b.attempted, b.marks, b.max_marks, b.duration_seconds AS seconds,"
                 + " RANK() OVER (ORDER BY " + order + ") AS rnk, ROW_NUMBER() OVER (ORDER BY " + order + ", p.id) AS pos"
                 + " FROM b JOIN participant p ON p.id = b.participant_id JOIN n ON n.participant_id = b.participant_id WHERE TRUE" + who + ")";
@@ -240,8 +308,11 @@ public class LeaderboardService {
         if (f.city() != null) { who.append(" AND p.show_city AND lower(p.city) = lower(:city)"); params.addValue("city", f.city().strip()); }
     }
 
-    /** The ranked view as a CTE named "ranked"; every value from the request is a bound parameter. */
-    private static String rankedSql(Filter f, MapSqlParameterSource params) {
+    /**
+     * The ranked view as a CTE named "ranked"; every value from the request is a bound parameter. {@code before}: only
+     * points and tests before :until count (the ranking as it stood then).
+     */
+    private static String rankedSql(Filter f, MapSqlParameterSource params, boolean before) {
         StringBuilder scope = new StringBuilder();
         if (f.exam() != null) { scope.append(" AND l.exam_slug = :exam"); params.addValue("exam", f.exam()); }
         if (f.category() != null) { scope.append(" AND l.category = :category"); params.addValue("category", f.category()); }
@@ -255,11 +326,12 @@ public class LeaderboardService {
                 + (f.exam() != null ? " OR a.exam_slug = :exam" : "") + ")";
         String order = "pts.points DESC, (att.correct::numeric / NULLIF(att.attempted, 0)) DESC NULLS LAST, pts.last_at ASC";
         return "WITH pts AS (SELECT l.participant_id, sum(l.points) AS points, max(l.earned_at) AS last_at FROM points_ledger l"
-                + " WHERE l.earned_at >= :from" + scope + " GROUP BY l.participant_id),"
+                + " WHERE l.earned_at >= :from" + (before ? " AND l.earned_at < :until" : "") + scope + " GROUP BY l.participant_id),"
                 + " att AS (SELECT a.participant_id, count(*) AS tests, sum(a.correct) AS correct, sum(a.attempted) AS attempted"
                 + " FROM practice_attempt a WHERE a.participant_id IN (SELECT participant_id FROM pts) AND a.created_at >= :from"
+                + (before ? " AND a.created_at < :until" : "")
                 + testScope + " GROUP BY a.participant_id),"
-                + " ranked AS (SELECT p.id, p.nickname, p.state_code, p.city, p.show_city, p.track, " + LISTED + " AS listed,"
+                + " ranked AS (SELECT p.id, p.nickname, " + PUBLIC_NAME + " AS public_name, p.state_code, p.city, p.show_city, p.track, " + LISTED + " AS listed,"
                 + " pts.points, coalesce(att.tests, 0) AS tests, att.correct, att.attempted," + NO_MARKS
                 + " RANK() OVER (ORDER BY " + order + ") AS rnk,"
                 + " ROW_NUMBER() OVER (ORDER BY " + order + ", p.id) AS pos"
@@ -293,17 +365,24 @@ public class LeaderboardService {
         return n;
     }
 
-    private record Raw(long id, long pos, int rank, boolean listed, String nickname, String stateCode, String city, boolean showCity,
-                       String track, long points, int tests, Long correct, Long attempted, java.math.BigDecimal marks,
+    /** What a page adds to each row: streaks, badges, and ranks a week ago (null when movement is not shown). */
+    private record Extras(Map<Long, Integer> streaks, Map<Long, List<String>> badges, Map<Long, Integer> previous) {
+    }
+
+    private record Raw(long id, long pos, int rank, boolean listed, String nickname, String publicName, String stateCode, String city,
+                       boolean showCity, String track, long points, int tests, Long correct, Long attempted, java.math.BigDecimal marks,
                        java.math.BigDecimal maxMarks, Integer seconds) {
 
-        Row toRow(Map<Long, Integer> streaks, Long me) {
+        Row toRow(Extras x, Long me) {
             Integer accuracy = attempted == null || attempted == 0 ? null : (int) Math.round(100.0 * correct / attempted);
             boolean isMe = me != null && me == id;
             boolean show = listed || isMe; // you always see your own details
-            return new Row(rank, listed, show ? nickname : null, show ? initials(nickname) : null, show ? stateCode : null,
-                    show && showCity ? city : null, show ? track : null, points, tests, accuracy, streaks.getOrDefault(id, 0), isMe,
-                    plain(marks), plain(maxMarks), seconds);
+            String name = !show ? null : isMe ? nickname : publicName;
+            Integer before = x.previous() == null ? null : x.previous().get(id);
+            return new Row(rank, listed, name, show ? initials(name) : null, show ? stateCode : null,
+                    show && showCity ? city : null, show ? track : null, points, tests, accuracy, x.streaks().getOrDefault(id, 0), isMe,
+                    plain(marks), plain(maxMarks), seconds, before == null ? null : before - rank, x.previous() != null && before == null,
+                    show ? x.badges().getOrDefault(id, List.of()) : List.of());
         }
     }
 
@@ -313,7 +392,7 @@ public class LeaderboardService {
         long attempted = rs.getLong("attempted");
         Long a = rs.wasNull() ? null : attempted;
         return new Raw(rs.getLong("id"), rs.getLong("pos"), rs.getInt("rnk"), rs.getBoolean("listed"), rs.getString("nickname"),
-                rs.getString("state_code"), rs.getString("city"), rs.getBoolean("show_city"), rs.getString("track"),
+                rs.getString("public_name"), rs.getString("state_code"), rs.getString("city"), rs.getBoolean("show_city"), rs.getString("track"),
                 rs.getLong("points"), rs.getInt("tests"), c, a, rs.getBigDecimal("marks"), rs.getBigDecimal("max_marks"),
                 (Integer) rs.getObject("seconds"));
     }

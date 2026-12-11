@@ -95,18 +95,20 @@ class LeaderboardIT extends AbstractIntegrationTest {
 
         mockMvc.perform(get("/api/v1/leaderboard").param("test", "jnvst-mock-1").header("X-Participant-Token", meera))
                 .andExpect(jsonPath("$.participants").value(3))
-                .andExpect(jsonPath("$.rows[0].nickname").value("Ravi Kumar"))
+                .andExpect(jsonPath("$.rows[0].nickname").value("Ravi K.")) // others see first name and an initial
                 .andExpect(jsonPath("$.rows[0].marks").value(87.5))
                 .andExpect(jsonPath("$.rows[0].maxMarks").value(100))
                 .andExpect(jsonPath("$.rows[0].seconds").value(7000))
-                .andExpect(jsonPath("$.rows[1].nickname").value("Asha Star"))
+                .andExpect(jsonPath("$.rows[1].nickname").value("Asha S."))
                 .andExpect(jsonPath("$.rows[1].marks").value(75))
                 .andExpect(jsonPath("$.rows[1].tests").value(2))
                 .andExpect(jsonPath("$.rows[1].accuracy").value(75))
-                .andExpect(jsonPath("$.rows[2].nickname").value("Meera Calm"))
+                .andExpect(jsonPath("$.rows[2].nickname").value("Meera Calm")) // her own name, whole
                 .andExpect(jsonPath("$.rows[2].rank").value(3))
                 .andExpect(jsonPath("$.me.row.rank").value(3))
-                .andExpect(jsonPath("$.me.above.nickname").value("Asha Star"));
+                .andExpect(jsonPath("$.me.above.nickname").value("Asha S."))
+                .andExpect(jsonPath("$.me.recent[0]").value(75)).andExpect(jsonPath("$.me.best").value(75))
+                .andExpect(jsonPath("$.rows[0].newEntry").value(true)); // no one was ranked a week ago
         mockMvc.perform(get("/api/v1/leaderboard").param("test", "jnvst-mock-1").param("state", "BR"))
                 .andExpect(jsonPath("$.participants").value(2));
         mockMvc.perform(get("/api/v1/leaderboard").param("test", "jnvst-mat-1"))
@@ -132,16 +134,16 @@ class LeaderboardIT extends AbstractIntegrationTest {
 
         mockMvc.perform(get("/api/v1/leaderboard"))
                 .andExpect(jsonPath("$.participants").value(5))
-                .andExpect(jsonPath("$.rows[0].nickname").value("Asha Star")).andExpect(jsonPath("$.rows[0].rank").value(1))
-                .andExpect(jsonPath("$.rows[1].nickname").value("Esha Bright")).andExpect(jsonPath("$.rows[1].rank").value(2))
+                .andExpect(jsonPath("$.rows[0].nickname").value("Asha S.")).andExpect(jsonPath("$.rows[0].rank").value(1))
+                .andExpect(jsonPath("$.rows[1].nickname").value("Esha B.")).andExpect(jsonPath("$.rows[1].rank").value(2))
                 .andExpect(jsonPath("$.rows[2].rank").value(3))
                 .andExpect(jsonPath("$.rows[2].listed").value(false))
                 .andExpect(jsonPath("$.rows[2].nickname").doesNotExist())
                 .andExpect(jsonPath("$.rows[2].stateCode").doesNotExist())
                 .andExpect(jsonPath("$.rows[2].accuracy").value(75))
-                .andExpect(jsonPath("$.rows[3].nickname").value("Dev Rising"))
+                .andExpect(jsonPath("$.rows[3].nickname").value("Dev R."))
                 .andExpect(jsonPath("$.rows[3].initials").value("DR"))
-                .andExpect(jsonPath("$.rows[4].nickname").value("Cyrus Delhi"))
+                .andExpect(jsonPath("$.rows[4].nickname").value("Cyrus D."))
                 .andExpect(jsonPath("$.me").doesNotExist());
 
         // State filter, and a private student sees their own place with the students around them.
@@ -150,13 +152,16 @@ class LeaderboardIT extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.me.row.rank").value(3))
                 .andExpect(jsonPath("$.me.row.me").value(true))
                 .andExpect(jsonPath("$.me.row.nickname").value("Bina Quiet"))
-                .andExpect(jsonPath("$.me.above.nickname").value("Esha Bright"))
-                .andExpect(jsonPath("$.me.below.nickname").value("Dev Rising"));
+                .andExpect(jsonPath("$.me.above.nickname").value("Esha B."))
+                .andExpect(jsonPath("$.me.below.nickname").value("Dev R."))
+                .andExpect(jsonPath("$.me.recent[0]").value(75));
 
         // Search finds listed students only; paging keeps the full ranking's positions.
         mockMvc.perform(get("/api/v1/leaderboard").param("q", "quiet")).andExpect(jsonPath("$.matches").value(0));
         mockMvc.perform(get("/api/v1/leaderboard").param("q", "DEV")).andExpect(jsonPath("$.matches").value(1))
                 .andExpect(jsonPath("$.rows[0].rank").value(4));
+        // A full name others cannot see cannot be confirmed by searching for it.
+        mockMvc.perform(get("/api/v1/leaderboard").param("q", "Rising")).andExpect(jsonPath("$.matches").value(0));
         mockMvc.perform(get("/api/v1/leaderboard").param("size", "2").param("page", "2"))
                 .andExpect(jsonPath("$.rows.length()").value(1)).andExpect(jsonPath("$.rows[0].rank").value(5));
 
@@ -168,5 +173,20 @@ class LeaderboardIT extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.rows.length()").value(0));
         mockMvc.perform(get("/api/v1/leaderboard").param("daily", "true")).andExpect(jsonPath("$.participants").value(0));
         mockMvc.perform(get("/api/v1/leaderboard").param("period", "YEAR")).andExpect(status().isBadRequest());
+
+        // A week later Dev practises more and climbs from 4th to 1st; movement is against the ranking a week ago.
+        jdbc.update("UPDATE points_ledger SET earned_at = earned_at - interval '8 days'");
+        jdbc.update("UPDATE practice_attempt SET created_at = created_at - interval '8 days'");
+        take(dev, jnvst(4, 8), 4); // +40: 60 points
+        jdbc.update("INSERT INTO participant_achievement (participant_id, code, earned_at) SELECT id, 'STREAK_7', now() FROM participant WHERE nickname = 'Dev Rising' ON CONFLICT DO NOTHING");
+        jdbc.update("INSERT INTO participant_achievement (participant_id, code, earned_at) SELECT id, 'FIRST_TEST', now() FROM participant WHERE nickname = 'Dev Rising' ON CONFLICT DO NOTHING");
+        mockMvc.perform(get("/api/v1/leaderboard"))
+                .andExpect(jsonPath("$.rows[0].nickname").value("Dev R.")).andExpect(jsonPath("$.rows[0].movement").value(3))
+                .andExpect(jsonPath("$.rows[0].newEntry").value(false))
+                .andExpect(jsonPath("$.rows[0].badges.length()").value(1)).andExpect(jsonPath("$.rows[0].badges[0]").value("STREAK_7"))
+                .andExpect(jsonPath("$.rows[1].nickname").value("Asha S.")).andExpect(jsonPath("$.rows[1].movement").value(-1))
+                .andExpect(jsonPath("$.rows[3].listed").value(false)).andExpect(jsonPath("$.rows[3].badges.length()").value(0)); // a private student shows no badges
+        mockMvc.perform(get("/api/v1/leaderboard").param("period", "WEEK"))
+                .andExpect(jsonPath("$.rows[0].movement").doesNotExist()).andExpect(jsonPath("$.rows[0].newEntry").value(false));
     }
 }

@@ -147,9 +147,10 @@ class ChallengeIT extends AbstractIntegrationTest {
 
         mockMvc.perform(get("/api/v1/challenges/weekly/leaderboard"))
                 .andExpect(jsonPath("$.participants").value(3))
-                .andExpect(jsonPath("$.rows[0].nickname").value("Dev Rising")).andExpect(jsonPath("$.rows[0].points").value(105))
-                .andExpect(jsonPath("$.rows[1].nickname").value("Esha Bright"))
-                .andExpect(jsonPath("$.rows[2].nickname").value("Asha Star"));
+                .andExpect(jsonPath("$.rows[0].nickname").value("Dev R.")).andExpect(jsonPath("$.rows[0].points").value(105))
+                .andExpect(jsonPath("$.rows[1].nickname").value("Esha B."))
+                .andExpect(jsonPath("$.rows[2].nickname").value("Asha S."))
+                .andExpect(jsonPath("$.rows[0].movement").doesNotExist());
         // Limit reached; raw marks and points stay apart; the challenge shows in the student's history.
         mockMvc.perform(post("/api/v1/challenges/weekly/attempts").header(TOKEN, asha)).andExpect(status().isConflict());
         mockMvc.perform(get("/api/v1/challenges/weekly").header(TOKEN, asha))

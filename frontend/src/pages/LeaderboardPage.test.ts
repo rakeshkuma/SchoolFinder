@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { PERCENTILE_MIN, durationText, gapToNext, marksText, scopeFor, topPercent } from './LeaderboardPage';
+import {
+  PERCENTILE_MIN, RISING_STAR, durationText, gapToNext, improvement, marksText, movementText, scopeFor, tagsFor, topPercent,
+} from './LeaderboardPage';
 import type { LeaderboardRow } from '../services/participantApi';
 
 const row = (over: Partial<LeaderboardRow>): LeaderboardRow => ({
@@ -46,5 +48,28 @@ describe('personal numbers', () => {
     expect(durationText(45)).toBe('45 s');
     expect(durationText(38 * 60)).toBe('38 min');
     expect(durationText(72 * 60)).toBe('1 h 12 min');
+  });
+});
+
+describe('rank movement, tags and trend', () => {
+  it('shows places gained or lost, or New, and nothing for no change', () => {
+    expect(movementText(row({ movement: 3 }))).toMatchObject({ text: '▲ 3', tone: 'up', label: 'Up 3 places since last week' });
+    expect(movementText(row({ movement: -1 }))).toMatchObject({ text: '▼ 1', tone: 'down', label: 'Down 1 place since last week' });
+    expect(movementText(row({ newEntry: true }))).toMatchObject({ text: 'New', tone: 'new' });
+    expect(movementText(row({ movement: 0 }))).toBeNull();
+    expect(movementText(row({}))).toBeNull();
+  });
+
+  it('tags a big climb as a rising star, then lists known badges only', () => {
+    expect(tagsFor(row({ movement: RISING_STAR, badges: ['STREAK_7', 'UNKNOWN'] }))).toEqual(['Rising star', 'Consistent learner']);
+    expect(tagsFor(row({ movement: RISING_STAR - 1, badges: ['TOP_10'] }))).toEqual(['Top 10 performer']);
+    expect(tagsFor(row({}))).toEqual([]);
+  });
+
+  it('measures improvement from the first recent score to the latest', () => {
+    expect(improvement([50, 60, 72])).toBe(22);
+    expect(improvement([80, 70])).toBe(-10);
+    expect(improvement([90])).toBeNull();
+    expect(improvement(undefined)).toBeNull();
   });
 });

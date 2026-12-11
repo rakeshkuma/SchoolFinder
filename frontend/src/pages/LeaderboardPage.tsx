@@ -71,6 +71,40 @@ export function durationText(seconds: number | null | undefined): string {
 
 const testsWord = (n: number) => `${n} ${n === 1 ? 'test' : 'tests'}`;
 
+/** Badge codes shown beside a name, with a short label; the full rules are on the badges page. */
+export const BADGE_LABELS: Record<string, string> = {
+  TOP_10: 'Top 10 performer', TOP_100: 'Top 100 performer', ACCURACY_CHAMPION: 'Accuracy champion',
+  STREAK_30: '30-day streak', STREAK_7: 'Consistent learner', JNVST_CHAMPION: 'JNVST champion',
+  AISSEE_CHAMPION: 'AISSEE champion', NETARHAT_CHAMPION: 'Netarhat champion', OLYMPIAD_PERFORMER: 'Olympiad performer',
+  TESTS_50: '50 tests', TESTS_10: '10 tests',
+};
+/** Climbing this many places in a week earns the "Rising star" tag. */
+export const RISING_STAR = 3;
+
+/** "▲ 3", "▼ 1", "New", or null when there is nothing to say (no change, or movement not worked out). */
+export function movementText(row: LeaderboardRow): { text: string; label: string; tone: 'up' | 'down' | 'new' } | null {
+  if (row.newEntry) return { text: 'New', label: 'New in the ranking this week', tone: 'new' };
+  const m = row.movement;
+  if (m == null || m === 0) return null;
+  const n = Math.abs(m);
+  return m > 0
+    ? { text: `▲ ${n}`, label: `Up ${n} ${n === 1 ? 'place' : 'places'} since last week`, tone: 'up' }
+    : { text: `▼ ${n}`, label: `Down ${n} ${n === 1 ? 'place' : 'places'} since last week`, tone: 'down' };
+}
+
+/** The tags beside a name: "Rising star" for a big climb, then the student's notable badges. */
+export function tagsFor(row: LeaderboardRow): string[] {
+  const tags = (row.movement ?? 0) >= RISING_STAR ? ['Rising star'] : [];
+  (row.badges ?? []).forEach((b) => { if (BADGE_LABELS[b]) tags.push(BADGE_LABELS[b]); });
+  return tags;
+}
+
+/** How the latest score compares with the first of the recent ones, in percentage points; null with fewer than two. */
+export function improvement(recent: number[] | undefined): number | null {
+  if (!recent || recent.length < 2) return null;
+  return recent[recent.length - 1] - recent[0];
+}
+
 /**
  * Students ranked by points from the practice already on the site, or one test ranked by each student's best complete
  * attempt. Every filter is in the address, so a view can be shared. Students who are not publicly listed keep their
@@ -273,6 +307,9 @@ export function LeaderboardPage() {
               earlier attempt. Retaking a test cannot count twice, and time taken never decides a rank, so extra time allowed to a
               student never counts against them.</li>
             <li>“Top X%” appears once at least {PERCENTILE_MIN} students are ranked in the view.</li>
+            <li>In an all-time view, ▲ and ▼ show places gained or lost against the same ranking 7 days ago; “New” means not
+              ranked then. Climbing {RISING_STAR} or more places makes a “Rising star”.</li>
+            <li>Others see a nickname as its first word and the next word’s first letter (“Asha S.”); only you see yours in full.</li>
             <li>Everyone with points is ranked, so positions are true; students who keep their name private show as “Private learner”.
               Under-18s are shown only if they state that a parent or guardian agrees. You can switch to private, or delete your
               results, at any time from <Link to="/exams/practice/progress" className="link">your progress page</Link>.</li>
@@ -329,6 +366,7 @@ export function Podium({ rows, stateName, testView = false }: { rows: Leaderboar
             <p className="w-full truncate text-xs text-slate-500">{place(r, stateName) || ' '}</p>
             <p className="mt-1 text-sm font-semibold tabular-nums text-ink">{score(r, testView)}</p>
             {r.accuracy !== null && <p className="text-xs tabular-nums text-slate-500">{r.accuracy}% accuracy</p>}
+            <Movement row={r} />
             <div className={`mt-2 grid w-full place-items-start justify-center rounded-t-2xl bg-gradient-to-b pt-2 ${medal.bg} ${medal.height}`}>
               <span className="font-display text-2xl font-extrabold text-white drop-shadow sm:text-3xl">{r.rank}</span>
               <span className="sr-only">{medal.label}</span>
@@ -355,12 +393,16 @@ function RankRow({ row: r, stateName, testView }: { row: LeaderboardRow; stateNa
   const accuracy = r.accuracy === null ? '–' : `${r.accuracy}%`;
   return (
     <li className={`flex items-center gap-3 px-4 py-3 sm:gap-4 ${r.me ? 'bg-brand-50' : ''}`}>
-      <span className="w-10 shrink-0 text-right font-display text-lg font-bold tabular-nums text-slate-700">{r.rank}</span>
+      <span className="flex w-10 shrink-0 flex-col items-end">
+        <span className="font-display text-lg font-bold tabular-nums text-slate-700">{r.rank}</span>
+        <Movement row={r} />
+      </span>
       <Avatar row={r} />
       <div className="min-w-0 flex-1">
         <p className={`truncate font-semibold ${r.nickname ? 'text-ink' : 'text-slate-500'}`}>
           {r.nickname ?? 'Private learner'}{r.me && <span className="ml-2 chip bg-brand-600 px-2 py-0.5 text-xs text-white">You</span>}
         </p>
+        <Tags row={r} />
         <p className="truncate text-xs text-slate-500">{[where, trackName].filter(Boolean).join(' · ') || ' '}</p>
         <p className="text-xs tabular-nums text-slate-500 md:hidden">
           {accuracy} accuracy · {testView ? `${durationText(r.seconds)} · ${r.tests} ${r.tests === 1 ? 'attempt' : 'attempts'}` : testsWord(r.tests)}
@@ -425,6 +467,12 @@ function MyRankCard({ data, joined, stateName, testView }: { data: Board; joined
   ];
   if (top !== null) stats.push(['Standing', `Top ${top}%`]);
   if (!testView && row.streak > 0) stats.push(['Streak', `${row.streak} ${row.streak === 1 ? 'day' : 'days'}`]);
+  const move = movementText(row);
+  if (move) stats.push(['This week', move.tone === 'new' ? 'New entry' : move.label.replace(' since last week', '')]);
+  const recent = data.me.recent ?? [];
+  const best = data.me.best ?? null;
+  const better = improvement(recent);
+  if (best !== null) stats.push(['Personal best', `${best}%`]);
   return (
     <section className="card overflow-hidden" aria-labelledby="my-rank-heading">
       <div className="space-y-3 bg-ink px-5 py-4 text-white">
@@ -441,6 +489,17 @@ function MyRankCard({ data, joined, stateName, testView }: { data: Board; joined
             </div>
           ))}
         </dl>
+        {recent.length >= 2 && (
+          <div className="flex flex-wrap items-center gap-3 rounded-xl bg-white/5 px-3 py-2 text-sm text-slate-200">
+            <span className="text-accent-300"><Sparkline values={recent} /></span>
+            <span>
+              Last {recent.length} {testView ? 'sittings' : 'tests'}: latest {recent[recent.length - 1]}%
+              {better !== null && better !== 0 && <> · <strong className={better > 0 ? 'text-emerald-300' : 'text-rose-300'}>
+                {better > 0 ? '+' : '−'}{Math.abs(better)} points</strong> since the first of them</>}
+            </span>
+          </div>
+        )}
+        {tagsFor(row).length > 0 && <div className="[&_li]:bg-white/10 [&_li]:text-white [&_li]:ring-white/20"><Tags row={row} /></div>}
       </div>
       <ol className="divide-y divide-slate-100" aria-label="Students around you">
         {above && <RankRow row={above} stateName={stateName} testView={testView} />}
@@ -448,6 +507,41 @@ function MyRankCard({ data, joined, stateName, testView }: { data: Board; joined
         {below && <RankRow row={below} stateName={stateName} testView={testView} />}
       </ol>
     </section>
+  );
+}
+
+/** Places gained or lost since last week, in green or red, or "New". */
+function Movement({ row }: { row: LeaderboardRow }) {
+  const m = movementText(row);
+  if (!m) return null;
+  const tone = m.tone === 'up' ? 'text-emerald-700' : m.tone === 'down' ? 'text-rose-700' : 'text-brand-700';
+  return <span className={`text-xs font-semibold tabular-nums ${tone}`} title={m.label}><span aria-hidden>{m.text}</span><span className="sr-only">{m.label}</span></span>;
+}
+
+/** Up to three tags (Rising star, badges) beside a name. */
+function Tags({ row }: { row: LeaderboardRow }) {
+  const tags = tagsFor(row).slice(0, 3);
+  if (tags.length === 0) return null;
+  return (
+    <ul className="mt-0.5 flex flex-wrap gap-1" aria-label="Badges">
+      {tags.map((t) => (
+        <li key={t} className={`chip px-1.5 py-0 text-[11px] font-semibold ${t === 'Rising star' ? 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200' : 'bg-amber-50 text-amber-800 ring-1 ring-amber-200'}`}>{t}</li>
+      ))}
+    </ul>
+  );
+}
+
+/** The latest scores as a small line, oldest on the left; a dot for each test. */
+export function Sparkline({ values }: { values: number[] }) {
+  if (values.length < 2) return null;
+  const w = 120, h = 32, step = w / (values.length - 1);
+  const y = (v: number) => h - 2 - (Math.max(0, Math.min(100, v)) / 100) * (h - 4);
+  const pts = values.map((v, i) => `${(i * step).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  return (
+    <svg viewBox={`-3 0 ${w + 6} ${h}`} className="h-8 w-32" role="img" aria-label={`Your last ${values.length} scores: ${values.join('%, ')}%`}>
+      <polyline points={pts} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+      {values.map((v, i) => <circle key={i} cx={i * step} cy={y(v)} r="2.5" fill="currentColor" />)}
+    </svg>
   );
 }
 

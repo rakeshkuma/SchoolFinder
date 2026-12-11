@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { check, fixed, rng, shuffleFixed } from '../netarhat/core.mjs';
 import { arithmeticSet, hardArithmeticSet, topicArithmeticSet } from './arithmetic.mjs';
 import { EVS, EVS_PASSAGES } from './evs.mjs';
+import { EVS_EXTRA, EVS_PASSAGES_EXTRA, LANGUAGE_EXTRA } from './extra.mjs';
 import { PASSAGES } from './language.mjs';
 import { alphaNumHardQuestion, alphaNumQuestion, matSet, mirrorQuestion, topicMatSet, twoRuleSeriesQuestion } from './mat.mjs';
 
@@ -157,6 +158,51 @@ for (let n = 1; n <= LANGUAGE_QUIZZES; n++) {
   quiz('jnvst-arithmetic-8', 'JNVST Arithmetic practice 8: harder problems 2 (कठिन प्रश्न 2)',
     `20 more harder, two-step problems of the same eight kinds as practice set 7, with new numbers: LCM and HCF word problems, areas of paths and squares, averages, place values, clock angles and pictographs. The real section allows 30 minutes. In English and Hindi, every answer worked out. ${ORIGINAL}`,
     138, { questions, passages: [] });
+}
+
+// ── Full mocks 3–5 (added 11 Dec 2026), after every set above so those keep their questions. Mental Ability and
+// Arithmetic come from the same generators; EVS uses the 9 rows no earlier set took plus the new rows in extra.mjs
+// (dealt so each mock covers all four areas), one new EVS passage each, and four Language passages each: the one
+// passage no earlier set took and the new ones in extra.mjs. ─────────────────────────────────────────────────────
+{
+  const taken = new Set();
+  for (let k = 0; k < EVS_SETS; k++) EVS.filter((_, i) => i % EVS_SETS === k).slice(0, 15).forEach((row) => taken.add(row));
+  const pool = [...EVS.filter((row) => !taken.has(row)), ...EVS_EXTRA];
+  const dealt = [[], [], []];
+  let k = 0;
+  for (const area of ['Natural world', 'Human body', 'Science in daily life', 'Social surroundings']) {
+    pool.filter((row) => row[0] === area).forEach((row) => dealt[k++ % 3].push(row));
+  }
+  const languagePool = [...PASSAGES.slice(LANGUAGE_SETS * 4), ...LANGUAGE_EXTRA];
+  // The Mental Ability page's worked examples must never reappear as test questions (MentalAbilityPageTest).
+  const figKey = (q) => `${(q.figure ?? []).map((x) => JSON.stringify(x.shapes)).join()}|${(q.optionFigures ?? []).map((x) => JSON.stringify(x.shapes)).sort().join()}`;
+  const pageFile = new URL('../../../backend/src/main/resources/content/jnvst-mental-ability.json', import.meta.url);
+  const onPage = new Set(JSON.parse(readFileSync(pageFile, 'utf8')).examples.filter((x) => x.optionFigures).map(figKey));
+  if (k !== 45 || dealt.some((d) => d.length !== 15)) throw new Error(`mocks 3–5 need 45 EVS rows, have ${k}`);
+  if (languagePool.length !== 12 || EVS_PASSAGES_EXTRA.length !== 3) throw new Error('mocks 3–5 need 12 Language and 3 EVS passages');
+  for (let j = 0; j < 3; j++) {
+    const n = MOCKS + 1 + j;
+    const mat = matSet(r, seenMat, 'q', (q) => onPage.has(figKey(q)));
+    const evsMcqs = dealt[j].map((row, i) => evsRow(row, `q${i + 1}`));
+    const evsPassage = passageBlock(EVS_PASSAGES_EXTRA[j], 'Environmental Studies', 'Reading passage (EVS)', (i) => `q${16 + i}`);
+    const arithmetic = arithmeticSet(r, 100 + n, seenArithmetic, 'q');
+    const language = { passages: [], questions: [] };
+    languagePool.slice(j * 4, j * 4 + 4).forEach((p, b) => {
+      const block = passageBlock(p, 'Language', 'Reading comprehension', (i) => `q${b * 5 + i + 1}`);
+      language.passages.push(block.passage);
+      language.questions.push(...block.questions);
+    });
+    const ordered = [...mat, ...evsMcqs, ...evsPassage.questions, ...arithmetic, ...language.questions].map((q, i) => ({ ...q, id: `q${i + 1}` }));
+    ordered.forEach(check);
+    if (ordered.length !== 80) throw new Error(`jnvst-mock-${n}: ${ordered.length} questions`);
+    sets.push({
+      slug: `jnvst-mock-${n}`, examSlug: 'jnvst', category: 'ENTRANCE', kind: 'MOCK', level: 'Class V',
+      title: `JNVST Class VI full mock test ${n} (पूर्ण मॉक टेस्ट ${n})`,
+      description: `A full-length paper in the structure of the official JNVST 2027 Class VI test: 80 questions for 100 marks in 2 hours — Mental Ability (20, figure-based) and EVS (20, with a passage), Arithmetic (20) and Language (20, four passages). 1.25 marks per correct answer, no negative marking; the real test needs 14 marks in Section 1 and 7 each in the other two. In English and Hindi. ${ORIGINAL}`,
+      durationMinutes: 120, marksPerQuestion: MARKS, negativeMarks: 0, displayOrder: 100 + n, published: true, reviewedOn: '2026-12-11',
+      content: { passages: [evsPassage.passage, ...language.passages], questions: ordered },
+    });
+  }
 }
 
 // Every set must be fully bilingual, and no bank id may repeat inside a set.

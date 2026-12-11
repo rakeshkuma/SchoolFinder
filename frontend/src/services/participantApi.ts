@@ -148,6 +148,12 @@ export interface LeaderboardRow {
   marks?: number | null;
   maxMarks?: number | null;
   seconds?: number | null;
+  /** Places gained (negative: lost) against the same ranking 7 days ago; only in an all-time view. Null when not
+   *  worked out, or when the student was not ranked then (newEntry is then true). */
+  movement?: number | null;
+  newEntry?: boolean;
+  /** Codes of notable badges, most notable first. */
+  badges?: string[];
 }
 
 export interface LeaderboardPage {
@@ -160,7 +166,11 @@ export interface LeaderboardPage {
   page: number;
   size: number;
   rows: LeaderboardRow[];
-  me: { row: LeaderboardRow; above: LeaderboardRow | null; below: LeaderboardRow | null } | null;
+  me: {
+    row: LeaderboardRow; above: LeaderboardRow | null; below: LeaderboardRow | null;
+    /** Latest scores as percentages, oldest first (up to 8), and the best ever. */
+    recent?: number[]; best?: number | null;
+  } | null;
 }
 
 export const leaderboardService = {
