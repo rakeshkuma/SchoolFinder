@@ -294,7 +294,13 @@ class SeoHeadIT extends AbstractIntegrationTest {
                     .content(new ClassPathResource("seed/exams.json").getContentAsString(StandardCharsets.UTF_8)))
                     .andExpect(status().isOk());
         }
-        assertThat(head("/exams/jnvst")).contains("<title>JNVST Class 6 Mock Test 2027: Free Navodaya (JNV) Practice</title>")
+        Integer jnvstMocks = jdbc.queryForObject("SELECT count(*) FROM practice_set WHERE exam_slug = 'jnvst' AND kind = 'MOCK' AND published", Integer.class);
+        Integer jnvstTests = jdbc.queryForObject("SELECT count(*) FROM practice_set WHERE exam_slug = 'jnvst' AND kind <> 'MOCK' AND published", Integer.class);
+        // The title leads with what parents search ("navodaya mock test class 6"); the description counts the published sets;
+        // the questions the page answers go out as FAQPage.
+        assertThat(head("/exams/jnvst")).contains("<title>Navodaya Mock Test Class 6: Free JNVST Practice in Hindi</title>")
+                .contains(jnvstMocks + " full 80-question papers and " + jnvstTests + " topic tests")
+                .contains("\"@type\":\"FAQPage\"").contains("\"name\":\"Is there negative marking in the Navodaya exam?\"")
                 .contains("href=\"http://localhost/exams/jnvst\"").doesNotContain("noindex");
         assertThat(head("/exams/jnvst/guide")).contains("Navodaya (JNVST) 2027: result date, eligibility, syllabus")
                 .contains("href=\"http://localhost/exams/jnvst/guide\"").doesNotContain("noindex")

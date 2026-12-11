@@ -25891,7 +25891,7 @@
             "explanation": "A water image flips the figure top to bottom: what was at the top goes to the bottom and left stays left. Only figure D does this; the others are unchanged, mirrored sideways or rotated.",
             "figure": [
               {
-                "alt": "a arrow pointing 120°, a dot near one corner and a short line",
+                "alt": "an arrow pointing 120°, a dot near one corner and a short line",
                 "shapes": [
                   {
                     "kind": "arrow",
@@ -30376,7 +30376,7 @@
             "explanation": "A water image flips the figure top to bottom: what was at the top goes to the bottom and left stays left. Only figure B does this; the others are unchanged, mirrored sideways or rotated.",
             "figure": [
               {
-                "alt": "a arrow pointing -30°, a dot near one corner and a short line",
+                "alt": "an arrow pointing -30°, a dot near one corner and a short line",
                 "shapes": [
                   {
                     "kind": "arrow",
@@ -30551,7 +30551,7 @@
             "explanation": "A water image flips the figure top to bottom: what was at the top goes to the bottom and left stays left. Only figure C does this; the others are unchanged, mirrored sideways or rotated.",
             "figure": [
               {
-                "alt": "a arrow pointing 150°, a dot near one corner and a short line",
+                "alt": "an arrow pointing 150°, a dot near one corner and a short line",
                 "shapes": [
                   {
                     "kind": "arrow",
@@ -34829,7 +34829,7 @@
             "explanation": "A water image flips the figure top to bottom: what was at the top goes to the bottom and left stays left. Only figure C does this; the others are unchanged, mirrored sideways or rotated.",
             "figure": [
               {
-                "alt": "a arrow pointing -30°, a dot near one corner and a short line",
+                "alt": "an arrow pointing -30°, a dot near one corner and a short line",
                 "shapes": [
                   {
                     "kind": "arrow",
@@ -38555,7 +38555,7 @@
             "explanation": "A mirror on the right flips the figure left to right: what was on the left goes to the right and the top stays at the top. Only figure B does this; the others are unchanged, flipped vertically or rotated.",
             "figure": [
               {
-                "alt": "a arrow pointing 120°, a dot near one corner and a short line",
+                "alt": "an arrow pointing 120°, a dot near one corner and a short line",
                 "shapes": [
                   {
                     "kind": "arrow",
@@ -38730,7 +38730,7 @@
             "explanation": "A mirror on the right flips the figure left to right: what was on the left goes to the right and the top stays at the top. Only figure C does this; the others are unchanged, flipped vertically or rotated.",
             "figure": [
               {
-                "alt": "a arrow pointing -30°, a dot near one corner and a short line",
+                "alt": "an arrow pointing -30°, a dot near one corner and a short line",
                 "shapes": [
                   {
                     "kind": "arrow",
@@ -41972,7 +41972,7 @@
             "explanation": "A mirror on the right flips the figure left to right: what was on the left goes to the right and the top stays at the top. Only figure B does this; the others are unchanged, flipped vertically or rotated.",
             "figure": [
               {
-                "alt": "a arrow pointing -60°, a dot near one corner and a short line",
+                "alt": "an arrow pointing -60°, a dot near one corner and a short line",
                 "shapes": [
                   {
                     "kind": "arrow",
@@ -42147,7 +42147,7 @@
             "explanation": "A water image flips the figure top to bottom: what was at the top goes to the bottom and left stays left. Only figure D does this; the others are unchanged, mirrored sideways or rotated.",
             "figure": [
               {
-                "alt": "a arrow pointing 150°, a dot near one corner and a short line",
+                "alt": "an arrow pointing 150°, a dot near one corner and a short line",
                 "shapes": [
                   {
                     "kind": "arrow",
@@ -45013,7 +45013,7 @@
             "explanation": "A water image flips the figure top to bottom: what was at the top goes to the bottom and left stays left. Only figure C does this; the others are unchanged, mirrored sideways or rotated.",
             "figure": [
               {
-                "alt": "a arrow pointing down-right, a dot near one corner and a short line",
+                "alt": "an arrow pointing down-right, a dot near one corner and a short line",
                 "shapes": [
                   {
                     "kind": "arrow",
@@ -45188,7 +45188,7 @@
             "explanation": "A water image flips the figure top to bottom: what was at the top goes to the bottom and left stays left. Only figure C does this; the others are unchanged, mirrored sideways or rotated.",
             "figure": [
               {
-                "alt": "a arrow pointing -60°, a dot near one corner and a short line",
+                "alt": "an arrow pointing -60°, a dot near one corner and a short line",
                 "shapes": [
                   {
                     "kind": "arrow",
@@ -45363,7 +45363,7 @@
             "explanation": "A water image flips the figure top to bottom: what was at the top goes to the bottom and left stays left. Only figure D does this; the others are unchanged, mirrored sideways or rotated.",
             "figure": [
               {
-                "alt": "a arrow pointing 120°, a dot near one corner and a short line",
+                "alt": "an arrow pointing 120°, a dot near one corner and a short line",
                 "shapes": [
                   {
                     "kind": "arrow",
@@ -45538,7 +45538,7 @@
             "explanation": "A mirror on the right flips the figure left to right: what was on the left goes to the right and the top stays at the top. Only figure B does this; the others are unchanged, flipped vertically or rotated.",
             "figure": [
               {
-                "alt": "a arrow pointing down-right, a dot near one corner and a short line",
+                "alt": "an arrow pointing down-right, a dot near one corner and a short line",
                 "shapes": [
                   {
                     "kind": "arrow",
@@ -48834,7 +48834,7 @@
             "explanation": "A mirror on the right flips the figure left to right: what was on the left goes to the right and the top stays at the top. Only figure B does this; the others are unchanged, flipped vertically or rotated.",
             "figure": [
               {
-                "alt": "a arrow pointing 120°, a dot near one corner and a short line",
+                "alt": "an arrow pointing 120°, a dot near one corner and a short line",
                 "shapes": [
                   {
                     "kind": "arrow",
@@ -56230,6 +56230,3650 @@
             }
           }
         ]
+      }
+    },
+    {
+      "slug": "jnvst-mat-6",
+      "examSlug": "jnvst",
+      "category": "ENTRANCE",
+      "kind": "QUIZ",
+      "level": "Class V",
+      "title": "JNVST Mental Ability practice 6: number and letter patterns, water images (संख्या-अक्षर पैटर्न, जल प्रतिबिंब)",
+      "description": "12 pattern-completion questions with numbers and capital letters (the prospectus includes alphabetical and number patterns in Part I), then 8 water-image questions. The same 2 × 2 square with one empty part as the figure questions; every answer follows one rule, explained step by step. Instructions in English and Hindi. Written by SchoolDhundo for practice; these are not official or previous-year questions.",
+      "durationMinutes": 30,
+      "marksPerQuestion": 1.25,
+      "negativeMarks": 0,
+      "displayOrder": 116,
+      "published": true,
+      "reviewedOn": "2026-11-12",
+      "content": {
+        "questions": [
+          {
+            "id": "m1",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "MEDIUM",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 0,
+            "explanation": "Going clockwise from the top-left, each number is double the one before: 7, 14, 28, 56. The bottom-right part needs 28: figure A.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: 7, 14; bottom row: 56, empty. The bottom-right part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "7"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "14"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "56"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "28",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "28"
+                  }
+                ]
+              },
+              {
+                "alt": "35",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "35"
+                  }
+                ]
+              },
+              {
+                "alt": "29",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "29"
+                  }
+                ]
+              },
+              {
+                "alt": "21",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "21"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "ऊपर-बाएँ से दक्षिणावर्त चलने पर हर संख्या पिछली की दुगुनी है: 7, 14, 28, 56। नीचे-दाएँ भाग में 28 चाहिए: आकृति A।"
+            }
+          },
+          {
+            "id": "m2",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "MEDIUM",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 3,
+            "explanation": "In each column the lower number is 5 times the upper one: 8 × 5 = 40 and 12 × 5 = 60. The bottom-left part needs 40: figure D.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: 8, 12; bottom row: empty, 60. The bottom-left part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "8"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "12"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "60"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "41",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "41"
+                  }
+                ]
+              },
+              {
+                "alt": "45",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "45"
+                  }
+                ]
+              },
+              {
+                "alt": "35",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "35"
+                  }
+                ]
+              },
+              {
+                "alt": "40",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "40"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "हर स्तंभ में नीचे की संख्या ऊपर वाली की 5 गुनी है: 8 × 5 = 40 और 12 × 5 = 60। नीचे-बाएँ भाग में 40 चाहिए: आकृति D।"
+            }
+          },
+          {
+            "id": "m3",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "MEDIUM",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 0,
+            "explanation": "Going clockwise from the top-left, each letter is 2 places after the one before in the alphabet (1 letter skipped): R, T, V, X. The bottom-left part needs X: figure A.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: R, T; bottom row: empty, V. The bottom-left part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "R"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "T"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "V"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "X",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "X"
+                  }
+                ]
+              },
+              {
+                "alt": "Z",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "Z"
+                  }
+                ]
+              },
+              {
+                "alt": "Y",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "Y"
+                  }
+                ]
+              },
+              {
+                "alt": "W",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "W"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "ऊपर-बाएँ से दक्षिणावर्त चलने पर हर अक्षर अंग्रेज़ी वर्णमाला में पिछले से 2 स्थान आगे है (1 अक्षर छोड़कर): R, T, V, X। नीचे-बाएँ भाग में X चाहिए: आकृति A।"
+            }
+          },
+          {
+            "id": "m4",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "MEDIUM",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 0,
+            "explanation": "Going clockwise from the top-left, each letter is 3 places after the one before in the alphabet (2 letters skipped): G, J, M, P. The bottom-left part needs P: figure A.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: G, J; bottom row: empty, M. The bottom-left part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "G"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "J"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "M"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "P",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "P"
+                  }
+                ]
+              },
+              {
+                "alt": "O",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "O"
+                  }
+                ]
+              },
+              {
+                "alt": "R",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "R"
+                  }
+                ]
+              },
+              {
+                "alt": "Q",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "Q"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "ऊपर-बाएँ से दक्षिणावर्त चलने पर हर अक्षर अंग्रेज़ी वर्णमाला में पिछले से 3 स्थान आगे है (2 अक्षर छोड़कर): G, J, M, P। नीचे-बाएँ भाग में P चाहिए: आकृति A।"
+            }
+          },
+          {
+            "id": "m5",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "MEDIUM",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 3,
+            "explanation": "In each column the lower number is 4 times the upper one: 10 × 4 = 40 and 3 × 4 = 12. The bottom-right part needs 12: figure D.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: 10, 3; bottom row: 40, empty. The bottom-right part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "10"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "3"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "40"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "16",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "16"
+                  }
+                ]
+              },
+              {
+                "alt": "13",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "13"
+                  }
+                ]
+              },
+              {
+                "alt": "8",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "8"
+                  }
+                ]
+              },
+              {
+                "alt": "12",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "12"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "हर स्तंभ में नीचे की संख्या ऊपर वाली की 4 गुनी है: 10 × 4 = 40 और 3 × 4 = 12। नीचे-दाएँ भाग में 12 चाहिए: आकृति D।"
+            }
+          },
+          {
+            "id": "m6",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "HARD",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 0,
+            "explanation": "In each row the number is the place of the letter in the alphabet (A = 1, B = 2, …): T = 20 and F = 6. The bottom-left part needs F: figure A.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: T, 20; bottom row: empty, 6. The bottom-left part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "T"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "20"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "6"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "F",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "F"
+                  }
+                ]
+              },
+              {
+                "alt": "H",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "H"
+                  }
+                ]
+              },
+              {
+                "alt": "E",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "E"
+                  }
+                ]
+              },
+              {
+                "alt": "G",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "G"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "हर पंक्ति में संख्या उस अक्षर का अंग्रेज़ी वर्णमाला में स्थान है (A = 1, B = 2, …): T = 20 और F = 6। नीचे-बाएँ भाग में F चाहिए: आकृति A।"
+            }
+          },
+          {
+            "id": "m7",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "EASY",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 1,
+            "explanation": "Going clockwise from the top-left, each number is 2 more than the one before: 20, 22, 24, 26. The bottom-right part needs 24: figure B.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: 20, 22; bottom row: 26, empty. The bottom-right part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "20"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "22"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "26"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "26",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "26"
+                  }
+                ]
+              },
+              {
+                "alt": "24",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "24"
+                  }
+                ]
+              },
+              {
+                "alt": "25",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "25"
+                  }
+                ]
+              },
+              {
+                "alt": "22",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "22"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "ऊपर-बाएँ से दक्षिणावर्त चलने पर हर संख्या पिछली से 2 अधिक है: 20, 22, 24, 26। नीचे-दाएँ भाग में 24 चाहिए: आकृति B।"
+            }
+          },
+          {
+            "id": "m8",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "HARD",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 1,
+            "explanation": "In each row the number is the place of the letter in the alphabet (A = 1, B = 2, …): J = 10 and L = 12. The bottom-right part needs 12: figure B.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: J, 10; bottom row: L, empty. The bottom-right part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "J"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "10"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "L"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "13",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "13"
+                  }
+                ]
+              },
+              {
+                "alt": "12",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "12"
+                  }
+                ]
+              },
+              {
+                "alt": "11",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "11"
+                  }
+                ]
+              },
+              {
+                "alt": "14",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "14"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "हर पंक्ति में संख्या उस अक्षर का अंग्रेज़ी वर्णमाला में स्थान है (A = 1, B = 2, …): J = 10 और L = 12। नीचे-दाएँ भाग में 12 चाहिए: आकृति B।"
+            }
+          },
+          {
+            "id": "m9",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "EASY",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 3,
+            "explanation": "Going clockwise from the top-left, each number is 9 more than the one before: 30, 39, 48, 57. The bottom-right part needs 48: figure D.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: 30, 39; bottom row: 57, empty. The bottom-right part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "30"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "39"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "57"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "57",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "57"
+                  }
+                ]
+              },
+              {
+                "alt": "49",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "49"
+                  }
+                ]
+              },
+              {
+                "alt": "39",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "39"
+                  }
+                ]
+              },
+              {
+                "alt": "48",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "48"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "ऊपर-बाएँ से दक्षिणावर्त चलने पर हर संख्या पिछली से 9 अधिक है: 30, 39, 48, 57। नीचे-दाएँ भाग में 48 चाहिए: आकृति D।"
+            }
+          },
+          {
+            "id": "m10",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "MEDIUM",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 0,
+            "explanation": "Going clockwise from the top-left, each number is double the one before: 12, 24, 48, 96. The top-right part needs 24: figure A.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: 12, empty; bottom row: 96, 48. The top-right part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "12"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "96"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "48"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "24",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "24"
+                  }
+                ]
+              },
+              {
+                "alt": "36",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "36"
+                  }
+                ]
+              },
+              {
+                "alt": "12",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "12"
+                  }
+                ]
+              },
+              {
+                "alt": "25",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "25"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "ऊपर-बाएँ से दक्षिणावर्त चलने पर हर संख्या पिछली की दुगुनी है: 12, 24, 48, 96। ऊपर-दाएँ भाग में 24 चाहिए: आकृति A।"
+            }
+          },
+          {
+            "id": "m11",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "MEDIUM",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 1,
+            "explanation": "In each column the lower number is 2 times the upper one: 9 × 2 = 18 and 2 × 2 = 4. The top-right part needs 2: figure B.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: 9, empty; bottom row: 18, 4. The top-right part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "9"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "18"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "4"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "4",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "4"
+                  }
+                ]
+              },
+              {
+                "alt": "2",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "2"
+                  }
+                ]
+              },
+              {
+                "alt": "3",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "3"
+                  }
+                ]
+              },
+              {
+                "alt": "1",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "1"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "हर स्तंभ में नीचे की संख्या ऊपर वाली की 2 गुनी है: 9 × 2 = 18 और 2 × 2 = 4। ऊपर-दाएँ भाग में 2 चाहिए: आकृति B।"
+            }
+          },
+          {
+            "id": "m12",
+            "section": "Mental Ability",
+            "topic": "Number and letter patterns",
+            "difficulty": "EASY",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 2,
+            "explanation": "Going clockwise from the top-left, each number is 9 more than the one before: 6, 15, 24, 33. The top-left part needs 6: figure C.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: empty, 15; bottom row: 33, 24. The top-left part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "15"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "33"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "24"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "5",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "5"
+                  }
+                ]
+              },
+              {
+                "alt": "15",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "15"
+                  }
+                ]
+              },
+              {
+                "alt": "6",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "6"
+                  }
+                ]
+              },
+              {
+                "alt": "7",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "7"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "ऊपर-बाएँ से दक्षिणावर्त चलने पर हर संख्या पिछली से 9 अधिक है: 6, 15, 24, 33। ऊपर-बाएँ भाग में 6 चाहिए: आकृति C।"
+            }
+          },
+          {
+            "id": "m13",
+            "section": "Mental Ability",
+            "topic": "Water image",
+            "difficulty": "MEDIUM",
+            "prompt": "The problem figure is placed on still water along its lower edge. Which answer figure is its water image?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 2,
+            "explanation": "A water image flips the figure top to bottom: what was at the top goes to the bottom and left stays left. Only figure C does this; the others are unchanged, mirrored sideways or rotated.",
+            "figure": [
+              {
+                "alt": "an arrow pointing -60°, a dot near one corner and a short line",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": -60,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 0,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "the figure unchanged",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": -60,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 0,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure turned upside down (rotated 180°)",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 56,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": 120,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": 180,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure flipped top to bottom",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 44,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": -120,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": 180,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure flipped left to right",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 56,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": 60,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 0,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृति को उसके निचले किनारे के साथ शांत जल पर रखा गया है। कौन-सी उत्तर आकृति उसका जल प्रतिबिंब है?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "जल प्रतिबिंब में आकृति ऊपर-नीचे उलट जाती है: ऊपर का भाग नीचे जाता है और बायाँ बायाँ ही रहता है। केवल आकृति C ऐसी है।"
+            }
+          },
+          {
+            "id": "m14",
+            "section": "Mental Ability",
+            "topic": "Water image",
+            "difficulty": "MEDIUM",
+            "prompt": "The problem figure is placed on still water along its lower edge. Which answer figure is its water image?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 0,
+            "explanation": "A water image flips the figure top to bottom: what was at the top goes to the bottom and left stays left. Only figure A does this; the others are unchanged, mirrored sideways or rotated.",
+            "figure": [
+              {
+                "alt": "an arrow pointing up-right, a dot near one corner and a short line",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": 45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 0,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "the figure flipped top to bottom",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 44,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": 135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": 180,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure turned upside down (rotated 180°)",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 56,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": -135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": 180,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure unchanged",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": 45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 0,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure flipped left to right",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 56,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": -45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 0,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृति को उसके निचले किनारे के साथ शांत जल पर रखा गया है। कौन-सी उत्तर आकृति उसका जल प्रतिबिंब है?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "जल प्रतिबिंब में आकृति ऊपर-नीचे उलट जाती है: ऊपर का भाग नीचे जाता है और बायाँ बायाँ ही रहता है। केवल आकृति A ऐसी है।"
+            }
+          },
+          {
+            "id": "m15",
+            "section": "Mental Ability",
+            "topic": "Water image",
+            "difficulty": "MEDIUM",
+            "prompt": "The problem figure is placed on still water along its lower edge. Which answer figure is its water image?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 0,
+            "explanation": "A water image flips the figure top to bottom: what was at the top goes to the bottom and left stays left. Only figure A does this; the others are unchanged, mirrored sideways or rotated.",
+            "figure": [
+              {
+                "alt": "a triangle pointing 150°, a dot near one corner and a short line",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": 150,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 0,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "the figure flipped top to bottom",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 44,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": 30,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": 180,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure flipped left to right",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 56,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": -150,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 0,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure unchanged",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": 150,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 0,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure turned upside down (rotated 180°)",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 56,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": -30,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": 180,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृति को उसके निचले किनारे के साथ शांत जल पर रखा गया है। कौन-सी उत्तर आकृति उसका जल प्रतिबिंब है?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "जल प्रतिबिंब में आकृति ऊपर-नीचे उलट जाती है: ऊपर का भाग नीचे जाता है और बायाँ बायाँ ही रहता है। केवल आकृति A ऐसी है।"
+            }
+          },
+          {
+            "id": "m16",
+            "section": "Mental Ability",
+            "topic": "Water image",
+            "difficulty": "MEDIUM",
+            "prompt": "The problem figure is placed on still water along its lower edge. Which answer figure is its water image?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 0,
+            "explanation": "A water image flips the figure top to bottom: what was at the top goes to the bottom and left stays left. Only figure A does this; the others are unchanged, mirrored sideways or rotated.",
+            "figure": [
+              {
+                "alt": "an arrow pointing -60°, a dot near one corner and a short line",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": -60,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 90,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "the figure flipped top to bottom",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 44,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": -120,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": 90,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure flipped left to right",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 56,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": 60,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": -90,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure unchanged",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": -60,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 90,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure turned upside down (rotated 180°)",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 56,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": 120,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": -90,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृति को उसके निचले किनारे के साथ शांत जल पर रखा गया है। कौन-सी उत्तर आकृति उसका जल प्रतिबिंब है?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "जल प्रतिबिंब में आकृति ऊपर-नीचे उलट जाती है: ऊपर का भाग नीचे जाता है और बायाँ बायाँ ही रहता है। केवल आकृति A ऐसी है।"
+            }
+          },
+          {
+            "id": "m17",
+            "section": "Mental Ability",
+            "topic": "Water image",
+            "difficulty": "MEDIUM",
+            "prompt": "The problem figure is placed on still water along its lower edge. Which answer figure is its water image?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 3,
+            "explanation": "A water image flips the figure top to bottom: what was at the top goes to the bottom and left stays left. Only figure D does this; the others are unchanged, mirrored sideways or rotated.",
+            "figure": [
+              {
+                "alt": "a triangle pointing down-right, a dot near one corner and a short line",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": 135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 45,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "the figure turned upside down (rotated 180°)",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 56,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": -45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": -135,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure flipped left to right",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 56,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": -135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": -45,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure unchanged",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": 135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 45,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure flipped top to bottom",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 44,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": 45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": 135,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृति को उसके निचले किनारे के साथ शांत जल पर रखा गया है। कौन-सी उत्तर आकृति उसका जल प्रतिबिंब है?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "जल प्रतिबिंब में आकृति ऊपर-नीचे उलट जाती है: ऊपर का भाग नीचे जाता है और बायाँ बायाँ ही रहता है। केवल आकृति D ऐसी है।"
+            }
+          },
+          {
+            "id": "m18",
+            "section": "Mental Ability",
+            "topic": "Water image",
+            "difficulty": "MEDIUM",
+            "prompt": "The problem figure is placed on still water along its lower edge. Which answer figure is its water image?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 1,
+            "explanation": "A water image flips the figure top to bottom: what was at the top goes to the bottom and left stays left. Only figure B does this; the others are unchanged, mirrored sideways or rotated.",
+            "figure": [
+              {
+                "alt": "an arrow pointing down-right, a dot near one corner and a short line",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": 135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 90,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "the figure turned upside down (rotated 180°)",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 56,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": -45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": -90,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure flipped top to bottom",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 44,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": 45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": 90,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure unchanged",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": 135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 90,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure flipped left to right",
+                "shapes": [
+                  {
+                    "kind": "arrow",
+                    "x": 56,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": -135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": -90,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृति को उसके निचले किनारे के साथ शांत जल पर रखा गया है। कौन-सी उत्तर आकृति उसका जल प्रतिबिंब है?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "जल प्रतिबिंब में आकृति ऊपर-नीचे उलट जाती है: ऊपर का भाग नीचे जाता है और बायाँ बायाँ ही रहता है। केवल आकृति B ऐसी है।"
+            }
+          },
+          {
+            "id": "m19",
+            "section": "Mental Ability",
+            "topic": "Water image",
+            "difficulty": "MEDIUM",
+            "prompt": "The problem figure is placed on still water along its lower edge. Which answer figure is its water image?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 0,
+            "explanation": "A water image flips the figure top to bottom: what was at the top goes to the bottom and left stays left. Only figure A does this; the others are unchanged, mirrored sideways or rotated.",
+            "figure": [
+              {
+                "alt": "a triangle pointing -30°, a dot near one corner and a short line",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": -30,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 90,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "the figure flipped top to bottom",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 44,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": -150,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": 90,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure unchanged",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": -30,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 90,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure turned upside down (rotated 180°)",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 56,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": 150,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": -90,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure flipped left to right",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 56,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": 30,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": -90,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृति को उसके निचले किनारे के साथ शांत जल पर रखा गया है। कौन-सी उत्तर आकृति उसका जल प्रतिबिंब है?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "जल प्रतिबिंब में आकृति ऊपर-नीचे उलट जाती है: ऊपर का भाग नीचे जाता है और बायाँ बायाँ ही रहता है। केवल आकृति A ऐसी है।"
+            }
+          },
+          {
+            "id": "m20",
+            "section": "Mental Ability",
+            "topic": "Water image",
+            "difficulty": "MEDIUM",
+            "prompt": "The problem figure is placed on still water along its lower edge. Which answer figure is its water image?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 1,
+            "explanation": "A water image flips the figure top to bottom: what was at the top goes to the bottom and left stays left. Only figure B does this; the others are unchanged, mirrored sideways or rotated.",
+            "figure": [
+              {
+                "alt": "a triangle pointing 150°, a dot near one corner and a short line",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": 150,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 0,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "the figure turned upside down (rotated 180°)",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 56,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": -30,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": 180,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure flipped top to bottom",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 44,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": 30,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": 180,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure flipped left to right",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 56,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": -150,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 0,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure unchanged",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": 150,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 0,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृति को उसके निचले किनारे के साथ शांत जल पर रखा गया है। कौन-सी उत्तर आकृति उसका जल प्रतिबिंब है?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "जल प्रतिबिंब में आकृति ऊपर-नीचे उलट जाती है: ऊपर का भाग नीचे जाता है और बायाँ बायाँ ही रहता है। केवल आकृति B ऐसी है।"
+            }
+          }
+        ],
+        "passages": []
+      }
+    },
+    {
+      "slug": "jnvst-arithmetic-6",
+      "examSlug": "jnvst",
+      "category": "ENTRANCE",
+      "kind": "QUIZ",
+      "level": "Class V",
+      "title": "JNVST Arithmetic practice 6: factors, simplification, data handling (गुणनखंड, सरलीकरण, आँकड़े)",
+      "description": "20 questions on three prospectus topics that students find hardest: factors and multiples (HCF, LCM, primes, divisibility), simplification with brackets and the order of operations, and reading bar graphs, tables and pictographs. The real section allows 30 minutes. In English and Hindi, every answer worked out. Written by SchoolDhundo for practice; these are not official or previous-year questions.",
+      "durationMinutes": 30,
+      "marksPerQuestion": 1.25,
+      "negativeMarks": 0,
+      "displayOrder": 136,
+      "published": true,
+      "reviewedOn": "2026-11-12",
+      "content": {
+        "questions": [
+          {
+            "id": "a1",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the smallest number that is a multiple of both 14 and 9?",
+            "options": [
+              "23",
+              "252",
+              "1",
+              "126"
+            ],
+            "answer": 3,
+            "explanation": "14 and 9 have no common factor except 1, so the LCM is 14 × 9 = 126.",
+            "hi": {
+              "prompt": "वह सबसे छोटी संख्या कौन-सी है जो 14 और 9 दोनों का गुणज है?",
+              "options": [
+                "23",
+                "252",
+                "1",
+                "126"
+              ],
+              "explanation": "14 और 9 में 1 के अलावा कोई उभयनिष्ठ गुणनखंड नहीं है, इसलिए ल.स. = 14 × 9 = 126।"
+            }
+          },
+          {
+            "id": "a2",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the HCF (greatest common factor) of 36 and 108?",
+            "options": [
+              "108",
+              "72",
+              "18",
+              "36"
+            ],
+            "answer": 3,
+            "explanation": "Factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36. Factors of 108: 1, 2, 3, 4, 6, 9, 12, 18, 27, 36, 54, 108. The greatest common one is 36.",
+            "hi": {
+              "prompt": "36 और 108 का म.स. (महत्तम समापवर्तक) क्या है?",
+              "options": [
+                "108",
+                "72",
+                "18",
+                "36"
+              ],
+              "explanation": "36 के गुणनखंड: 1, 2, 3, 4, 6, 9, 12, 18, 36। 108 के गुणनखंड: 1, 2, 3, 4, 6, 9, 12, 18, 27, 36, 54, 108। सबसे बड़ा उभयनिष्ठ गुणनखंड 36 है।"
+            }
+          },
+          {
+            "id": "a3",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the prime factorisation of 216?",
+            "options": [
+              "2 × 2 × 2 × 3 × 3 × 6",
+              "2 × 2 × 2 × 3 × 9",
+              "2 × 108",
+              "2 × 2 × 2 × 3 × 3 × 3"
+            ],
+            "answer": 3,
+            "explanation": "Divide by the smallest prime again and again: 216 = 2 × 2 × 2 × 3 × 3 × 3. Every factor is prime and the product is 216.",
+            "hi": {
+              "prompt": "216 का अभाज्य गुणनखंडन क्या है?",
+              "options": [
+                "2 × 2 × 2 × 3 × 3 × 6",
+                "2 × 2 × 2 × 3 × 9",
+                "2 × 108",
+                "2 × 2 × 2 × 3 × 3 × 3"
+              ],
+              "explanation": "सबसे छोटे अभाज्य से बार-बार भाग दीजिए: 216 = 2 × 2 × 2 × 3 × 3 × 3। प्रत्येक गुणनखंड अभाज्य है और गुणनफल 216 है।"
+            }
+          },
+          {
+            "id": "a4",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "EASY",
+            "prompt": "Which of these is a prime number?",
+            "options": [
+              "25",
+              "27",
+              "21",
+              "23"
+            ],
+            "answer": 3,
+            "explanation": "23 has only two factors, 1 and 23. The others have more: for example 25 = 5 × 5.",
+            "hi": {
+              "prompt": "इनमें से कौन-सी संख्या अभाज्य है?",
+              "options": [
+                "25",
+                "27",
+                "21",
+                "23"
+              ],
+              "explanation": "23 के केवल दो गुणनखंड हैं, 1 और 23। बाकी के अधिक हैं: जैसे 25 = 5 × 5।"
+            }
+          },
+          {
+            "id": "a5",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these numbers is divisible by 6?",
+            "options": [
+              "3,709",
+              "3,710",
+              "3,713",
+              "3,708"
+            ],
+            "answer": 3,
+            "explanation": "A number is divisible by 6 when it is even and the sum of its digits is divisible by 3. Only 3,708 passes: 3,708 ÷ 6 = 618.",
+            "hi": {
+              "prompt": "इनमें से कौन-सी संख्या 6 से विभाज्य है?",
+              "options": [
+                "3,709",
+                "3,710",
+                "3,713",
+                "3,708"
+              ],
+              "explanation": "कोई संख्या 6 से विभाज्य होती है जब वह सम हो और अंकों का योग 3 से विभाज्य हो। केवल 3,708 ऐसी है: 3,708 ÷ 6 = 618।"
+            }
+          },
+          {
+            "id": "a6",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the smallest number that is a multiple of both 6 and 7?",
+            "options": [
+              "13",
+              "84",
+              "1",
+              "42"
+            ],
+            "answer": 3,
+            "explanation": "6 and 7 have no common factor except 1, so the LCM is 6 × 7 = 42.",
+            "hi": {
+              "prompt": "वह सबसे छोटी संख्या कौन-सी है जो 6 और 7 दोनों का गुणज है?",
+              "options": [
+                "13",
+                "84",
+                "1",
+                "42"
+              ],
+              "explanation": "6 और 7 में 1 के अलावा कोई उभयनिष्ठ गुणनखंड नहीं है, इसलिए ल.स. = 6 × 7 = 42।"
+            }
+          },
+          {
+            "id": "a7",
+            "section": "Arithmetic",
+            "topic": "Factors and multiples",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the HCF (greatest common factor) of 72 and 108?",
+            "options": [
+              "216",
+              "72",
+              "18",
+              "36"
+            ],
+            "answer": 3,
+            "explanation": "Factors of 72: 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72. Factors of 108: 1, 2, 3, 4, 6, 9, 12, 18, 27, 36, 54, 108. The greatest common one is 36.",
+            "hi": {
+              "prompt": "72 और 108 का म.स. (महत्तम समापवर्तक) क्या है?",
+              "options": [
+                "216",
+                "72",
+                "18",
+                "36"
+              ],
+              "explanation": "72 के गुणनखंड: 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72। 108 के गुणनखंड: 1, 2, 3, 4, 6, 9, 12, 18, 27, 36, 54, 108। सबसे बड़ा उभयनिष्ठ गुणनखंड 36 है।"
+            }
+          },
+          {
+            "id": "a8",
+            "section": "Arithmetic",
+            "topic": "Simplification",
+            "difficulty": "MEDIUM",
+            "prompt": "Simplify: 12 + 8 × 2 − 27",
+            "options": [
+              "1",
+              "13",
+              "-188",
+              "55"
+            ],
+            "answer": 0,
+            "explanation": "Multiply first: 8 × 2 = 16. Then 12 + 16 − 27 = 1.",
+            "hi": {
+              "prompt": "सरल कीजिए: 12 + 8 × 2 − 27",
+              "options": [
+                "1",
+                "13",
+                "-188",
+                "55"
+              ],
+              "explanation": "पहले गुणा: 8 × 2 = 16। फिर 12 + 16 − 27 = 1।"
+            }
+          },
+          {
+            "id": "a9",
+            "section": "Arithmetic",
+            "topic": "Simplification",
+            "difficulty": "HARD",
+            "prompt": "Simplify: (7 + 5) × 6 − 18 ÷ 3",
+            "options": [
+              "31",
+              "78",
+              "0",
+              "66"
+            ],
+            "answer": 3,
+            "explanation": "Brackets first: 7 + 5 = 12. Then 12 × 6 = 72 and 18 ÷ 3 = 6. Finally 72 − 6 = 66.",
+            "hi": {
+              "prompt": "सरल कीजिए: (7 + 5) × 6 − 18 ÷ 3",
+              "options": [
+                "31",
+                "78",
+                "0",
+                "66"
+              ],
+              "explanation": "पहले कोष्ठक: 7 + 5 = 12। फिर 12 × 6 = 72 और 18 ÷ 3 = 6। अंत में 72 − 6 = 66।"
+            }
+          },
+          {
+            "id": "a10",
+            "section": "Arithmetic",
+            "topic": "Simplification",
+            "difficulty": "HARD",
+            "prompt": "Simplify: 36 − [(13 − 4) × 3]",
+            "options": [
+              "11",
+              "81",
+              "9",
+              "-15"
+            ],
+            "answer": 2,
+            "explanation": "Innermost first: 13 − 4 = 9; then × 3 = 27; then 36 − 27 = 9.",
+            "hi": {
+              "prompt": "सरल कीजिए: 36 − [(13 − 4) × 3]",
+              "options": [
+                "11",
+                "81",
+                "9",
+                "-15"
+              ],
+              "explanation": "सबसे भीतर का कोष्ठक पहले: 13 − 4 = 9; फिर × 3 = 27; फिर 36 − 27 = 9।"
+            }
+          },
+          {
+            "id": "a11",
+            "section": "Arithmetic",
+            "topic": "Simplification",
+            "difficulty": "MEDIUM",
+            "prompt": "Simplify: 46 + 6 × 6 − 18",
+            "options": [
+              "294",
+              "64",
+              "-26",
+              "100"
+            ],
+            "answer": 1,
+            "explanation": "Multiply first: 6 × 6 = 36. Then 46 + 36 − 18 = 64.",
+            "hi": {
+              "prompt": "सरल कीजिए: 46 + 6 × 6 − 18",
+              "options": [
+                "294",
+                "64",
+                "-26",
+                "100"
+              ],
+              "explanation": "पहले गुणा: 6 × 6 = 36। फिर 46 + 36 − 18 = 64।"
+            }
+          },
+          {
+            "id": "a12",
+            "section": "Arithmetic",
+            "topic": "Simplification",
+            "difficulty": "HARD",
+            "prompt": "Simplify: (10 + 8) × 11 − 44 ÷ 4",
+            "options": [
+              "187",
+              "87",
+              "209",
+              "0"
+            ],
+            "answer": 0,
+            "explanation": "Brackets first: 10 + 8 = 18. Then 18 × 11 = 198 and 44 ÷ 4 = 11. Finally 198 − 11 = 187.",
+            "hi": {
+              "prompt": "सरल कीजिए: (10 + 8) × 11 − 44 ÷ 4",
+              "options": [
+                "187",
+                "87",
+                "209",
+                "0"
+              ],
+              "explanation": "पहले कोष्ठक: 10 + 8 = 18। फिर 18 × 11 = 198 और 44 ÷ 4 = 11। अंत में 198 − 11 = 187।"
+            }
+          },
+          {
+            "id": "a13",
+            "section": "Arithmetic",
+            "topic": "Simplification",
+            "difficulty": "HARD",
+            "prompt": "Simplify: 31 − [(8 − 4) × 4]",
+            "options": [
+              "15",
+              "7",
+              "108",
+              "-17"
+            ],
+            "answer": 0,
+            "explanation": "Innermost first: 8 − 4 = 4; then × 4 = 16; then 31 − 16 = 15.",
+            "hi": {
+              "prompt": "सरल कीजिए: 31 − [(8 − 4) × 4]",
+              "options": [
+                "15",
+                "7",
+                "108",
+                "-17"
+              ],
+              "explanation": "सबसे भीतर का कोष्ठक पहले: 8 − 4 = 4; फिर × 4 = 16; फिर 31 − 16 = 15।"
+            }
+          },
+          {
+            "id": "a14",
+            "section": "Arithmetic",
+            "topic": "Simplification",
+            "difficulty": "MEDIUM",
+            "prompt": "Simplify: 43 + 5 × 7 − 25",
+            "options": [
+              "311",
+              "-47",
+              "103",
+              "53"
+            ],
+            "answer": 3,
+            "explanation": "Multiply first: 5 × 7 = 35. Then 43 + 35 − 25 = 53.",
+            "hi": {
+              "prompt": "सरल कीजिए: 43 + 5 × 7 − 25",
+              "options": [
+                "311",
+                "-47",
+                "103",
+                "53"
+              ],
+              "explanation": "पहले गुणा: 5 × 7 = 35। फिर 43 + 35 − 25 = 53।"
+            }
+          },
+          {
+            "id": "a15",
+            "section": "Arithmetic",
+            "topic": "Data handling",
+            "difficulty": "MEDIUM",
+            "prompt": "In a pictograph of books sold, each ■ stands for 10 books. Monday: ■■; Tuesday: ■■■■■; Wednesday: ■■; Thursday: ■■; Friday: ■■■■■. How many books were sold in all?",
+            "options": [
+              "16",
+              "170",
+              "150",
+              "160"
+            ],
+            "answer": 3,
+            "explanation": "Total symbols = 2 + 5 + 2 + 2 + 5 = 16; 16 × 10 = 160 books.",
+            "hi": {
+              "prompt": "बेची गई पुस्तकों के चित्रालेख में प्रत्येक ■ 10 पुस्तकों को दर्शाता है। सोमवार: ■■; मंगलवार: ■■■■■; बुधवार: ■■; गुरुवार: ■■; शुक्रवार: ■■■■■। कुल कितनी पुस्तकें बिकीं?",
+              "options": [
+                "16",
+                "170",
+                "150",
+                "160"
+              ],
+              "explanation": "कुल चिह्न = 2 + 5 + 2 + 2 + 5 = 16; 16 × 10 = 160 पुस्तकें।"
+            }
+          },
+          {
+            "id": "a16",
+            "section": "Arithmetic",
+            "topic": "Data handling",
+            "difficulty": "EASY",
+            "prompt": "Arjun's marks out of 100 are: English 45, Hindi 35, Maths 75, EVS 75. What is the total?",
+            "options": [
+              "230",
+              "235",
+              "220",
+              "240"
+            ],
+            "answer": 0,
+            "explanation": "45 + 35 + 75 + 75 = 230.",
+            "hi": {
+              "prompt": "अर्जुन के 100 में से अंक हैं: अंग्रेज़ी 45, हिंदी 35, गणित 75, पर्यावरण अध्ययन 75। कुल योग क्या है?",
+              "options": [
+                "230",
+                "235",
+                "220",
+                "240"
+              ],
+              "explanation": "45 + 35 + 75 + 75 = 230।"
+            }
+          },
+          {
+            "id": "a17",
+            "section": "Arithmetic",
+            "topic": "Data handling",
+            "difficulty": "MEDIUM",
+            "prompt": "A bar graph shows the favourite fruit of a class (number of students): Mango 16, Apple 16, Banana 24, Guava 16, Orange 4. How many students are there in the class?",
+            "options": [
+              "52",
+              "78",
+              "24",
+              "76"
+            ],
+            "answer": 3,
+            "explanation": "Add all the bars: 16 + 16 + 24 + 16 + 4 = 76.",
+            "hi": {
+              "prompt": "एक दंड आलेख कक्षा के पसंदीदा फल (विद्यार्थियों की संख्या) दिखाता है: आम 16, सेब 16, केला 24, अमरूद 16, संतरा 4। कक्षा में कुल कितने विद्यार्थी हैं?",
+              "options": [
+                "52",
+                "78",
+                "24",
+                "76"
+              ],
+              "explanation": "सभी दंड जोड़िए: 16 + 16 + 24 + 16 + 4 = 76।"
+            }
+          },
+          {
+            "id": "a18",
+            "section": "Arithmetic",
+            "topic": "Data handling",
+            "difficulty": "MEDIUM",
+            "prompt": "In a pictograph of books sold, each ■ stands for 5 books. Monday: ■■■■■■; Tuesday: ■; Wednesday: ■; Thursday: ■; Friday: ■■■■■. How many books were sold in all?",
+            "options": [
+              "14",
+              "75",
+              "65",
+              "70"
+            ],
+            "answer": 3,
+            "explanation": "Total symbols = 6 + 1 + 1 + 1 + 5 = 14; 14 × 5 = 70 books.",
+            "hi": {
+              "prompt": "बेची गई पुस्तकों के चित्रालेख में प्रत्येक ■ 5 पुस्तकों को दर्शाता है। सोमवार: ■■■■■■; मंगलवार: ■; बुधवार: ■; गुरुवार: ■; शुक्रवार: ■■■■■। कुल कितनी पुस्तकें बिकीं?",
+              "options": [
+                "14",
+                "75",
+                "65",
+                "70"
+              ],
+              "explanation": "कुल चिह्न = 6 + 1 + 1 + 1 + 5 = 14; 14 × 5 = 70 पुस्तकें।"
+            }
+          },
+          {
+            "id": "a19",
+            "section": "Arithmetic",
+            "topic": "Data handling",
+            "difficulty": "EASY",
+            "prompt": "Ravi's marks out of 100 are: English 35, Hindi 70, Maths 70, EVS 35. What is the total?",
+            "options": [
+              "210",
+              "215",
+              "200",
+              "220"
+            ],
+            "answer": 0,
+            "explanation": "35 + 70 + 70 + 35 = 210.",
+            "hi": {
+              "prompt": "रवि के 100 में से अंक हैं: अंग्रेज़ी 35, हिंदी 70, गणित 70, पर्यावरण अध्ययन 35। कुल योग क्या है?",
+              "options": [
+                "210",
+                "215",
+                "200",
+                "220"
+              ],
+              "explanation": "35 + 70 + 70 + 35 = 210।"
+            }
+          },
+          {
+            "id": "a20",
+            "section": "Arithmetic",
+            "topic": "Data handling",
+            "difficulty": "MEDIUM",
+            "prompt": "A bar graph shows the favourite fruit of a class (number of students): Mango 26, Apple 24, Banana 20, Guava 22, Orange 6. How many students are there in the class?",
+            "options": [
+              "72",
+              "98",
+              "100",
+              "26"
+            ],
+            "answer": 1,
+            "explanation": "Add all the bars: 26 + 24 + 20 + 22 + 6 = 98.",
+            "hi": {
+              "prompt": "एक दंड आलेख कक्षा के पसंदीदा फल (विद्यार्थियों की संख्या) दिखाता है: आम 26, सेब 24, केला 20, अमरूद 22, संतरा 6। कक्षा में कुल कितने विद्यार्थी हैं?",
+              "options": [
+                "72",
+                "98",
+                "100",
+                "26"
+              ],
+              "explanation": "सभी दंड जोड़िए: 26 + 24 + 20 + 22 + 6 = 98।"
+            }
+          }
+        ],
+        "passages": []
       }
     },
     {

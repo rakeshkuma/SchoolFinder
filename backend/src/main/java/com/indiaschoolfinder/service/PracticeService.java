@@ -420,6 +420,14 @@ public class PracticeService {
             if (q.optionFigures() != null && q.optionFigures().size() != q.options().size()) {
                 throw new BusinessValidationException(at, "question '" + q.id() + "' needs one figure per option");
             }
+            // A "text" shape (number and letter patterns) must carry its characters; no other shape may carry any.
+            java.util.stream.Stream<PracticeContent.Figure> figures = java.util.stream.Stream.concat(
+                    q.figure() == null ? java.util.stream.Stream.empty() : q.figure().stream(),
+                    q.optionFigures() == null ? java.util.stream.Stream.empty() : q.optionFigures().stream());
+            if (figures.filter(java.util.Objects::nonNull).flatMap(f -> f.shapes().stream()).filter(java.util.Objects::nonNull)
+                    .anyMatch(s -> "text".equals(s.kind()) != (s.text() != null))) {
+                throw new BusinessValidationException(at, "question '" + q.id() + "' has a text shape without text, or text on another shape");
+            }
             if (q.passageId() != null && !passageIds.contains(q.passageId())) {
                 throw new BusinessValidationException(at, "question '" + q.id() + "' refers to a missing passage");
             }

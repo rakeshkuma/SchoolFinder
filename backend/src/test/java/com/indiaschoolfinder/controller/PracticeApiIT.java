@@ -169,6 +169,30 @@ class PracticeApiIT extends AbstractIntegrationTest {
         mockMvc.perform(get("/api/v1/practice-sets/figs-ok"))
                 .andExpect(jsonPath("$.questions[0].optionFigures.length()").value(4))
                 .andExpect(jsonPath("$.questions[0].figure[0].shapes[0].kind").value("circle"));
+        // Number and letter patterns: a "text" shape shows up to three capitals or digits, never words or markup.
+        java.util.function.Function<Map<String, Object>, Map<String, Object>> withShape = s -> {
+            Map<String, Object> f = Map.of("alt", "17", "shapes", List.of(s));
+            Map<String, Object> q = new java.util.HashMap<>(q("t", "Mental Ability", 0));
+            q.put("figure", List.of(f));
+            q.put("optionFigures", List.of(f, f, f, f));
+            return q;
+        };
+        Map<String, Object> text = new java.util.HashMap<>(shape);
+        text.put("kind", "text");
+        text.put("text", "17");
+        importJson(Map.of("sets", List.of(set("text-ok", "QUIZ", null, List.of(withShape.apply(text)))))).andExpect(status().isOk());
+        mockMvc.perform(get("/api/v1/practice-sets/text-ok")).andExpect(jsonPath("$.questions[0].figure[0].shapes[0].text").value("17"));
+        for (Object bad : new Object[] {"<b>", "ABCD", "ab", ""}) {
+            Map<String, Object> s = new java.util.HashMap<>(text);
+            s.put("text", bad);
+            importJson(Map.of("sets", List.of(set("text-bad", "QUIZ", null, List.of(withShape.apply(s)))))).andExpect(status().isBadRequest());
+        }
+        Map<String, Object> noText = new java.util.HashMap<>(text);
+        noText.remove("text");
+        importJson(Map.of("sets", List.of(set("text-bad", "QUIZ", null, List.of(withShape.apply(noText)))))).andExpect(status().isBadRequest());
+        Map<String, Object> circleWithText = new java.util.HashMap<>(shape);
+        circleWithText.put("text", "A");
+        importJson(Map.of("sets", List.of(set("text-bad", "QUIZ", null, List.of(withShape.apply(circleWithText)))))).andExpect(status().isBadRequest());
         mockMvc.perform(post("/api/v1/admin/practice-sets/import").contentType(MediaType.APPLICATION_JSON)
                 .content(json(Map.of("sets", List.of())))).andExpect(status().isUnauthorized());
     }

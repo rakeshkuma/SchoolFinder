@@ -30,6 +30,8 @@ const PROMPTS = {
     'समस्या आकृति के दाएँ किनारे पर एक दर्पण रखा है। कौन-सी उत्तर आकृति उसका सही दर्पण प्रतिबिंब है?'],
   water: ['The problem figure is placed on still water along its lower edge. Which answer figure is its water image?',
     'समस्या आकृति को उसके निचले किनारे के साथ शांत जल पर रखा गया है। कौन-सी उत्तर आकृति उसका जल प्रतिबिंब है?'],
+  alnum: ['The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?',
+    'वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?'],
   embedded: ['The problem figure is hidden in exactly one of the answer figures, the same size and the same way up. Which one?',
     'समस्या आकृति उत्तर आकृतियों में से ठीक एक में, उसी आकार और उसी दिशा में, छिपी है। कौन-सी?'],
 };
@@ -199,8 +201,8 @@ export function completeQuestion(r) {
 }
 
 // ── Part IV: mirror and water images ─────────────────────────────────────────────────────────────────────────────
-export function mirrorQuestion(r) {
-  const isWater = r() < 0.4;
+export function mirrorQuestion(r, onlyWater = false) {
+  const isWater = onlyWater || r() < 0.4; // the forced form is used only by the later top-up sets, so earlier sets keep their draws
   const main = pick(r, ['arrow', 'triangle']);
   const angle = pick(r, [30, 45, 60, 120, 135, 150, -30, -60]);
   const corner = pick(r, [[22, 22], [78, 22], [22, 78], [78, 78]]);
@@ -255,6 +257,70 @@ export function embeddedQuestion(r) {
   return build('embedded', 'Embedded figure', 'MEDIUM', [problem], false, o, (L) => `पूरी समस्या आकृति को उसी आकार में और उसी दिशा में खोजिए। केवल आकृति ${L} में वह बिना बदले मौजूद है; बाकी में वह उलटी, घूमी हुई या अधूरी है।`);
 }
 
+// ── Part I, alphabetical and number patterns ("Including Alphabetical and number patterns", NVS prospectus 2027) ──
+// The same 2 × 2 square with one part empty, but the parts hold numbers or capital letters that follow one rule.
+// Every answer is computed from the rule; distractors are the usual slips (one step too far, one letter off).
+const TXT = (text, x, y, size) => ({ kind: 'text', x, y, size, rotate: 0, filled: false, text: String(text) });
+const LETTER = (n) => String.fromCharCode(64 + n); // 1 → A
+const posHi = (n) => `${n}`;
+
+export function alphaNumQuestion(r) {
+  const missing = int(r, 0, 3);
+  const rule = pick(r, ['step', 'double', 'letters', 'columns', 'positions']);
+  let cells, explain, explainHi, difficulty;
+  if (rule === 'step') { // clockwise from the top-left: a, a + d, a + 2d, a + 3d
+    const a = int(r, 2, 30), d = int(r, 2, 9);
+    cells = [0, 1, 2, 3].map((i) => a + d * CLOCK.indexOf(i));
+    difficulty = 'EASY';
+    explain = (L) => `Going clockwise from the top-left, each number is ${d} more than the one before: ${[0, 1, 3, 2].map((i) => cells[i]).join(', ')}. The ${QNAME[missing]} part needs ${cells[missing]}: figure ${L}.`;
+    explainHi = (L) => `ऊपर-बाएँ से दक्षिणावर्त चलने पर हर संख्या पिछली से ${d} अधिक है: ${[0, 1, 3, 2].map((i) => cells[i]).join(', ')}। ${QNAME_HI[missing]} भाग में ${cells[missing]} चाहिए: आकृति ${L}।`;
+  } else if (rule === 'double') { // clockwise: each number twice the one before
+    const a = int(r, 2, 12);
+    cells = [0, 1, 2, 3].map((i) => a * 2 ** CLOCK.indexOf(i));
+    difficulty = 'MEDIUM';
+    explain = (L) => `Going clockwise from the top-left, each number is double the one before: ${[0, 1, 3, 2].map((i) => cells[i]).join(', ')}. The ${QNAME[missing]} part needs ${cells[missing]}: figure ${L}.`;
+    explainHi = (L) => `ऊपर-बाएँ से दक्षिणावर्त चलने पर हर संख्या पिछली की दुगुनी है: ${[0, 1, 3, 2].map((i) => cells[i]).join(', ')}। ${QNAME_HI[missing]} भाग में ${cells[missing]} चाहिए: आकृति ${L}।`;
+  } else if (rule === 'letters') { // clockwise letters, skipping the same number each time
+    const k = int(r, 2, 4), start = int(r, 1, 26 - 3 * k);
+    cells = [0, 1, 2, 3].map((i) => LETTER(start + k * CLOCK.indexOf(i)));
+    difficulty = 'MEDIUM';
+    explain = (L) => `Going clockwise from the top-left, each letter is ${k} places after the one before in the alphabet (${k - 1} letter${k > 2 ? 's' : ''} skipped): ${[0, 1, 3, 2].map((i) => cells[i]).join(', ')}. The ${QNAME[missing]} part needs ${cells[missing]}: figure ${L}.`;
+    explainHi = (L) => `ऊपर-बाएँ से दक्षिणावर्त चलने पर हर अक्षर अंग्रेज़ी वर्णमाला में पिछले से ${k} स्थान आगे है (${k - 1} अक्षर छोड़कर): ${[0, 1, 3, 2].map((i) => cells[i]).join(', ')}। ${QNAME_HI[missing]} भाग में ${cells[missing]} चाहिए: आकृति ${L}।`;
+  } else if (rule === 'columns') { // in both columns the lower number is the upper one times m
+    const m = int(r, 2, 5), x = int(r, 2, 12);
+    let y = int(r, 2, 12); if (y === x) y = x + 1;
+    cells = [x, y, x * m, y * m];
+    difficulty = 'MEDIUM';
+    explain = (L) => `In each column the lower number is ${m} times the upper one: ${x} × ${m} = ${x * m} and ${y} × ${m} = ${y * m}. The ${QNAME[missing]} part needs ${cells[missing]}: figure ${L}.`;
+    explainHi = (L) => `हर स्तंभ में नीचे की संख्या ऊपर वाली की ${m} गुनी है: ${x} × ${m} = ${x * m} और ${y} × ${m} = ${y * m}। ${QNAME_HI[missing]} भाग में ${cells[missing]} चाहिए: आकृति ${L}।`;
+  } else { // in each row: a letter, then its place in the alphabet
+    const p = int(r, 2, 25);
+    let q = int(r, 2, 25); if (q === p) q = p === 25 ? 3 : p + 1;
+    cells = [LETTER(p), p, LETTER(q), q];
+    difficulty = 'HARD';
+    explain = (L) => `In each row the number is the place of the letter in the alphabet (A = 1, B = 2, …): ${LETTER(p)} = ${p} and ${LETTER(q)} = ${q}. The ${QNAME[missing]} part needs ${cells[missing]}: figure ${L}.`;
+    explainHi = (L) => `हर पंक्ति में संख्या उस अक्षर का अंग्रेज़ी वर्णमाला में स्थान है (A = 1, B = 2, …): ${LETTER(p)} = ${posHi(p)} और ${LETTER(q)} = ${posHi(q)}। ${QNAME_HI[missing]} भाग में ${cells[missing]} चाहिए: आकृति ${L}।`;
+  }
+  const want = cells[missing];
+  let wrong;
+  if (typeof want === 'number') {
+    // the usual slip for each rule: one step too far or short (the start number for doubling, the multiplier for columns)
+    const step = rule === 'step' ? cells[1] - cells[0] : rule === 'double' ? cells[0] : rule === 'columns' ? cells[2] / cells[0] : 1;
+    wrong = [want + step, want - step, want + 1, want - 1, want + 2, want * 2, want + 10].filter((v) => v > 0 && v < 1000 && v !== want);
+  } else {
+    const n = want.charCodeAt(0) - 64;
+    wrong = [n + 1, n - 1, n + 2, n - 2, n + 3, n - 3].filter((v) => v >= 1 && v <= 26).map(LETTER);
+  }
+  wrong = [...new Set(wrong.map(String))].filter((v) => v !== String(want)).slice(0, 3);
+  const shown = cells.map((v, i) => (i === missing ? null : v));
+  const where = QNAME[missing];
+  const grid = fig(`A square divided into four parts. Top row: ${shown[0] ?? 'empty'}, ${shown[1] ?? 'empty'}; bottom row: ${shown[2] ?? 'empty'}, ${shown[3] ?? 'empty'}. The ${where} part is empty.`,
+    [S('square', 50, 50, 88), S('line', 50, 50, 88, 0), S('line', 50, 50, 88, 90), ...Q.flatMap(([x, y], i) => (i === missing ? [] : [TXT(cells[i], x, y, 20)]))]);
+  const tile = (v) => fig(String(v), [TXT(v, 50, 50, String(v).length > 2 ? 34 : 44)]);
+  const o = options(r, tile(want), wrong.map(tile), explain);
+  return build('alnum', 'Number and letter patterns', difficulty, [grid], false, o, explainHi);
+}
+
 const PARTS = [patternQuestion, seriesQuestion, completeQuestion, mirrorQuestion, embeddedQuestion];
 
 /** 20 questions in the official order: four from each of the five parts, each new to the bank (by its figures). */
@@ -277,4 +343,20 @@ export function matSet(r, seen, prefix = 'm') {
   return out;
 }
 
-export const MAT_TOPICS = ['Pattern completion', 'Figure series', 'Geometrical figure completion', 'Mirror image', 'Water image', 'Embedded figure'];
+/** Questions from one maker only (a topic top-up set), each new to the bank by its figures. */
+export function topicMatSet(r, seen, make, count, prefix = 'm', from = 1) {
+  const out = [];
+  for (let n = 0; n < count; n++) {
+    let q = null;
+    for (let tries = 0; tries < 200 && !q; tries++) {
+      const c = make(r);
+      const k = key(c);
+      if (!seen.has(k)) { seen.add(k); q = c; }
+    }
+    if (!q) throw new Error('mat: could not make a new top-up question');
+    out.push({ id: `${prefix}${from + n}`, ...q });
+  }
+  return out;
+}
+
+export const MAT_TOPICS = ['Pattern completion', 'Number and letter patterns', 'Figure series', 'Geometrical figure completion', 'Mirror image', 'Water image', 'Embedded figure'];

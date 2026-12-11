@@ -47,7 +47,12 @@ export type AnalyticsEvent =
   | 'ranking_view'
   | 'ranking_category_select'
   | 'ranking_filter_apply'
-  | 'ranking_school_click';
+  | 'ranking_school_click'
+  // The practice leaderboard: opened, a filter changed (its name only, never a value typed by a student); a result that
+  // beats the student's best earlier score on the same test.
+  | 'leaderboard_view'
+  | 'leaderboard_filter_use'
+  | 'personal_best';
 
 type Params = Record<string, string | number | boolean | undefined>;
 

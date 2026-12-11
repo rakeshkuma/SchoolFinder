@@ -1590,9 +1590,16 @@ public class SeoHeadService {
                 // "jnvst class 6": 5,400 searches a month in India, difficulty 11 (Ubersuggest, 2026-11-16). Search Console,
                 // 9-21 Nov 2026: the page's visible queries were "jnv mock test class 6 2027" (21 impressions, position 8.5)
                 // and "navodaya mock test for class 6 free 2027", so the title names the mock test and Navodaya (JNV).
-                title = "JNVST Class 6 Mock Test 2027: Free Navodaya (JNV) Practice";
-                // Short enough that "…held on 28 Nov 2026; result expected by end of March 2027." still fits after the test.
-                offer = "Free JNVST Class 6 mock tests in the 80-question pattern, in English and Hindi.";
+                // 8 Dec 2026: "navodaya mock test" 480 searches a month (difficulty 13), "navodaya mock test class 6" 320 (9),
+                // "…for class 6 free" 260, "…in hindi" 40, "jnvst mock test class 6" 50 (Ubersuggest, India): parents search
+                // "Navodaya" far more than "JNVST". No year: the 2027 test is over and the 2028 prospectus is not out yet.
+                title = "Navodaya Mock Test Class 6: Free JNVST Practice in Hindi";
+                // Counted from the published sets, so the description follows the bank.
+                PrepCounts n = PrepCounts.of(practiceService.list("jnvst", null), "jnvst-");
+                offer = n.mocks() > 0
+                        ? "Free Navodaya (JNVST) Class 6 mock tests: " + n.mocks() + " full 80-question papers and " + n.tests()
+                                + " topic tests, in Hindi and English, no negative marking."
+                        : "Free Navodaya (JNVST) Class 6 mock tests in the 80-question pattern, in Hindi and English.";
                 dateLabel = "Selection test";
             }
         }
@@ -1605,6 +1612,11 @@ public class SeoHeadService {
                 Map.of("@type", "ListItem", "position", 1, "name", "Home", "item", baseUrl + "/"),
                 Map.of("@type", "ListItem", "position", 2, "name", "Entrance exams", "item", baseUrl + "/exams"),
                 Map.of("@type", "ListItem", "position", 3, "name", e.shortName() + " preparation", "item", url)));
+        if ("jnvst".equals(e.slug())) {
+            // The questions the page answers (JnvstPrepFaq), as the page and the HTML for crawlers show them.
+            return tags(title, description, url, null, false, List.of(data, faqPage(JnvstPrepFaq.faq().stream()
+                    .map(f -> new SchoolFaqService.Faq(f.q().en(), f.a().en())).toList())));
+        }
         return tags(title, description, url, null, false, data);
     }
 

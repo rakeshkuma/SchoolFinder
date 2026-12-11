@@ -1995,8 +1995,19 @@ public class SeoBodyService {
                 classCounts(h, "aissee", new String[][] {{"aissee-class6-", "Class 6 (questions in English and Hindi; the language section in either medium)"},
                         {"aissee-class9-", "Class 9 (in English, as the Class IX paper is)"}}, "सैनिक स्कूल प्रवेश परीक्षा (AISSEE)");
             }
+            if (e.slug().equals("jnvst")) {
+                classCounts(h, "jnvst", new String[][] {{"jnvst-", "Class 6 (every question, passage and explanation in Hindi and English)"}},
+                        "नवोदय विद्यालय प्रवेश परीक्षा (JNVST)");
+            }
             practiceSets(h, e.slug());
             mentalAbilityLink(h, e.slug());
+            if (e.slug().equals("jnvst")) {
+                // The questions parents ask (JnvstPrepFaq), as the page shows them; the head carries them as FAQPage.
+                h.append("<h2>Questions parents ask</h2><dl class=\"pr-faq\">");
+                JnvstPrepFaq.faq().forEach(f -> h.append("<dt>").append(esc(f.q().en())).append("</dt><dd>").append(esc(f.a().en()))
+                        .append("</dd><dt lang=\"hi\">").append(esc(f.q().hi())).append("</dt><dd lang=\"hi\">").append(esc(f.a().hi())).append("</dd>"));
+                h.append("</dl>");
+            }
             h.append("<p><a href=\"/exams/").append(e.slug()).append("/guide\">").append(esc(e.shortName()))
                     .append(": eligibility, dates, syllabus and official papers</a></p>");
         } else {

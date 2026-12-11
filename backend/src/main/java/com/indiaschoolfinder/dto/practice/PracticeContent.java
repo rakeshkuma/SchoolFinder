@@ -73,9 +73,17 @@ public record PracticeContent(
     public record Figure(@NotBlank @Size(max = 200) String alt, @NotEmpty @Size(max = 30) List<@Valid @NotNull Shape> shapes) {
     }
 
-    /** Centre (x, y), size (diameter, side or length), clockwise rotation in degrees, outline or filled. */
-    public record Shape(@NotBlank @Pattern(regexp = "circle|square|triangle|arrow|dot|line") String kind,
+    /**
+     * Centre (x, y), size (diameter, side or length; for text, the font height), clockwise rotation in degrees, outline
+     * or filled. {@code text}: the characters a "text" shape shows, for the number and letter patterns of JNVST Part I;
+     * at most three capital letters or digits, so a figure can never carry words or markup.
+     */
+    public record Shape(@NotBlank @Pattern(regexp = "circle|square|triangle|arrow|dot|line|text") String kind,
                         @Min(0) @Max(100) double x, @Min(0) @Max(100) double y, @Min(1) @Max(100) double size,
-                        @Min(-360) @Max(360) double rotate, boolean filled) {
+                        @Min(-360) @Max(360) double rotate, boolean filled, @Pattern(regexp = "[A-Z0-9]{1,3}") String text) {
+
+        public Shape(String kind, double x, double y, double size, double rotate, boolean filled) {
+            this(kind, x, y, size, rotate, filled, null);
+        }
     }
 }

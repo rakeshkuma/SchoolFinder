@@ -1,0 +1,74 @@
+{
+  "faq": [
+    {
+      "q": {
+        "en": "How many questions are there in the Navodaya (JNVST) Class 6 exam?",
+        "hi": "नवोदय (JNVST) कक्षा 6 परीक्षा में कितने प्रश्न होते हैं?"
+      },
+      "a": {
+        "en": "80 objective questions for 100 marks in 2 hours, as the JNVST 2027 prospectus sets it: Mental Ability 20 and Environmental Studies 20 (Section 1, 60 minutes), Arithmetic 20 (30 minutes) and Language 20 (30 minutes). Each correct answer earns 1.25 marks.",
+        "hi": "JNVST 2027 प्रॉस्पेक्टस के अनुसार 2 घंटे में 100 अंकों के 80 वस्तुनिष्ठ प्रश्न: मानसिक योग्यता 20 और पर्यावरण अध्ययन 20 (खंड 1, 60 मिनट), अंकगणित 20 (30 मिनट) और भाषा 20 (30 मिनट)। हर सही उत्तर पर 1.25 अंक मिलते हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "Is there negative marking in the Navodaya exam?",
+        "hi": "क्या नवोदय परीक्षा में ऋणात्मक अंकन है?"
+      },
+      "a": {
+        "en": "No. A wrong answer loses no marks, so answer every question. The mock tests here are marked the same way.",
+        "hi": "नहीं। गलत उत्तर पर अंक नहीं कटते, इसलिए हर प्रश्न का उत्तर दीजिए। यहाँ के मॉक टेस्ट भी इसी तरह जाँचे जाते हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "What are the qualifying marks in JNVST?",
+        "hi": "JNVST में न्यूनतम (क्वालिफ़ाइंग) अंक कितने हैं?"
+      },
+      "a": {
+        "en": "A candidate must reach the qualifying marks in all three sections: 14 in Section 1 (Mental Ability with EVS), 7 in Arithmetic and 7 in Language. A high total does not make up for a section below its qualifying marks.",
+        "hi": "उम्मीदवार को तीनों खंडों में न्यूनतम अंक लाने होते हैं: खंड 1 (मानसिक योग्यता और EVS) में 14, अंकगणित में 7 और भाषा में 7। किसी खंड में न्यूनतम से कम अंक हों तो अधिक कुल अंक से उसकी भरपाई नहीं होती।"
+      }
+    },
+    {
+      "q": {
+        "en": "Can I take the Navodaya mock test in Hindi?",
+        "hi": "क्या नवोदय मॉक टेस्ट हिंदी में दे सकते हैं?"
+      },
+      "a": {
+        "en": "Yes. Every question, option, passage and explanation is written in both Hindi and English, and you can switch language at any time during a test.",
+        "hi": "हाँ। हर प्रश्न, विकल्प, गद्यांश और व्याख्या हिंदी और अंग्रेज़ी दोनों में लिखी है, और परीक्षा के दौरान कभी भी भाषा बदल सकते हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "Are these previous-year Navodaya questions?",
+        "hi": "क्या ये नवोदय के पिछले वर्षों के प्रश्न हैं?"
+      },
+      "a": {
+        "en": "No. They are original questions written by SchoolDhundo in the official pattern, and they are free. Official papers are linked from this page, never copied. Practice scores do not predict selection.",
+        "hi": "नहीं। ये SchoolDhundo द्वारा आधिकारिक पैटर्न में लिखे मौलिक और मुफ़्त प्रश्न हैं। आधिकारिक प्रश्न-पत्र इस पृष्ठ से लिंक किए गए हैं, नकल नहीं किए गए। अभ्यास के अंक चयन का अनुमान नहीं हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which year’s pattern do these mock tests follow?",
+        "hi": "ये मॉक टेस्ट किस वर्ष के पैटर्न पर हैं?"
+      },
+      "a": {
+        "en": "The pattern of the JNVST 2027 prospectus (test held on 28 November 2026), which added Environmental Studies to Section 1. NVS publishes a new prospectus for each year’s test, so check the pattern again when the next one comes out.",
+        "hi": "JNVST 2027 प्रॉस्पेक्टस का पैटर्न (परीक्षा 28 नवंबर 2026 को हुई), जिसमें खंड 1 में पर्यावरण अध्ययन जोड़ा गया। NVS हर वर्ष की परीक्षा के लिए नया प्रॉस्पेक्टस जारी करता है, इसलिए अगला प्रॉस्पेक्टस आने पर पैटर्न फिर से देखिए।"
+      }
+    },
+    {
+      "q": {
+        "en": "How do I see my rank in a mock test?",
+        "hi": "मॉक टेस्ट में अपनी रैंक कैसे देखें?"
+      },
+      "a": {
+        "en": "Finish a test and join the practice leaderboard. Each test ranks every student by their best complete attempt: marks first, then accuracy. Time taken never lowers a rank. Children are listed by nickname only with a parent’s consent; otherwise they appear as a private learner.",
+        "hi": "टेस्ट पूरा करके अभ्यास लीडरबोर्ड से जुड़िए। हर टेस्ट में हर विद्यार्थी की सबसे अच्छी पूरी कोशिश से रैंक बनती है: पहले अंक, फिर सटीकता। लिया गया समय कभी रैंक कम नहीं करता। बच्चों का उपनाम माता-पिता की सहमति से ही दिखता है; वरना वे निजी विद्यार्थी के रूप में दिखते हैं।"
+      }
+    }
+  ]
+}

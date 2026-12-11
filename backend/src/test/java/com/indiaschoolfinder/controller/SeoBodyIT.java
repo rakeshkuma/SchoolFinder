@@ -71,6 +71,11 @@ class SeoBodyIT extends AbstractIntegrationTest {
         }
         // Linked from the JNVST preparation page and guide, and listed in the exams sitemap with the date it was checked.
         assertThat(fetch("/api/v1/seo/body/exams/jnvst")).contains("<a href=\"/exams/jnvst/mental-ability\">");
+        // The preparation page's questions parents ask, in English and Hindi, from the file the app shows.
+        assertThat(fetch("/api/v1/seo/body/exams/jnvst")).contains("<h2>Questions parents ask</h2>")
+                .contains(com.indiaschoolfinder.service.JnvstPrepFaq.faq().get(0).q().en())
+                .contains("<dt lang=\"hi\">" + com.indiaschoolfinder.service.JnvstPrepFaq.faq().get(0).q().hi() + "</dt>")
+                .doesNotContain("/exams/leaderboard");
         assertThat(fetch("/api/v1/seo/body/exams/jnvst/guide")).contains("<a href=\"/exams/jnvst/mental-ability\">");
         assertThat(fetch("/api/v1/seo/body/exams/aissee")).doesNotContain("/exams/jnvst/mental-ability");
         assertThat(fetch("/sitemaps/exams.xml"))

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Icon } from '../components/common/Icon';
 import { SignInOptions } from '../components/common/SignInOptions';
@@ -13,35 +13,71 @@ import {
   type LeaderboardPeriod, type LeaderboardRow,
 } from '../services/participantApi';
 import { examService, locationService, practiceService } from '../services/publicApi';
+import type { PracticeSetSummary } from '../types/api';
+import { track } from '../utils/analytics';
 
 const PERIODS: [LeaderboardPeriod, string][] = [['TODAY', 'Today'], ['WEEK', 'This week'], ['MONTH', 'This month'], ['ALL', 'All time']];
 
 /** What is ranked: every practice point, one exam, a category, or the daily quiz. Values are URL-safe keys. */
-const SCOPES: { key: string; label: string; params: Partial<LeaderboardParams> }[] = [
+const SCOPES: { key: string; label: string; params: Partial<LeaderboardParams>; prep?: string }[] = [
   { key: '', label: 'All practice (All India)', params: {} },
-  { key: 'netarhat', label: 'Netarhat entrance (Class VI)', params: { exam: 'netarhat' } },
-  { key: 'jnvst', label: 'JNV entrance (JNVST)', params: { exam: 'jnvst' } },
-  { key: 'aissee', label: 'Sainik School entrance (AISSEE)', params: { exam: 'aissee' } },
+  { key: 'jnvst', label: 'Navodaya entrance (JNVST)', params: { exam: 'jnvst' }, prep: '/exams/jnvst' },
+  { key: 'aissee', label: 'Sainik School entrance (AISSEE)', params: { exam: 'aissee' }, prep: '/exams/aissee' },
+  { key: 'rms-cet', label: 'Military School entrance (RMS CET)', params: { exam: 'rms-cet' }, prep: '/exams/rms' },
+  { key: 'netarhat', label: 'Netarhat entrance (Class VI)', params: { exam: 'netarhat' }, prep: '/exams/netarhat' },
   { key: 'school', label: 'School subjects', params: { category: 'SCHOOL' } },
   { key: 'olympiad', label: 'Olympiads', params: { category: 'OLYMPIAD' } },
   { key: 'daily', label: 'Daily quiz', params: { daily: true } },
 ];
 
 const SIZES = [10, 50, 100];
+/** Below this many students a percentile says more about chance than about the student, so it is not shown. */
+export const PERCENTILE_MIN = 20;
 
 /** The ranking chosen in the menu (?scope=), else the preset for an exam guide's ?exam= link, else everything. */
 export function scopeFor(scopeParam: string | null, exam: string) {
   return SCOPES.find((s) => s.key === (scopeParam ?? exam)) ?? SCOPES[0];
 }
 
+/** "Top 4%": the share of ranked students at or above this rank, rounded up; null when too few are ranked. */
+export function topPercent(rank: number, participants: number): number | null {
+  if (participants < PERCENTILE_MIN || rank < 1) return null;
+  return Math.max(1, Math.ceil((rank / participants) * 100));
+}
+
+/** What the student above has that this student lacks, in the view's own unit. */
+export function gapToNext(me: LeaderboardRow, above: LeaderboardRow | null, testView: boolean): string | null {
+  if (!above) return null;
+  if (testView) {
+    const gap = Number(((above.marks ?? 0) - (me.marks ?? 0)).toFixed(2));
+    return gap > 0 ? `${gap} ${gap === 1 ? 'mark' : 'marks'} behind #${above.rank}` : `Level on marks with #${above.rank}: accuracy decides`;
+  }
+  const gap = above.points - me.points;
+  return gap > 0 ? `${gap.toLocaleString('en-IN')} points behind #${above.rank}` : `Level on points with #${above.rank}: accuracy decides`;
+}
+
+/** "87.5 / 100" */
+export function marksText(row: LeaderboardRow): string {
+  return row.marks == null ? '–' : `${row.marks}${row.maxMarks != null ? ` / ${row.maxMarks}` : ''}`;
+}
+
+/** "1 h 12 min", "38 min", "45 s"; a dash when the attempt was not timed. */
+export function durationText(seconds: number | null | undefined): string {
+  if (seconds == null) return '–';
+  if (seconds < 60) return `${seconds} s`;
+  const m = Math.round(seconds / 60);
+  return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`;
+}
+
 const testsWord = (n: number) => `${n} ${n === 1 ? 'test' : 'tests'}`;
 
 /**
- * Students ranked by points from the practice already on the site. Every filter is in the address, so a view can be
- * shared. Students who are not publicly listed keep their place but show as "Private learner".
+ * Students ranked by points from the practice already on the site, or one test ranked by each student's best complete
+ * attempt. Every filter is in the address, so a view can be shared. Students who are not publicly listed keep their
+ * place but show as "Private learner".
  */
 export function LeaderboardPage() {
-  useDocumentTitle('Practice leaderboard');
+  useDocumentTitle('Practice leaderboard: free mock test ranks');
   const [sp, setSp] = useSearchParams();
   const { status } = useMember();
   const token = useGuestToken();
@@ -50,8 +86,9 @@ export function LeaderboardPage() {
   const scope = scopeFor(sp.get('scope'), exam);
   const section = sp.get('section') ?? '';
   const state = sp.get('state') ?? '';
-  const track = sp.get('track') ?? '';
+  const trackCode = sp.get('track') ?? '';
   const q = sp.get('q') ?? '';
+  const test = sp.get('test') ?? '';
   const size = SIZES.includes(Number(sp.get('size'))) ? Number(sp.get('size')) : 50;
   const page = Math.max(0, Number(sp.get('page')) || 0);
   const [search, setSearch] = useState(q);
@@ -59,37 +96,58 @@ export function LeaderboardPage() {
   const otherExam = !!exam && !SCOPES.some((s) => s.key === exam) && !sp.get('scope');
   const exams = useApi(() => examService.all(), [], otherExam);
   const examName = exams.data?.find((e) => e.slug === exam)?.shortName;
+  const examOfView = scope.params.exam ?? (otherExam ? exam : '');
+  const sets = useApi(() => (examOfView ? practiceService.list(examOfView) : Promise.resolve([] as PracticeSetSummary[])), [examOfView]);
+  const testSet = test ? sets.data?.find((s) => s.slug === test) : undefined;
+  const testView = !!test;
 
-  const params: LeaderboardParams = {
-    period, ...scope.params, ...(exam && !scope.params.exam && !scope.key ? { exam } : {}), section: section || undefined,
-    state: state || undefined, track: track || undefined, q: q || undefined, page, size,
-  };
+  const params: LeaderboardParams = testView
+    ? { period, test, state: state || undefined, track: trackCode || undefined, q: q || undefined, page, size }
+    : {
+      period, ...scope.params, ...(exam && !scope.params.exam && !scope.key ? { exam } : {}), section: section || undefined,
+      state: state || undefined, track: trackCode || undefined, q: q || undefined, page, size,
+    };
   const board = useApi(() => leaderboardService.get(params), [JSON.stringify(params), status, token]);
   const states = useApi(() => locationService.states(), []);
   const bank = useApi(() => practiceService.bank(), []);
   const stateName = useMemo(() => new Map((states.data ?? []).map((s) => [s.code, s.name])), [states.data]);
   const subjects = useMemo(() => {
     const counts = new Map<string, number>();
-    (bank.data?.questions ?? []).forEach((x) => counts.set(x.section, (counts.get(x.section) ?? 0) + 1));
+    (bank.data?.questions ?? []).filter((x) => !examOfView || x.examSlug === examOfView)
+      .forEach((x) => counts.set(x.section, (counts.get(x.section) ?? 0) + 1));
     return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-  }, [bank.data]);
+  }, [bank.data, examOfView]);
+  const mocks = (sets.data ?? []).filter((s) => s.kind === 'MOCK');
+  const quizzes = (sets.data ?? []).filter((s) => s.kind === 'QUIZ');
+
+  const viewed = useRef(false);
+  useEffect(() => {
+    if (viewed.current) return;
+    viewed.current = true;
+    track('leaderboard_view', { scope: scope.key || 'all', test_view: testView });
+  }, [scope.key, testView]);
 
   const update = (changes: Record<string, string | null>, keepPage = false) => {
     const next = new URLSearchParams(sp);
     Object.entries(changes).forEach(([k, v]) => (v ? next.set(k, v) : next.delete(k)));
     if (!keepPage) next.delete('page');
+    const filters = Object.keys(changes).filter((k) => k !== 'page');
+    if (filters.length) track('leaderboard_filter_use', { filter: filters.sort().join(',') });
     setSp(next, { replace: true });
   };
   const joined = status === 'signedIn' || !!token;
   const data = board.data;
   const showPodium = !!data && page === 0 && !q && data.rows.length > 0;
+  const prep = scope.prep;
 
   return (
     <>
       <PageHeader eyebrow="Practice centre" title="Leaderboard"
-        subtitle="Students ranked by points from the practice tests and daily quiz on this site — no separate test needed. Nicknames only.">
+        subtitle="Free mock tests and practice, ranked. Points for every question you get right the first time, or one test ranked by your best complete score. Nicknames only.">
         <div className="flex flex-wrap gap-2">
           <Link to="/exams/practice" className="chip bg-white/10 px-3 py-1.5 text-sm text-slate-100 ring-1 ring-white/15 hover:bg-white/20">← Practice centre</Link>
+          {prep && <Link to={prep} className="chip bg-white/10 px-3 py-1.5 text-sm text-slate-100 ring-1 ring-white/15 hover:bg-white/20">{scope.label.replace(/ \(.*\)$/, '')} mock tests</Link>}
+          <Link to="/exams/achievements" className="chip bg-white/10 px-3 py-1.5 text-sm text-slate-100 ring-1 ring-white/15 hover:bg-white/20">Badges</Link>
           <Link to="/exams/practice/session?mode=DAILY&timer=1" className="chip bg-accent-400 px-3 py-1.5 text-sm font-semibold text-ink">Today’s quiz</Link>
         </div>
       </PageHeader>
@@ -107,18 +165,41 @@ export function LeaderboardPage() {
             <label className="block text-sm">
               <span className="label">Ranking</span>
               <select className="input" value={otherExam ? `exam:${exam}` : scope.key}
-                onChange={(e) => update(e.target.value.startsWith('exam:') ? { scope: null, exam: e.target.value.slice(5) } : { scope: e.target.value || null, exam: null })}>
+                onChange={(e) => update(e.target.value.startsWith('exam:')
+                  ? { scope: null, exam: e.target.value.slice(5), test: null, section: null }
+                  : { scope: e.target.value || null, exam: null, test: null, section: null })}>
                 {SCOPES.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
                 {otherExam && <option value={`exam:${exam}`}>{examName ?? exam} (this exam)</option>}
               </select>
             </label>
-            <label className="block text-sm">
-              <span className="label">Subject</span>
-              <select className="input" value={section} onChange={(e) => update({ section: e.target.value || null })}>
-                <option value="">All subjects</option>
-                {subjects.map(([s, n]) => <option key={s} value={s}>{s}{n < 20 ? ' (few questions yet)' : ''}</option>)}
-              </select>
-            </label>
+            {examOfView ? (
+              <label className="block text-sm">
+                <span className="label">Test</span>
+                <select className="input" value={test} onChange={(e) => update({ test: e.target.value || null, section: null })}>
+                  <option value="">All tests (points)</option>
+                  {mocks.length > 0 && (
+                    <optgroup label="Full mock tests">
+                      {mocks.map((s) => <option key={s.slug} value={s.slug}>{s.title}</option>)}
+                    </optgroup>
+                  )}
+                  {quizzes.length > 0 && (
+                    <optgroup label="Practice tests">
+                      {quizzes.map((s) => <option key={s.slug} value={s.slug}>{s.title}</option>)}
+                    </optgroup>
+                  )}
+                  {test && !testSet && <option value={test}>{test}</option>}
+                </select>
+              </label>
+            ) : null}
+            {!testView && (
+              <label className="block text-sm">
+                <span className="label">Subject</span>
+                <select className="input" value={section} onChange={(e) => update({ section: e.target.value || null })}>
+                  <option value="">All subjects</option>
+                  {subjects.map(([s, n]) => <option key={s} value={s}>{s}{n < 20 ? ' (few questions yet)' : ''}</option>)}
+                </select>
+              </label>
+            )}
             <label className="block text-sm">
               <span className="label">State</span>
               <select className="input" value={state} onChange={(e) => update({ state: e.target.value || null })}>
@@ -128,7 +209,7 @@ export function LeaderboardPage() {
             </label>
             <label className="block text-sm">
               <span className="label">Preparing for</span>
-              <select className="input" value={track} onChange={(e) => update({ track: e.target.value || null })}>
+              <select className="input" value={trackCode} onChange={(e) => update({ track: e.target.value || null })}>
                 <option value="">Everyone</option>
                 {TRACKS.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
               </select>
@@ -147,15 +228,26 @@ export function LeaderboardPage() {
               ))}
             </div>
           </div>
+          {testView && (
+            <p className="text-xs text-slate-600">
+              {testSet ? <><strong className="text-ink">{testSet.title}</strong> · {testSet.questionCount} questions · </> : null}
+              Each student’s best complete attempt (at least half answered, not flagged) in this period, by marks, then accuracy,
+              then who scored it first. Time taken is shown but never changes a rank.{' '}
+              <Link to={`/exams/practice/${test}`} className="link font-semibold">Take this test →</Link>
+            </p>
+          )}
         </section>
 
         {board.error ? <ErrorState error={board.error} onRetry={board.reload} /> : !data ? <BoardSkeleton /> : (
           <>
-            <MyRankCard data={data} joined={joined} stateName={stateName} />
+            <MyRankCard data={data} joined={joined} stateName={stateName} testView={testView} />
             {data.participants === 0 ? (
-              <EmptyState title="No one has points here yet">
-                Be the first: every practice test and the daily quiz earn points.{' '}
-                <Link to="/exams/practice/session?mode=DAILY&timer=1" className="link">Take today’s quiz →</Link>
+              <EmptyState title={testView ? 'No one has a ranked score on this test yet' : 'No one has points here yet'}>
+                {testView
+                  ? <>Finish the test, timed, with at least half the questions answered, and your score is ranked here.{' '}
+                    <Link to={`/exams/practice/${test}`} className="link">Take the test →</Link></>
+                  : <>Be the first: every practice test and the daily quiz earn points.{' '}
+                    <Link to="/exams/practice/session?mode=DAILY&timer=1" className="link">Take today’s quiz →</Link></>}
               </EmptyState>
             ) : (
               <>
@@ -163,9 +255,9 @@ export function LeaderboardPage() {
                   <strong className="text-ink">{data.participants.toLocaleString('en-IN')}</strong> {data.participants === 1 ? 'student' : 'students'} ranked
                   {q && <> · {data.matches} {data.matches === 1 ? 'match' : 'matches'} for “{q}” (public nicknames only)</>}
                 </p>
-                {showPodium && <Podium rows={data.rows.slice(0, 3)} stateName={stateName} />}
+                {showPodium && <Podium rows={data.rows.slice(0, 3)} stateName={stateName} testView={testView} />}
                 {data.rows.length === 0 ? <EmptyState title="No public nickname matches this search." />
-                  : <RankList rows={showPodium ? data.rows.slice(3) : data.rows} stateName={stateName} />}
+                  : <RankList rows={showPodium ? data.rows.slice(3) : data.rows} stateName={stateName} testView={testView} />}
                 <Pager page={data.page} size={data.size} total={data.matches} onPage={(p) => update({ page: p === 0 ? null : String(p) }, true)} />
               </>
             )}
@@ -176,9 +268,14 @@ export function LeaderboardPage() {
           <summary className="cursor-pointer font-semibold text-ink">How points and ranks work</summary>
           <ul className="mt-3 list-disc space-y-1 pl-5">
             {POINTS_RULES.map((r) => <li key={r}>{r}</li>)}
-            <li>Ranks go by points, then accuracy (correct ÷ attempted), then whoever reached their points first.</li>
+            <li>Points rankings go by points, then accuracy (correct ÷ attempted), then whoever reached their points first.</li>
+            <li>A test ranking takes each student’s best complete attempt at that one test: marks first, then accuracy, then the
+              earlier attempt. Retaking a test cannot count twice, and time taken never decides a rank, so extra time allowed to a
+              student never counts against them.</li>
+            <li>“Top X%” appears once at least {PERCENTILE_MIN} students are ranked in the view.</li>
             <li>Everyone with points is ranked, so positions are true; students who keep their name private show as “Private learner”.
-              Under-18s are shown only if they state that a parent or guardian agrees.</li>
+              Under-18s are shown only if they state that a parent or guardian agrees. You can switch to private, or delete your
+              results, at any time from <Link to="/exams/practice/progress" className="link">your progress page</Link>.</li>
             <li>Browser tests cannot rule out every kind of help; unusual results are reviewed.</li>
           </ul>
         </details>
@@ -187,8 +284,8 @@ export function LeaderboardPage() {
   );
 }
 
-function trackLabel(track: string | null) {
-  return TRACKS.find((t) => t.value === track)?.label ?? null;
+function trackLabel(trackValue: string | null) {
+  return TRACKS.find((t) => t.value === trackValue)?.label ?? null;
 }
 
 function Avatar({ row, size = 'h-10 w-10 text-sm' }: { row: LeaderboardRow; size?: string }) {
@@ -204,6 +301,11 @@ function place(row: LeaderboardRow, stateName: Map<string, string>) {
   return [row.city, row.stateCode ? stateName.get(row.stateCode) ?? row.stateCode : null].filter(Boolean).join(', ');
 }
 
+/** The headline number of a row: marks in a test ranking, points otherwise. */
+function score(row: LeaderboardRow, testView: boolean) {
+  return testView ? marksText(row) : `${row.points.toLocaleString('en-IN')} pts`;
+}
+
 const MEDAL = [
   { ring: 'ring-amber-300', bg: 'from-amber-300 to-amber-500', label: 'Gold', height: 'h-28 sm:h-36' },
   { ring: 'ring-slate-300', bg: 'from-slate-200 to-slate-400', label: 'Silver', height: 'h-20 sm:h-28' },
@@ -211,7 +313,7 @@ const MEDAL = [
 ];
 
 /** The top three as a podium (2nd, 1st, 3rd from left), with medals by rank. */
-export function Podium({ rows, stateName }: { rows: LeaderboardRow[]; stateName: Map<string, string> }) {
+export function Podium({ rows, stateName, testView = false }: { rows: LeaderboardRow[]; stateName: Map<string, string>; testView?: boolean }) {
   const order = rows.length >= 3 ? [1, 0, 2] : rows.map((_, i) => i);
   return (
     <ol className={`mx-auto grid items-end gap-2 sm:gap-4 ${rows.length >= 3 ? 'grid-cols-3' : rows.length === 2 ? 'max-w-xl grid-cols-2' : 'max-w-xs grid-cols-1'}`} aria-label="Top three">
@@ -224,8 +326,9 @@ export function Podium({ rows, stateName }: { rows: LeaderboardRow[]; stateName:
             <p className={`mt-2 w-full truncate font-display text-sm font-bold sm:text-base ${r.nickname ? 'text-ink' : 'text-slate-500'}`}>
               {r.nickname ?? 'Private learner'}{r.me && ' (you)'}
             </p>
-            <p className="w-full truncate text-xs text-slate-500">{place(r, stateName) || ' '}</p>
-            <p className="mt-1 text-sm font-semibold tabular-nums text-ink">{r.points.toLocaleString('en-IN')} pts</p>
+            <p className="w-full truncate text-xs text-slate-500">{place(r, stateName) || ' '}</p>
+            <p className="mt-1 text-sm font-semibold tabular-nums text-ink">{score(r, testView)}</p>
+            {r.accuracy !== null && <p className="text-xs tabular-nums text-slate-500">{r.accuracy}% accuracy</p>}
             <div className={`mt-2 grid w-full place-items-start justify-center rounded-t-2xl bg-gradient-to-b pt-2 ${medal.bg} ${medal.height}`}>
               <span className="font-display text-2xl font-extrabold text-white drop-shadow sm:text-3xl">{r.rank}</span>
               <span className="sr-only">{medal.label}</span>
@@ -237,18 +340,19 @@ export function Podium({ rows, stateName }: { rows: LeaderboardRow[]; stateName:
   );
 }
 
-export function RankList({ rows, stateName }: { rows: LeaderboardRow[]; stateName: Map<string, string> }) {
+export function RankList({ rows, stateName, testView = false }: { rows: LeaderboardRow[]; stateName: Map<string, string>; testView?: boolean }) {
   if (rows.length === 0) return null;
   return (
     <ol className="card divide-y divide-slate-100 overflow-hidden" aria-label="Ranking">
-      {rows.map((r, i) => <RankRow key={`${r.rank}-${i}`} row={r} stateName={stateName} />)}
+      {rows.map((r, i) => <RankRow key={`${r.rank}-${i}`} row={r} stateName={stateName} testView={testView} />)}
     </ol>
   );
 }
 
-function RankRow({ row: r, stateName }: { row: LeaderboardRow; stateName: Map<string, string> }) {
+function RankRow({ row: r, stateName, testView }: { row: LeaderboardRow; stateName: Map<string, string>; testView: boolean }) {
   const where = place(r, stateName);
-  const track = trackLabel(r.track);
+  const trackName = trackLabel(r.track);
+  const accuracy = r.accuracy === null ? '–' : `${r.accuracy}%`;
   return (
     <li className={`flex items-center gap-3 px-4 py-3 sm:gap-4 ${r.me ? 'bg-brand-50' : ''}`}>
       <span className="w-10 shrink-0 text-right font-display text-lg font-bold tabular-nums text-slate-700">{r.rank}</span>
@@ -257,23 +361,36 @@ function RankRow({ row: r, stateName }: { row: LeaderboardRow; stateName: Map<st
         <p className={`truncate font-semibold ${r.nickname ? 'text-ink' : 'text-slate-500'}`}>
           {r.nickname ?? 'Private learner'}{r.me && <span className="ml-2 chip bg-brand-600 px-2 py-0.5 text-xs text-white">You</span>}
         </p>
-        <p className="truncate text-xs text-slate-500">{[where, track].filter(Boolean).join(' · ') || ' '}</p>
+        <p className="truncate text-xs text-slate-500">{[where, trackName].filter(Boolean).join(' · ') || ' '}</p>
+        <p className="text-xs tabular-nums text-slate-500 md:hidden">
+          {accuracy} accuracy · {testView ? `${durationText(r.seconds)} · ${r.tests} ${r.tests === 1 ? 'attempt' : 'attempts'}` : testsWord(r.tests)}
+        </p>
       </div>
       <dl className="hidden shrink-0 grid-cols-3 gap-6 text-right text-xs text-slate-500 md:grid">
-        <div><dt>Tests</dt><dd className="font-semibold tabular-nums text-ink">{r.tests}</dd></div>
-        <div><dt>Accuracy</dt><dd className="font-semibold tabular-nums text-ink">{r.accuracy === null ? '–' : `${r.accuracy}%`}</dd></div>
-        <div><dt>Streak</dt><dd className="font-semibold tabular-nums text-ink">{r.streak > 0 ? `${r.streak} d` : '–'}</dd></div>
+        {testView ? (
+          <>
+            <div><dt>Accuracy</dt><dd className="font-semibold tabular-nums text-ink">{accuracy}</dd></div>
+            <div><dt>Time</dt><dd className="font-semibold tabular-nums text-ink">{durationText(r.seconds)}</dd></div>
+            <div><dt>Attempts</dt><dd className="font-semibold tabular-nums text-ink">{r.tests}</dd></div>
+          </>
+        ) : (
+          <>
+            <div><dt>Tests</dt><dd className="font-semibold tabular-nums text-ink">{r.tests}</dd></div>
+            <div><dt>Accuracy</dt><dd className="font-semibold tabular-nums text-ink">{accuracy}</dd></div>
+            <div><dt>Streak</dt><dd className="font-semibold tabular-nums text-ink">{r.streak > 0 ? `${r.streak} d` : '–'}</dd></div>
+          </>
+        )}
       </dl>
-      <span className="w-20 shrink-0 text-right">
-        <span className="block font-display text-lg font-bold tabular-nums text-ink">{r.points.toLocaleString('en-IN')}</span>
-        <span className="text-xs text-slate-500">points</span>
+      <span className="w-24 shrink-0 text-right">
+        <span className="block font-display text-lg font-bold tabular-nums text-ink">{testView ? marksText(r) : r.points.toLocaleString('en-IN')}</span>
+        <span className="text-xs text-slate-500">{testView ? 'best marks' : 'points'}</span>
       </span>
     </li>
   );
 }
 
-/** Your own place (even outside the top 100), with the students just above and below; or how to get one. */
-function MyRankCard({ data, joined, stateName }: { data: Board; joined: boolean; stateName: Map<string, string> }) {
+/** Your own place (even outside the top 100) with your numbers and the students just above and below; or how to get one. */
+function MyRankCard({ data, joined, stateName, testView }: { data: Board; joined: boolean; stateName: Map<string, string>; testView: boolean }) {
   if (!joined) {
     return (
       <section className="card space-y-3 p-5" aria-label="Your rank">
@@ -291,22 +408,44 @@ function MyRankCard({ data, joined, stateName }: { data: Board; joined: boolean;
   if (!data.me) {
     return (
       <section className="card p-5 text-sm text-slate-700" aria-label="Your rank">
-        You have no points in this view yet. Points come from practice tests and the daily quiz in what this view ranks.
+        {testView
+          ? 'You have no ranked score on this test in this period yet. Finish it, timed, with at least half the questions answered.'
+          : 'You have no points in this view yet. Points come from practice tests and the daily quiz in what this view ranks.'}
       </section>
     );
   }
   const { row, above, below } = data.me;
+  const top = topPercent(row.rank, data.participants);
+  const gap = gapToNext(row, above, testView);
+  const stats: [string, string][] = [
+    ['Rank', `#${row.rank} of ${data.participants.toLocaleString('en-IN')}`],
+    testView ? ['Best marks', marksText(row)] : ['Points', row.points.toLocaleString('en-IN')],
+    ['Accuracy', row.accuracy === null ? '–' : `${row.accuracy}%`],
+    testView ? ['Time', durationText(row.seconds)] : ['Tests', String(row.tests)],
+  ];
+  if (top !== null) stats.push(['Standing', `Top ${top}%`]);
+  if (!testView && row.streak > 0) stats.push(['Streak', `${row.streak} ${row.streak === 1 ? 'day' : 'days'}`]);
   return (
     <section className="card overflow-hidden" aria-labelledby="my-rank-heading">
-      <div className="flex flex-wrap items-center gap-4 bg-ink px-5 py-4 text-white">
-        <h2 id="my-rank-heading" className="font-display text-lg font-bold text-white">Your rank: #{row.rank} <span className="font-normal text-slate-300">of {data.participants.toLocaleString('en-IN')}</span></h2>
-        <span className="text-sm text-slate-300">{row.points.toLocaleString('en-IN')} points · {testsWord(row.tests)} · {row.accuracy === null ? '–' : `${row.accuracy}%`} accuracy{row.streak > 0 && ` · ${row.streak}-day streak`}</span>
-        {!row.listed && <Link to="/exams/practice/progress" className="ml-auto text-sm text-accent-300 underline">Private — change in your profile</Link>}
+      <div className="space-y-3 bg-ink px-5 py-4 text-white">
+        <div className="flex flex-wrap items-center gap-3">
+          <h2 id="my-rank-heading" className="font-display text-lg font-bold text-white">Your rank: #{row.rank}</h2>
+          {gap && <span className="chip bg-white/10 px-2.5 py-1 text-xs text-slate-200">{row.rank === 1 ? 'You are first' : gap}</span>}
+          {!row.listed && <Link to="/exams/practice/progress" className="ml-auto text-sm text-accent-300 underline">Private — change in your profile</Link>}
+        </div>
+        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {stats.map(([k, v]) => (
+            <div key={k} className="rounded-xl bg-white/5 px-3 py-2">
+              <dt className="text-xs text-slate-300">{k}</dt>
+              <dd className="font-display text-base font-bold tabular-nums text-white">{v}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
       <ol className="divide-y divide-slate-100" aria-label="Students around you">
-        {above && <RankRow row={above} stateName={stateName} />}
-        <RankRow row={row} stateName={stateName} />
-        {below && <RankRow row={below} stateName={stateName} />}
+        {above && <RankRow row={above} stateName={stateName} testView={testView} />}
+        <RankRow row={row} stateName={stateName} testView={testView} />
+        {below && <RankRow row={below} stateName={stateName} testView={testView} />}
       </ol>
     </section>
   );
@@ -328,7 +467,7 @@ function BoardSkeleton() {
   return (
     <div className="card divide-y divide-slate-100" aria-busy="true" aria-label="Loading the leaderboard">
       {Array.from({ length: 6 }, (_, i) => (
-        <div key={i} className="flex animate-pulse items-center gap-4 px-4 py-3">
+        <div key={i} className="flex animate-pulse motion-reduce:animate-none items-center gap-4 px-4 py-3">
           <span className="h-5 w-8 rounded bg-slate-200" /><span className="h-10 w-10 rounded-full bg-slate-200" />
           <span className="h-4 flex-1 rounded bg-slate-200" /><span className="h-5 w-16 rounded bg-slate-200" />
         </div>

@@ -4,6 +4,7 @@
  * `section` matches the section name of the questions in the practice bank (tools/practice/jnvst).
  */
 import type { Bi, PrepConfig, PrepTexts, RoadmapStage } from './examPrep';
+import faqData from './jnvstPrepFaq.json';
 import { ANSWER_KEY_PATH, ANSWER_KEY_SETS_PATH, MENTAL_ABILITY_LINK, MENTAL_ABILITY_PATH } from './jnvstLinks';
 
 export type { Bi, Lang } from './examPrep';
@@ -41,6 +42,7 @@ export const JNVST_SECTIONS: JnvstSection[] = [
     about: { en: 'Non-verbal: figures and diagrams only. Five parts of four questions each.', hi: 'अशाब्दिक: केवल आकृतियाँ और चित्र। चार-चार प्रश्नों के पाँच भाग।' },
     topics: [
       { topic: 'Pattern completion', label: { en: 'Pattern completion', hi: 'पैटर्न पूर्ति' } },
+      { topic: 'Number and letter patterns', label: { en: 'Number and letter patterns', hi: 'संख्या और अक्षर पैटर्न' } },
       { topic: 'Figure series', label: { en: 'Figure series', hi: 'आकृति श्रेणी' } },
       { topic: 'Geometrical figure completion', label: { en: 'Geometrical figure completion', hi: 'ज्यामितीय आकृति पूर्ति' } },
       { topic: 'Mirror image', label: { en: 'Mirror image', hi: 'दर्पण प्रतिबिंब' } },
@@ -162,7 +164,7 @@ export const JNVST_ROADMAP: RoadmapStage[] = [
 /** Interface text of the preparation page. */
 export const T = {
   eyebrow: { en: 'JNVST Class VI preparation', hi: 'JNVST कक्षा 6 की तैयारी' },
-  title: { en: 'JNVST Class 6 Preparation 2027', hi: 'JNVST कक्षा 6 की तैयारी 2027' },
+  title: { en: 'Navodaya Mock Test for Class 6 (JNVST)', hi: 'नवोदय मॉक टेस्ट कक्षा 6 (JNVST)' },
   subtitle: {
     en: 'Free practice for the Jawahar Navodaya Vidyalaya Selection Test: original questions in English and Hindi, full mock tests in the official pattern, and a study plan.',
     hi: 'जवाहर नवोदय विद्यालय चयन परीक्षा की मुफ़्त तैयारी: अंग्रेज़ी और हिंदी में मौलिक प्रश्न, आधिकारिक पैटर्न में पूर्ण मॉक टेस्ट और अध्ययन योजना।',
@@ -235,7 +237,8 @@ export const T = {
 /** The JNVST page as configured for the shared preparation page (pages/ExamPrepPage.tsx). */
 export const JNVST_PREP: PrepConfig = {
   exam: 'jnvst',
-  docTitle: 'JNVST Class 6 Mock Test 2027: Free Navodaya (JNV) Practice',
+  docTitle: 'Navodaya Mock Test Class 6: Free JNVST Practice in Hindi',
+  faq: faqData.faq,
   breadcrumb: 'JNVST',
   firstMock: 'jnvst-mock-1',
   T,

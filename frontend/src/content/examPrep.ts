@@ -77,6 +77,9 @@ export interface PrepConfig {
   findSchools: { to: string; label: Bi };
   /** once a test has been held: SchoolDhundo's answer key for it, shown in the page's header */
   answerKey?: { to: string; tag: Bi; label: Bi; note: Bi };
+  /** questions parents ask, shown near the end of the page; the server sends the same text to crawlers (FAQPage) */
+  faq?: { q: Bi; a: Bi }[];
+  faqTitle?: Bi;
   /** a related answer key page, linked under the main one */
   answerKeyMore?: { to: string; label: Bi };
   pattern: {

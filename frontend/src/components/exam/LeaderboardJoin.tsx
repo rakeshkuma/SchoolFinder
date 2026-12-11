@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '../common/Icon';
 import { useApi } from '../../hooks/useApi';
@@ -6,6 +6,7 @@ import type { AttemptPoints } from '../../services/accountApi';
 import { ApiError } from '../../services/http';
 import { TRACKS, type AgeConfirmation, type ParticipantProfile, type ParticipantRequest } from '../../services/participantApi';
 import { locationService } from '../../services/publicApi';
+import { track } from '../../utils/analytics';
 
 /** How points work, shown wherever points appear (kept in step with PointsService on the server). */
 export const POINTS_RULES = [
@@ -143,7 +144,7 @@ export function bestNote(percent: number, previousBest: number): string {
  * What the attempt earned, and why (or why not), with the student's rank, their best earlier score and any new badges;
  * guests who have not joined can join and count this result.
  */
-export function PointsPanel({ points, signedIn, scorePercent, note, onJoin }: {
+export function PointsPanel({ points, signedIn, scorePercent, note, onJoin, test }: {
   points: AttemptPoints | null;
   signedIn: boolean;
   /** how points work for this test, when not the usual way (a challenge) */
@@ -152,10 +153,16 @@ export function PointsPanel({ points, signedIn, scorePercent, note, onJoin }: {
   scorePercent?: number;
   /** For guests who have not joined: join with these details and count this attempt. */
   onJoin?: (request: ParticipantRequest) => Promise<AttemptPoints>;
+  /** the practice set just taken, for a link to its own ranking */
+  test?: { slug: string; exam: string | null };
 }) {
   const [joined, setJoined] = useState<AttemptPoints | null>(null);
   const [open, setOpen] = useState(false);
   const shown = points ?? joined;
+  const best = scorePercent !== undefined && shown?.previousBest != null && scorePercent > shown.previousBest;
+  useEffect(() => {
+    if (best) track('personal_best', { set_slug: test?.slug, exam_slug: test?.exam ?? undefined });
+  }, [best, test?.slug, test?.exam]);
   if (!shown) {
     if (signedIn || !onJoin) return null;
     return (
@@ -191,9 +198,16 @@ export function PointsPanel({ points, signedIn, scorePercent, note, onJoin }: {
           <p className="text-sm text-slate-600">{why}</p>
           {scorePercent !== undefined && shown.previousBest != null && <p className="text-sm text-slate-600">{bestNote(scorePercent, shown.previousBest)}</p>}
         </div>
-        {shown.rank != null && (
-          <Link to="/exams/leaderboard" className="link text-sm">Your rank: #{shown.rank} of {shown.participants} →</Link>
-        )}
+        <div className="flex flex-col items-end gap-1 text-sm">
+          {shown.rank != null && (
+            <Link to="/exams/leaderboard" className="link">Your rank: #{shown.rank} of {shown.participants} →</Link>
+          )}
+          {test && !shown.reviewFlag && (
+            <Link to={`/exams/leaderboard?${new URLSearchParams({ ...(test.exam ? { exam: test.exam } : {}), test: test.slug })}`} className="link">
+              Ranking for this test →
+            </Link>
+          )}
+        </div>
       </div>
       {(shown.achievements?.length ?? 0) > 0 && (
         <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 text-sm">

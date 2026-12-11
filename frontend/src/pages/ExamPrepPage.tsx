@@ -238,6 +238,23 @@ export function ExamPrepPage({ config: c, extra }: { config: PrepConfig; extra?:
           </div>
         </section>
 
+        {c.faq && c.faq.length > 0 && (
+          <section aria-labelledby="faq" className="card p-5">
+            <h2 id="faq" className="font-display text-lg font-bold text-ink">{t(c.faqTitle ?? { en: 'Questions parents ask', hi: 'अभिभावकों के सवाल' })}</h2>
+            <div className="mt-3 divide-y divide-slate-100">
+              {c.faq.map((f) => (
+                <details key={f.q.en} className="group py-3">
+                  <summary className="cursor-pointer list-none font-semibold text-ink marker:hidden">
+                    <span className="mr-2 inline-block text-brand-600 transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden="true">›</span>
+                    {t(f.q)}
+                  </summary>
+                  <p className="mt-2 pl-5 text-sm leading-relaxed text-slate-700">{t(f.a)}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
         <p className="rounded-xl bg-slate-50 p-4 text-sm leading-relaxed text-slate-600">{t(T.originality)}</p>
       </div>
     </div>

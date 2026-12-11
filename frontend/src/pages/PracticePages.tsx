@@ -1371,7 +1371,8 @@ function Results({ sitting, result, answers, marked, onRestart, headingRef }: {
         <SignInOptions next="/exams/practice/progress" text="Keep this result on every device. Results saved in this browser are added to your account when you sign in." />
       )}
       <PointsPanel points={result.points ?? null} signedIn={status === 'signedIn'} scorePercent={percent} note={sitting.challenge?.pointsNote}
-        onJoin={result.input ? (r) => joinAndCount(r, result.input!) : undefined} />
+        onJoin={result.input ? (r) => joinAndCount(r, result.input!) : undefined}
+        test={sitting.mode === 'SET' && sitting.setSlug ? { slug: sitting.setSlug, exam: sitting.examSlug } : undefined} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="card p-5" aria-labelledby="subjects-heading">

@@ -42,6 +42,7 @@ export const TRACKS: { value: string; label: string }[] = [
   { value: 'NETARHAT', label: 'Netarhat entrance (Class VI)' },
   { value: 'JNVST', label: 'JNV entrance (JNVST)' },
   { value: 'AISSEE', label: 'Sainik School entrance (AISSEE)' },
+  { value: 'RMS_CET', label: 'Military School entrance (RMS CET)' },
   { value: 'CLASS_6_8', label: 'Class VI–VIII' },
   { value: 'CLASS_9_10', label: 'Class IX–X' },
   { value: 'CLASS_11_12', label: 'Class XI–XII' },
@@ -122,6 +123,8 @@ export interface LeaderboardParams {
   city?: string;
   track?: string;
   q?: string;
+  /** one practice set's slug: rank that test by each student's best complete attempt instead of points */
+  test?: string;
   page?: number;
   size?: number;
 }
@@ -140,6 +143,11 @@ export interface LeaderboardRow {
   accuracy: number | null;
   streak: number;
   me: boolean;
+  /** In a test ranking: the marks of the student's best attempt (points is then 0), the test's maximum and the time it
+   *  took in seconds (null when not timed); tests counts their eligible attempts at it. Null in a points ranking. */
+  marks?: number | null;
+  maxMarks?: number | null;
+  seconds?: number | null;
 }
 
 export interface LeaderboardPage {

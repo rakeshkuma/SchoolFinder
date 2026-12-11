@@ -61,6 +61,62 @@ class LeaderboardIT extends AbstractIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON).content(json(a))).andExpect(status().isCreated());
     }
 
+    /** A sitting of one whole set (mode SET), the first {@code right} answered correctly, the rest wrongly. */
+    private void sit(String token, String slug, List<String> ids, int right, int seconds) throws Exception {
+        Map<String, Integer> answers = new HashMap<>();
+        for (int i = 0; i < ids.size(); i++) {
+            int answer = practice.bankIndex().get(ids.get(i)).question().answer();
+            answers.put(ids.get(i), i < right ? answer : (answer + 1) % 2);
+        }
+        Map<String, Object> a = new HashMap<>(Map.of("clientId", UUID.randomUUID().toString(), "title", "Mock", "mode", "SET",
+                "examSlug", "jnvst", "setSlug", slug, "questionIds", ids, "answers", answers, "durationSeconds", seconds));
+        mockMvc.perform(post("/api/v1/participants/me/attempts").header("X-Participant-Token", token)
+                .contentType(MediaType.APPLICATION_JSON).content(json(a))).andExpect(status().isCreated());
+    }
+
+    private List<String> setIds(String slug) {
+        return practice.bankIndex().keySet().stream().filter(id -> id.startsWith(slug + "/")).toList();
+    }
+
+    @Test
+    void ranksOneTestByEachStudentsBestCompleteAttemptNeverByTime() throws Exception {
+        List<String> mock = setIds("jnvst-mock-1");
+        String asha = join("Asha Star", "BR", "ADULT", true);
+        String ravi = join("Ravi Kumar", "UP", "ADULT", true);
+        String meera = join("Meera Calm", "BR", "ADULT", true);
+        String kabir = join("Kabir Quick", "DL", "ADULT", true);
+        sit(asha, "jnvst-mock-1", mock, 60, 6000);
+        sit(asha, "jnvst-mock-1", mock, 50, 6000);          // a worse retake does not lower her best
+        sit(ravi, "jnvst-mock-1", mock, 70, 7000);          // more marks, slower: still first
+        sit(meera, "jnvst-mock-1", mock, 60, 3000);         // same marks as Asha, faster, but Asha scored first
+        sit(kabir, "jnvst-mock-1", mock.subList(0, 10), 10, 600); // claims the mock but sat 10 questions: not ranked
+        sit(kabir, "jnvst-mat-1", setIds("jnvst-mat-1").subList(0, 20), 20, 900);
+        sit(kabir, "jnvst-mock-1", setIds("jnvst-mat-1").subList(0, 20), 20, 900); // another set's questions: not ranked
+
+        mockMvc.perform(get("/api/v1/leaderboard").param("test", "jnvst-mock-1").header("X-Participant-Token", meera))
+                .andExpect(jsonPath("$.participants").value(3))
+                .andExpect(jsonPath("$.rows[0].nickname").value("Ravi Kumar"))
+                .andExpect(jsonPath("$.rows[0].marks").value(87.5))
+                .andExpect(jsonPath("$.rows[0].maxMarks").value(100))
+                .andExpect(jsonPath("$.rows[0].seconds").value(7000))
+                .andExpect(jsonPath("$.rows[1].nickname").value("Asha Star"))
+                .andExpect(jsonPath("$.rows[1].marks").value(75))
+                .andExpect(jsonPath("$.rows[1].tests").value(2))
+                .andExpect(jsonPath("$.rows[1].accuracy").value(75))
+                .andExpect(jsonPath("$.rows[2].nickname").value("Meera Calm"))
+                .andExpect(jsonPath("$.rows[2].rank").value(3))
+                .andExpect(jsonPath("$.me.row.rank").value(3))
+                .andExpect(jsonPath("$.me.above.nickname").value("Asha Star"));
+        mockMvc.perform(get("/api/v1/leaderboard").param("test", "jnvst-mock-1").param("state", "BR"))
+                .andExpect(jsonPath("$.participants").value(2));
+        mockMvc.perform(get("/api/v1/leaderboard").param("test", "jnvst-mat-1"))
+                .andExpect(jsonPath("$.participants").value(1)).andExpect(jsonPath("$.rows[0].marks").value(25));
+        // The points ranking is unchanged by the test view and shows no marks.
+        mockMvc.perform(get("/api/v1/leaderboard")).andExpect(jsonPath("$.rows[0].marks").doesNotExist());
+        mockMvc.perform(get("/api/v1/leaderboard").param("test", "no-such-set")).andExpect(jsonPath("$.participants").value(0));
+        mockMvc.perform(get("/api/v1/leaderboard").param("test", "Bad Slug")).andExpect(status().isBadRequest());
+    }
+
     @Test
     void ranksByPointsThenAccuracyThenWhoGotThereFirstAndHidesPrivateStudents() throws Exception {
         String asha = join("Asha Star", "BR", "ADULT", true);

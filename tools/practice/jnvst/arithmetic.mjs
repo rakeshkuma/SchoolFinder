@@ -2,7 +2,7 @@
 // for the Arithmetic Test (numbers, four operations, factors and multiples, like fractions, measurement, simplification,
 // perimeter and area, angles and directions, data handling). Each generator computes its own answer, so every key is
 // correct by construction; distractors are the usual slips. English and Hindi are written together for every question.
-import { inr, int, mcq, pick, unique } from '../netarhat/core.mjs';
+import { inr, int, mcq, pick, rng, unique } from '../netarhat/core.mjs';
 
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 const lcm = (a, b) => (a / gcd(a, b)) * b;
@@ -494,6 +494,24 @@ export function arithmeticSet(r, setNo, seen, prefix = 'a') {
     const gen = GENERATORS[g % GENERATORS.length];
     out.push(unique(seen, () => { let q = null; while (!q) q = build(r, gen, `${prefix}${i}`); return q; }));
     g += 1;
+  }
+  return out;
+}
+
+/**
+ * Questions on chosen topics only (the topic top-up sets): plan is [[topic, count], …]. The generators of each topic
+ * take turns; a draw that lands on another topic (one generator can make two kinds) is thrown away.
+ */
+export function topicArithmeticSet(r, plan, seen, prefix = 'a') {
+  const out = [];
+  for (const [topic, count] of plan) {
+    const gens = GENERATORS.filter((g) => { const probe = rng(7); return Array.from({ length: 12 }, () => g(probe)).some((s) => s && s.topic === topic); });
+    if (!gens.length) throw new Error(`no generator for ${topic}`);
+    for (let i = 0; i < count; i++) {
+      const gen = gens[i % gens.length];
+      const id = `${prefix}${out.length + 1}`;
+      out.push(unique(seen, () => { let q = null; while (!q || q.topic !== topic) q = build(r, gen, id); return q; }, 200));
+    }
   }
   return out;
 }

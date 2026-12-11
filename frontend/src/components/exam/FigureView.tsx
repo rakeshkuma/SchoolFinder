@@ -28,6 +28,12 @@ function ShapeEl({ s }: { s: PracticeShape }) {
           <polyline points={`${s.x - half * 0.45},${s.y - half * 0.5} ${s.x},${s.y - half} ${s.x + half * 0.45},${s.y - half * 0.5}`} />
         </g>
       );
+    case 'text':
+      // Number and letter patterns: the characters, centred on (x, y), size as the font height.
+      return (
+        <text x={s.x} y={s.y} fontSize={s.size} fill="currentColor" textAnchor="middle" dominantBaseline="central"
+          fontWeight={700} fontFamily="ui-sans-serif, system-ui, sans-serif" transform={t}>{s.text ?? ''}</text>
+      );
     case 'line':
       return <line x1={s.x - half} y1={s.y} x2={s.x + half} y2={s.y} stroke="currentColor" strokeWidth={4} strokeLinecap="round" transform={t} />;
     default:

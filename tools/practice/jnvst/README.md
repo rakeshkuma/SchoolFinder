@@ -16,6 +16,8 @@ node tools/practice/jnvst/build.mjs backend/src/main/resources/seed/practice.jso
 | `jnvst-evs-1..4` | 15 MCQs + one passage with 5 questions, over the four EVS areas in the prospectus |
 | `jnvst-arithmetic-1..5` | 20 questions over the nine official Arithmetic topics, answers worked out |
 | `jnvst-language-1..3` | Four passages × five questions |
+| `jnvst-mat-6` | Top-up (11 Dec 2026): 12 number and letter pattern questions ("Including Alphabetical and number patterns", Part I of the prospectus) and 8 water images |
+| `jnvst-arithmetic-6` | Top-up (11 Dec 2026): factors and multiples 7, simplification 7, data handling 6 |
 
 Marks: 1.25 per correct answer, no negative marking (prospectus section 6).
 
@@ -25,9 +27,25 @@ Marks: 1.25 per correct answer, no negative marking (prospectus section 6).
   every run and every answer is computed, never typed. MAT questions are figure data (shapes on a 100 × 100 grid) drawn
   by the site as SVG.
 - `evs.mjs` and `language.mjs` hold hand-written questions and passages. Edit them there and re-run the build.
+- Number and letter patterns use the `text` shape: at most three capital letters or digits, which the server's import
+  checks, so a figure can never carry words or markup.
+- **Add sets only at the end of `build.mjs`.** Every set draws from one seeded generator in order, so a set inserted
+  earlier would change the questions (and answers) of every set after it, and with them students' saved progress. After
+  a change, compare the earlier sets with the last build: they must be byte-identical.
 - Every question has an English and a Hindi version with the options in the same order, so one answer key serves both.
 - Re-running replaces every set whose `examSlug` is `jnvst`. If a slug is no longer produced, the build prints it; on a
   live server unpublish it from the admin practice page, since the admin import only adds and updates.
+
+## Checking the bank
+
+```
+node tools/practice/jnvst/validate.mjs backend/src/main/resources/seed/practice.json
+```
+
+prints the unique questions per official topic and the difficulty mix, and fails if a topic has fewer than 10 unique
+questions, a question repeats (same words, options, figures and passage), an option repeats, an answer index or Hindi
+version is missing, a figure is invalid, or a mock leaves the 20 + 20 + 20 + 20 pattern. `frontend/src/content/jnvstPrep.test.ts`
+runs the same checks in the frontend tests, and also checks that every topic chip on /exams/jnvst has questions.
 
 ## Source and originality
 

@@ -4,10 +4,10 @@
 // Usage: node tools/practice/jnvst/build.mjs backend/src/main/resources/seed/practice.json
 import { readFileSync, writeFileSync } from 'node:fs';
 import { check, fixed, rng, shuffleFixed } from '../netarhat/core.mjs';
-import { arithmeticSet } from './arithmetic.mjs';
+import { arithmeticSet, topicArithmeticSet } from './arithmetic.mjs';
 import { EVS, EVS_PASSAGES } from './evs.mjs';
 import { PASSAGES } from './language.mjs';
-import { matSet } from './mat.mjs';
+import { alphaNumQuestion, matSet, mirrorQuestion, topicMatSet } from './mat.mjs';
 
 const file = process.argv[2];
 if (!file) throw new Error('usage: node build.mjs <path/to/practice.json>');
@@ -115,6 +115,25 @@ for (let n = 1; n <= LANGUAGE_QUIZZES; n++) {
     140 + n, { questions, passages });
 }
 
+// ── Topic top-up sets (added 11 Dec 2026). They are built after every set above, so the seeded generators give the
+// earlier sets exactly the questions they had: only append new sets below this line. ──────────────────────────────
+{
+  const patterns = topicMatSet(r, seenMat, alphaNumQuestion, 12, 'm');
+  const water = topicMatSet(r, seenMat, (x) => mirrorQuestion(x, true), 8, 'm', 13);
+  const questions = [...patterns, ...water];
+  questions.forEach(check);
+  quiz('jnvst-mat-6', 'JNVST Mental Ability practice 6: number and letter patterns, water images (संख्या-अक्षर पैटर्न, जल प्रतिबिंब)',
+    `12 pattern-completion questions with numbers and capital letters (the prospectus includes alphabetical and number patterns in Part I), then 8 water-image questions. The same 2 × 2 square with one empty part as the figure questions; every answer follows one rule, explained step by step. Instructions in English and Hindi. ${ORIGINAL}`,
+    116, { questions, passages: [] });
+}
+{
+  const questions = topicArithmeticSet(r, [['Factors and multiples', 7], ['Simplification', 7], ['Data handling', 6]], seenArithmetic, 'a');
+  questions.forEach(check);
+  quiz('jnvst-arithmetic-6', 'JNVST Arithmetic practice 6: factors, simplification, data handling (गुणनखंड, सरलीकरण, आँकड़े)',
+    `20 questions on three prospectus topics that students find hardest: factors and multiples (HCF, LCM, primes, divisibility), simplification with brackets and the order of operations, and reading bar graphs, tables and pictographs. The real section allows 30 minutes. In English and Hindi, every answer worked out. ${ORIGINAL}`,
+    136, { questions, passages: [] });
+}
+
 // Every set must be fully bilingual, and no bank id may repeat inside a set.
 for (const s of sets) {
   const ids = new Set();
@@ -128,7 +147,10 @@ for (const s of sets) {
 }
 
 const before = data.sets.filter((s) => s.examSlug === 'jnvst').map((s) => s.slug);
-data.sets = [...data.sets.filter((s) => s.examSlug !== 'jnvst'), ...sets];
+// Rebuilt in place (where the first JNVST set was), so the seed file's diff shows only what changed.
+const at = data.sets.findIndex((s) => s.examSlug === 'jnvst');
+const rest = data.sets.filter((s) => s.examSlug !== 'jnvst');
+data.sets = at < 0 ? [...rest, ...sets] : [...rest.slice(0, at), ...sets, ...rest.slice(at)];
 writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
 const total = sets.reduce((n, s) => n + s.content.questions.length, 0);
 const bySection = {};

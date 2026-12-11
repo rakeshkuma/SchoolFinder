@@ -1103,13 +1103,15 @@ export interface PracticePassage {
 }
 
 export interface PracticeShape {
-  kind: 'circle' | 'square' | 'triangle' | 'arrow' | 'dot' | 'line';
+  kind: 'circle' | 'square' | 'triangle' | 'arrow' | 'dot' | 'line' | 'text';
   x: number;
   y: number;
   size: number;
   /** degrees, clockwise */
   rotate: number;
   filled: boolean;
+  /** what a 'text' shape shows: up to three capital letters or digits (number and letter patterns) */
+  text?: string | null;
 }
 
 /** A drawing on a 100 x 100 grid; alt describes it for screen readers. */
