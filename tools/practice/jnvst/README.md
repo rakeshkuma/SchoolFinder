@@ -23,6 +23,7 @@ node tools/practice/jnvst/build.mjs backend/src/main/resources/seed/practice.jso
 | `jnvst-arithmetic-8` | Harder problems 2 (11 Dec 2026): 20 more from `HARD_GENERATORS` |
 | `jnvst-mock-3..5` | Full papers 3–5 (11 Dec 2026), same pattern as mocks 1–2. EVS: the 9 rows no earlier set used plus 36 new rows and 3 new passages from `extra.mjs`, dealt so each mock covers all four areas; Language: the one unused passage plus 11 new ones from `extra.mjs` |
 | `jnvst-mock-6..10` | Full papers 6–10 (11 Dec 2026). All EVS and Language content new: 75 EVS rows and 5 EVS passages (`extra2-evs.mjs`), 20 Language passages (`extra2-language-a.mjs`, `-b.mjs`); each passage's inference question is HARD. Mental Ability uses `matSet(…, avoid, harder = true)`, which falls back to `twoRuleSeriesQuestion` and `completeHardQuestion` when the usual figure-series and completion questions run out |
+| `jnvst-arithmetic-9`, `-10`, `jnvst-mat-8`, `jnvst-evs-5`, `jnvst-language-4` | Harder practice sets (11 Dec 2026), every question HARD, bringing the bank to about 20% hard. Arithmetic 9–10 use `HARD_GENERATORS_2` (eight new kinds: two-step fractions, time across noon, workers and days, directions after turns, ages, digits with 0, order of operations, common multiples); Mental Ability 8 uses `completeHardQuestion` and `twoRuleSeriesQuestion`; EVS 5 and Language 4 are hand-written in `extra3-hard.mjs` |
 
 Marks: 1.25 per correct answer, no negative marking (prospectus section 6).
 

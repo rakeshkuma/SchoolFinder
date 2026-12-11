@@ -4,14 +4,15 @@
 // Usage: node tools/practice/jnvst/build.mjs backend/src/main/resources/seed/practice.json
 import { readFileSync, writeFileSync } from 'node:fs';
 import { check, fixed, rng, shuffleFixed } from '../netarhat/core.mjs';
-import { arithmeticSet, hardArithmeticSet, topicArithmeticSet } from './arithmetic.mjs';
+import { arithmeticSet, hardArithmeticSet, hardArithmeticSet2, topicArithmeticSet } from './arithmetic.mjs';
 import { EVS, EVS_PASSAGES } from './evs.mjs';
 import { EVS_EXTRA, EVS_PASSAGES_EXTRA, LANGUAGE_EXTRA } from './extra.mjs';
 import { EVS_EXTRA2, EVS_PASSAGES_EXTRA2 } from './extra2-evs.mjs';
 import { LANGUAGE_EXTRA2_A } from './extra2-language-a.mjs';
 import { LANGUAGE_EXTRA2_B } from './extra2-language-b.mjs';
 import { PASSAGES } from './language.mjs';
-import { alphaNumHardQuestion, alphaNumQuestion, matSet, mirrorQuestion, topicMatSet, twoRuleSeriesQuestion } from './mat.mjs';
+import { EVS_HARD, EVS_PASSAGE_HARD, LANGUAGE_HARD } from './extra3-hard.mjs';
+import { alphaNumHardQuestion, alphaNumQuestion, completeHardQuestion, matSet, mirrorQuestion, topicMatSet, twoRuleSeriesQuestion } from './mat.mjs';
 
 const file = process.argv[2];
 if (!file) throw new Error('usage: node build.mjs <path/to/practice.json>');
@@ -255,6 +256,55 @@ for (let n = 1; n <= LANGUAGE_QUIZZES; n++) {
       content: { passages: [evsPassage.passage, ...language.passages], questions: ordered },
     });
   }
+}
+
+// ── Harder practice sets (added 11 Dec 2026), after every set above: every question HARD, so that about a fifth of
+// the bank is hard. New kinds of arithmetic problem (HARD_GENERATORS_2), the harder figure makers, and hand-written
+// EVS and Language content (extra3-hard.mjs). ─────────────────────────────────────────────────────────────────────
+{
+  const HARD_REVIEWED = '2026-12-11';
+  const hardQuiz = (...args) => { quiz(...args); sets.at(-1).reviewedOn = HARD_REVIEWED; };
+  const block = (p, section, topic, idOf) => {
+    const [pid, title, text, hiTitle, hiText, qs] = p;
+    const questions = qs.map(([en, enOpts, hi, hiOpts, answer, enWhy, hiWhy, level], i) => ({
+      ...shuffleFixed(r, fixed({ id: idOf(i), section, topic, difficulty: level, prompt: en, options: enOpts, answer, explanation: enWhy, hi: { prompt: hi, options: hiOpts, explanation: hiWhy } })),
+      passageId: pid,
+    }));
+    return { passage: { id: pid, title, text, hi: { title: hiTitle, text: hiText } }, questions };
+  };
+  const hardOnly = (slug, qs) => { qs.forEach(check); if (qs.some((q) => q.difficulty !== 'HARD')) throw new Error(`${slug}: not all HARD`); return qs; };
+
+  const arithmetic9 = hardOnly('jnvst-arithmetic-9', hardArithmeticSet2(r, seenArithmetic, 20, 'a'));
+  hardQuiz('jnvst-arithmetic-9', 'JNVST Arithmetic practice 9: harder problems 3 (कठिन प्रश्न 3)',
+    `20 harder problems of eight new kinds: a fraction of what is left, a journey that crosses noon, workers and days, finding your direction after two turns, ages from a sum and a difference, the greatest and smallest numbers when one digit is 0, the order of operations, and numbers divisible by two numbers at once. For students who already score well in practice sets 1 to 8; the real section allows 30 minutes. In English and Hindi, every answer worked out. ${ORIGINAL}`,
+    139, { questions: arithmetic9, passages: [] });
+  const arithmetic10 = hardOnly('jnvst-arithmetic-10', hardArithmeticSet2(r, seenArithmetic, 20, 'a'));
+  hardQuiz('jnvst-arithmetic-10', 'JNVST Arithmetic practice 10: harder problems 4 (कठिन प्रश्न 4)',
+    `20 more harder problems of the same eight kinds as practice set 9, with new numbers and names: fractions in two steps, time across noon, workers and days, directions, ages, numbers with 0, the order of operations and common multiples. The real section allows 30 minutes. In English and Hindi, every answer worked out. ${ORIGINAL}`,
+    140, { questions: arithmetic10, passages: [] });
+
+  const mat8 = hardOnly('jnvst-mat-8', [...topicMatSet(r, seenMat, completeHardQuestion, 10, 'm'), ...topicMatSet(r, seenMat, twoRuleSeriesQuestion, 10, 'm', 11)]);
+  hardQuiz('jnvst-mat-8', 'JNVST Mental Ability practice 8: harder figure completion and series (कठिन आकृति पूर्ति और श्रेणी)',
+    `20 harder questions from Parts II and III: figures with two parts missing (a side and an inner line), then figure series where two things change at once. For students who already score well in practice sets 1 to 7. Instructions in English and Hindi. ${ORIGINAL}`,
+    118, { questions: mat8, passages: [] });
+
+  const evsMcqs = EVS_HARD.map((row, i) => evsRow(row, `e${i + 1}`));
+  const evsPassage = block(EVS_PASSAGE_HARD, 'Environmental Studies', 'Reading passage (EVS)', (i) => `e${16 + i}`);
+  if (evsMcqs.length !== 15) throw new Error(`jnvst-evs-5 needs 15 rows, has ${evsMcqs.length}`);
+  hardQuiz('jnvst-evs-5', 'JNVST Environmental Studies practice 5: thinking questions (सोचने वाले प्रश्न)',
+    `15 harder questions that ask why and what happens next — food chains, seeds, the body during exercise, vitamins, heat, condensation, separating mixtures, the panchayat and maps — and a passage on how water travels from a village pond to the clouds and back. For students who already score well in practice sets 1 to 4. In English and Hindi. ${ORIGINAL}`,
+    125, { questions: hardOnly('jnvst-evs-5', [...evsMcqs, ...evsPassage.questions]), passages: [evsPassage.passage] });
+
+  const language = { passages: [], questions: [] };
+  LANGUAGE_HARD.forEach((p, b) => {
+    const x = block(p, 'Language', 'Reading comprehension', (i) => `l${b * 5 + i + 1}`);
+    language.passages.push(x.passage);
+    language.questions.push(...x.questions);
+  });
+  if (language.questions.length !== 20) throw new Error('jnvst-language-4 needs 20 questions');
+  hardQuiz('jnvst-language-4', 'JNVST Language practice 4: harder questions (कठिन प्रश्न)',
+    `Four new passages with five harder questions each: why a character acts as they do, the best title or main idea, a word's meaning from the sentence around it, which statement is not true, and putting events in order. The official Language Test allows 30 minutes. Each passage and question is written in both English and Hindi. ${ORIGINAL}`,
+    144, { questions: hardOnly('jnvst-language-4', language.questions), passages: language.passages });
 }
 
 // Every set must be fully bilingual, and no bank id may repeat inside a set.

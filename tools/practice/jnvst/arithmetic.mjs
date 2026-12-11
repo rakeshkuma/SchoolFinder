@@ -609,3 +609,109 @@ export function hardArithmeticSet(r, seen, count, prefix = 'a') {
 }
 
 export const ARITHMETIC_TOPICS = ['Number system', 'Four operations', 'Factors and multiples', 'Fractions', 'Measurement', 'Simplification', 'Perimeter and area', 'Angles and directions', 'Data handling'];
+
+/**
+ * A second family of harder problems (added 11 Dec 2026), for the "harder problems 3" set: new kinds of question, so
+ * the set is not the same eight kinds again. Kept apart from HARD_GENERATORS so earlier sets keep their questions.
+ */
+const COMPASS = [['North', 'उत्तर'], ['North-East', 'उत्तर-पूर्व'], ['East', 'पूर्व'], ['South-East', 'दक्षिण-पूर्व'], ['South', 'दक्षिण'], ['South-West', 'दक्षिण-पश्चिम'], ['West', 'पश्चिम'], ['North-West', 'उत्तर-पश्चिम']];
+const hm = (d) => `${Math.floor(d / 60)} h ${d % 60} min`;
+const hmHi = (d) => `${Math.floor(d / 60)} घंटे ${d % 60} मिनट`;
+const h12 = (t) => `${Math.floor(t / 60) % 12 || 12}:${String(t % 60).padStart(2, '0')}`;
+const pm = (t) => `${h12(t)} ${t >= 12 * 60 ? 'p.m.' : 'a.m.'}`;
+const pmHi = (t) => `${t < 12 * 60 ? 'सुबह' : t < 16 * 60 ? 'दोपहर' : 'शाम'} ${h12(t)} बजे`;
+/** Girls' names in NAMES, for "she" and the Hindi verb endings. */
+const GIRLS = new Set(['Asha', 'Meera', 'Nisha', 'Pooja', 'Lata']);
+export const HARD_GENERATORS_2 = [
+  // Fractions in two steps: a fraction of what is left, not of the whole
+  (r) => {
+    const a = pick(r, [3, 4, 5]), b = pick(r, [2, 3, 4]), T = a * b * int(r, 3, 20);
+    const first = T / a, left1 = T - first, second = left1 / b, left = left1 - second;
+    const [name, nameHi] = pick(r, NAMES);
+    return { topic: 'Fractions', difficulty: H, correct: left, wrong: [T - first - T / b, left1, second, left + T / (a * b), first], fmt: (x) => `₹${inr(x)}`,
+      en: [`${name} had ₹${inr(T)}. ${GIRLS.has(name) ? 'She' : 'He'} spent 1/${a} of it on books and then 1/${b} of the money left on a bag. How much money does ${GIRLS.has(name) ? 'she' : 'he'} have now?`, `Books: 1/${a} of ₹${inr(T)} = ₹${inr(first)}, leaving ₹${inr(left1)}. Bag: 1/${b} of ₹${inr(left1)} (what was left, not the whole) = ₹${inr(second)}. Now: ₹${inr(left1)} − ₹${inr(second)} = ₹${inr(left)}.`],
+      hi: [`${nameHi} के पास ₹${inr(T)} थे। उसने इसका 1/${a} भाग किताबों पर और फिर बचे हुए पैसों का 1/${b} भाग एक थैले पर खर्च किया। अब उसके पास कितने पैसे हैं?`, `किताबें: ₹${inr(T)} का 1/${a} = ₹${inr(first)}, बचे ₹${inr(left1)}। थैला: बचे हुए ₹${inr(left1)} का 1/${b} (पूरे का नहीं) = ₹${inr(second)}। अब: ₹${inr(left1)} − ₹${inr(second)} = ₹${inr(left)}।`] };
+  },
+  // A journey that crosses noon
+  (r) => {
+    const start = 8 * 60 + 5 * int(r, 0, 47), end = 12 * 60 + 5 * int(r, 1, 71), d = end - start;
+    if (d < 90 || start % 60 <= end % 60) return null; // the minutes must need borrowing
+    const naive = (Math.floor(end / 60) - Math.floor(start / 60)) * 60 + (100 + (end % 60) - (start % 60)) - 60; // borrowing 100, not 60
+    return { topic: 'Measurement', difficulty: H, correct: d, wrong: [naive, d + 60, d - 60, Math.floor(d / 60) * 60 + (60 - d % 60) % 60].filter((x) => x > 0 && x !== d), fmt: hm, hiFmt: hmHi,
+      en: [`A bus leaves at ${pm(start)} and reaches at ${pm(end)} the same day. How long is the journey?`, `From ${pm(start)} to 12:00 noon is ${hm(12 * 60 - start)}; from noon to ${pm(end)} is ${hm(end - 12 * 60)}. Total = ${hm(d)}. (An hour has 60 minutes, so when borrowing, add 60, not 100.)`],
+      hi: [`एक बस ${pmHi(start)} चलती है और उसी दिन ${pmHi(end)} पहुँचती है। यात्रा कितनी देर की है?`, `${pmHi(start)} से दोपहर 12:00 तक ${hmHi(12 * 60 - start)}; दोपहर से ${pmHi(end)} तक ${hmHi(end - 12 * 60)}। कुल = ${hmHi(d)}। (एक घंटे में 60 मिनट होते हैं, इसलिए उधार लेते समय 60 जोड़िए, 100 नहीं।)`] };
+  },
+  // Fewer workers take longer: the total work stays the same
+  (r) => {
+    const w1 = pick(r, [4, 6, 8, 10, 12, 15]), d1 = pick(r, [6, 8, 9, 10, 12, 15, 18, 20]), w2 = pick(r, [3, 4, 5, 6, 8, 9, 10, 12, 18, 20]);
+    const total = w1 * d1;
+    if (w2 === w1 || total % w2) return null;
+    const d2 = total / w2, direct = (d1 * w2) / w1;
+    return { topic: 'Four operations', difficulty: H, correct: d2, wrong: [direct, d1 + (w1 - w2), d1 - (w1 - w2), total, d2 + 1].filter((x) => Number.isInteger(x) && x > 0), fmt: (x) => `${x} days`, hiFmt: (x) => `${x} दिन`,
+      en: [`${w1} workers can paint a school in ${d1} days. Working at the same speed, how many days will ${w2} workers take?`, `The whole job is ${w1} × ${d1} = ${total} worker-days. ${w2} workers need ${total} ÷ ${w2} = ${d2} days. (${w2 < w1 ? 'Fewer workers take longer' : 'More workers finish sooner'}, so do not simply scale ${d1} up with the workers.)`],
+      hi: [`${w1} मज़दूर एक स्कूल को ${d1} दिनों में रंग सकते हैं। उसी गति से ${w2} मज़दूर कितने दिन लेंगे?`, `पूरा काम ${w1} × ${d1} = ${total} मज़दूर-दिन है। ${w2} मज़दूरों को ${total} ÷ ${w2} = ${d2} दिन लगेंगे। (${w2 < w1 ? 'कम मज़दूरों को अधिक समय लगता है' : 'अधिक मज़दूर जल्दी पूरा करते हैं'}, इसलिए दिनों को मज़दूरों के अनुपात में सीधे न बढ़ाइए।)`] };
+  },
+  // Where are you now? Three walks with turns
+  (r) => {
+    const face0 = pick(r, [0, 2, 4, 6]), turns = [pick(r, ['right', 'left']), pick(r, ['right', 'left'])];
+    const dist = [int(r, 2, 9), int(r, 2, 9), int(r, 2, 9)];
+    let face = face0, x = 0, y = 0;
+    const step = (f, k) => { if (f === 0) y += k; if (f === 2) x += k; if (f === 4) y -= k; if (f === 6) x -= k; };
+    step(face, dist[0]);
+    face = (face + (turns[0] === 'right' ? 2 : 6)) % 8; step(face, dist[1]);
+    face = (face + (turns[1] === 'right' ? 2 : 6)) % 8; step(face, dist[2]);
+    if (x === 0 || y === 0) return null;
+    const dir = y > 0 ? (x > 0 ? 1 : 7) : (x > 0 ? 3 : 5);
+    const [name, nameHi] = pick(r, NAMES);
+    const turnHi = (t) => (t === 'right' ? 'दाएँ' : 'बाएँ');
+    const walks = GIRLS.has(name) ? 'चलती है' : 'चलता है';
+    return { topic: 'Angles and directions', difficulty: H, correct: dir, wrong: [(dir + 4) % 8, (dir + 2) % 8, (dir + 6) % 8, face0, face], fmt: (i) => COMPASS[i][0], hiFmt: (i) => COMPASS[i][1],
+      en: [`${name} walks ${dist[0]} km ${COMPASS[face0][0]}, turns ${turns[0]} and walks ${dist[1]} km, then turns ${turns[1]} and walks ${dist[2]} km. In which direction is ${name} now from the starting point?`, `Track east–west and north–south separately. In the end ${name} is ${Math.abs(x)} km ${x > 0 ? 'East' : 'West'} and ${Math.abs(y)} km ${y > 0 ? 'North' : 'South'} of the start, so the direction is ${COMPASS[dir][0]}.`],
+      hi: [`${nameHi} ${dist[0]} किमी ${COMPASS[face0][1]} की ओर ${walks}, ${turnHi(turns[0])} मुड़कर ${dist[1]} किमी ${walks}, फिर ${turnHi(turns[1])} मुड़कर ${dist[2]} किमी ${walks}। अब ${nameHi} आरंभ के स्थान से किस दिशा में है?`, `पूर्व–पश्चिम और उत्तर–दक्षिण को अलग-अलग गिनिए। अंत में ${nameHi} आरंभ से ${Math.abs(x)} किमी ${x > 0 ? 'पूर्व' : 'पश्चिम'} और ${Math.abs(y)} किमी ${y > 0 ? 'उत्तर' : 'दक्षिण'} में है, इसलिए दिशा ${COMPASS[dir][1]} है।`] };
+  },
+  // Sum and difference of two ages
+  (r) => {
+    const child = int(r, 8, 15), gap = int(r, 22, 34), sum = 2 * child + gap;
+    const [name, nameHi] = pick(r, NAMES);
+    return { topic: 'Four operations', difficulty: H, correct: child, wrong: [sum - gap, sum / 2, (sum + gap) / 2, gap, child + 2].filter((x) => Number.isInteger(x)), fmt: (x) => `${x} years`, hiFmt: (x) => `${x} वर्ष`,
+      en: [`The ages of ${name} and ${GIRLS.has(name) ? 'her' : 'his'} mother add up to ${sum} years. The mother is ${gap} years older. How old is ${name}?`, `Take the difference away from the sum: ${sum} − ${gap} = ${sum - gap}, which is twice ${name}'s age. ${name} = ${sum - gap} ÷ 2 = ${child} years (mother ${child + gap}; check ${child} + ${child + gap} = ${sum}).`],
+      hi: [`${nameHi} और उसकी माँ की आयु का योग ${sum} वर्ष है। माँ ${gap} वर्ष बड़ी हैं। ${nameHi} की आयु कितनी है?`, `योग में से अंतर घटाइए: ${sum} − ${gap} = ${sum - gap}, जो ${nameHi} की आयु का दोगुना है। ${nameHi} = ${sum - gap} ÷ 2 = ${child} वर्ष (माँ ${child + gap}; जाँच: ${child} + ${child + gap} = ${sum})।`] };
+  },
+  // Greatest and smallest numbers from digits that include 0
+  (r) => {
+    const ds = shuffleDigits(r, [1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 4).map(Number);
+    const all = [...ds, 0];
+    const big = Number([...all].sort((a, b) => b - a).join(''));
+    const asc = [...all].sort((a, b) => a - b), small = Number([asc[1], 0, ...asc.slice(2)].join(''));
+    const wrongSmall = Number(asc.join('')); // putting 0 first makes a 4-digit number
+    return { topic: 'Number system', difficulty: H, correct: big - small, wrong: [big - wrongSmall, big - Number(asc.slice(1).join('') + '0'), big, big + small], fmt: inr,
+      en: [`Using each of the digits ${all.join(', ')} once, what is the difference between the greatest and the smallest 5-digit numbers?`, `Greatest: ${inr(big)}. Smallest: 0 cannot come first, so put the smallest non-zero digit first and 0 next: ${inr(small)}. Difference = ${inr(big)} − ${inr(small)} = ${inr(big - small)}.`],
+      hi: [`अंकों ${all.join(', ')} में से हर अंक को एक बार लेकर बनी सबसे बड़ी और सबसे छोटी 5 अंकों की संख्याओं का अंतर क्या है?`, `सबसे बड़ी: ${inr(big)}। सबसे छोटी: 0 सबसे आगे नहीं आ सकता, इसलिए सबसे छोटा गैर-शून्य अंक पहले और फिर 0: ${inr(small)}। अंतर = ${inr(big)} − ${inr(small)} = ${inr(big - small)}।`] };
+  },
+  // Order of operations: division and multiplication before addition and subtraction
+  (r) => {
+    const e = int(r, 2, 9), d = e * int(r, 2, 12), b = int(r, 2, 9), c = int(r, 2, 9), a = int(r, 10, 60);
+    const right = a + b * c - d / e, leftToRight = ((a + b) * c - d) / e;
+    return { topic: 'Simplification', difficulty: H, correct: right, wrong: [leftToRight, (a + b) * c - d / e, a + b * (c - d / e), a + b * c - d, right + e].filter((x) => Number.isInteger(x) && x !== right), fmt: inr,
+      en: [`Simplify: ${a} + ${b} × ${c} − ${d} ÷ ${e}`, `Do × and ÷ first: ${b} × ${c} = ${b * c} and ${d} ÷ ${e} = ${d / e}. Then + and − from left to right: ${a} + ${b * c} − ${d / e} = ${right}.`],
+      hi: [`सरल कीजिए: ${a} + ${b} × ${c} − ${d} ÷ ${e}`, `पहले × और ÷: ${b} × ${c} = ${b * c} और ${d} ÷ ${e} = ${d / e}। फिर बाएँ से दाएँ + और −: ${a} + ${b * c} − ${d / e} = ${right}।`] };
+  },
+  // Numbers divisible by both: multiples of the LCM, not of the product
+  (r) => {
+    const [a, b] = pick(r, [[4, 6], [6, 8], [6, 9], [8, 12], [10, 15], [12, 18], [6, 10], [9, 12], [4, 10], [12, 16]]);
+    const N = int(r, 60, 300), L = lcm(a, b), n = Math.floor(N / L);
+    return { topic: 'Factors and multiples', difficulty: H, correct: n, wrong: [Math.floor(N / (a * b)), Math.floor(N / a), Math.floor(N / b), Math.floor(N / a) + Math.floor(N / b), n + 1],
+      en: [`How many numbers from 1 to ${N} are divisible by both ${a} and ${b}?`, `A number divisible by both ${a} and ${b} is a multiple of their LCM, ${L} (not of ${a} × ${b} = ${a * b}). Multiples of ${L} up to ${N}: ${N} ÷ ${L} = ${n} (ignoring the remainder).`],
+      hi: [`1 से ${N} तक कितनी संख्याएँ ${a} और ${b} दोनों से विभाज्य हैं?`, `जो संख्या ${a} और ${b} दोनों से विभाज्य है, वह उनके ल.स. (LCM) ${L} का गुणज होती है (${a} × ${b} = ${a * b} का नहीं)। ${N} तक ${L} के गुणज: ${N} ÷ ${L} = ${n} (शेष छोड़कर)।`] };
+  },
+];
+
+/** count harder problems of the second family, the generators taking turns, each new to the bank. */
+export function hardArithmeticSet2(r, seen, count, prefix = 'a') {
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const gen = HARD_GENERATORS_2[i % HARD_GENERATORS_2.length];
+    out.push(unique(seen, () => { let q = null; while (!q) q = build(r, gen, `${prefix}${i + 1}`); return q; }, 200));
+  }
+  return out;
+}
