@@ -285,7 +285,7 @@ const GENERATORS = [
     const ampm = (h) => (h >= 12 ? `${h === 12 ? 12 : h - 12}:` : `${h}:`);
     const t1 = `${hhmm(h1, m1)} a.m.`, t2 = `${ampm(h2)}${String(m2).padStart(2, '0')} ${h2 >= 12 ? 'p.m.' : 'a.m.'}`;
     return { topic: 'Measurement', difficulty: M, correct: dur, wrong: [dur + 60, dur - 10, dur + 10, Math.abs(dur - 30)], fmt: minsText, hiFmt: minsTextHi,
-      en: [`A train leaves at ${t1} and reaches its destination at ${t2}. How long is the journey?`, `From ${t1} to ${t2} is ${minsText(dur)}.`],
+      en: [`A train leaves at ${t1} and reaches its destination at ${t2} How long is the journey?`, `From ${t1} to ${t2} is ${minsText(dur)}.`],
       hi: [`एक रेलगाड़ी ${t1.replace('a.m.', 'पूर्वाह्न')} पर चलती है और ${t2.replace('p.m.', 'अपराह्न').replace('a.m.', 'पूर्वाह्न')} पर गंतव्य पर पहुँचती है। यात्रा में कितना समय लगा?`, `${t1.replace('a.m.', 'पूर्वाह्न')} से ${t2.replace('p.m.', 'अपराह्न').replace('a.m.', 'पूर्वाह्न')} तक ${minsTextHi(dur)} है।`] };
   },
   // Money: change
@@ -712,6 +712,29 @@ export function hardArithmeticSet2(r, seen, count, prefix = 'a') {
   for (let i = 0; i < count; i++) {
     const gen = HARD_GENERATORS_2[i % HARD_GENERATORS_2.length];
     out.push(unique(seen, () => { let q = null; while (!q) q = build(r, gen, `${prefix}${i + 1}`); return q; }, 200));
+  }
+  return out;
+}
+
+/**
+ * count MEDIUM questions from the main generators (added 12 Dec 2026, to bring the bank to about 30% easy, 50% medium,
+ * 20% hard): the generators that can make a MEDIUM question take turns, and a draw that comes out EASY or HARD is
+ * thrown away. Kept at the end so earlier sets keep exactly the questions they had.
+ */
+export function mediumArithmeticSet(r, seen, count, prefix = 'a') {
+  const gens = GENERATORS.filter((g) => { const probe = rng(7); return Array.from({ length: 12 }, () => g(probe)).some((s) => s && s.difficulty === M); });
+  const spent = new Set(); // generators that cannot make a new MEDIUM question any more: the next one takes the turn
+  const out = [];
+  for (let i = 0, g = 0; i < count; i++) {
+    const id = `${prefix}${i + 1}`;
+    let q = null;
+    for (let step = 0; step < gens.length && !q; step++, g++) {
+      const gen = gens[g % gens.length];
+      if (spent.has(gen)) continue;
+      try { q = unique(seen, () => { let c = null; while (!c || c.difficulty !== M) c = build(r, gen, id); return c; }, 200); } catch { spent.add(gen); }
+    }
+    if (!q) throw new Error('arithmetic: no generator can make a new MEDIUM question');
+    out.push(q);
   }
   return out;
 }

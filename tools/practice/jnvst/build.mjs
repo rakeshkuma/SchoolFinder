@@ -4,7 +4,7 @@
 // Usage: node tools/practice/jnvst/build.mjs backend/src/main/resources/seed/practice.json
 import { readFileSync, writeFileSync } from 'node:fs';
 import { check, fixed, rng, shuffleFixed } from '../netarhat/core.mjs';
-import { arithmeticSet, hardArithmeticSet, hardArithmeticSet2, topicArithmeticSet } from './arithmetic.mjs';
+import { arithmeticSet, hardArithmeticSet, hardArithmeticSet2, mediumArithmeticSet, topicArithmeticSet } from './arithmetic.mjs';
 import { EVS, EVS_PASSAGES } from './evs.mjs';
 import { EVS_EXTRA, EVS_PASSAGES_EXTRA, LANGUAGE_EXTRA } from './extra.mjs';
 import { EVS_EXTRA2, EVS_PASSAGES_EXTRA2 } from './extra2-evs.mjs';
@@ -12,7 +12,7 @@ import { LANGUAGE_EXTRA2_A } from './extra2-language-a.mjs';
 import { LANGUAGE_EXTRA2_B } from './extra2-language-b.mjs';
 import { PASSAGES } from './language.mjs';
 import { EVS_HARD, EVS_PASSAGE_HARD, LANGUAGE_HARD } from './extra3-hard.mjs';
-import { alphaNumHardQuestion, alphaNumQuestion, completeHardQuestion, matSet, mirrorQuestion, topicMatSet, twoRuleSeriesQuestion } from './mat.mjs';
+import { alphaNumHardQuestion, alphaNumQuestion, completeHardQuestion, embeddedQuestion, matSet, mirrorQuestion, topicMatSet, twoRuleSeriesQuestion } from './mat.mjs';
 
 const file = process.argv[2];
 if (!file) throw new Error('usage: node build.mjs <path/to/practice.json>');
@@ -305,6 +305,51 @@ for (let n = 1; n <= LANGUAGE_QUIZZES; n++) {
   hardQuiz('jnvst-language-4', 'JNVST Language practice 4: harder questions (कठिन प्रश्न)',
     `Four new passages with five harder questions each: why a character acts as they do, the best title or main idea, a word's meaning from the sentence around it, which statement is not true, and putting events in order. The official Language Test allows 30 minutes. Each passage and question is written in both English and Hindi. ${ORIGINAL}`,
     144, { questions: hardOnly('jnvst-language-4', language.questions), passages: language.passages });
+}
+
+// ── Medium-level practice sets (added 12 Dec 2026), after every set above: 16 MEDIUM and 4 HARD questions each, so the
+// whole bank comes to about 30% easy, 50% medium and 20% hard (it was 35 / 45 / 20). ─────────────────────────────
+{
+  const MEDIUM_REVIEWED = '2026-12-12';
+  const mediumQuiz = (...args) => { quiz(...args); sets.at(-1).reviewedOn = MEDIUM_REVIEWED; };
+  const mix = (slug, qs, medium, hard) => {
+    qs.forEach(check);
+    const m = qs.filter((q) => q.difficulty === 'MEDIUM').length, h = qs.filter((q) => q.difficulty === 'HARD').length;
+    if (qs.length !== 20 || m !== medium || h !== hard) throw new Error(`${slug}: ${qs.length} questions, ${m} medium, ${h} hard`);
+    return qs;
+  };
+  const only = (make, level) => (x) => { let q; do q = make(x); while (q.difficulty !== level); return q; };
+  // The Mental Ability page's worked examples must never reappear as test questions (MentalAbilityPageTest).
+  const figKey = (q) => `${(q.figure ?? []).map((x) => JSON.stringify(x.shapes)).join()}|${(q.optionFigures ?? []).map((x) => JSON.stringify(x.shapes)).sort().join()}`;
+  const pageFile = new URL('../../../backend/src/main/resources/content/jnvst-mental-ability.json', import.meta.url);
+  const onPage = new Set(JSON.parse(readFileSync(pageFile, 'utf8')).examples.filter((x) => x.optionFigures).map(figKey));
+  const onPageExample = (q) => onPage.has(figKey(q));
+
+  // Mental Ability 9–13: number and letter patterns, mirror and water images, embedded figures; the last four harder.
+  const MAT_ORDERS = [119, 120, 151, 152, 153];
+  MAT_ORDERS.forEach((order, k) => {
+    const n = 9 + k;
+    const qs = [
+      ...topicMatSet(r, seenMat, only(alphaNumQuestion, 'MEDIUM'), 5, 'm', 1, onPageExample),
+      ...topicMatSet(r, seenMat, (x) => mirrorQuestion(x), 4, 'm', 6, onPageExample),
+      ...topicMatSet(r, seenMat, (x) => mirrorQuestion(x, true), 4, 'm', 10, onPageExample),
+      ...topicMatSet(r, seenMat, embeddedQuestion, 3, 'm', 14, onPageExample),
+      ...topicMatSet(r, seenMat, alphaNumHardQuestion, 4, 'm', 17, onPageExample),
+    ];
+    mediumQuiz(`jnvst-mat-${n}`, `JNVST Mental Ability practice ${n}: medium level ${k + 1} (मध्यम स्तर ${k + 1})`,
+      `20 medium-level questions: number and letter patterns, mirror images, water images and embedded figures, then four harder pattern questions to finish. A step up from practice sets 1 to 5, for students who get most of the easy questions right. Instructions in English and Hindi, every answer explained. ${ORIGINAL}`,
+      order, { questions: mix(`jnvst-mat-${n}`, qs, 16, 4), passages: [] });
+  });
+
+  // Arithmetic 11–16: 16 medium questions across the topics, then 4 harder problems (both harder families take turns).
+  const hardPool = [...hardArithmeticSet(r, seenArithmetic, 12, 'h'), ...hardArithmeticSet2(r, seenArithmetic, 12, 'h')];
+  for (let k = 0; k < 6; k++) {
+    const n = 11 + k;
+    const qs = [...mediumArithmeticSet(r, seenArithmetic, 16, 'a'), ...hardPool.filter((_, i) => i % 6 === k)].map((q, i) => ({ ...q, id: `a${i + 1}` }));
+    mediumQuiz(`jnvst-arithmetic-${n}`, `JNVST Arithmetic practice ${n}: medium level ${k + 1} (मध्यम स्तर ${k + 1})`,
+      `20 medium-level problems on the prospectus topics — numbers and place value, the four operations, factors and multiples, fractions, measurement, money and time — then four harder two-step problems to finish. A step up from practice sets 1 to 5; the real section allows 30 minutes. In English and Hindi, every answer worked out. ${ORIGINAL}`,
+      161 + k, { questions: mix(`jnvst-arithmetic-${n}`, qs, 16, 4), passages: [] });
+  }
 }
 
 // Every set must be fully bilingual, and no bank id may repeat inside a set.

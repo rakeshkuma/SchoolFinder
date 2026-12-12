@@ -452,15 +452,15 @@ export function matSet(r, seen, prefix = 'm', avoid = null, harder = false) {
   return out;
 }
 
-/** Questions from one maker only (a topic top-up set), each new to the bank by its figures. */
-export function topicMatSet(r, seen, make, count, prefix = 'm', from = 1) {
+/** Questions from one maker only (a topic top-up set), each new to the bank by its figures; {@code avoid} as in matSet. */
+export function topicMatSet(r, seen, make, count, prefix = 'm', from = 1, avoid = null) {
   const out = [];
   for (let n = 0; n < count; n++) {
     let q = null;
     for (let tries = 0; tries < 200 && !q; tries++) {
       const c = make(r);
       const k = key(c);
-      if (!seen.has(k)) { seen.add(k); q = c; }
+      if (!seen.has(k) && !(avoid && avoid(c))) { seen.add(k); q = c; }
     }
     if (!q) throw new Error('mat: could not make a new top-up question');
     out.push({ id: `${prefix}${from + n}`, ...q });
