@@ -221,5 +221,11 @@ public class AppProperties {
         private String practiceSeedLocation = "classpath:seed/practice.json";
         /** Exam records not re-checked against their official sources for longer than this are flagged for review. */
         private int staleAfterDays = 60;
+        /**
+         * Practice sets (by slug) to add from the practice seed file at start-up when the database does not have them yet.
+         * A set already in the database is never changed or re-added, so an edited, unpublished or re-imported set keeps
+         * what the editors did; this only delivers new sets without a manual import.
+         */
+        private java.util.List<String> practiceAddMissing = new java.util.ArrayList<>();
     }
 }
