@@ -421013,6 +421013,4943 @@
           }
         ]
       }
+    },
+    {
+      "slug": "olympiad-class1-maths-2",
+      "examSlug": null,
+      "category": "OLYMPIAD",
+      "kind": "QUIZ",
+      "level": "Class I",
+      "title": "Olympiad Mathematics practice: Class I (Set 2)",
+      "description": "Set 2: 11 more questions for Class I on number sense, addition, geometry, patterns, money, time and measurement. Mathematical reasoning and everyday mathematics in the style of school Olympiads. In English and Hindi. Every answer is explained. Original Olympiad-style practice written by SchoolDhundo. Not taken from SOF, HBCSE or any Olympiad paper, and not official or previous-year questions.",
+      "durationMinutes": null,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 611,
+      "published": true,
+      "reviewedOn": "2026-12-12",
+      "content": {
+        "passages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "Mathematics",
+            "chapter": "Number sense",
+            "topic": "Counting back",
+            "difficulty": "EASY",
+            "prompt": "Which number comes just before 70?",
+            "options": [
+              "69",
+              "71",
+              "60",
+              "79"
+            ],
+            "answer": 0,
+            "explanation": "Count back by one from 70: 70, 69. The number just before 70 is 69.",
+            "hi": {
+              "prompt": "70 के ठीक पहले कौन-सी संख्या आती है?",
+              "options": [
+                "69",
+                "71",
+                "60",
+                "79"
+              ],
+              "explanation": "70 से एक पीछे गिनिए: 70, 69। 70 के ठीक पहले 69 आता है।"
+            }
+          },
+          {
+            "id": "q2",
+            "section": "Mathematics",
+            "chapter": "Number sense",
+            "topic": "Comparing numbers",
+            "difficulty": "EASY",
+            "prompt": "Which is the biggest number? 45, 54, 39, 50",
+            "options": [
+              "45",
+              "50",
+              "39",
+              "54"
+            ],
+            "answer": 3,
+            "explanation": "Compare the tens first: 54 and 50 have 5 tens, more than 45 and 39. Between 54 and 50, 54 has more ones, so 54 is the biggest.",
+            "hi": {
+              "prompt": "सबसे बड़ी संख्या कौन-सी है? 45, 54, 39, 50",
+              "options": [
+                "45",
+                "50",
+                "39",
+                "54"
+              ],
+              "explanation": "पहले दहाई देखिए: 54 और 50 में 5 दहाई हैं, जो 45 और 39 से अधिक हैं। 54 और 50 में 54 की इकाई अधिक है, इसलिए 54 सबसे बड़ी है।"
+            }
+          },
+          {
+            "id": "q3",
+            "section": "Mathematics",
+            "chapter": "Addition",
+            "topic": "Adding on",
+            "difficulty": "EASY",
+            "prompt": "Riya has 6 apples. Her mother gives her 3 more. How many apples does she have now?",
+            "options": [
+              "8",
+              "3",
+              "9",
+              "10"
+            ],
+            "answer": 2,
+            "explanation": "She had 6 and got 3 more, so we add: 6 + 3 = 9 apples.",
+            "hi": {
+              "prompt": "रिया के पास 6 सेब हैं। उसकी माँ उसे 3 और देती हैं। अब उसके पास कितने सेब हैं?",
+              "options": [
+                "8",
+                "3",
+                "9",
+                "10"
+              ],
+              "explanation": "उसके पास 6 थे और 3 और मिले, इसलिए जोड़िए: 6 + 3 = 9 सेब।"
+            }
+          },
+          {
+            "id": "q4",
+            "section": "Mathematics",
+            "chapter": "Number sense",
+            "topic": "Tens and ones",
+            "difficulty": "MEDIUM",
+            "prompt": "How many tens are there in 47?",
+            "options": [
+              "7",
+              "47",
+              "11",
+              "4"
+            ],
+            "answer": 3,
+            "explanation": "47 is 4 tens and 7 ones (40 + 7). So there are 4 tens.",
+            "hi": {
+              "prompt": "47 में कितनी दहाइयाँ हैं?",
+              "options": [
+                "7",
+                "47",
+                "11",
+                "4"
+              ],
+              "explanation": "47 = 4 दहाई और 7 इकाई (40 + 7)। इसलिए 4 दहाइयाँ हैं।"
+            }
+          },
+          {
+            "id": "q5",
+            "section": "Mathematics",
+            "chapter": "Geometry",
+            "topic": "Corners of shapes",
+            "difficulty": "EASY",
+            "prompt": "How many corners does a triangle have?",
+            "options": [
+              "4",
+              "2",
+              "3",
+              "0"
+            ],
+            "answer": 2,
+            "explanation": "A triangle has 3 straight sides that meet at 3 corners. (\"Tri\" means three.)",
+            "hi": {
+              "prompt": "त्रिभुज के कितने कोने होते हैं?",
+              "options": [
+                "4",
+                "2",
+                "3",
+                "0"
+              ],
+              "explanation": "त्रिभुज की 3 सीधी भुजाएँ 3 कोनों पर मिलती हैं।"
+            }
+          },
+          {
+            "id": "q6",
+            "section": "Mathematics",
+            "chapter": "Patterns",
+            "topic": "Skip counting",
+            "difficulty": "MEDIUM",
+            "prompt": "What comes next? 1, 3, 5, 7, ___",
+            "options": [
+              "8",
+              "9",
+              "10",
+              "11"
+            ],
+            "answer": 1,
+            "explanation": "Each number is 2 more than the one before: 1, 3, 5, 7, so the next is 7 + 2 = 9.",
+            "hi": {
+              "prompt": "आगे क्या आएगा? 1, 3, 5, 7, ___",
+              "options": [
+                "8",
+                "9",
+                "10",
+                "11"
+              ],
+              "explanation": "हर संख्या पिछली से 2 अधिक है: 1, 3, 5, 7, इसलिए अगली 7 + 2 = 9 है।"
+            }
+          },
+          {
+            "id": "q7",
+            "section": "Mathematics",
+            "chapter": "Money",
+            "topic": "Coins",
+            "difficulty": "MEDIUM",
+            "prompt": "How many ₹2 coins make ₹10?",
+            "options": [
+              "2",
+              "5",
+              "8",
+              "10"
+            ],
+            "answer": 1,
+            "explanation": "Count in twos up to 10: 2, 4, 6, 8, 10. That is 5 coins of ₹2.",
+            "hi": {
+              "prompt": "₹10 बनाने के लिए ₹2 के कितने सिक्के चाहिए?",
+              "options": [
+                "2",
+                "5",
+                "8",
+                "10"
+              ],
+              "explanation": "10 तक दो-दो करके गिनिए: 2, 4, 6, 8, 10। यानी ₹2 के 5 सिक्के।"
+            }
+          },
+          {
+            "id": "q8",
+            "section": "Mathematics",
+            "chapter": "Time",
+            "topic": "Days of the week",
+            "difficulty": "EASY",
+            "prompt": "How many days are there in a week?",
+            "options": [
+              "5",
+              "12",
+              "7",
+              "30"
+            ],
+            "answer": 2,
+            "explanation": "A week has 7 days: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday.",
+            "hi": {
+              "prompt": "एक सप्ताह में कितने दिन होते हैं?",
+              "options": [
+                "5",
+                "12",
+                "7",
+                "30"
+              ],
+              "explanation": "सप्ताह में 7 दिन होते हैं: सोमवार, मंगलवार, बुधवार, गुरुवार, शुक्रवार, शनिवार और रविवार।"
+            }
+          },
+          {
+            "id": "q9",
+            "section": "Mathematics",
+            "chapter": "Measurement",
+            "topic": "Heavy and light",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these is the heaviest? A feather, a pencil, a book, a brick",
+            "options": [
+              "A brick",
+              "A feather",
+              "A pencil",
+              "A book"
+            ],
+            "answer": 0,
+            "explanation": "A brick is much heavier than a book, a pencil or a feather. A feather is the lightest.",
+            "hi": {
+              "prompt": "इनमें सबसे भारी कौन-सा है? एक पंख, एक पेंसिल, एक किताब, एक ईंट",
+              "options": [
+                "एक ईंट",
+                "एक पंख",
+                "एक पेंसिल",
+                "एक किताब"
+              ],
+              "explanation": "ईंट किताब, पेंसिल या पंख से बहुत भारी होती है। पंख सबसे हल्का है।"
+            }
+          },
+          {
+            "id": "q10",
+            "section": "Mathematics",
+            "chapter": "Number sense",
+            "topic": "Number names",
+            "difficulty": "EASY",
+            "prompt": "Which number is 'fifteen'?",
+            "options": [
+              "50",
+              "51",
+              "105",
+              "15"
+            ],
+            "answer": 3,
+            "explanation": "'Fifteen' is ten and five, which we write as 15. Fifty is 50.",
+            "hi": {
+              "prompt": "'पंद्रह' कौन-सी संख्या है?",
+              "options": [
+                "50",
+                "51",
+                "105",
+                "15"
+              ],
+              "explanation": "पंद्रह = दस और पाँच, जिसे 15 लिखते हैं। पचास 50 होता है।"
+            }
+          },
+          {
+            "id": "q11",
+            "section": "Mathematics",
+            "chapter": "Addition",
+            "topic": "Doubles",
+            "difficulty": "MEDIUM",
+            "prompt": "What is double of 8?",
+            "options": [
+              "16",
+              "10",
+              "18",
+              "88"
+            ],
+            "answer": 0,
+            "explanation": "Double means two times: 8 + 8 = 16.",
+            "hi": {
+              "prompt": "8 का दुगुना कितना है?",
+              "options": [
+                "16",
+                "10",
+                "18",
+                "88"
+              ],
+              "explanation": "दुगुना यानी दो बार: 8 + 8 = 16।"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "olympiad-class1-science-2",
+      "examSlug": null,
+      "category": "OLYMPIAD",
+      "kind": "QUIZ",
+      "level": "Class I",
+      "title": "Olympiad Science practice: Class I (Set 2)",
+      "description": "Set 2: 9 more questions for Class I on plants, animals, human beings and their needs, food, good habits and safety rules, weather, water and earth and sky. Concepts and everyday science, with reasoning-based questions. In English and Hindi. Every answer is explained. Original Olympiad-style practice written by SchoolDhundo. Not taken from SOF, HBCSE or any Olympiad paper, and not official or previous-year questions.",
+      "durationMinutes": null,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 613,
+      "published": true,
+      "reviewedOn": "2026-12-12",
+      "content": {
+        "passages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "Science",
+            "chapter": "Plants",
+            "topic": "Parts of a plant",
+            "difficulty": "EASY",
+            "prompt": "Which part of a plant is usually green and flat?",
+            "options": [
+              "Root",
+              "Leaf",
+              "Seed",
+              "Flower bud"
+            ],
+            "answer": 1,
+            "explanation": "Most leaves are green and flat. They make food for the plant using sunlight.",
+            "hi": {
+              "prompt": "पौधे का कौन-सा भाग प्रायः हरा और चपटा होता है?",
+              "options": [
+                "जड़",
+                "पत्ती",
+                "बीज",
+                "फूल की कली"
+              ],
+              "explanation": "अधिकतर पत्तियाँ हरी और चपटी होती हैं। वे धूप की मदद से पौधे के लिए भोजन बनाती हैं।"
+            }
+          },
+          {
+            "id": "q2",
+            "section": "Science",
+            "chapter": "Animals",
+            "topic": "Animals that fly",
+            "difficulty": "EASY",
+            "prompt": "Which of these animals can fly?",
+            "options": [
+              "Parrot",
+              "Dog",
+              "Fish",
+              "Cow"
+            ],
+            "answer": 0,
+            "explanation": "A parrot is a bird and uses its wings to fly. A dog and a cow walk, and a fish swims.",
+            "hi": {
+              "prompt": "इनमें से कौन-सा जानवर उड़ सकता है?",
+              "options": [
+                "तोता",
+                "कुत्ता",
+                "मछली",
+                "गाय"
+              ],
+              "explanation": "तोता एक पक्षी है और अपने पंखों से उड़ता है। कुत्ता और गाय चलते हैं, और मछली तैरती है।"
+            }
+          },
+          {
+            "id": "q3",
+            "section": "Science",
+            "chapter": "Human beings and their needs",
+            "topic": "Body parts",
+            "difficulty": "EASY",
+            "prompt": "With which part of the body do we see?",
+            "options": [
+              "Ears",
+              "Nose",
+              "Hands",
+              "Eyes"
+            ],
+            "answer": 3,
+            "explanation": "We see with our eyes. We hear with our ears, smell with our nose and touch with our hands and skin.",
+            "hi": {
+              "prompt": "हम शरीर के किस भाग से देखते हैं?",
+              "options": [
+                "कान",
+                "नाक",
+                "हाथ",
+                "आँखें"
+              ],
+              "explanation": "हम आँखों से देखते हैं। कानों से सुनते हैं, नाक से सूँघते हैं और हाथों व त्वचा से छूते हैं।"
+            }
+          },
+          {
+            "id": "q4",
+            "section": "Science",
+            "chapter": "Food",
+            "topic": "Fruits and vegetables",
+            "difficulty": "EASY",
+            "prompt": "Which of these is a fruit?",
+            "options": [
+              "Potato",
+              "Banana",
+              "Spinach",
+              "Onion"
+            ],
+            "answer": 1,
+            "explanation": "A banana is a fruit. A potato and an onion grow under the ground and spinach is a leafy vegetable.",
+            "hi": {
+              "prompt": "इनमें से कौन-सा फल है?",
+              "options": [
+                "आलू",
+                "केला",
+                "पालक",
+                "प्याज़"
+              ],
+              "explanation": "केला एक फल है। आलू और प्याज़ ज़मीन के नीचे उगते हैं और पालक पत्तेदार सब्ज़ी है।"
+            }
+          },
+          {
+            "id": "q5",
+            "section": "Science",
+            "chapter": "Good habits and safety rules",
+            "topic": "Brushing teeth",
+            "difficulty": "EASY",
+            "prompt": "When should we brush our teeth?",
+            "options": [
+              "In the morning and before going to bed",
+              "Only once a week",
+              "Only after eating sweets",
+              "Never"
+            ],
+            "answer": 0,
+            "explanation": "Brushing in the morning and at night removes food and germs and keeps our teeth strong.",
+            "hi": {
+              "prompt": "हमें दाँत कब साफ़ करने चाहिए?",
+              "options": [
+                "सुबह और सोने से पहले",
+                "सप्ताह में केवल एक बार",
+                "केवल मिठाई खाने के बाद",
+                "कभी नहीं"
+              ],
+              "explanation": "सुबह और रात को ब्रश करने से भोजन के कण और रोगाणु हट जाते हैं और दाँत मज़बूत रहते हैं।"
+            }
+          },
+          {
+            "id": "q6",
+            "section": "Science",
+            "chapter": "Weather",
+            "topic": "Rainy day",
+            "difficulty": "EASY",
+            "prompt": "What do we use to stay dry in the rain?",
+            "options": [
+              "Sunglasses",
+              "A fan",
+              "An umbrella",
+              "A sweater"
+            ],
+            "answer": 2,
+            "explanation": "An umbrella keeps the rain off us. Sunglasses are for bright sun, a fan cools us and a sweater keeps us warm.",
+            "hi": {
+              "prompt": "बारिश में सूखा रहने के लिए हम क्या इस्तेमाल करते हैं?",
+              "options": [
+                "धूप का चश्मा",
+                "पंखा",
+                "छाता",
+                "स्वेटर"
+              ],
+              "explanation": "छाता हमें बारिश से बचाता है। धूप का चश्मा तेज़ धूप के लिए, पंखा ठंडक के लिए और स्वेटर गर्मी के लिए है।"
+            }
+          },
+          {
+            "id": "q7",
+            "section": "Science",
+            "chapter": "Water",
+            "topic": "Saving water",
+            "difficulty": "MEDIUM",
+            "prompt": "Why should we turn off the tap after washing our hands?",
+            "options": [
+              "To make the tap shine",
+              "To keep the soap dry",
+              "To make the water hot",
+              "To save water"
+            ],
+            "answer": 3,
+            "explanation": "Clean water is precious. A running tap wastes a lot of it, so we close the tap when we are done.",
+            "hi": {
+              "prompt": "हाथ धोने के बाद हमें नल क्यों बंद करना चाहिए?",
+              "options": [
+                "नल को चमकाने के लिए",
+                "साबुन सूखा रखने के लिए",
+                "पानी गर्म करने के लिए",
+                "पानी बचाने के लिए"
+              ],
+              "explanation": "साफ़ पानी बहुत क़ीमती है। खुला नल बहुत पानी बर्बाद करता है, इसलिए काम होने पर नल बंद कर देते हैं।"
+            }
+          },
+          {
+            "id": "q8",
+            "section": "Science",
+            "chapter": "Good habits and safety rules",
+            "topic": "Crossing the road",
+            "difficulty": "MEDIUM",
+            "prompt": "What should you do before crossing a road?",
+            "options": [
+              "Look right, then left, then right again",
+              "Run across quickly",
+              "Close your eyes",
+              "Look only at your feet"
+            ],
+            "answer": 0,
+            "explanation": "Looking both ways tells you whether a vehicle is coming. Cross only when the road is clear, at a zebra crossing if there is one.",
+            "hi": {
+              "prompt": "सड़क पार करने से पहले क्या करना चाहिए?",
+              "options": [
+                "दाएँ, फिर बाएँ, फिर दोबारा दाएँ देखें",
+                "तेज़ी से दौड़कर पार करें",
+                "आँखें बंद कर लें",
+                "केवल अपने पैरों को देखें"
+              ],
+              "explanation": "दोनों ओर देखने से पता चलता है कि कोई गाड़ी आ रही है या नहीं। सड़क ख़ाली होने पर ही, और ज़ेब्रा क्रॉसिंग हो तो वहीं से, पार करें।"
+            }
+          },
+          {
+            "id": "q9",
+            "section": "Science",
+            "chapter": "Earth and sky",
+            "topic": "Night sky",
+            "difficulty": "EASY",
+            "prompt": "What do we usually see in the clear sky at night?",
+            "options": [
+              "A rainbow",
+              "The Moon and stars",
+              "The Sun",
+              "Kites"
+            ],
+            "answer": 1,
+            "explanation": "On a clear night we see the Moon and many stars. The Sun shines in the day, and rainbows appear when the Sun shines during rain.",
+            "hi": {
+              "prompt": "साफ़ रात में आकाश में हमें प्रायः क्या दिखता है?",
+              "options": [
+                "इंद्रधनुष",
+                "चंद्रमा और तारे",
+                "सूर्य",
+                "पतंगें"
+              ],
+              "explanation": "साफ़ रात में हमें चंद्रमा और बहुत-से तारे दिखते हैं। सूर्य दिन में चमकता है, और इंद्रधनुष तब बनता है जब वर्षा के समय धूप निकलती है।"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "olympiad-class1-english-2",
+      "examSlug": null,
+      "category": "OLYMPIAD",
+      "kind": "QUIZ",
+      "level": "Class I",
+      "title": "Olympiad English practice: Class I (Set 2)",
+      "description": "Set 2: 10 more questions for Class I on vocabulary and grammar. Word and structure knowledge and spoken and written expression. English only, because these questions test English itself. Every answer is explained. Original Olympiad-style practice written by SchoolDhundo. Not taken from SOF, HBCSE or any Olympiad paper, and not official or previous-year questions.",
+      "durationMinutes": null,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 614,
+      "published": true,
+      "reviewedOn": "2026-12-12",
+      "content": {
+        "passages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "English",
+            "chapter": "Vocabulary",
+            "topic": "Opposites",
+            "difficulty": "EASY",
+            "prompt": "What is the opposite of 'hot'?",
+            "options": [
+              "warm",
+              "big",
+              "wet",
+              "cold"
+            ],
+            "answer": 3,
+            "explanation": "'Hot' and 'cold' are opposites, like summer and winter. 'Warm' is only a little hot."
+          },
+          {
+            "id": "q2",
+            "section": "English",
+            "chapter": "Vocabulary",
+            "topic": "Colours",
+            "difficulty": "EASY",
+            "prompt": "What colour is a ripe banana?",
+            "options": [
+              "blue",
+              "yellow",
+              "black",
+              "purple"
+            ],
+            "answer": 1,
+            "explanation": "A ripe banana is yellow. An unripe one is green."
+          },
+          {
+            "id": "q3",
+            "section": "English",
+            "chapter": "Grammar",
+            "topic": "A and an",
+            "difficulty": "EASY",
+            "prompt": "Choose the right word: ___ egg",
+            "options": [
+              "a",
+              "am",
+              "an",
+              "and"
+            ],
+            "answer": 2,
+            "explanation": "'Egg' begins with a vowel sound (e), so we say 'an egg'. We say 'a' before consonant sounds, as in 'a ball'."
+          },
+          {
+            "id": "q4",
+            "section": "English",
+            "chapter": "Grammar",
+            "topic": "One and many",
+            "difficulty": "EASY",
+            "prompt": "What do we call more than one 'cat'?",
+            "options": [
+              "cats",
+              "cates",
+              "caties",
+              "catz"
+            ],
+            "answer": 0,
+            "explanation": "For most naming words we add -s to show more than one: one cat, two cats."
+          },
+          {
+            "id": "q5",
+            "section": "English",
+            "chapter": "Vocabulary",
+            "topic": "Rhyming words",
+            "difficulty": "EASY",
+            "prompt": "Which word rhymes with 'hat'?",
+            "options": [
+              "hen",
+              "sun",
+              "cup",
+              "bat"
+            ],
+            "answer": 3,
+            "explanation": "'Hat' and 'bat' end with the same sound '-at'. Hen, sun and cup end with different sounds."
+          },
+          {
+            "id": "q6",
+            "section": "English",
+            "chapter": "Vocabulary",
+            "topic": "Missing letters",
+            "difficulty": "MEDIUM",
+            "prompt": "Fill in the missing letter to make the name of a round toy: B _ L L",
+            "options": [
+              "E",
+              "I",
+              "A",
+              "O"
+            ],
+            "answer": 2,
+            "explanation": "B-A-L-L spells 'ball', a round toy that we throw and catch."
+          },
+          {
+            "id": "q7",
+            "section": "English",
+            "chapter": "Grammar",
+            "topic": "Naming words",
+            "difficulty": "EASY",
+            "prompt": "Which of these is a naming word (noun)?",
+            "options": [
+              "run",
+              "table",
+              "big",
+              "quickly"
+            ],
+            "answer": 1,
+            "explanation": "A naming word names a person, animal, place or thing. 'Table' is a thing. 'Run' is an action, 'big' describes and 'quickly' tells how."
+          },
+          {
+            "id": "q8",
+            "section": "English",
+            "chapter": "Vocabulary",
+            "topic": "Family words",
+            "difficulty": "EASY",
+            "prompt": "Your father's mother is your ___.",
+            "options": [
+              "grandmother",
+              "aunt",
+              "sister",
+              "cousin"
+            ],
+            "answer": 0,
+            "explanation": "Your father's mother is your grandmother (dadi). Your father's sister is your aunt."
+          },
+          {
+            "id": "q9",
+            "section": "English",
+            "chapter": "Vocabulary",
+            "topic": "The alphabet",
+            "difficulty": "EASY",
+            "prompt": "Which letter comes just after 'M'?",
+            "options": [
+              "L",
+              "N",
+              "O",
+              "P"
+            ],
+            "answer": 1,
+            "explanation": "In the alphabet, … K, L, M, N, O … So N comes just after M."
+          },
+          {
+            "id": "q10",
+            "section": "English",
+            "chapter": "Grammar",
+            "topic": "Using I",
+            "difficulty": "EASY",
+            "prompt": "Fill in the blank: ___ am happy today.",
+            "options": [
+              "Me",
+              "My",
+              "I",
+              "Mine"
+            ],
+            "answer": 2,
+            "explanation": "We use 'I' before 'am' when we talk about ourselves: I am happy."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "olympiad-class1-reasoning-2",
+      "examSlug": null,
+      "category": "OLYMPIAD",
+      "kind": "QUIZ",
+      "level": "Class I",
+      "title": "Logical Reasoning practice: Class I (Set 2)",
+      "description": "Set 2: 8 more questions for Class I on counting, analogy, comparing, ranking test, patterns and mirror and water images. Verbal and non-verbal reasoning as tested in the Logical Reasoning section of school Olympiads. In English and Hindi. Every answer is explained. Original Olympiad-style practice written by SchoolDhundo. Not taken from SOF, HBCSE or any Olympiad paper, and not official or previous-year questions.",
+      "durationMinutes": null,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 615,
+      "published": true,
+      "reviewedOn": "2026-12-12",
+      "content": {
+        "passages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "Logical Reasoning",
+            "chapter": "Counting",
+            "topic": "Counting legs",
+            "difficulty": "EASY",
+            "prompt": "How many legs do 2 ducks have in all?",
+            "options": [
+              "4",
+              "2",
+              "6",
+              "8"
+            ],
+            "answer": 0,
+            "explanation": "Each duck has 2 legs, so 2 ducks have 2 + 2 = 4 legs.",
+            "hi": {
+              "prompt": "2 बत्तखों के कुल कितने पैर होते हैं?",
+              "options": [
+                "4",
+                "2",
+                "6",
+                "8"
+              ],
+              "explanation": "हर बत्तख के 2 पैर होते हैं, इसलिए 2 बत्तखों के 2 + 2 = 4 पैर।"
+            }
+          },
+          {
+            "id": "q2",
+            "section": "Logical Reasoning",
+            "chapter": "Analogy",
+            "topic": "Things that go together",
+            "difficulty": "EASY",
+            "prompt": "A glove goes on a hand. What goes on a foot?",
+            "options": [
+              "A hat",
+              "A sock",
+              "A ring",
+              "A belt"
+            ],
+            "answer": 1,
+            "explanation": "We wear a glove on the hand and a sock on the foot. A hat goes on the head, a ring on a finger and a belt round the waist.",
+            "hi": {
+              "prompt": "दस्ताना हाथ पर पहनते हैं। पैर पर क्या पहनते हैं?",
+              "options": [
+                "टोपी",
+                "मोज़ा",
+                "अँगूठी",
+                "बेल्ट"
+              ],
+              "explanation": "दस्ताना हाथ पर और मोज़ा पैर पर पहनते हैं। टोपी सिर पर, अँगूठी उँगली में और बेल्ट कमर पर पहनते हैं।"
+            }
+          },
+          {
+            "id": "q3",
+            "section": "Logical Reasoning",
+            "chapter": "Comparing",
+            "topic": "Big and small",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these is the smallest? Elephant, Dog, Ant, Horse",
+            "options": [
+              "Dog",
+              "Ant",
+              "Horse",
+              "Elephant"
+            ],
+            "answer": 1,
+            "explanation": "An ant is tiny. A dog is bigger, a horse bigger still, and an elephant is the biggest.",
+            "hi": {
+              "prompt": "इनमें सबसे छोटा कौन है? हाथी, कुत्ता, चींटी, घोड़ा",
+              "options": [
+                "कुत्ता",
+                "चींटी",
+                "घोड़ा",
+                "हाथी"
+              ],
+              "explanation": "चींटी बहुत छोटी होती है। कुत्ता उससे बड़ा, घोड़ा और बड़ा, और हाथी सबसे बड़ा होता है।"
+            }
+          },
+          {
+            "id": "q4",
+            "section": "Logical Reasoning",
+            "chapter": "Ranking test",
+            "topic": "Position in a row",
+            "difficulty": "MEDIUM",
+            "prompt": "From the left, the animals stand in this order: Dog, Cat, Rabbit, Bear. Which animal is third from the left?",
+            "options": [
+              "Cat",
+              "Bear",
+              "Rabbit",
+              "Dog"
+            ],
+            "answer": 2,
+            "explanation": "Count from the left: Dog (1st), Cat (2nd), Rabbit (3rd), Bear (4th).",
+            "hi": {
+              "prompt": "बाएँ से जानवर इस क्रम में खड़े हैं: कुत्ता, बिल्ली, ख़रगोश, भालू। बाएँ से तीसरा कौन है?",
+              "options": [
+                "बिल्ली",
+                "भालू",
+                "ख़रगोश",
+                "कुत्ता"
+              ],
+              "explanation": "बाएँ से गिनिए: कुत्ता (पहला), बिल्ली (दूसरी), ख़रगोश (तीसरा), भालू (चौथा)।"
+            }
+          },
+          {
+            "id": "q5",
+            "section": "Logical Reasoning",
+            "chapter": "Analogy",
+            "topic": "Pairs",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these is used with a lock?",
+            "options": [
+              "A key",
+              "A spoon",
+              "A ball",
+              "A comb"
+            ],
+            "answer": 0,
+            "explanation": "A key opens and closes a lock. A spoon is used for eating, a ball for playing and a comb for hair.",
+            "hi": {
+              "prompt": "इनमें से किसका उपयोग ताले के साथ होता है?",
+              "options": [
+                "चाबी",
+                "चम्मच",
+                "गेंद",
+                "कंघी"
+              ],
+              "explanation": "चाबी से ताला खुलता और बंद होता है। चम्मच खाने के लिए, गेंद खेलने के लिए और कंघी बालों के लिए है।"
+            }
+          },
+          {
+            "id": "q6",
+            "section": "Logical Reasoning",
+            "chapter": "Patterns",
+            "topic": "Counting in tens",
+            "difficulty": "MEDIUM",
+            "prompt": "What comes next? 10, 20, 30, ___",
+            "options": [
+              "31",
+              "50",
+              "35",
+              "40"
+            ],
+            "answer": 3,
+            "explanation": "Each number is 10 more than the one before: 10, 20, 30, 40.",
+            "hi": {
+              "prompt": "आगे क्या आएगा? 10, 20, 30, ___",
+              "options": [
+                "31",
+                "50",
+                "35",
+                "40"
+              ],
+              "explanation": "हर संख्या पिछली से 10 अधिक है: 10, 20, 30, 40।"
+            }
+          },
+          {
+            "id": "q7",
+            "section": "Logical Reasoning",
+            "chapter": "Analogy",
+            "topic": "Mother and baby",
+            "difficulty": "EASY",
+            "prompt": "A cat has a kitten. A hen has a ___.",
+            "options": [
+              "puppy",
+              "calf",
+              "chick",
+              "cub"
+            ],
+            "answer": 2,
+            "explanation": "The baby of a cat is a kitten and the baby of a hen is a chick. A puppy is a baby dog, a calf a baby cow and a cub a baby lion.",
+            "hi": {
+              "prompt": "बिल्ली का बच्चा बिलौटा होता है। मुर्गी का बच्चा ___ होता है।",
+              "options": [
+                "पिल्ला",
+                "बछड़ा",
+                "चूज़ा",
+                "शावक"
+              ],
+              "explanation": "बिल्ली का बच्चा बिलौटा और मुर्गी का बच्चा चूज़ा होता है। पिल्ला कुत्ते का, बछड़ा गाय का और शावक शेर का बच्चा होता है।"
+            }
+          },
+          {
+            "id": "q8",
+            "section": "Logical Reasoning",
+            "chapter": "Mirror and water images",
+            "topic": "Mirror image",
+            "difficulty": "MEDIUM",
+            "prompt": "A mirror is held along the right-hand edge of the problem figure. Which answer figure is its exact mirror image?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 1,
+            "explanation": "A mirror on the right flips the figure left to right: what was on the left goes to the right and the top stays at the top. Only figure B does this; the others are unchanged, flipped vertically or rotated.",
+            "figure": [
+              {
+                "alt": "a triangle pointing 150°, a dot near one corner and a short line",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": 150,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 45,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "the figure unchanged",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": 150,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 45,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure flipped left to right",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 56,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": -150,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": -45,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure flipped top to bottom",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 44,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": 30,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": 135,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure turned upside down (rotated 180°)",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 56,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": -30,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": -135,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृति के दाएँ किनारे पर एक दर्पण रखा है। कौन-सी उत्तर आकृति उसका सही दर्पण प्रतिबिंब है?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "दाईं ओर रखे दर्पण में आकृति बाएँ-दाएँ उलट जाती है: बाएँ का भाग दाएँ जाता है और ऊपर का ऊपर ही रहता है। केवल आकृति B ऐसी है।"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "olympiad-class2-maths-2",
+      "examSlug": null,
+      "category": "OLYMPIAD",
+      "kind": "QUIZ",
+      "level": "Class II",
+      "title": "Olympiad Mathematics practice: Class II (Set 2)",
+      "description": "Set 2: 9 more questions for Class II on number sense, addition, subtraction, division, time, money, measurement and geometry. Mathematical reasoning and everyday mathematics in the style of school Olympiads. In English and Hindi. Every answer is explained. Original Olympiad-style practice written by SchoolDhundo. Not taken from SOF, HBCSE or any Olympiad paper, and not official or previous-year questions.",
+      "durationMinutes": null,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 621,
+      "published": true,
+      "reviewedOn": "2026-12-12",
+      "content": {
+        "passages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "Mathematics",
+            "chapter": "Number sense",
+            "topic": "Place value",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the place value of 7 in 572?",
+            "options": [
+              "7",
+              "700",
+              "72",
+              "70"
+            ],
+            "answer": 3,
+            "explanation": "572 is 5 hundreds, 7 tens and 2 ones. The 7 is in the tens place, so its value is 7 tens = 70.",
+            "hi": {
+              "prompt": "572 में 7 का स्थानीय मान क्या है?",
+              "options": [
+                "7",
+                "700",
+                "72",
+                "70"
+              ],
+              "explanation": "572 = 5 सैकड़े, 7 दहाई और 2 इकाई। 7 दहाई के स्थान पर है, इसलिए उसका मान 70 है।"
+            }
+          },
+          {
+            "id": "q2",
+            "section": "Mathematics",
+            "chapter": "Addition",
+            "topic": "Adding with carrying",
+            "difficulty": "MEDIUM",
+            "prompt": "What is 48 + 35?",
+            "options": [
+              "73",
+              "713",
+              "83",
+              "84"
+            ],
+            "answer": 2,
+            "explanation": "Ones: 8 + 5 = 13; write 3 and carry 1 ten. Tens: 4 + 3 + 1 = 8. So 48 + 35 = 83.",
+            "hi": {
+              "prompt": "48 + 35 कितना होता है?",
+              "options": [
+                "73",
+                "713",
+                "83",
+                "84"
+              ],
+              "explanation": "इकाई: 8 + 5 = 13; 3 लिखिए और 1 दहाई हासिल। दहाई: 4 + 3 + 1 = 8। इसलिए 48 + 35 = 83।"
+            }
+          },
+          {
+            "id": "q3",
+            "section": "Mathematics",
+            "chapter": "Subtraction",
+            "topic": "Subtracting with borrowing",
+            "difficulty": "MEDIUM",
+            "prompt": "What is 72 − 29?",
+            "options": [
+              "57",
+              "43",
+              "53",
+              "47"
+            ],
+            "answer": 1,
+            "explanation": "Ones: 2 is less than 9, so borrow 1 ten: 12 − 9 = 3. Tens: 6 − 2 = 4. So 72 − 29 = 43. Check: 43 + 29 = 72.",
+            "hi": {
+              "prompt": "72 − 29 कितना होता है?",
+              "options": [
+                "57",
+                "43",
+                "53",
+                "47"
+              ],
+              "explanation": "इकाई: 2 में से 9 नहीं घटता, इसलिए 1 दहाई उधार लीजिए: 12 − 9 = 3। दहाई: 6 − 2 = 4। इसलिए 72 − 29 = 43।"
+            }
+          },
+          {
+            "id": "q4",
+            "section": "Mathematics",
+            "chapter": "Division",
+            "topic": "Sharing equally",
+            "difficulty": "MEDIUM",
+            "prompt": "12 sweets are shared equally among 3 children. How many sweets does each child get?",
+            "options": [
+              "3",
+              "4",
+              "9",
+              "36"
+            ],
+            "answer": 1,
+            "explanation": "Sharing 12 equally among 3 means 12 ÷ 3 = 4, because 3 × 4 = 12.",
+            "hi": {
+              "prompt": "12 मिठाइयाँ 3 बच्चों में बराबर बाँटी जाती हैं। हर बच्चे को कितनी मिलेंगी?",
+              "options": [
+                "3",
+                "4",
+                "9",
+                "36"
+              ],
+              "explanation": "12 को 3 में बराबर बाँटना यानी 12 ÷ 3 = 4, क्योंकि 3 × 4 = 12।"
+            }
+          },
+          {
+            "id": "q5",
+            "section": "Mathematics",
+            "chapter": "Number sense",
+            "topic": "Odd and even",
+            "difficulty": "EASY",
+            "prompt": "Which of these is an odd number? 14, 20, 27, 36",
+            "options": [
+              "27",
+              "14",
+              "20",
+              "36"
+            ],
+            "answer": 0,
+            "explanation": "An odd number cannot be split into pairs; it ends in 1, 3, 5, 7 or 9. 27 ends in 7, so it is odd. The others end in 4, 0 and 6, so they are even.",
+            "hi": {
+              "prompt": "इनमें विषम संख्या कौन-सी है? 14, 20, 27, 36",
+              "options": [
+                "27",
+                "14",
+                "20",
+                "36"
+              ],
+              "explanation": "विषम संख्या के अंत में 1, 3, 5, 7 या 9 होता है। 27 के अंत में 7 है, इसलिए वह विषम है। बाक़ी के अंत में 4, 0 और 6 हैं, इसलिए वे सम हैं।"
+            }
+          },
+          {
+            "id": "q6",
+            "section": "Mathematics",
+            "chapter": "Time",
+            "topic": "Months",
+            "difficulty": "MEDIUM",
+            "prompt": "Which month comes just after August?",
+            "options": [
+              "July",
+              "September",
+              "October",
+              "June"
+            ],
+            "answer": 1,
+            "explanation": "The months in order are … July, August, September, October … So September comes after August.",
+            "hi": {
+              "prompt": "अगस्त के ठीक बाद कौन-सा महीना आता है?",
+              "options": [
+                "जुलाई",
+                "सितंबर",
+                "अक्टूबर",
+                "जून"
+              ],
+              "explanation": "महीनों का क्रम है … जुलाई, अगस्त, सितंबर, अक्टूबर … इसलिए अगस्त के बाद सितंबर आता है।"
+            }
+          },
+          {
+            "id": "q7",
+            "section": "Mathematics",
+            "chapter": "Money",
+            "topic": "Adding money",
+            "difficulty": "MEDIUM",
+            "prompt": "A pencil costs ₹5 and an eraser costs ₹3. How much do both cost together?",
+            "options": [
+              "₹8",
+              "₹2",
+              "₹15",
+              "₹53"
+            ],
+            "answer": 0,
+            "explanation": "Add the two prices: ₹5 + ₹3 = ₹8.",
+            "hi": {
+              "prompt": "एक पेंसिल ₹5 की और एक रबड़ ₹3 की है। दोनों का कुल दाम कितना है?",
+              "options": [
+                "₹8",
+                "₹2",
+                "₹15",
+                "₹53"
+              ],
+              "explanation": "दोनों दाम जोड़िए: ₹5 + ₹3 = ₹8।"
+            }
+          },
+          {
+            "id": "q8",
+            "section": "Mathematics",
+            "chapter": "Measurement",
+            "topic": "Metres and centimetres",
+            "difficulty": "MEDIUM",
+            "prompt": "How many centimetres make 1 metre?",
+            "options": [
+              "10",
+              "1000",
+              "100",
+              "60"
+            ],
+            "answer": 2,
+            "explanation": "1 metre = 100 centimetres. A metre scale is marked from 0 to 100 cm.",
+            "hi": {
+              "prompt": "1 मीटर में कितने सेंटीमीटर होते हैं?",
+              "options": [
+                "10",
+                "1000",
+                "100",
+                "60"
+              ],
+              "explanation": "1 मीटर = 100 सेंटीमीटर। मीटर स्केल पर 0 से 100 सेमी तक के निशान होते हैं।"
+            }
+          },
+          {
+            "id": "q9",
+            "section": "Mathematics",
+            "chapter": "Geometry",
+            "topic": "Solid shapes",
+            "difficulty": "MEDIUM",
+            "prompt": "Which solid shape looks like a ball?",
+            "options": [
+              "Cube",
+              "Cone",
+              "Cylinder",
+              "Sphere"
+            ],
+            "answer": 3,
+            "explanation": "A ball is round in every direction, like a sphere. A dice is a cube, an ice-cream cone is a cone and a pipe is a cylinder.",
+            "hi": {
+              "prompt": "कौन-सी ठोस आकृति गेंद जैसी दिखती है?",
+              "options": [
+                "घन",
+                "शंकु",
+                "बेलन",
+                "गोला"
+              ],
+              "explanation": "गेंद हर ओर से गोल होती है, जैसे गोला। पासा घन है, आइसक्रीम कोन शंकु है और पाइप बेलन है।"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "olympiad-class2-science-2",
+      "examSlug": null,
+      "category": "OLYMPIAD",
+      "kind": "QUIZ",
+      "level": "Class II",
+      "title": "Olympiad Science practice: Class II (Set 2)",
+      "description": "Set 2: 8 more questions for Class II on plants, animals, food, air, water and rocks, earth and universe and human beings and their needs. Concepts and everyday science, with reasoning-based questions. In English and Hindi. Every answer is explained. Original Olympiad-style practice written by SchoolDhundo. Not taken from SOF, HBCSE or any Olympiad paper, and not official or previous-year questions.",
+      "durationMinutes": null,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 623,
+      "published": true,
+      "reviewedOn": "2026-12-12",
+      "content": {
+        "passages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "Science",
+            "chapter": "Plants",
+            "topic": "Water plants",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these plants grows in water?",
+            "options": [
+              "Cactus",
+              "Mango tree",
+              "Rose",
+              "Lotus"
+            ],
+            "answer": 3,
+            "explanation": "The lotus grows in ponds; its leaves float on the water. A cactus grows in dry deserts, and mango trees and roses grow in soil.",
+            "hi": {
+              "prompt": "इनमें से कौन-सा पौधा पानी में उगता है?",
+              "options": [
+                "नागफनी",
+                "आम का पेड़",
+                "गुलाब",
+                "कमल"
+              ],
+              "explanation": "कमल तालाबों में उगता है; उसकी पत्तियाँ पानी पर तैरती हैं। नागफनी सूखे रेगिस्तान में, और आम व गुलाब मिट्टी में उगते हैं।"
+            }
+          },
+          {
+            "id": "q2",
+            "section": "Science",
+            "chapter": "Animals",
+            "topic": "Animal coverings",
+            "difficulty": "MEDIUM",
+            "prompt": "Which animal has a hard shell on its back?",
+            "options": [
+              "Rabbit",
+              "Tortoise",
+              "Cat",
+              "Hen"
+            ],
+            "answer": 1,
+            "explanation": "A tortoise carries a hard shell that protects its body. A rabbit and a cat have fur and a hen has feathers.",
+            "hi": {
+              "prompt": "किस जानवर की पीठ पर कठोर कवच होता है?",
+              "options": [
+                "ख़रगोश",
+                "कछुआ",
+                "बिल्ली",
+                "मुर्गी"
+              ],
+              "explanation": "कछुए की पीठ पर कठोर कवच होता है जो उसके शरीर की रक्षा करता है। ख़रगोश और बिल्ली के बाल होते हैं और मुर्गी के पंख।"
+            }
+          },
+          {
+            "id": "q3",
+            "section": "Science",
+            "chapter": "Food",
+            "topic": "Food from animals",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these foods comes from an animal?",
+            "options": [
+              "Egg",
+              "Rice",
+              "Apple",
+              "Carrot"
+            ],
+            "answer": 0,
+            "explanation": "Eggs come from hens. Rice, apples and carrots come from plants.",
+            "hi": {
+              "prompt": "इनमें से कौन-सा भोजन किसी जानवर से मिलता है?",
+              "options": [
+                "अंडा",
+                "चावल",
+                "सेब",
+                "गाजर"
+              ],
+              "explanation": "अंडे मुर्गी से मिलते हैं। चावल, सेब और गाजर पौधों से मिलते हैं।"
+            }
+          },
+          {
+            "id": "q4",
+            "section": "Science",
+            "chapter": "Air, water and rocks",
+            "topic": "Freezing",
+            "difficulty": "MEDIUM",
+            "prompt": "What happens to water when it is kept in a freezer for some hours?",
+            "options": [
+              "It turns into steam",
+              "It disappears",
+              "It turns into milk",
+              "It turns into ice"
+            ],
+            "answer": 3,
+            "explanation": "A freezer is very cold. Water becomes so cold that it freezes and turns into solid ice.",
+            "hi": {
+              "prompt": "पानी को कुछ घंटों के लिए फ़्रीज़र में रखने पर क्या होता है?",
+              "options": [
+                "वह भाप बन जाता है",
+                "वह ग़ायब हो जाता है",
+                "वह दूध बन जाता है",
+                "वह बर्फ़ बन जाता है"
+              ],
+              "explanation": "फ़्रीज़र बहुत ठंडा होता है। पानी इतना ठंडा हो जाता है कि जमकर ठोस बर्फ़ बन जाता है।"
+            }
+          },
+          {
+            "id": "q5",
+            "section": "Science",
+            "chapter": "Air, water and rocks",
+            "topic": "Moving air",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these is turned by the wind?",
+            "options": [
+              "A rock",
+              "A table",
+              "A windmill",
+              "A house"
+            ],
+            "answer": 2,
+            "explanation": "Moving air (wind) pushes the blades of a windmill and makes them turn. Rocks, tables and houses are too heavy to be moved by wind.",
+            "hi": {
+              "prompt": "इनमें से कौन-सी चीज़ हवा से घूमती है?",
+              "options": [
+                "चट्टान",
+                "मेज़",
+                "पवनचक्की",
+                "घर"
+              ],
+              "explanation": "चलती हवा पवनचक्की के पंखों को धकेलकर घुमाती है। चट्टान, मेज़ और घर हवा से हिलने के लिए बहुत भारी हैं।"
+            }
+          },
+          {
+            "id": "q6",
+            "section": "Science",
+            "chapter": "Earth and universe",
+            "topic": "Seasons",
+            "difficulty": "MEDIUM",
+            "prompt": "In which season do we wear woollen clothes?",
+            "options": [
+              "Summer",
+              "Winter",
+              "Rainy season",
+              "Spring"
+            ],
+            "answer": 1,
+            "explanation": "Wool keeps the body warm, so we wear woollen clothes when it is cold, in winter.",
+            "hi": {
+              "prompt": "हम किस मौसम में ऊनी कपड़े पहनते हैं?",
+              "options": [
+                "गर्मी",
+                "सर्दी",
+                "बरसात",
+                "वसंत"
+              ],
+              "explanation": "ऊन शरीर को गर्म रखती है, इसलिए हम ठंड में, यानी सर्दियों में, ऊनी कपड़े पहनते हैं।"
+            }
+          },
+          {
+            "id": "q7",
+            "section": "Science",
+            "chapter": "Human beings and their needs",
+            "topic": "Houses",
+            "difficulty": "MEDIUM",
+            "prompt": "Which kind of house is made of blocks of ice?",
+            "options": [
+              "Hut",
+              "Tent",
+              "Houseboat",
+              "Igloo"
+            ],
+            "answer": 3,
+            "explanation": "An igloo is built from blocks of snow and ice in very cold places. A hut is made of mud and straw, a tent of cloth, and a houseboat floats on water.",
+            "hi": {
+              "prompt": "किस प्रकार का घर बर्फ़ के टुकड़ों से बनता है?",
+              "options": [
+                "झोंपड़ी",
+                "तंबू",
+                "हाउसबोट",
+                "इग्लू"
+              ],
+              "explanation": "इग्लू बहुत ठंडी जगहों पर बर्फ़ के टुकड़ों से बनता है। झोंपड़ी मिट्टी और फूस से, तंबू कपड़े से बनता है, और हाउसबोट पानी पर तैरती है।"
+            }
+          },
+          {
+            "id": "q8",
+            "section": "Science",
+            "chapter": "Human beings and their needs",
+            "topic": "Transport",
+            "difficulty": "EASY",
+            "prompt": "Which of these travels on water?",
+            "options": [
+              "Bus",
+              "Train",
+              "Ship",
+              "Aeroplane"
+            ],
+            "answer": 2,
+            "explanation": "A ship travels on water. A bus travels on roads, a train on rails and an aeroplane in the air.",
+            "hi": {
+              "prompt": "इनमें से कौन पानी पर चलता है?",
+              "options": [
+                "बस",
+                "रेलगाड़ी",
+                "जहाज़",
+                "हवाई जहाज़"
+              ],
+              "explanation": "जहाज़ पानी पर चलता है। बस सड़क पर, रेलगाड़ी पटरी पर और हवाई जहाज़ हवा में चलता है।"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "olympiad-class2-english-2",
+      "examSlug": null,
+      "category": "OLYMPIAD",
+      "kind": "QUIZ",
+      "level": "Class II",
+      "title": "Olympiad English practice: Class II (Set 2)",
+      "description": "Set 2: 8 more questions for Class II on grammar, vocabulary and spoken and written expression. Word and structure knowledge and spoken and written expression. English only, because these questions test English itself. Every answer is explained. Original Olympiad-style practice written by SchoolDhundo. Not taken from SOF, HBCSE or any Olympiad paper, and not official or previous-year questions.",
+      "durationMinutes": null,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 624,
+      "published": true,
+      "reviewedOn": "2026-12-12",
+      "content": {
+        "passages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "English",
+            "chapter": "Grammar",
+            "topic": "Is and are",
+            "difficulty": "EASY",
+            "prompt": "Fill in the blank: The cat ___ sleeping on the mat.",
+            "options": [
+              "are",
+              "am",
+              "is",
+              "were"
+            ],
+            "answer": 2,
+            "explanation": "'The cat' is one animal, so we use 'is'. We use 'are' for more than one and 'am' only with 'I'."
+          },
+          {
+            "id": "q2",
+            "section": "English",
+            "chapter": "Vocabulary",
+            "topic": "Opposites",
+            "difficulty": "EASY",
+            "prompt": "What is the opposite of 'tall'?",
+            "options": [
+              "big",
+              "thin",
+              "long",
+              "short"
+            ],
+            "answer": 3,
+            "explanation": "A tall person is high from head to foot; the opposite is 'short'."
+          },
+          {
+            "id": "q3",
+            "section": "English",
+            "chapter": "Grammar",
+            "topic": "Action words",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these is an action word (verb)?",
+            "options": [
+              "jump",
+              "chair",
+              "green",
+              "happy"
+            ],
+            "answer": 0,
+            "explanation": "An action word tells us what someone does. 'Jump' is an action. 'Chair' is a thing, 'green' is a colour and 'happy' is a feeling."
+          },
+          {
+            "id": "q4",
+            "section": "English",
+            "chapter": "Grammar",
+            "topic": "Describing words",
+            "difficulty": "MEDIUM",
+            "prompt": "Which word describes the dog in 'The fat dog sat in the sun'?",
+            "options": [
+              "fat",
+              "dog",
+              "sat",
+              "sun"
+            ],
+            "answer": 0,
+            "explanation": "A describing word tells us more about a naming word. 'Fat' tells us what the dog looks like."
+          },
+          {
+            "id": "q5",
+            "section": "English",
+            "chapter": "Vocabulary",
+            "topic": "Days of the week",
+            "difficulty": "MEDIUM",
+            "prompt": "Which day comes just after Sunday?",
+            "options": [
+              "Saturday",
+              "Monday",
+              "Tuesday",
+              "Friday"
+            ],
+            "answer": 1,
+            "explanation": "The days go … Saturday, Sunday, Monday, Tuesday … So Monday comes after Sunday."
+          },
+          {
+            "id": "q6",
+            "section": "English",
+            "chapter": "Spoken and written expression",
+            "topic": "Asking politely",
+            "difficulty": "EASY",
+            "prompt": "How should you ask your friend for a pencil?",
+            "options": [
+              "May I borrow your pencil, please?",
+              "Give me your pencil!",
+              "Pencil now!",
+              "I am taking your pencil."
+            ],
+            "answer": 0,
+            "explanation": "A polite request uses 'May I …' and 'please'. The other choices sound rude."
+          },
+          {
+            "id": "q7",
+            "section": "English",
+            "chapter": "Grammar",
+            "topic": "Full stop and question mark",
+            "difficulty": "MEDIUM",
+            "prompt": "Which sentence needs a question mark (?) at the end?",
+            "options": [
+              "Where do you live",
+              "I live in Patna",
+              "The sky is blue",
+              "We are going home"
+            ],
+            "answer": 0,
+            "explanation": "'Where do you live' asks something, so it ends with a question mark. The others tell us something, so they end with a full stop."
+          },
+          {
+            "id": "q8",
+            "section": "English",
+            "chapter": "Vocabulary",
+            "topic": "Homes of animals",
+            "difficulty": "MEDIUM",
+            "prompt": "Where does a bee live?",
+            "options": [
+              "in a den",
+              "in a kennel",
+              "in a stable",
+              "in a hive"
+            ],
+            "answer": 3,
+            "explanation": "Bees live in a hive. A lion lives in a den, a dog in a kennel and a horse in a stable."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "olympiad-class2-reasoning-2",
+      "examSlug": null,
+      "category": "OLYMPIAD",
+      "kind": "QUIZ",
+      "level": "Class II",
+      "title": "Logical Reasoning practice: Class II (Set 2)",
+      "description": "Set 2: 8 more questions for Class II on odd one out, patterns, coding-decoding, direction sense, ranking test, clock and calendar, puzzles and number and letter patterns. Verbal and non-verbal reasoning as tested in the Logical Reasoning section of school Olympiads. In English and Hindi. Every answer is explained. Original Olympiad-style practice written by SchoolDhundo. Not taken from SOF, HBCSE or any Olympiad paper, and not official or previous-year questions.",
+      "durationMinutes": null,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 625,
+      "published": true,
+      "reviewedOn": "2026-12-12",
+      "content": {
+        "passages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "Logical Reasoning",
+            "chapter": "Odd one out",
+            "topic": "Transport",
+            "difficulty": "EASY",
+            "prompt": "Which is the odd one out? Car, Bus, Bicycle, Boat",
+            "options": [
+              "Boat",
+              "Car",
+              "Bus",
+              "Bicycle"
+            ],
+            "answer": 0,
+            "explanation": "A car, a bus and a bicycle move on roads; a boat moves on water.",
+            "hi": {
+              "prompt": "इनमें से कौन अलग है? कार, बस, साइकिल, नाव",
+              "options": [
+                "नाव",
+                "कार",
+                "बस",
+                "साइकिल"
+              ],
+              "explanation": "कार, बस और साइकिल सड़क पर चलते हैं; नाव पानी पर चलती है।"
+            }
+          },
+          {
+            "id": "q2",
+            "section": "Logical Reasoning",
+            "chapter": "Patterns",
+            "topic": "Letters backwards",
+            "difficulty": "MEDIUM",
+            "prompt": "What comes next? Z, Y, X, ___",
+            "options": [
+              "V",
+              "A",
+              "U",
+              "W"
+            ],
+            "answer": 3,
+            "explanation": "The letters go backwards through the alphabet: Z, Y, X, W.",
+            "hi": {
+              "prompt": "आगे क्या आएगा? Z, Y, X, ___",
+              "options": [
+                "V",
+                "A",
+                "U",
+                "W"
+              ],
+              "explanation": "अक्षर वर्णमाला में उल्टे क्रम में हैं: Z, Y, X, W।"
+            }
+          },
+          {
+            "id": "q3",
+            "section": "Logical Reasoning",
+            "chapter": "Coding-decoding",
+            "topic": "Number codes",
+            "difficulty": "MEDIUM",
+            "prompt": "If 1 = A, 2 = B, 3 = C and so on, which word is 2-1-7?",
+            "options": [
+              "BAD",
+              "BAG",
+              "CAB",
+              "BIG"
+            ],
+            "answer": 1,
+            "explanation": "2 = B, 1 = A and 7 = G, so the word is BAG.",
+            "hi": {
+              "prompt": "अगर 1 = A, 2 = B, 3 = C और इसी तरह आगे, तो 2-1-7 कौन-सा शब्द है?",
+              "options": [
+                "BAD",
+                "BAG",
+                "CAB",
+                "BIG"
+              ],
+              "explanation": "2 = B, 1 = A और 7 = G, इसलिए शब्द BAG है।"
+            }
+          },
+          {
+            "id": "q4",
+            "section": "Logical Reasoning",
+            "chapter": "Direction sense",
+            "topic": "Behind you",
+            "difficulty": "MEDIUM",
+            "prompt": "Raju is facing east. Which direction is behind him?",
+            "options": [
+              "North",
+              "South",
+              "West",
+              "East"
+            ],
+            "answer": 2,
+            "explanation": "East and west are opposite each other. If Raju faces east, west is behind him.",
+            "hi": {
+              "prompt": "राजू पूर्व की ओर मुँह करके खड़ा है। उसके पीछे कौन-सी दिशा है?",
+              "options": [
+                "उत्तर",
+                "दक्षिण",
+                "पश्चिम",
+                "पूर्व"
+              ],
+              "explanation": "पूर्व और पश्चिम एक-दूसरे के सामने हैं। राजू का मुँह पूर्व में हो तो पश्चिम उसके पीछे है।"
+            }
+          },
+          {
+            "id": "q5",
+            "section": "Logical Reasoning",
+            "chapter": "Ranking test",
+            "topic": "Race positions",
+            "difficulty": "MEDIUM",
+            "prompt": "In a race, Anu came 2nd and Binu finished just after Anu. In which position did Binu finish?",
+            "options": [
+              "1st",
+              "3rd",
+              "2nd",
+              "4th"
+            ],
+            "answer": 1,
+            "explanation": "Just after 2nd comes 3rd, so Binu finished 3rd.",
+            "hi": {
+              "prompt": "एक दौड़ में अनु दूसरे स्थान पर आई और बीनू ठीक अनु के बाद आई। बीनू किस स्थान पर आई?",
+              "options": [
+                "पहले",
+                "तीसरे",
+                "दूसरे",
+                "चौथे"
+              ],
+              "explanation": "दूसरे के ठीक बाद तीसरा आता है, इसलिए बीनू तीसरे स्थान पर आई।"
+            }
+          },
+          {
+            "id": "q6",
+            "section": "Logical Reasoning",
+            "chapter": "Clock and calendar",
+            "topic": "Weeks and days",
+            "difficulty": "MEDIUM",
+            "prompt": "How many days are there in 2 weeks?",
+            "options": [
+              "7",
+              "12",
+              "21",
+              "14"
+            ],
+            "answer": 3,
+            "explanation": "One week has 7 days, so 2 weeks have 7 + 7 = 14 days.",
+            "hi": {
+              "prompt": "2 सप्ताह में कितने दिन होते हैं?",
+              "options": [
+                "7",
+                "12",
+                "21",
+                "14"
+              ],
+              "explanation": "एक सप्ताह में 7 दिन होते हैं, इसलिए 2 सप्ताह में 7 + 7 = 14 दिन।"
+            }
+          },
+          {
+            "id": "q7",
+            "section": "Logical Reasoning",
+            "chapter": "Puzzles",
+            "topic": "Ages",
+            "difficulty": "MEDIUM",
+            "prompt": "Tina is 7 years old. Her brother is 3 years older than her. How old is her brother?",
+            "options": [
+              "4",
+              "7",
+              "10",
+              "11"
+            ],
+            "answer": 2,
+            "explanation": "Older means more years: 7 + 3 = 10 years.",
+            "hi": {
+              "prompt": "टीना 7 वर्ष की है। उसका भाई उससे 3 वर्ष बड़ा है। भाई कितने वर्ष का है?",
+              "options": [
+                "4",
+                "7",
+                "10",
+                "11"
+              ],
+              "explanation": "बड़ा यानी अधिक वर्ष: 7 + 3 = 10 वर्ष।"
+            }
+          },
+          {
+            "id": "q8",
+            "section": "Logical Reasoning",
+            "chapter": "Number and letter patterns",
+            "topic": "Number and letter patterns",
+            "difficulty": "MEDIUM",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 1,
+            "explanation": "In each column the lower number is 2 times the upper one: 11 × 2 = 22 and 12 × 2 = 24. The bottom-left part needs 22: figure B.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: 11, 12; bottom row: empty, 24. The bottom-left part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "11"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "12"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "24"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "24",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "24"
+                  }
+                ]
+              },
+              {
+                "alt": "22",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "22"
+                  }
+                ]
+              },
+              {
+                "alt": "20",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "20"
+                  }
+                ]
+              },
+              {
+                "alt": "23",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "23"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "हर स्तंभ में नीचे की संख्या ऊपर वाली की 2 गुनी है: 11 × 2 = 22 और 12 × 2 = 24। नीचे-बाएँ भाग में 22 चाहिए: आकृति B।"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "olympiad-class9-maths-2",
+      "examSlug": null,
+      "category": "OLYMPIAD",
+      "kind": "QUIZ",
+      "level": "Class IX",
+      "title": "Olympiad Mathematics practice: Class IX (Set 2)",
+      "description": "Set 2: 13 more questions for Class IX on number systems, polynomials, linear equations in two variables, lines and angles, triangles, quadrilaterals, circles, heron's formula, statistics and surface areas and volumes, including 5 higher-order thinking questions. Mathematical reasoning and everyday mathematics in the style of school Olympiads. In English and Hindi. Every answer is explained. Original Olympiad-style practice written by SchoolDhundo. Not taken from SOF, HBCSE or any Olympiad paper, and not official or previous-year questions.",
+      "durationMinutes": null,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 691,
+      "published": true,
+      "reviewedOn": "2026-12-12",
+      "content": {
+        "passages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "Mathematics",
+            "chapter": "Number systems",
+            "topic": "Rationalising the denominator",
+            "difficulty": "MEDIUM",
+            "prompt": "Rationalise the denominator of 1/(√5 − 2).",
+            "options": [
+              "√5 − 2",
+              "√5 + 2",
+              "(√5 + 2)/3",
+              "(√5 − 2)/9"
+            ],
+            "answer": 1,
+            "explanation": "Multiply the top and bottom by √5 + 2: (√5 + 2)/((√5)² − 2²) = (√5 + 2)/(5 − 4) = √5 + 2.",
+            "hi": {
+              "prompt": "1/(√5 − 2) के हर का परिमेयकरण कीजिए।",
+              "options": [
+                "√5 − 2",
+                "√5 + 2",
+                "(√5 + 2)/3",
+                "(√5 − 2)/9"
+              ],
+              "explanation": "अंश और हर को √5 + 2 से गुणा कीजिए: (√5 + 2)/((√5)² − 2²) = (√5 + 2)/(5 − 4) = √5 + 2।"
+            }
+          },
+          {
+            "id": "q2",
+            "section": "Mathematics",
+            "chapter": "Number systems",
+            "topic": "Laws of exponents",
+            "difficulty": "MEDIUM",
+            "prompt": "Simplify 8^(2/3) × 16^(−1/4).",
+            "options": [
+              "4",
+              "1/2",
+              "2",
+              "8"
+            ],
+            "answer": 2,
+            "explanation": "8^(2/3) = (2³)^(2/3) = 2² = 4 and 16^(−1/4) = (2⁴)^(−1/4) = 2⁻¹ = 1/2. So the product is 4 × 1/2 = 2.",
+            "hi": {
+              "prompt": "8^(2/3) × 16^(−1/4) को सरल कीजिए।",
+              "options": [
+                "4",
+                "1/2",
+                "2",
+                "8"
+              ],
+              "explanation": "8^(2/3) = (2³)^(2/3) = 2² = 4 और 16^(−1/4) = (2⁴)^(−1/4) = 2⁻¹ = 1/2। इसलिए गुणनफल 4 × 1/2 = 2।"
+            }
+          },
+          {
+            "id": "q3",
+            "section": "Mathematics",
+            "chapter": "Number systems",
+            "topic": "Recurring decimals",
+            "difficulty": "HARD",
+            "prompt": "Write 0.272727… (27 repeating) as a fraction in its lowest terms.",
+            "options": [
+              "3/11",
+              "27/100",
+              "27/90",
+              "3/10"
+            ],
+            "answer": 0,
+            "explanation": "Let x = 0.2727…; then 100x = 27.2727…, so 99x = 27 and x = 27/99 = 3/11.",
+            "hi": {
+              "prompt": "0.272727… (27 की पुनरावृत्ति) को न्यूनतम पदों में भिन्न के रूप में लिखिए।",
+              "options": [
+                "3/11",
+                "27/100",
+                "27/90",
+                "3/10"
+              ],
+              "explanation": "मान लीजिए x = 0.2727…; तब 100x = 27.2727…, इसलिए 99x = 27 और x = 27/99 = 3/11।"
+            }
+          },
+          {
+            "id": "q4",
+            "section": "Mathematics",
+            "chapter": "Polynomials",
+            "topic": "Remainder theorem",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the remainder when x³ − 3x² + 4x − 5 is divided by (x − 2)?",
+            "options": [
+              "1",
+              "−5",
+              "3",
+              "−1"
+            ],
+            "answer": 3,
+            "explanation": "By the remainder theorem the remainder is p(2) = 8 − 12 + 8 − 5 = −1.",
+            "hi": {
+              "prompt": "x³ − 3x² + 4x − 5 को (x − 2) से भाग देने पर शेषफल क्या होगा?",
+              "options": [
+                "1",
+                "−5",
+                "3",
+                "−1"
+              ],
+              "explanation": "शेषफल प्रमेय से शेषफल p(2) = 8 − 12 + 8 − 5 = −1 है।"
+            }
+          },
+          {
+            "id": "q5",
+            "section": "Mathematics",
+            "chapter": "Polynomials",
+            "topic": "Factor theorem",
+            "difficulty": "MEDIUM",
+            "prompt": "For what value of k is (x − 1) a factor of x³ + kx² − 4x + 2?",
+            "options": [
+              "−1",
+              "2",
+              "1",
+              "3"
+            ],
+            "answer": 2,
+            "explanation": "(x − 1) is a factor when p(1) = 0: 1 + k − 4 + 2 = 0, so k − 1 = 0 and k = 1.",
+            "hi": {
+              "prompt": "k के किस मान के लिए (x − 1), x³ + kx² − 4x + 2 का गुणनखंड है?",
+              "options": [
+                "−1",
+                "2",
+                "1",
+                "3"
+              ],
+              "explanation": "(x − 1) गुणनखंड है जब p(1) = 0: 1 + k − 4 + 2 = 0, इसलिए k − 1 = 0 और k = 1।"
+            }
+          },
+          {
+            "id": "q6",
+            "section": "Mathematics",
+            "chapter": "Linear equations in two variables",
+            "topic": "Solutions",
+            "difficulty": "MEDIUM",
+            "prompt": "If (2, k) is a solution of 3x + 2y = 12, what is k?",
+            "options": [
+              "2",
+              "6",
+              "3",
+              "4"
+            ],
+            "answer": 2,
+            "explanation": "Put x = 2 and y = k: 3 × 2 + 2k = 12, so 2k = 6 and k = 3.",
+            "hi": {
+              "prompt": "अगर (2, k) समीकरण 3x + 2y = 12 का हल है, तो k क्या है?",
+              "options": [
+                "2",
+                "6",
+                "3",
+                "4"
+              ],
+              "explanation": "x = 2 और y = k रखिए: 3 × 2 + 2k = 12, इसलिए 2k = 6 और k = 3।"
+            }
+          },
+          {
+            "id": "q7",
+            "section": "Mathematics",
+            "chapter": "Lines and angles",
+            "topic": "Supplementary angles",
+            "difficulty": "MEDIUM",
+            "prompt": "Two angles are supplementary, and one is 40° more than the other. What is the larger angle?",
+            "options": [
+              "70°",
+              "140°",
+              "100°",
+              "110°"
+            ],
+            "answer": 3,
+            "explanation": "Let the angles be x and x + 40°. Then 2x + 40° = 180°, so x = 70° and the larger angle is 110°.",
+            "hi": {
+              "prompt": "दो कोण संपूरक हैं, और एक कोण दूसरे से 40° अधिक है। बड़ा कोण कितना है?",
+              "options": [
+                "70°",
+                "140°",
+                "100°",
+                "110°"
+              ],
+              "explanation": "कोण x और x + 40° मानिए। तब 2x + 40° = 180°, इसलिए x = 70° और बड़ा कोण 110° है।"
+            }
+          },
+          {
+            "id": "q8",
+            "section": "Mathematics",
+            "chapter": "Triangles",
+            "topic": "Congruence rules",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these is NOT a rule for proving two triangles congruent?",
+            "options": [
+              "AAA",
+              "SAS",
+              "ASA",
+              "SSS"
+            ],
+            "answer": 0,
+            "explanation": "Two triangles with equal angles (AAA) can still be different sizes, so AAA proves only similarity. SAS, ASA, SSS (and RHS) prove congruence.",
+            "hi": {
+              "prompt": "इनमें से कौन दो त्रिभुजों की सर्वांगसमता सिद्ध करने का नियम नहीं है?",
+              "options": [
+                "AAA",
+                "SAS",
+                "ASA",
+                "SSS"
+              ],
+              "explanation": "समान कोणों (AAA) वाले दो त्रिभुज अलग आकार के भी हो सकते हैं, इसलिए AAA केवल समरूपता सिद्ध करता है। SAS, ASA, SSS (और RHS) सर्वांगसमता सिद्ध करते हैं।"
+            }
+          },
+          {
+            "id": "q9",
+            "section": "Mathematics",
+            "chapter": "Quadrilaterals",
+            "topic": "Mid-point theorem",
+            "difficulty": "HARD",
+            "prompt": "In triangle ABC, D and E are the mid-points of AB and AC. If BC = 14 cm, what is DE?",
+            "options": [
+              "14 cm",
+              "7 cm",
+              "28 cm",
+              "3.5 cm"
+            ],
+            "answer": 1,
+            "explanation": "By the mid-point theorem, the segment joining the mid-points of two sides is parallel to the third side and half of it: DE = 14 ÷ 2 = 7 cm.",
+            "hi": {
+              "prompt": "त्रिभुज ABC में D और E, AB और AC के मध्य-बिंदु हैं। अगर BC = 14 सेमी है, तो DE कितना है?",
+              "options": [
+                "14 सेमी",
+                "7 सेमी",
+                "28 सेमी",
+                "3.5 सेमी"
+              ],
+              "explanation": "मध्य-बिंदु प्रमेय से, दो भुजाओं के मध्य-बिंदुओं को मिलाने वाला रेखाखंड तीसरी भुजा के समांतर और उसका आधा होता है: DE = 14 ÷ 2 = 7 सेमी।"
+            }
+          },
+          {
+            "id": "q10",
+            "section": "Mathematics",
+            "chapter": "Circles",
+            "topic": "Angle at the centre",
+            "difficulty": "HARD",
+            "prompt": "An arc of a circle subtends an angle of 70° at the centre. What angle does it subtend at a point on the remaining part of the circle?",
+            "options": [
+              "70°",
+              "35°",
+              "140°",
+              "110°"
+            ],
+            "answer": 1,
+            "explanation": "The angle an arc subtends at the centre is double the angle it subtends at any point on the remaining part of the circle: 70° ÷ 2 = 35°.",
+            "hi": {
+              "prompt": "वृत्त का एक चाप केंद्र पर 70° का कोण बनाता है। वह वृत्त के शेष भाग के किसी बिंदु पर कितना कोण बनाएगा?",
+              "options": [
+                "70°",
+                "35°",
+                "140°",
+                "110°"
+              ],
+              "explanation": "चाप द्वारा केंद्र पर बना कोण वृत्त के शेष भाग के किसी बिंदु पर बने कोण का दुगुना होता है: 70° ÷ 2 = 35°।"
+            }
+          },
+          {
+            "id": "q11",
+            "section": "Mathematics",
+            "chapter": "Heron's formula",
+            "topic": "Area of a triangle",
+            "difficulty": "HARD",
+            "prompt": "Find the area of a triangle whose sides are 13 cm, 14 cm and 15 cm.",
+            "options": [
+              "84 cm²",
+              "91 cm²",
+              "105 cm²",
+              "72 cm²"
+            ],
+            "answer": 0,
+            "explanation": "s = (13 + 14 + 15)/2 = 21. Area = √(21 × 8 × 7 × 6) = √7056 = 84 cm².",
+            "hi": {
+              "prompt": "उस त्रिभुज का क्षेत्रफल ज्ञात कीजिए जिसकी भुजाएँ 13 सेमी, 14 सेमी और 15 सेमी हैं।",
+              "options": [
+                "84 सेमी²",
+                "91 सेमी²",
+                "105 सेमी²",
+                "72 सेमी²"
+              ],
+              "explanation": "s = (13 + 14 + 15)/2 = 21। क्षेत्रफल = √(21 × 8 × 7 × 6) = √7056 = 84 सेमी²।"
+            }
+          },
+          {
+            "id": "q12",
+            "section": "Mathematics",
+            "chapter": "Statistics",
+            "topic": "Mean",
+            "difficulty": "MEDIUM",
+            "prompt": "The mean of 5 numbers is 18. When one number is removed, the mean of the rest is 16. Which number was removed?",
+            "options": [
+              "2",
+              "18",
+              "34",
+              "26"
+            ],
+            "answer": 3,
+            "explanation": "The total of 5 numbers is 5 × 18 = 90; the total of the other 4 is 4 × 16 = 64. The removed number is 90 − 64 = 26.",
+            "hi": {
+              "prompt": "5 संख्याओं का माध्य 18 है। एक संख्या हटाने पर बाक़ी का माध्य 16 हो जाता है। कौन-सी संख्या हटाई गई?",
+              "options": [
+                "2",
+                "18",
+                "34",
+                "26"
+              ],
+              "explanation": "5 संख्याओं का योग 5 × 18 = 90; बाक़ी 4 का योग 4 × 16 = 64। हटाई गई संख्या 90 − 64 = 26 है।"
+            }
+          },
+          {
+            "id": "q13",
+            "section": "Mathematics",
+            "chapter": "Surface areas and volumes",
+            "topic": "Volume of a sphere",
+            "difficulty": "HARD",
+            "prompt": "What is the volume of a sphere of radius 21 cm? (Take π = 22/7.)",
+            "options": [
+              "5,544 cm³",
+              "9,702 cm³",
+              "38,808 cm³",
+              "1,386 cm³"
+            ],
+            "answer": 2,
+            "explanation": "V = (4/3)πr³ = (4/3) × (22/7) × 21 × 21 × 21 = 4 × 22 × 21 × 21 = 38,808 cm³.",
+            "hi": {
+              "prompt": "21 सेमी त्रिज्या वाले गोले का आयतन कितना है? (π = 22/7 लीजिए।)",
+              "options": [
+                "5,544 सेमी³",
+                "9,702 सेमी³",
+                "38,808 सेमी³",
+                "1,386 सेमी³"
+              ],
+              "explanation": "V = (4/3)πr³ = (4/3) × (22/7) × 21 × 21 × 21 = 4 × 22 × 21 × 21 = 38,808 सेमी³।"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "olympiad-class9-science-2",
+      "examSlug": null,
+      "category": "OLYMPIAD",
+      "kind": "QUIZ",
+      "level": "Class IX",
+      "title": "Olympiad Science practice: Class IX (Set 2)",
+      "description": "Set 2: 14 more questions for Class IX on physics, chemistry and biology, including 4 higher-order thinking questions. Concepts and everyday science, with reasoning-based questions. In English and Hindi. Every answer is explained. Original Olympiad-style practice written by SchoolDhundo. Not taken from SOF, HBCSE or any Olympiad paper, and not official or previous-year questions.",
+      "durationMinutes": null,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 693,
+      "published": true,
+      "reviewedOn": "2026-12-12",
+      "content": {
+        "passages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "Science",
+            "chapter": "Physics",
+            "topic": "Motion: uniform acceleration",
+            "difficulty": "MEDIUM",
+            "prompt": "A car starts from rest and accelerates uniformly at 2 m/s² for 5 s. What is its final velocity?",
+            "options": [
+              "10 m/s",
+              "2.5 m/s",
+              "7 m/s",
+              "25 m/s"
+            ],
+            "answer": 0,
+            "explanation": "v = u + at = 0 + 2 × 5 = 10 m/s.",
+            "hi": {
+              "prompt": "एक कार विराम से चलकर 5 सेकंड तक 2 m/s² के एकसमान त्वरण से चलती है। उसका अंतिम वेग क्या है?",
+              "options": [
+                "10 m/s",
+                "2.5 m/s",
+                "7 m/s",
+                "25 m/s"
+              ],
+              "explanation": "v = u + at = 0 + 2 × 5 = 10 m/s।"
+            }
+          },
+          {
+            "id": "q2",
+            "section": "Science",
+            "chapter": "Physics",
+            "topic": "Momentum",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the momentum of a 2 kg ball moving at 5 m/s?",
+            "options": [
+              "2.5 kg m/s",
+              "7 kg m/s",
+              "10 kg m/s",
+              "25 kg m/s"
+            ],
+            "answer": 2,
+            "explanation": "Momentum = mass × velocity = 2 kg × 5 m/s = 10 kg m/s.",
+            "hi": {
+              "prompt": "5 m/s से चलती 2 किग्रा की गेंद का संवेग क्या है?",
+              "options": [
+                "2.5 kg m/s",
+                "7 kg m/s",
+                "10 kg m/s",
+                "25 kg m/s"
+              ],
+              "explanation": "संवेग = द्रव्यमान × वेग = 2 kg × 5 m/s = 10 kg m/s।"
+            }
+          },
+          {
+            "id": "q3",
+            "section": "Science",
+            "chapter": "Physics",
+            "topic": "Inertia",
+            "difficulty": "MEDIUM",
+            "prompt": "Why do standing passengers fall forward when a moving bus stops suddenly?",
+            "options": [
+              "The bus pushes them forward",
+              "Their bodies tend to keep moving forward because of inertia",
+              "Gravity becomes stronger",
+              "The floor becomes slippery"
+            ],
+            "answer": 1,
+            "explanation": "The bus stops, but the upper body of a passenger tends to stay in motion (inertia of motion), so they lurch forward.",
+            "hi": {
+              "prompt": "चलती बस अचानक रुकने पर खड़े यात्री आगे की ओर क्यों गिरते हैं?",
+              "options": [
+                "बस उन्हें आगे धकेलती है",
+                "जड़त्व के कारण उनका शरीर आगे चलते रहना चाहता है",
+                "गुरुत्व अधिक हो जाता है",
+                "फ़र्श फिसलन भरा हो जाता है"
+              ],
+              "explanation": "बस रुक जाती है, पर यात्री के शरीर का ऊपरी भाग गति में बने रहना चाहता है (गति का जड़त्व), इसलिए वे आगे की ओर झुक जाते हैं।"
+            }
+          },
+          {
+            "id": "q4",
+            "section": "Science",
+            "chapter": "Physics",
+            "topic": "Gravitation: weight on the Moon",
+            "difficulty": "MEDIUM",
+            "prompt": "An object weighs 60 N on the Earth. About how much does it weigh on the Moon?",
+            "options": [
+              "60 N",
+              "360 N",
+              "0 N",
+              "10 N"
+            ],
+            "answer": 3,
+            "explanation": "Gravity on the Moon is about one-sixth of that on the Earth, so the weight is about 60 ÷ 6 = 10 N. Its mass stays the same.",
+            "hi": {
+              "prompt": "एक वस्तु का पृथ्वी पर भार 60 N है। चंद्रमा पर उसका भार लगभग कितना होगा?",
+              "options": [
+                "60 N",
+                "360 N",
+                "0 N",
+                "10 N"
+              ],
+              "explanation": "चंद्रमा पर गुरुत्व पृथ्वी का लगभग छठा भाग है, इसलिए भार लगभग 60 ÷ 6 = 10 N होगा। उसका द्रव्यमान वही रहता है।"
+            }
+          },
+          {
+            "id": "q5",
+            "section": "Science",
+            "chapter": "Physics",
+            "topic": "Kinetic energy",
+            "difficulty": "HARD",
+            "prompt": "If the speed of a moving body is doubled, its kinetic energy becomes ___.",
+            "options": [
+              "four times",
+              "two times",
+              "half",
+              "unchanged"
+            ],
+            "answer": 0,
+            "explanation": "Kinetic energy = ½mv². Doubling v makes v² four times as large, so the kinetic energy becomes four times.",
+            "hi": {
+              "prompt": "किसी गतिशील वस्तु की चाल दुगुनी करने पर उसकी गतिज ऊर्जा ___ हो जाती है।",
+              "options": [
+                "चार गुनी",
+                "दो गुनी",
+                "आधी",
+                "अपरिवर्तित"
+              ],
+              "explanation": "गतिज ऊर्जा = ½mv²। v दुगुना करने पर v² चार गुना हो जाता है, इसलिए गतिज ऊर्जा चार गुनी हो जाती है।"
+            }
+          },
+          {
+            "id": "q6",
+            "section": "Science",
+            "chapter": "Physics",
+            "topic": "Sound: echo",
+            "difficulty": "HARD",
+            "prompt": "A girl claps in front of a cliff and hears the echo 2 s later. If sound travels at 340 m/s, how far away is the cliff?",
+            "options": [
+              "680 m",
+              "170 m",
+              "340 m",
+              "1360 m"
+            ],
+            "answer": 2,
+            "explanation": "In 2 s the sound travels to the cliff and back: 340 × 2 = 680 m in all. The cliff is half of that, 340 m away.",
+            "hi": {
+              "prompt": "एक लड़की चट्टान के सामने ताली बजाती है और 2 सेकंड बाद प्रतिध्वनि सुनती है। अगर ध्वनि की चाल 340 m/s है, तो चट्टान कितनी दूर है?",
+              "options": [
+                "680 मीटर",
+                "170 मीटर",
+                "340 मीटर",
+                "1360 मीटर"
+              ],
+              "explanation": "2 सेकंड में ध्वनि चट्टान तक जाकर लौटती है: कुल 340 × 2 = 680 मीटर। चट्टान इसकी आधी दूरी, 340 मीटर, पर है।"
+            }
+          },
+          {
+            "id": "q7",
+            "section": "Science",
+            "chapter": "Chemistry",
+            "topic": "Matter: sublimation",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these substances changes directly from solid to vapour on heating?",
+            "options": [
+              "Common salt",
+              "Sugar",
+              "Sand",
+              "Camphor"
+            ],
+            "answer": 3,
+            "explanation": "Camphor sublimes: on heating it turns straight into vapour without melting. Salt and sand do not, and sugar melts and then chars.",
+            "hi": {
+              "prompt": "इनमें से कौन-सा पदार्थ गर्म करने पर ठोस से सीधे वाष्प बन जाता है?",
+              "options": [
+                "साधारण नमक",
+                "चीनी",
+                "रेत",
+                "कपूर"
+              ],
+              "explanation": "कपूर का ऊर्ध्वपातन होता है: गर्म करने पर वह पिघले बिना सीधे वाष्प बन जाता है। नमक और रेत ऐसा नहीं करते, और चीनी पिघलकर जल जाती है।"
+            }
+          },
+          {
+            "id": "q8",
+            "section": "Science",
+            "chapter": "Chemistry",
+            "topic": "Mixtures",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these is a heterogeneous mixture?",
+            "options": [
+              "Salt solution",
+              "Sand and water",
+              "Air",
+              "Sugar solution"
+            ],
+            "answer": 1,
+            "explanation": "In sand and water the parts stay separate and can be seen, so it is heterogeneous. Salt solution, sugar solution and air are uniform throughout (homogeneous).",
+            "hi": {
+              "prompt": "इनमें से कौन-सा विषमांगी मिश्रण है?",
+              "options": [
+                "नमक का घोल",
+                "रेत और पानी",
+                "वायु",
+                "चीनी का घोल"
+              ],
+              "explanation": "रेत और पानी में घटक अलग-अलग दिखते हैं, इसलिए वह विषमांगी है। नमक का घोल, चीनी का घोल और वायु हर जगह एक-से (समांगी) हैं।"
+            }
+          },
+          {
+            "id": "q9",
+            "section": "Science",
+            "chapter": "Chemistry",
+            "topic": "Molecular mass",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the molecular mass of water, H₂O? (H = 1 u, O = 16 u)",
+            "options": [
+              "18 u",
+              "17 u",
+              "16 u",
+              "34 u"
+            ],
+            "answer": 0,
+            "explanation": "Add the atomic masses: 2 × 1 + 16 = 18 u.",
+            "hi": {
+              "prompt": "पानी (H₂O) का आण्विक द्रव्यमान क्या है? (H = 1 u, O = 16 u)",
+              "options": [
+                "18 u",
+                "17 u",
+                "16 u",
+                "34 u"
+              ],
+              "explanation": "परमाणु द्रव्यमान जोड़िए: 2 × 1 + 16 = 18 u।"
+            }
+          },
+          {
+            "id": "q10",
+            "section": "Science",
+            "chapter": "Chemistry",
+            "topic": "Electronic configuration",
+            "difficulty": "HARD",
+            "prompt": "What is the electronic configuration of sodium (atomic number 11)?",
+            "options": [
+              "2, 9",
+              "2, 8, 2",
+              "2, 1, 8",
+              "2, 8, 1"
+            ],
+            "answer": 3,
+            "explanation": "Shells fill in order: K holds 2, L holds 8, and the remaining 1 electron goes to M: 2, 8, 1.",
+            "hi": {
+              "prompt": "सोडियम (परमाणु क्रमांक 11) का इलेक्ट्रॉनिक विन्यास क्या है?",
+              "options": [
+                "2, 9",
+                "2, 8, 2",
+                "2, 1, 8",
+                "2, 8, 1"
+              ],
+              "explanation": "कोश क्रम से भरते हैं: K में 2, L में 8, और बचा 1 इलेक्ट्रॉन M में: 2, 8, 1।"
+            }
+          },
+          {
+            "id": "q11",
+            "section": "Science",
+            "chapter": "Chemistry",
+            "topic": "Isotopes",
+            "difficulty": "MEDIUM",
+            "prompt": "Atoms of the same element that have different mass numbers are called ___.",
+            "options": [
+              "isobars",
+              "ions",
+              "isotopes",
+              "molecules"
+            ],
+            "answer": 2,
+            "explanation": "Isotopes have the same atomic number (same element) but different numbers of neutrons, so different mass numbers, like C-12 and C-14.",
+            "hi": {
+              "prompt": "एक ही तत्व के अलग-अलग द्रव्यमान संख्या वाले परमाणु ___ कहलाते हैं।",
+              "options": [
+                "समभारिक",
+                "आयन",
+                "समस्थानिक",
+                "अणु"
+              ],
+              "explanation": "समस्थानिकों का परमाणु क्रमांक एक ही (एक ही तत्व) पर न्यूट्रॉनों की संख्या, इसलिए द्रव्यमान संख्या, अलग होती है, जैसे C-12 और C-14।"
+            }
+          },
+          {
+            "id": "q12",
+            "section": "Science",
+            "chapter": "Biology",
+            "topic": "Cell organelles",
+            "difficulty": "MEDIUM",
+            "prompt": "Which cell organelle contains digestive enzymes and is called the 'suicide bag' of the cell?",
+            "options": [
+              "Ribosome",
+              "Lysosome",
+              "Golgi apparatus",
+              "Nucleus"
+            ],
+            "answer": 1,
+            "explanation": "Lysosomes hold powerful digestive enzymes that break down worn-out parts and germs; if the cell is damaged they may burst and digest the cell itself.",
+            "hi": {
+              "prompt": "कौन-सा कोशिकांग पाचक एंजाइम रखता है और कोशिका की 'आत्मघाती थैली' कहलाता है?",
+              "options": [
+                "राइबोसोम",
+                "लयनकाय (लाइसोसोम)",
+                "गॉल्जी उपकरण",
+                "केंद्रक"
+              ],
+              "explanation": "लयनकाय में शक्तिशाली पाचक एंजाइम होते हैं जो पुराने भागों और रोगाणुओं को तोड़ते हैं; कोशिका क्षतिग्रस्त हो तो वे फटकर कोशिका को ही पचा सकते हैं।"
+            }
+          },
+          {
+            "id": "q13",
+            "section": "Science",
+            "chapter": "Biology",
+            "topic": "Animal tissues",
+            "difficulty": "MEDIUM",
+            "prompt": "Which tissue joins a muscle to a bone?",
+            "options": [
+              "Tendon",
+              "Ligament",
+              "Cartilage",
+              "Blood"
+            ],
+            "answer": 0,
+            "explanation": "Tendons are tough, strong connective tissue that join muscles to bones. Ligaments join bone to bone.",
+            "hi": {
+              "prompt": "कौन-सा ऊतक पेशी को हड्डी से जोड़ता है?",
+              "options": [
+                "कंडरा (टेंडन)",
+                "स्नायु (लिगामेंट)",
+                "उपास्थि",
+                "रक्त"
+              ],
+              "explanation": "कंडराएँ मज़बूत संयोजी ऊतक हैं जो पेशियों को हड्डियों से जोड़ती हैं। स्नायु हड्डी को हड्डी से जोड़ते हैं।"
+            }
+          },
+          {
+            "id": "q14",
+            "section": "Science",
+            "chapter": "Biology",
+            "topic": "Osmosis",
+            "difficulty": "HARD",
+            "prompt": "A dry raisin is left in water for a few hours. What happens, and why?",
+            "options": [
+              "It shrinks, because water leaves it",
+              "It swells, because water enters it by osmosis",
+              "It dissolves completely",
+              "Nothing happens"
+            ],
+            "answer": 1,
+            "explanation": "The inside of the raisin is more concentrated than the water, so water moves in through its skin (osmosis) and it swells.",
+            "hi": {
+              "prompt": "एक सूखी किशमिश कुछ घंटे पानी में रखी जाती है। क्या होता है, और क्यों?",
+              "options": [
+                "वह सिकुड़ जाती है, क्योंकि उससे पानी निकलता है",
+                "वह फूल जाती है, क्योंकि परासरण से उसमें पानी जाता है",
+                "वह पूरी तरह घुल जाती है",
+                "कुछ नहीं होता"
+              ],
+              "explanation": "किशमिश के अंदर पानी की तुलना में अधिक सांद्रता होती है, इसलिए पानी उसकी त्वचा से अंदर जाता है (परासरण) और वह फूल जाती है।"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "olympiad-class9-english-2",
+      "examSlug": null,
+      "category": "OLYMPIAD",
+      "kind": "QUIZ",
+      "level": "Class IX",
+      "title": "Olympiad English practice: Class IX (Set 2)",
+      "description": "Set 2: 8 more questions for Class IX on grammar, vocabulary and reading, including 5 higher-order thinking questions. Word and structure knowledge and spoken and written expression. English only, because these questions test English itself. Every answer is explained. Original Olympiad-style practice written by SchoolDhundo. Not taken from SOF, HBCSE or any Olympiad paper, and not official or previous-year questions.",
+      "durationMinutes": null,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 694,
+      "published": true,
+      "reviewedOn": "2026-12-12",
+      "content": {
+        "passages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "English",
+            "chapter": "Grammar",
+            "topic": "Past perfect tense",
+            "difficulty": "HARD",
+            "prompt": "Fill in the blank: By the time we reached the cinema, the film ___.",
+            "options": [
+              "has started",
+              "had started",
+              "starts",
+              "was start"
+            ],
+            "answer": 1,
+            "explanation": "The film started before we reached, so the earlier past action takes the past perfect: had started."
+          },
+          {
+            "id": "q2",
+            "section": "English",
+            "chapter": "Grammar",
+            "topic": "Modals of deduction",
+            "difficulty": "HARD",
+            "prompt": "The lights are off and nobody answers the door. They ___ be out.",
+            "options": [
+              "can't",
+              "need",
+              "ought",
+              "must"
+            ],
+            "answer": 3,
+            "explanation": "We use 'must' when we are almost sure something is true from the evidence. \"Can't\" would mean we are sure they are not out."
+          },
+          {
+            "id": "q3",
+            "section": "English",
+            "chapter": "Vocabulary",
+            "topic": "Synonyms",
+            "difficulty": "MEDIUM",
+            "prompt": "Choose the word closest in meaning to 'ephemeral'.",
+            "options": [
+              "eternal",
+              "enormous",
+              "short-lived",
+              "transparent"
+            ],
+            "answer": 2,
+            "explanation": "'Ephemeral' describes something that lasts a very short time, like a soap bubble. 'Eternal' is its opposite."
+          },
+          {
+            "id": "q4",
+            "section": "English",
+            "chapter": "Grammar",
+            "topic": "Reported questions",
+            "difficulty": "HARD",
+            "prompt": "He asked me, \"Have you finished your work?\" Choose the correct reported speech.",
+            "options": [
+              "He asked me have I finished my work.",
+              "He asked me if I have finished your work.",
+              "He asked me if I had finished my work.",
+              "He said me that I had finished my work."
+            ],
+            "answer": 2,
+            "explanation": "A yes/no question is reported with 'if' or 'whether', in statement order; 'have finished' moves back to 'had finished', and 'you/your' become 'I/my'."
+          },
+          {
+            "id": "q5",
+            "section": "English",
+            "chapter": "Grammar",
+            "topic": "Subject–verb agreement",
+            "difficulty": "HARD",
+            "prompt": "Fill in the blank: The quality of the mangoes ___ not good this year.",
+            "options": [
+              "was",
+              "were",
+              "are",
+              "have"
+            ],
+            "answer": 0,
+            "explanation": "The subject is 'the quality' (singular), not 'the mangoes', so the verb is singular: was."
+          },
+          {
+            "id": "q6",
+            "section": "English",
+            "chapter": "Reading",
+            "topic": "Tone",
+            "difficulty": "MEDIUM",
+            "prompt": "'I simply cannot believe you forgot my birthday again!' What is the speaker's tone?",
+            "options": [
+              "grateful",
+              "calm",
+              "annoyed",
+              "amused"
+            ],
+            "answer": 2,
+            "explanation": "'Simply cannot believe', 'again' and the exclamation mark show irritation, so the tone is annoyed."
+          },
+          {
+            "id": "q7",
+            "section": "English",
+            "chapter": "Vocabulary",
+            "topic": "Spellings",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these words is spelt INCORRECTLY?",
+            "options": [
+              "separate",
+              "embarrass",
+              "occurrence",
+              "accomodate"
+            ],
+            "answer": 3,
+            "explanation": "The correct spelling is 'accommodate', with double c and double m. The other three are spelt correctly."
+          },
+          {
+            "id": "q8",
+            "section": "English",
+            "chapter": "Reading",
+            "topic": "Figures of speech",
+            "difficulty": "HARD",
+            "prompt": "Which figure of speech is used in 'The wind whispered through the trees'?",
+            "options": [
+              "simile",
+              "personification",
+              "alliteration",
+              "hyperbole"
+            ],
+            "answer": 1,
+            "explanation": "Whispering is something people do; giving a human action to the wind is personification. There is no 'like' or 'as' (simile) and no exaggeration (hyperbole)."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "olympiad-class9-reasoning-2",
+      "examSlug": null,
+      "category": "OLYMPIAD",
+      "kind": "QUIZ",
+      "level": "Class IX",
+      "title": "Logical Reasoning practice: Class IX (Set 2)",
+      "description": "Set 2: 9 more questions for Class IX on coding-decoding, blood relations, direction sense, statements and conclusions, puzzles, clock and calendar, mathematical operations, embedded figures and number and letter patterns, including 7 higher-order thinking questions. Verbal and non-verbal reasoning as tested in the Logical Reasoning section of school Olympiads. In English and Hindi. Every answer is explained. Original Olympiad-style practice written by SchoolDhundo. Not taken from SOF, HBCSE or any Olympiad paper, and not official or previous-year questions.",
+      "durationMinutes": null,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 695,
+      "published": true,
+      "reviewedOn": "2026-12-12",
+      "content": {
+        "passages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "Logical Reasoning",
+            "chapter": "Coding-decoding",
+            "topic": "Letter shift",
+            "difficulty": "HARD",
+            "prompt": "If MANGO is coded as NBOHP, how is APPLE coded?",
+            "options": [
+              "BQQMF",
+              "ZOOKD",
+              "BQQME",
+              "BPPMF"
+            ],
+            "answer": 0,
+            "explanation": "Each letter moves one place forward: M→N, A→B, N→O, G→H, O→P. So APPLE becomes BQQMF.",
+            "hi": {
+              "prompt": "अगर MANGO का कोड NBOHP है, तो APPLE का कोड क्या होगा?",
+              "options": [
+                "BQQMF",
+                "ZOOKD",
+                "BQQME",
+                "BPPMF"
+              ],
+              "explanation": "हर अक्षर एक स्थान आगे जाता है: M→N, A→B, N→O, G→H, O→P। इसलिए APPLE = BQQMF।"
+            }
+          },
+          {
+            "id": "q2",
+            "section": "Logical Reasoning",
+            "chapter": "Blood relations",
+            "topic": "Family puzzles",
+            "difficulty": "HARD",
+            "prompt": "X is the brother of Y. Y is the daughter of Z. Z is the wife of W. How is X related to W?",
+            "options": [
+              "Brother",
+              "Nephew",
+              "Son",
+              "Father"
+            ],
+            "answer": 2,
+            "explanation": "Y is the daughter of Z and W (Z's husband). X is Y's brother, so X is also W's child, a son.",
+            "hi": {
+              "prompt": "X, Y का भाई है। Y, Z की बेटी है। Z, W की पत्नी है। X का W से क्या संबंध है?",
+              "options": [
+                "भाई",
+                "भतीजा",
+                "बेटा",
+                "पिता"
+              ],
+              "explanation": "Y, Z और W (Z के पति) की बेटी है। X, Y का भाई है, इसलिए X भी W की संतान, यानी बेटा है।"
+            }
+          },
+          {
+            "id": "q3",
+            "section": "Logical Reasoning",
+            "chapter": "Direction sense",
+            "topic": "Distance and direction",
+            "difficulty": "HARD",
+            "prompt": "A man walks 4 km north, then 3 km east, then 4 km south. How far is he from the start, and in which direction?",
+            "options": [
+              "3 km west",
+              "3 km east",
+              "11 km north",
+              "4 km east"
+            ],
+            "answer": 1,
+            "explanation": "The 4 km north and 4 km south cancel out, leaving only the 3 km east. He is 3 km east of the start.",
+            "hi": {
+              "prompt": "एक व्यक्ति 4 किमी उत्तर, फिर 3 किमी पूर्व, फिर 4 किमी दक्षिण चलता है। वह शुरुआत से कितनी दूर और किस दिशा में है?",
+              "options": [
+                "3 किमी पश्चिम",
+                "3 किमी पूर्व",
+                "11 किमी उत्तर",
+                "4 किमी पूर्व"
+              ],
+              "explanation": "4 किमी उत्तर और 4 किमी दक्षिण एक-दूसरे को काट देते हैं, केवल 3 किमी पूर्व बचता है। वह शुरुआत से 3 किमी पूर्व में है।"
+            }
+          },
+          {
+            "id": "q4",
+            "section": "Logical Reasoning",
+            "chapter": "Statements and conclusions",
+            "topic": "Syllogisms",
+            "difficulty": "HARD",
+            "prompt": "Statements: All books are pages. Some pages are covers. Which conclusion definitely follows?",
+            "options": [
+              "All pages are books.",
+              "Some books are covers.",
+              "No book is a cover.",
+              "Some pages are books."
+            ],
+            "answer": 3,
+            "explanation": "Since every book is a page, at least some pages are books. The statements do not tell us whether any book is a cover, so neither \"some books are covers\" nor \"no book is a cover\" is certain.",
+            "hi": {
+              "prompt": "कथन: सभी किताबें पन्ने हैं। कुछ पन्ने आवरण हैं। कौन-सा निष्कर्ष निश्चित रूप से निकलता है?",
+              "options": [
+                "सभी पन्ने किताबें हैं।",
+                "कुछ किताबें आवरण हैं।",
+                "कोई किताब आवरण नहीं है।",
+                "कुछ पन्ने किताबें हैं।"
+              ],
+              "explanation": "हर किताब एक पन्ना है, इसलिए कम से कम कुछ पन्ने किताबें हैं। कथनों से यह पता नहीं चलता कि कोई किताब आवरण है या नहीं, इसलिए बाक़ी दोनों निष्कर्ष निश्चित नहीं हैं।"
+            }
+          },
+          {
+            "id": "q5",
+            "section": "Logical Reasoning",
+            "chapter": "Puzzles",
+            "topic": "Order by height",
+            "difficulty": "HARD",
+            "prompt": "Among five boys, A is taller than B. C is shorter than D but taller than A. E is the shortest. Who is the second tallest?",
+            "options": [
+              "D",
+              "C",
+              "A",
+              "B"
+            ],
+            "answer": 1,
+            "explanation": "D > C > A > B, and E is the shortest. From the tallest: D, C, A, B, E. The second tallest is C.",
+            "hi": {
+              "prompt": "पाँच लड़कों में A, B से लंबा है। C, D से छोटा पर A से लंबा है। E सबसे छोटा है। दूसरा सबसे लंबा कौन है?",
+              "options": [
+                "D",
+                "C",
+                "A",
+                "B"
+              ],
+              "explanation": "D > C > A > B, और E सबसे छोटा है। सबसे लंबे से: D, C, A, B, E। दूसरा सबसे लंबा C है।"
+            }
+          },
+          {
+            "id": "q6",
+            "section": "Logical Reasoning",
+            "chapter": "Clock and calendar",
+            "topic": "Leap years",
+            "difficulty": "HARD",
+            "prompt": "How many days are there in the year 2028?",
+            "options": [
+              "365",
+              "364",
+              "366",
+              "360"
+            ],
+            "answer": 2,
+            "explanation": "2028 is divisible by 4 and is not a century year, so it is a leap year: February has 29 days and the year has 366 days.",
+            "hi": {
+              "prompt": "वर्ष 2028 में कितने दिन हैं?",
+              "options": [
+                "365",
+                "364",
+                "366",
+                "360"
+              ],
+              "explanation": "2028, 4 से विभाज्य है और शताब्दी वर्ष नहीं है, इसलिए यह लीप वर्ष है: फ़रवरी में 29 दिन और वर्ष में 366 दिन।"
+            }
+          },
+          {
+            "id": "q7",
+            "section": "Logical Reasoning",
+            "chapter": "Mathematical operations",
+            "topic": "Hidden rules",
+            "difficulty": "HARD",
+            "prompt": "If 3 × 4 = 25 and 5 × 12 = 169, then 6 × 8 = ?",
+            "options": [
+              "100",
+              "48",
+              "64",
+              "14"
+            ],
+            "answer": 0,
+            "explanation": "The rule is a² + b²: 9 + 16 = 25 and 25 + 144 = 169. So 6 × 8 means 36 + 64 = 100.",
+            "hi": {
+              "prompt": "अगर 3 × 4 = 25 और 5 × 12 = 169, तो 6 × 8 = ?",
+              "options": [
+                "100",
+                "48",
+                "64",
+                "14"
+              ],
+              "explanation": "नियम a² + b² है: 9 + 16 = 25 और 25 + 144 = 169। इसलिए 6 × 8 का अर्थ 36 + 64 = 100।"
+            }
+          },
+          {
+            "id": "q8",
+            "section": "Logical Reasoning",
+            "chapter": "Embedded figures",
+            "topic": "Embedded figure",
+            "difficulty": "MEDIUM",
+            "prompt": "The problem figure is hidden in exactly one of the answer figures, the same size and the same way up. Which one?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 0,
+            "explanation": "Look for the whole problem figure, the same size and the same way up. Only figure A contains it unchanged; in the others it is mirrored, turned or missing a piece.",
+            "figure": [
+              {
+                "alt": "a square with a dot outside its top-right corner, turned 270° clockwise",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 54,
+                    "y": 54,
+                    "size": 32,
+                    "rotate": -90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 30,
+                    "y": 30,
+                    "size": 9,
+                    "rotate": -90,
+                    "filled": true
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "a frame that contains a square with a dot outside its top-right corner, turned 270° clockwise, unchanged",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 54,
+                    "y": 54,
+                    "size": 32,
+                    "rotate": -90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 30,
+                    "y": 30,
+                    "size": 9,
+                    "rotate": -90,
+                    "filled": true
+                  },
+                  {
+                    "kind": "circle",
+                    "x": 50,
+                    "y": 50,
+                    "size": 94,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "square",
+                    "x": 82,
+                    "y": 82,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "a frame that contains the small figure turned a quarter turn",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 46,
+                    "y": 54,
+                    "size": 32,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 70,
+                    "y": 30,
+                    "size": 9,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "circle",
+                    "x": 50,
+                    "y": 50,
+                    "size": 94,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "square",
+                    "x": 82,
+                    "y": 82,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "a frame that contains the small figure with one piece missing",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 54,
+                    "y": 54,
+                    "size": 32,
+                    "rotate": -90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "circle",
+                    "x": 50,
+                    "y": 50,
+                    "size": 94,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "square",
+                    "x": 82,
+                    "y": 82,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "a frame that contains the small figure mirrored left to right",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 46,
+                    "y": 54,
+                    "size": 32,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 70,
+                    "y": 30,
+                    "size": 9,
+                    "rotate": 90,
+                    "filled": true
+                  },
+                  {
+                    "kind": "circle",
+                    "x": 50,
+                    "y": 50,
+                    "size": 94,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "square",
+                    "x": 82,
+                    "y": 82,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृति उत्तर आकृतियों में से ठीक एक में, उसी आकार और उसी दिशा में, छिपी है। कौन-सी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "पूरी समस्या आकृति को उसी आकार में और उसी दिशा में खोजिए। केवल आकृति A में वह बिना बदले मौजूद है; बाकी में वह उलटी, घूमी हुई या अधूरी है।"
+            }
+          },
+          {
+            "id": "q9",
+            "section": "Logical Reasoning",
+            "chapter": "Number and letter patterns",
+            "topic": "Number and letter patterns",
+            "difficulty": "MEDIUM",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 0,
+            "explanation": "Going clockwise from the top-left, each letter is 3 places after the one before in the alphabet (2 letters skipped): C, F, I, L. The bottom-right part needs I: figure A.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: C, F; bottom row: L, empty. The bottom-right part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "C"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "F"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "L"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "I",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "I"
+                  }
+                ]
+              },
+              {
+                "alt": "K",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "K"
+                  }
+                ]
+              },
+              {
+                "alt": "H",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "H"
+                  }
+                ]
+              },
+              {
+                "alt": "J",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "J"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "ऊपर-बाएँ से दक्षिणावर्त चलने पर हर अक्षर अंग्रेज़ी वर्णमाला में पिछले से 3 स्थान आगे है (2 अक्षर छोड़कर): C, F, I, L। नीचे-दाएँ भाग में I चाहिए: आकृति A।"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "olympiad-class10-maths-2",
+      "examSlug": null,
+      "category": "OLYMPIAD",
+      "kind": "QUIZ",
+      "level": "Class X",
+      "title": "Olympiad Mathematics practice: Class X (Set 2)",
+      "description": "Set 2: 11 more questions for Class X on pair of linear equations in two variables, quadratic equations, arithmetic progressions, triangles, coordinate geometry, introduction to trigonometry, surface areas and volumes and statistics, including 5 higher-order thinking questions. Mathematical reasoning and everyday mathematics in the style of school Olympiads. In English and Hindi. Every answer is explained. Original Olympiad-style practice written by SchoolDhundo. Not taken from SOF, HBCSE or any Olympiad paper, and not official or previous-year questions.",
+      "durationMinutes": null,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 701,
+      "published": true,
+      "reviewedOn": "2026-12-12",
+      "content": {
+        "passages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "Mathematics",
+            "chapter": "Pair of linear equations in two variables",
+            "topic": "Consistency",
+            "difficulty": "HARD",
+            "prompt": "For what value of k do the equations 2x + 3y = 5 and 4x + ky = 10 have infinitely many solutions?",
+            "options": [
+              "3",
+              "6",
+              "4",
+              "−6"
+            ],
+            "answer": 1,
+            "explanation": "Infinitely many solutions need a₁/a₂ = b₁/b₂ = c₁/c₂: 2/4 = 3/k = 5/10. So 3/k = 1/2 and k = 6.",
+            "hi": {
+              "prompt": "k के किस मान के लिए समीकरण 2x + 3y = 5 और 4x + ky = 10 के अनंत हल होंगे?",
+              "options": [
+                "3",
+                "6",
+                "4",
+                "−6"
+              ],
+              "explanation": "अनंत हलों के लिए a₁/a₂ = b₁/b₂ = c₁/c₂: 2/4 = 3/k = 5/10। इसलिए 3/k = 1/2 और k = 6।"
+            }
+          },
+          {
+            "id": "q2",
+            "section": "Mathematics",
+            "chapter": "Quadratic equations",
+            "topic": "Nature of roots",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the nature of the roots of 2x² − 4x + 3 = 0?",
+            "options": [
+              "Two equal real roots",
+              "Two distinct real roots",
+              "No real roots",
+              "One positive and one negative root"
+            ],
+            "answer": 2,
+            "explanation": "The discriminant is b² − 4ac = 16 − 24 = −8. It is negative, so the equation has no real roots.",
+            "hi": {
+              "prompt": "2x² − 4x + 3 = 0 के मूलों की प्रकृति क्या है?",
+              "options": [
+                "दो बराबर वास्तविक मूल",
+                "दो भिन्न वास्तविक मूल",
+                "कोई वास्तविक मूल नहीं",
+                "एक धनात्मक और एक ऋणात्मक मूल"
+              ],
+              "explanation": "विविक्तकर b² − 4ac = 16 − 24 = −8 है। यह ऋणात्मक है, इसलिए कोई वास्तविक मूल नहीं है।"
+            }
+          },
+          {
+            "id": "q3",
+            "section": "Mathematics",
+            "chapter": "Quadratic equations",
+            "topic": "Word problems",
+            "difficulty": "HARD",
+            "prompt": "The product of two consecutive positive integers is 306. What is the smaller integer?",
+            "options": [
+              "18",
+              "17",
+              "16",
+              "153"
+            ],
+            "answer": 1,
+            "explanation": "n(n + 1) = 306 gives n² + n − 306 = 0, which factorises as (n − 17)(n + 18) = 0. The positive answer is n = 17 (17 × 18 = 306).",
+            "hi": {
+              "prompt": "दो क्रमागत धनात्मक पूर्णांकों का गुणनफल 306 है। छोटा पूर्णांक कौन-सा है?",
+              "options": [
+                "18",
+                "17",
+                "16",
+                "153"
+              ],
+              "explanation": "n(n + 1) = 306 से n² + n − 306 = 0, यानी (n − 17)(n + 18) = 0। धनात्मक उत्तर n = 17 (17 × 18 = 306)।"
+            }
+          },
+          {
+            "id": "q4",
+            "section": "Mathematics",
+            "chapter": "Arithmetic progressions",
+            "topic": "Sum of terms",
+            "difficulty": "HARD",
+            "prompt": "What is the sum of the first 25 terms of the AP 2, 5, 8, …?",
+            "options": [
+              "925",
+              "1000",
+              "74",
+              "950"
+            ],
+            "answer": 3,
+            "explanation": "Sₙ = n/2 × (2a + (n − 1)d) = 25/2 × (4 + 24 × 3) = 25/2 × 76 = 950.",
+            "hi": {
+              "prompt": "समांतर श्रेढ़ी 2, 5, 8, … के पहले 25 पदों का योग क्या है?",
+              "options": [
+                "925",
+                "1000",
+                "74",
+                "950"
+              ],
+              "explanation": "Sₙ = n/2 × (2a + (n − 1)d) = 25/2 × (4 + 24 × 3) = 25/2 × 76 = 950।"
+            }
+          },
+          {
+            "id": "q5",
+            "section": "Mathematics",
+            "chapter": "Triangles",
+            "topic": "Areas of similar triangles",
+            "difficulty": "HARD",
+            "prompt": "Two similar triangles have corresponding sides in the ratio 3 : 5. What is the ratio of their areas?",
+            "options": [
+              "3 : 5",
+              "6 : 10",
+              "9 : 25",
+              "27 : 125"
+            ],
+            "answer": 2,
+            "explanation": "The areas of similar triangles are in the ratio of the squares of corresponding sides: 3² : 5² = 9 : 25.",
+            "hi": {
+              "prompt": "दो समरूप त्रिभुजों की संगत भुजाओं का अनुपात 3 : 5 है। उनके क्षेत्रफलों का अनुपात क्या है?",
+              "options": [
+                "3 : 5",
+                "6 : 10",
+                "9 : 25",
+                "27 : 125"
+              ],
+              "explanation": "समरूप त्रिभुजों के क्षेत्रफल संगत भुजाओं के वर्गों के अनुपात में होते हैं: 3² : 5² = 9 : 25।"
+            }
+          },
+          {
+            "id": "q6",
+            "section": "Mathematics",
+            "chapter": "Coordinate geometry",
+            "topic": "Distance formula",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the distance between the points (2, 3) and (8, 11)?",
+            "options": [
+              "14",
+              "8",
+              "100",
+              "10"
+            ],
+            "answer": 3,
+            "explanation": "Distance = √((8 − 2)² + (11 − 3)²) = √(36 + 64) = √100 = 10 units.",
+            "hi": {
+              "prompt": "बिंदुओं (2, 3) और (8, 11) के बीच की दूरी क्या है?",
+              "options": [
+                "14",
+                "8",
+                "100",
+                "10"
+              ],
+              "explanation": "दूरी = √((8 − 2)² + (11 − 3)²) = √(36 + 64) = √100 = 10 इकाई।"
+            }
+          },
+          {
+            "id": "q7",
+            "section": "Mathematics",
+            "chapter": "Introduction to trigonometry",
+            "topic": "Trigonometric ratios",
+            "difficulty": "MEDIUM",
+            "prompt": "If sin θ = 3/5 and θ is acute, what is tan θ?",
+            "options": [
+              "3/4",
+              "4/3",
+              "4/5",
+              "5/3"
+            ],
+            "answer": 0,
+            "explanation": "cos θ = √(1 − 9/25) = 4/5, so tan θ = sin θ / cos θ = (3/5)/(4/5) = 3/4.",
+            "hi": {
+              "prompt": "अगर sin θ = 3/5 और θ न्यून कोण है, तो tan θ क्या है?",
+              "options": [
+                "3/4",
+                "4/3",
+                "4/5",
+                "5/3"
+              ],
+              "explanation": "cos θ = √(1 − 9/25) = 4/5, इसलिए tan θ = sin θ / cos θ = (3/5)/(4/5) = 3/4।"
+            }
+          },
+          {
+            "id": "q8",
+            "section": "Mathematics",
+            "chapter": "Introduction to trigonometry",
+            "topic": "Standard values",
+            "difficulty": "EASY",
+            "prompt": "What is the value of sin 30° cos 60° + cos 30° sin 60°?",
+            "options": [
+              "1/2",
+              "√3/2",
+              "0",
+              "1"
+            ],
+            "answer": 3,
+            "explanation": "(1/2)(1/2) + (√3/2)(√3/2) = 1/4 + 3/4 = 1. (It equals sin 90°.)",
+            "hi": {
+              "prompt": "sin 30° cos 60° + cos 30° sin 60° का मान क्या है?",
+              "options": [
+                "1/2",
+                "√3/2",
+                "0",
+                "1"
+              ],
+              "explanation": "(1/2)(1/2) + (√3/2)(√3/2) = 1/4 + 3/4 = 1। (यह sin 90° के बराबर है।)"
+            }
+          },
+          {
+            "id": "q9",
+            "section": "Mathematics",
+            "chapter": "Surface areas and volumes",
+            "topic": "Slant height of a cone",
+            "difficulty": "MEDIUM",
+            "prompt": "A cone has base radius 7 cm and height 24 cm. What is its slant height?",
+            "options": [
+              "25 cm",
+              "31 cm",
+              "17 cm",
+              "24 cm"
+            ],
+            "answer": 0,
+            "explanation": "The slant height l satisfies l² = r² + h² = 49 + 576 = 625, so l = 25 cm.",
+            "hi": {
+              "prompt": "एक शंकु की आधार त्रिज्या 7 सेमी और ऊँचाई 24 सेमी है। उसकी तिर्यक ऊँचाई कितनी है?",
+              "options": [
+                "25 सेमी",
+                "31 सेमी",
+                "17 सेमी",
+                "24 सेमी"
+              ],
+              "explanation": "तिर्यक ऊँचाई l के लिए l² = r² + h² = 49 + 576 = 625, इसलिए l = 25 सेमी।"
+            }
+          },
+          {
+            "id": "q10",
+            "section": "Mathematics",
+            "chapter": "Introduction to trigonometry",
+            "topic": "Identities",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the value of (1 − sin²θ) sec²θ?",
+            "options": [
+              "0",
+              "1",
+              "tan²θ",
+              "sin²θ"
+            ],
+            "answer": 1,
+            "explanation": "1 − sin²θ = cos²θ, and cos²θ × sec²θ = cos²θ × 1/cos²θ = 1.",
+            "hi": {
+              "prompt": "(1 − sin²θ) sec²θ का मान क्या है?",
+              "options": [
+                "0",
+                "1",
+                "tan²θ",
+                "sin²θ"
+              ],
+              "explanation": "1 − sin²θ = cos²θ, और cos²θ × sec²θ = cos²θ × 1/cos²θ = 1।"
+            }
+          },
+          {
+            "id": "q11",
+            "section": "Mathematics",
+            "chapter": "Statistics",
+            "topic": "Mode from mean and median",
+            "difficulty": "HARD",
+            "prompt": "For a distribution, the mean is 24 and the median is 26. Using the empirical relation, what is the mode?",
+            "options": [
+              "30",
+              "28",
+              "22",
+              "25"
+            ],
+            "answer": 0,
+            "explanation": "Mode = 3 × median − 2 × mean = 78 − 48 = 30.",
+            "hi": {
+              "prompt": "एक बंटन का माध्य 24 और माध्यक 26 है। आनुभविक संबंध से बहुलक क्या है?",
+              "options": [
+                "30",
+                "28",
+                "22",
+                "25"
+              ],
+              "explanation": "बहुलक = 3 × माध्यक − 2 × माध्य = 78 − 48 = 30।"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "olympiad-class10-science-2",
+      "examSlug": null,
+      "category": "OLYMPIAD",
+      "kind": "QUIZ",
+      "level": "Class X",
+      "title": "Olympiad Science practice: Class X (Set 2)",
+      "description": "Set 2: 14 more questions for Class X on physics, chemistry and biology, including 5 higher-order thinking questions. Concepts and everyday science, with reasoning-based questions. In English and Hindi. Every answer is explained. Original Olympiad-style practice written by SchoolDhundo. Not taken from SOF, HBCSE or any Olympiad paper, and not official or previous-year questions.",
+      "durationMinutes": null,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 703,
+      "published": true,
+      "reviewedOn": "2026-12-12",
+      "content": {
+        "passages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "Science",
+            "chapter": "Physics",
+            "topic": "Spherical mirrors",
+            "difficulty": "HARD",
+            "prompt": "An object is placed 30 cm in front of a concave mirror of focal length 15 cm. Where is the image formed?",
+            "options": [
+              "15 cm in front of the mirror",
+              "30 cm behind the mirror",
+              "30 cm in front of the mirror",
+              "At infinity"
+            ],
+            "answer": 2,
+            "explanation": "With u = −30 cm and f = −15 cm, 1/v = 1/f − 1/u = −1/15 + 1/30 = −1/30, so v = −30 cm: a real image 30 cm in front of the mirror (the object is at C).",
+            "hi": {
+              "prompt": "15 सेमी फोकस दूरी वाले अवतल दर्पण के सामने 30 सेमी पर वस्तु रखी है। प्रतिबिंब कहाँ बनेगा?",
+              "options": [
+                "दर्पण के सामने 15 सेमी पर",
+                "दर्पण के पीछे 30 सेमी पर",
+                "दर्पण के सामने 30 सेमी पर",
+                "अनंत पर"
+              ],
+              "explanation": "u = −30 सेमी और f = −15 सेमी लेने पर 1/v = 1/f − 1/u = −1/15 + 1/30 = −1/30, इसलिए v = −30 सेमी: दर्पण के सामने 30 सेमी पर वास्तविक प्रतिबिंब (वस्तु C पर है)।"
+            }
+          },
+          {
+            "id": "q2",
+            "section": "Science",
+            "chapter": "Physics",
+            "topic": "Power of a lens",
+            "difficulty": "MEDIUM",
+            "prompt": "What is the power of a convex lens of focal length 50 cm?",
+            "options": [
+              "−2 D",
+              "+2 D",
+              "+0.5 D",
+              "+50 D"
+            ],
+            "answer": 1,
+            "explanation": "Power P = 1/f with f in metres: 1/0.5 = +2 D. A convex lens has positive power.",
+            "hi": {
+              "prompt": "50 सेमी फोकस दूरी वाले उत्तल लेंस की क्षमता क्या है?",
+              "options": [
+                "−2 D",
+                "+2 D",
+                "+0.5 D",
+                "+50 D"
+              ],
+              "explanation": "क्षमता P = 1/f (f मीटर में): 1/0.5 = +2 D। उत्तल लेंस की क्षमता धनात्मक होती है।"
+            }
+          },
+          {
+            "id": "q3",
+            "section": "Science",
+            "chapter": "Physics",
+            "topic": "Resistors in parallel",
+            "difficulty": "HARD",
+            "prompt": "Resistors of 2 Ω, 3 Ω and 6 Ω are connected in parallel. What is their equivalent resistance?",
+            "options": [
+              "11 Ω",
+              "6 Ω",
+              "0.5 Ω",
+              "1 Ω"
+            ],
+            "answer": 3,
+            "explanation": "1/R = 1/2 + 1/3 + 1/6 = 3/6 + 2/6 + 1/6 = 1, so R = 1 Ω. In parallel, the total is less than the smallest resistor.",
+            "hi": {
+              "prompt": "2 Ω, 3 Ω और 6 Ω के प्रतिरोधक पार्श्व क्रम में जोड़े गए हैं। उनका तुल्य प्रतिरोध क्या है?",
+              "options": [
+                "11 Ω",
+                "6 Ω",
+                "0.5 Ω",
+                "1 Ω"
+              ],
+              "explanation": "1/R = 1/2 + 1/3 + 1/6 = 3/6 + 2/6 + 1/6 = 1, इसलिए R = 1 Ω। पार्श्व क्रम में कुल प्रतिरोध सबसे छोटे प्रतिरोधक से भी कम होता है।"
+            }
+          },
+          {
+            "id": "q4",
+            "section": "Science",
+            "chapter": "Physics",
+            "topic": "Electric power",
+            "difficulty": "MEDIUM",
+            "prompt": "An electric heater draws a current of 5 A from a 220 V supply. What is its power?",
+            "options": [
+              "44 W",
+              "1100 W",
+              "225 W",
+              "215 W"
+            ],
+            "answer": 1,
+            "explanation": "P = VI = 220 V × 5 A = 1100 W.",
+            "hi": {
+              "prompt": "एक विद्युत हीटर 220 V की आपूर्ति से 5 A धारा लेता है। उसकी शक्ति क्या है?",
+              "options": [
+                "44 W",
+                "1100 W",
+                "225 W",
+                "215 W"
+              ],
+              "explanation": "P = VI = 220 V × 5 A = 1100 W।"
+            }
+          },
+          {
+            "id": "q5",
+            "section": "Science",
+            "chapter": "Physics",
+            "topic": "Magnetic effects of current",
+            "difficulty": "MEDIUM",
+            "prompt": "Which rule gives the direction of the force on a current-carrying conductor placed in a magnetic field?",
+            "options": [
+              "Fleming's right-hand rule",
+              "Right-hand thumb rule",
+              "Fleming's left-hand rule",
+              "Snell's law"
+            ],
+            "answer": 2,
+            "explanation": "Fleming's left-hand rule: with the forefinger along the field and the middle finger along the current, the thumb points along the force (the motor rule).",
+            "hi": {
+              "prompt": "चुंबकीय क्षेत्र में रखे धारावाही चालक पर लगने वाले बल की दिशा कौन-सा नियम बताता है?",
+              "options": [
+                "फ्लेमिंग का दक्षिणहस्त नियम",
+                "दक्षिणहस्त अंगुष्ठ नियम",
+                "फ्लेमिंग का वामहस्त नियम",
+                "स्नेल का नियम"
+              ],
+              "explanation": "फ्लेमिंग का वामहस्त नियम: तर्जनी क्षेत्र की दिशा में और मध्यमा धारा की दिशा में हो तो अंगूठा बल की दिशा बताता है (मोटर नियम)।"
+            }
+          },
+          {
+            "id": "q6",
+            "section": "Science",
+            "chapter": "Physics",
+            "topic": "Dispersion",
+            "difficulty": "MEDIUM",
+            "prompt": "Why does a glass prism split white light into a band of colours?",
+            "options": [
+              "Different colours bend by different amounts in glass",
+              "The prism adds colour to the light",
+              "Light reflects from the prism many times",
+              "White light is absorbed by the glass"
+            ],
+            "answer": 0,
+            "explanation": "White light is a mixture of colours, and each colour is refracted (bent) by a different amount, violet the most and red the least, so they spread out.",
+            "hi": {
+              "prompt": "काँच का प्रिज़्म सफ़ेद प्रकाश को रंगों की पट्टी में क्यों बाँट देता है?",
+              "options": [
+                "काँच में अलग-अलग रंग अलग-अलग मात्रा में मुड़ते हैं",
+                "प्रिज़्म प्रकाश में रंग मिला देता है",
+                "प्रकाश प्रिज़्म से कई बार परावर्तित होता है",
+                "काँच सफ़ेद प्रकाश सोख लेता है"
+              ],
+              "explanation": "सफ़ेद प्रकाश रंगों का मिश्रण है, और हर रंग अलग मात्रा में अपवर्तित होता (मुड़ता) है, बैंगनी सबसे अधिक और लाल सबसे कम, इसलिए वे फैल जाते हैं।"
+            }
+          },
+          {
+            "id": "q7",
+            "section": "Science",
+            "chapter": "Chemistry",
+            "topic": "Types of chemical reactions",
+            "difficulty": "MEDIUM",
+            "prompt": "What type of reaction takes place when calcium carbonate is heated to give calcium oxide and carbon dioxide?",
+            "options": [
+              "Combination",
+              "Displacement",
+              "Double displacement",
+              "Thermal decomposition"
+            ],
+            "answer": 3,
+            "explanation": "One substance (CaCO₃) breaks into two simpler ones on heating, so it is a thermal decomposition reaction.",
+            "hi": {
+              "prompt": "कैल्शियम कार्बोनेट को गर्म करने पर कैल्शियम ऑक्साइड और कार्बन डाइऑक्साइड बनते हैं। यह किस प्रकार की अभिक्रिया है?",
+              "options": [
+                "संयोजन",
+                "विस्थापन",
+                "द्विविस्थापन",
+                "ऊष्मीय वियोजन"
+              ],
+              "explanation": "एक पदार्थ (CaCO₃) गर्म होकर दो सरल पदार्थों में टूटता है, इसलिए यह ऊष्मीय वियोजन अभिक्रिया है।"
+            }
+          },
+          {
+            "id": "q8",
+            "section": "Science",
+            "chapter": "Chemistry",
+            "topic": "pH scale",
+            "difficulty": "MEDIUM",
+            "prompt": "A solution has a pH of 2. What is it?",
+            "options": [
+              "Weakly acidic",
+              "Neutral",
+              "Strongly basic",
+              "Strongly acidic"
+            ],
+            "answer": 3,
+            "explanation": "pH below 7 is acidic, and the lower the pH, the stronger the acid. pH 7 is neutral and above 7 is basic.",
+            "hi": {
+              "prompt": "एक विलयन का pH 2 है। वह कैसा है?",
+              "options": [
+                "दुर्बल अम्लीय",
+                "उदासीन",
+                "प्रबल क्षारीय",
+                "प्रबल अम्लीय"
+              ],
+              "explanation": "7 से कम pH अम्लीय होता है, और pH जितना कम, अम्ल उतना प्रबल। pH 7 उदासीन और 7 से अधिक क्षारीय होता है।"
+            }
+          },
+          {
+            "id": "q9",
+            "section": "Science",
+            "chapter": "Chemistry",
+            "topic": "Reactivity series",
+            "difficulty": "HARD",
+            "prompt": "An iron nail is dipped in blue copper sulphate solution. What is seen after some time?",
+            "options": [
+              "The nail turns blue",
+              "Nothing changes",
+              "The nail gets a brown coating and the blue colour fades",
+              "The solution turns red and boils"
+            ],
+            "answer": 2,
+            "explanation": "Iron is more reactive than copper, so it displaces copper: Fe + CuSO₄ → FeSO₄ + Cu. Brown copper coats the nail and the solution turns pale green.",
+            "hi": {
+              "prompt": "लोहे की कील नीले कॉपर सल्फ़ेट के विलयन में डुबोई जाती है। कुछ समय बाद क्या दिखता है?",
+              "options": [
+                "कील नीली हो जाती है",
+                "कुछ नहीं बदलता",
+                "कील पर भूरी परत चढ़ जाती है और नीला रंग फीका पड़ जाता है",
+                "विलयन लाल होकर उबलने लगता है"
+              ],
+              "explanation": "लोहा ताँबे से अधिक क्रियाशील है, इसलिए वह ताँबे को विस्थापित करता है: Fe + CuSO₄ → FeSO₄ + Cu। भूरा ताँबा कील पर चढ़ जाता है और विलयन हल्का हरा हो जाता है।"
+            }
+          },
+          {
+            "id": "q10",
+            "section": "Science",
+            "chapter": "Chemistry",
+            "topic": "Homologous series",
+            "difficulty": "HARD",
+            "prompt": "CH₄, C₂H₆ and C₃H₈ belong to one homologous series. What is the formula of the next member?",
+            "options": [
+              "C₄H₈",
+              "C₄H₁₀",
+              "C₃H₁₀",
+              "C₄H₁₂"
+            ],
+            "answer": 1,
+            "explanation": "These are alkanes, CₙH₂ₙ₊₂; each member has one more CH₂. For n = 4: C₄H₁₀ (butane).",
+            "hi": {
+              "prompt": "CH₄, C₂H₆ और C₃H₈ एक ही समजातीय श्रेणी के सदस्य हैं। अगले सदस्य का सूत्र क्या है?",
+              "options": [
+                "C₄H₈",
+                "C₄H₁₀",
+                "C₃H₁₀",
+                "C₄H₁₂"
+              ],
+              "explanation": "ये ऐल्केन हैं, CₙH₂ₙ₊₂; हर सदस्य में एक CH₂ अधिक होता है। n = 4 के लिए: C₄H₁₀ (ब्यूटेन)।"
+            }
+          },
+          {
+            "id": "q11",
+            "section": "Science",
+            "chapter": "Biology",
+            "topic": "Life processes: digestion",
+            "difficulty": "MEDIUM",
+            "prompt": "Which enzyme in pancreatic juice digests fats?",
+            "options": [
+              "Lipase",
+              "Trypsin",
+              "Pepsin",
+              "Amylase"
+            ],
+            "answer": 0,
+            "explanation": "Lipase breaks down emulsified fats. Trypsin (also in pancreatic juice) digests proteins; pepsin works in the stomach.",
+            "hi": {
+              "prompt": "अग्न्याशयी रस का कौन-सा एंजाइम वसा का पाचन करता है?",
+              "options": [
+                "लाइपेज़",
+                "ट्रिप्सिन",
+                "पेप्सिन",
+                "एमाइलेज़"
+              ],
+              "explanation": "लाइपेज़ इमल्सीकृत वसा को तोड़ता है। ट्रिप्सिन (वह भी अग्न्याशयी रस में) प्रोटीन पचाता है; पेप्सिन आमाशय में काम करता है।"
+            }
+          },
+          {
+            "id": "q12",
+            "section": "Science",
+            "chapter": "Biology",
+            "topic": "Control and coordination",
+            "difficulty": "MEDIUM",
+            "prompt": "Which part of the brain keeps the body balanced and maintains posture?",
+            "options": [
+              "Cerebrum",
+              "Cerebellum",
+              "Medulla",
+              "Hypothalamus"
+            ],
+            "answer": 1,
+            "explanation": "The cerebellum, in the hind-brain, coordinates movement and maintains balance and posture, such as when walking or riding a bicycle.",
+            "hi": {
+              "prompt": "मस्तिष्क का कौन-सा भाग शरीर का संतुलन और मुद्रा बनाए रखता है?",
+              "options": [
+                "प्रमस्तिष्क",
+                "अनुमस्तिष्क",
+                "मेडुला",
+                "हाइपोथैलेमस"
+              ],
+              "explanation": "पश्चमस्तिष्क का अनुमस्तिष्क गतियों का समन्वय करता है और संतुलन व मुद्रा बनाए रखता है, जैसे चलते या साइकिल चलाते समय।"
+            }
+          },
+          {
+            "id": "q13",
+            "section": "Science",
+            "chapter": "Biology",
+            "topic": "Heredity",
+            "difficulty": "HARD",
+            "prompt": "In Mendel's cross of pure tall (TT) and pure dwarf (tt) pea plants, what is the ratio of tall to dwarf plants in the F₂ generation?",
+            "options": [
+              "1 : 1",
+              "1 : 2 : 1",
+              "3 : 1",
+              "9 : 3 : 3 : 1"
+            ],
+            "answer": 2,
+            "explanation": "F₁ plants are all Tt (tall). Selfing them gives TT, 2 Tt and tt: three tall to one dwarf. (1 : 2 : 1 is the genotype ratio.)",
+            "hi": {
+              "prompt": "मेंडल के शुद्ध लंबे (TT) और शुद्ध बौने (tt) मटर के पौधों के संकरण में F₂ पीढ़ी में लंबे और बौने पौधों का अनुपात क्या है?",
+              "options": [
+                "1 : 1",
+                "1 : 2 : 1",
+                "3 : 1",
+                "9 : 3 : 3 : 1"
+              ],
+              "explanation": "F₁ के सभी पौधे Tt (लंबे) होते हैं। उनके स्वपरागण से TT, 2 Tt और tt बनते हैं: तीन लंबे और एक बौना। (1 : 2 : 1 जीनोटाइप अनुपात है।)"
+            }
+          },
+          {
+            "id": "q14",
+            "section": "Science",
+            "chapter": "Biology",
+            "topic": "How organisms reproduce",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these organisms commonly reproduces by budding?",
+            "options": [
+              "Amoeba",
+              "Planaria",
+              "Rhizopus",
+              "Hydra"
+            ],
+            "answer": 3,
+            "explanation": "Hydra forms a bud that grows into a small new individual and then detaches. Amoeba divides by binary fission, Planaria regenerates and Rhizopus forms spores.",
+            "hi": {
+              "prompt": "इनमें से कौन-सा जीव प्रायः मुकुलन द्वारा प्रजनन करता है?",
+              "options": [
+                "अमीबा",
+                "प्लेनेरिया",
+                "राइज़ोपस",
+                "हाइड्रा"
+              ],
+              "explanation": "हाइड्रा में एक मुकुल बनता है जो छोटा नया जीव बनकर अलग हो जाता है। अमीबा द्विखंडन से, प्लेनेरिया पुनर्जनन से और राइज़ोपस बीजाणुओं से प्रजनन करता है।"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "olympiad-class10-english-2",
+      "examSlug": null,
+      "category": "OLYMPIAD",
+      "kind": "QUIZ",
+      "level": "Class X",
+      "title": "Olympiad English practice: Class X (Set 2)",
+      "description": "Set 2: 10 more questions for Class X on grammar, vocabulary and reading, including 7 higher-order thinking questions. Word and structure knowledge and spoken and written expression. English only, because these questions test English itself. Every answer is explained. Original Olympiad-style practice written by SchoolDhundo. Not taken from SOF, HBCSE or any Olympiad paper, and not official or previous-year questions.",
+      "durationMinutes": null,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 704,
+      "published": true,
+      "reviewedOn": "2026-12-12",
+      "content": {
+        "passages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "English",
+            "chapter": "Grammar",
+            "topic": "Passive voice with modals",
+            "difficulty": "HARD",
+            "prompt": "Choose the passive form of 'You must finish the work today.'",
+            "options": [
+              "The work must finish today.",
+              "The work must have finished today.",
+              "The work is must finished today.",
+              "The work must be finished today."
+            ],
+            "answer": 3,
+            "explanation": "With a modal, the passive is modal + be + past participle: must be finished."
+          },
+          {
+            "id": "q2",
+            "section": "English",
+            "chapter": "Grammar",
+            "topic": "Reported speech",
+            "difficulty": "HARD",
+            "prompt": "She said, \"I will call you tomorrow.\" Choose the correct reported speech.",
+            "options": [
+              "She said that she will call me tomorrow.",
+              "She said that I would call you the next day.",
+              "She said that she would call me the next day.",
+              "She told that she would call me tomorrow."
+            ],
+            "answer": 2,
+            "explanation": "'Will' becomes 'would', 'I/you' become 'she/me', and 'tomorrow' becomes 'the next day'. 'Told' needs an object (told me)."
+          },
+          {
+            "id": "q3",
+            "section": "English",
+            "chapter": "Grammar",
+            "topic": "Participles",
+            "difficulty": "HARD",
+            "prompt": "In which sentence is a participle used as an adjective?",
+            "options": [
+              "She wants to dance.",
+              "The broken window was repaired.",
+              "Running is fun.",
+              "He began to sing."
+            ],
+            "answer": 1,
+            "explanation": "'Broken' is a past participle describing the noun 'window'. 'Running' is a gerund, and 'to dance' and 'to sing' are infinitives."
+          },
+          {
+            "id": "q4",
+            "section": "English",
+            "chapter": "Vocabulary",
+            "topic": "Synonyms",
+            "difficulty": "MEDIUM",
+            "prompt": "Choose the word closest in meaning to 'gregarious'.",
+            "options": [
+              "sociable",
+              "shy",
+              "angry",
+              "greedy"
+            ],
+            "answer": 0,
+            "explanation": "A gregarious person enjoys being with others, which is sociable. 'Shy' is nearly the opposite."
+          },
+          {
+            "id": "q5",
+            "section": "English",
+            "chapter": "Vocabulary",
+            "topic": "One-word substitution",
+            "difficulty": "MEDIUM",
+            "prompt": "What is a speech made without any preparation called?",
+            "options": [
+              "eulogy",
+              "monologue",
+              "epilogue",
+              "impromptu"
+            ],
+            "answer": 3,
+            "explanation": "An impromptu speech is given on the spot. A eulogy praises someone who has died, a monologue is a long speech by one person, and an epilogue ends a book or play."
+          },
+          {
+            "id": "q6",
+            "section": "English",
+            "chapter": "Vocabulary",
+            "topic": "Idioms",
+            "difficulty": "HARD",
+            "prompt": "What does the idiom 'to cut corners' mean?",
+            "options": [
+              "to drive round a bend",
+              "to cut paper neatly",
+              "to do something cheaply or carelessly to save time or money",
+              "to take the longest route"
+            ],
+            "answer": 2,
+            "explanation": "If you 'cut corners', you skip steps or use poor materials to save time or money, often lowering the quality."
+          },
+          {
+            "id": "q7",
+            "section": "English",
+            "chapter": "Reading",
+            "topic": "Inference",
+            "difficulty": "HARD",
+            "prompt": "'The farmer looked at the cracked earth and the empty sky, and sighed.' What is the farmer most worried about?",
+            "options": [
+              "a lack of rain",
+              "too much rain",
+              "a broken plough",
+              "falling prices"
+            ],
+            "answer": 0,
+            "explanation": "Cracked earth and an empty (cloudless) sky point to drought, so the farmer is worried about the lack of rain."
+          },
+          {
+            "id": "q8",
+            "section": "English",
+            "chapter": "Grammar",
+            "topic": "Spotting errors",
+            "difficulty": "HARD",
+            "prompt": "Which part of this sentence has an error? 'Each of the boys (A) / have brought (B) / his own lunch (C) / today. (D)'",
+            "options": [
+              "A: Each of the boys",
+              "C: his own lunch",
+              "D: today",
+              "B: have brought"
+            ],
+            "answer": 3,
+            "explanation": "'Each' is singular, so the verb must be 'has brought'. 'His own lunch' already agrees with 'each'."
+          },
+          {
+            "id": "q9",
+            "section": "English",
+            "chapter": "Grammar",
+            "topic": "Articles",
+            "difficulty": "MEDIUM",
+            "prompt": "Fill in the blank: He is ___ European, but his wife is from India.",
+            "options": [
+              "an",
+              "the",
+              "a",
+              "no article"
+            ],
+            "answer": 2,
+            "explanation": "'European' begins with a 'yoo' (consonant) sound, so it takes 'a', as in 'a university'."
+          },
+          {
+            "id": "q10",
+            "section": "English",
+            "chapter": "Reading",
+            "topic": "Figures of speech",
+            "difficulty": "HARD",
+            "prompt": "Which figure of speech is used in 'I have told you a million times'?",
+            "options": [
+              "metaphor",
+              "personification",
+              "hyperbole",
+              "onomatopoeia"
+            ],
+            "answer": 2,
+            "explanation": "'A million times' is a deliberate exaggeration for effect, which is hyperbole."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "olympiad-class10-reasoning-2",
+      "examSlug": null,
+      "category": "OLYMPIAD",
+      "kind": "QUIZ",
+      "level": "Class X",
+      "title": "Logical Reasoning practice: Class X (Set 2)",
+      "description": "Set 2: 10 more questions for Class X on series, coding-decoding, clock and calendar, venn diagrams, direction sense, blood relations, puzzles, mirror and water images and number and letter patterns, including 8 higher-order thinking questions. Verbal and non-verbal reasoning as tested in the Logical Reasoning section of school Olympiads. In English and Hindi. Every answer is explained. Original Olympiad-style practice written by SchoolDhundo. Not taken from SOF, HBCSE or any Olympiad paper, and not official or previous-year questions.",
+      "durationMinutes": null,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 705,
+      "published": true,
+      "reviewedOn": "2026-12-12",
+      "content": {
+        "passages": [],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "Logical Reasoning",
+            "chapter": "Series",
+            "topic": "Squares of primes",
+            "difficulty": "HARD",
+            "prompt": "What comes next? 4, 9, 25, 49, 121, ___",
+            "options": [
+              "144",
+              "196",
+              "225",
+              "169"
+            ],
+            "answer": 3,
+            "explanation": "These are squares of the prime numbers 2, 3, 5, 7 and 11. The next prime is 13, and 13² = 169.",
+            "hi": {
+              "prompt": "आगे क्या आएगा? 4, 9, 25, 49, 121, ___",
+              "options": [
+                "144",
+                "196",
+                "225",
+                "169"
+              ],
+              "explanation": "ये अभाज्य संख्याओं 2, 3, 5, 7 और 11 के वर्ग हैं। अगली अभाज्य 13 है, और 13² = 169।"
+            }
+          },
+          {
+            "id": "q2",
+            "section": "Logical Reasoning",
+            "chapter": "Coding-decoding",
+            "topic": "Opposite letters",
+            "difficulty": "HARD",
+            "prompt": "In a code, each letter is replaced by its opposite letter in the alphabet (A↔Z, B↔Y, C↔X, …). How is LIGHT written?",
+            "options": [
+              "MJHIU",
+              "ORTSH",
+              "ORTSG",
+              "OSTRG"
+            ],
+            "answer": 2,
+            "explanation": "A letter at place n is replaced by the letter at place 27 − n: L (12) → O (15), I → R, G → T, H → S, T → G. So LIGHT becomes ORTSG.",
+            "hi": {
+              "prompt": "एक कोड में हर अक्षर की जगह वर्णमाला में उसका विपरीत अक्षर लिखा जाता है (A↔Z, B↔Y, C↔X, …)। LIGHT को कैसे लिखेंगे?",
+              "options": [
+                "MJHIU",
+                "ORTSH",
+                "ORTSG",
+                "OSTRG"
+              ],
+              "explanation": "स्थान n वाले अक्षर की जगह स्थान 27 − n वाला अक्षर आता है: L (12) → O (15), I → R, G → T, H → S, T → G। इसलिए LIGHT = ORTSG।"
+            }
+          },
+          {
+            "id": "q3",
+            "section": "Logical Reasoning",
+            "chapter": "Clock and calendar",
+            "topic": "Hands together",
+            "difficulty": "HARD",
+            "prompt": "At what time between 3 and 4 o’clock are the hour and minute hands of a clock exactly together?",
+            "options": [
+              "15 minutes past 3",
+              "16 4/11 minutes past 3",
+              "16 minutes past 3",
+              "17 3/11 minutes past 3"
+            ],
+            "answer": 1,
+            "explanation": "At 3:00 the hour hand is 90° ahead. The minute hand gains 5.5° a minute, so it catches up after 90 ÷ 5.5 = 180/11 = 16 4/11 minutes.",
+            "hi": {
+              "prompt": "3 और 4 बजे के बीच किस समय घड़ी की घंटे और मिनट की सुइयाँ ठीक एक साथ होती हैं?",
+              "options": [
+                "3 बजकर 15 मिनट",
+                "3 बजकर 16 4/11 मिनट",
+                "3 बजकर 16 मिनट",
+                "3 बजकर 17 3/11 मिनट"
+              ],
+              "explanation": "3:00 बजे घंटे की सुई 90° आगे होती है। मिनट की सुई हर मिनट 5.5° आगे बढ़ती है, इसलिए वह 90 ÷ 5.5 = 180/11 = 16 4/11 मिनट में बराबर आ जाती है।"
+            }
+          },
+          {
+            "id": "q4",
+            "section": "Logical Reasoning",
+            "chapter": "Venn diagrams",
+            "topic": "Neither group",
+            "difficulty": "HARD",
+            "prompt": "In a group of 50 people, 30 speak Hindi, 25 speak English and 10 speak both. How many speak neither language?",
+            "options": [
+              "5",
+              "15",
+              "0",
+              "10"
+            ],
+            "answer": 0,
+            "explanation": "People who speak at least one = 30 + 25 − 10 = 45. Those who speak neither = 50 − 45 = 5.",
+            "hi": {
+              "prompt": "50 लोगों के समूह में 30 हिंदी, 25 अंग्रेज़ी और 10 दोनों बोलते हैं। कितने लोग कोई भी भाषा नहीं बोलते?",
+              "options": [
+                "5",
+                "15",
+                "0",
+                "10"
+              ],
+              "explanation": "कम से कम एक भाषा बोलने वाले = 30 + 25 − 10 = 45। कोई भी नहीं बोलने वाले = 50 − 45 = 5।"
+            }
+          },
+          {
+            "id": "q5",
+            "section": "Logical Reasoning",
+            "chapter": "Direction sense",
+            "topic": "Turning by angles",
+            "difficulty": "HARD",
+            "prompt": "Priya faces south. She turns 135° clockwise and then 90° anticlockwise. Which direction is she facing now?",
+            "options": [
+              "North-west",
+              "South-east",
+              "West",
+              "South-west"
+            ],
+            "answer": 3,
+            "explanation": "Measure clockwise from north: south is 180°. 180° + 135° = 315° (north-west), then 315° − 90° = 225°, which is south-west.",
+            "hi": {
+              "prompt": "प्रिया दक्षिण की ओर मुँह करके खड़ी है। वह 135° दक्षिणावर्त और फिर 90° वामावर्त घूमती है। अब उसका मुँह किस दिशा में है?",
+              "options": [
+                "उत्तर-पश्चिम",
+                "दक्षिण-पूर्व",
+                "पश्चिम",
+                "दक्षिण-पश्चिम"
+              ],
+              "explanation": "उत्तर से दक्षिणावर्त मापिए: दक्षिण 180° है। 180° + 135° = 315° (उत्तर-पश्चिम), फिर 315° − 90° = 225°, जो दक्षिण-पश्चिम है।"
+            }
+          },
+          {
+            "id": "q6",
+            "section": "Logical Reasoning",
+            "chapter": "Blood relations",
+            "topic": "Photo puzzles",
+            "difficulty": "HARD",
+            "prompt": "Pointing to a girl in a photo, Arjun says, 'Her father is the only son of my father's father.' How is the girl related to Arjun?",
+            "options": [
+              "Cousin",
+              "Niece",
+              "Sister",
+              "Aunt"
+            ],
+            "answer": 2,
+            "explanation": "The only son of Arjun's father's father is Arjun's father. The girl's father is therefore Arjun's father, so she is his sister.",
+            "hi": {
+              "prompt": "एक फ़ोटो में लड़की की ओर इशारा करके अर्जुन कहता है, 'इसके पिता मेरे पिता के पिता के इकलौते बेटे हैं।' लड़की का अर्जुन से क्या संबंध है?",
+              "options": [
+                "चचेरी बहन",
+                "भतीजी",
+                "बहन",
+                "बुआ"
+              ],
+              "explanation": "अर्जुन के पिता के पिता का इकलौता बेटा अर्जुन के पिता हैं। इसलिए लड़की के पिता अर्जुन के पिता हैं, और वह उसकी बहन है।"
+            }
+          },
+          {
+            "id": "q7",
+            "section": "Logical Reasoning",
+            "chapter": "Puzzles",
+            "topic": "Seating in a row",
+            "difficulty": "HARD",
+            "prompt": "A, B, C, D and E sit in a row facing north. C is in the middle. A is at the left end. B is to the immediate right of C. E is not next to A. Who is second from the left?",
+            "options": [
+              "E",
+              "D",
+              "B",
+              "C"
+            ],
+            "answer": 1,
+            "explanation": "Places 1–5 from the left: A is 1st, C is 3rd and B is 4th. D and E take places 2 and 5; E is not next to A, so E is 5th and D is 2nd.",
+            "hi": {
+              "prompt": "A, B, C, D और E उत्तर की ओर मुँह करके एक पंक्ति में बैठे हैं। C बीच में है। A बाएँ सिरे पर है। B, C के ठीक दाएँ है। E, A के बगल में नहीं है। बाएँ से दूसरा कौन है?",
+              "options": [
+                "E",
+                "D",
+                "B",
+                "C"
+              ],
+              "explanation": "बाएँ से स्थान 1–5: A पहला, C तीसरा और B चौथा। D और E स्थान 2 और 5 लेते हैं; E, A के बगल में नहीं है, इसलिए E पाँचवाँ और D दूसरा है।"
+            }
+          },
+          {
+            "id": "q8",
+            "section": "Logical Reasoning",
+            "chapter": "Series",
+            "topic": "Wrong number",
+            "difficulty": "HARD",
+            "prompt": "Which number is wrong in the series 1, 8, 27, 64, 124, 216?",
+            "options": [
+              "124",
+              "64",
+              "216",
+              "27"
+            ],
+            "answer": 0,
+            "explanation": "The terms are cubes: 1³, 2³, 3³, 4³, 5³, 6³. 5³ = 125, so 124 is wrong.",
+            "hi": {
+              "prompt": "श्रेणी 1, 8, 27, 64, 124, 216 में कौन-सी संख्या ग़लत है?",
+              "options": [
+                "124",
+                "64",
+                "216",
+                "27"
+              ],
+              "explanation": "पद घन हैं: 1³, 2³, 3³, 4³, 5³, 6³। 5³ = 125, इसलिए 124 ग़लत है।"
+            }
+          },
+          {
+            "id": "q9",
+            "section": "Logical Reasoning",
+            "chapter": "Mirror and water images",
+            "topic": "Water image",
+            "difficulty": "MEDIUM",
+            "prompt": "The problem figure is placed on still water along its lower edge. Which answer figure is its water image?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 0,
+            "explanation": "A water image flips the figure top to bottom: what was at the top goes to the bottom and left stays left. Only figure A does this; the others are unchanged, mirrored sideways or rotated.",
+            "figure": [
+              {
+                "alt": "a triangle pointing down-right, a dot near one corner and a short line",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": 135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 90,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "the figure flipped top to bottom",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 44,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": 45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": 90,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure turned upside down (rotated 180°)",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 56,
+                    "y": 48,
+                    "size": 46,
+                    "rotate": -45,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 78,
+                    "size": 10,
+                    "rotate": 180,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 32,
+                    "size": 26,
+                    "rotate": -90,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure unchanged",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 44,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": 135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 78,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 74,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": 90,
+                    "filled": false
+                  }
+                ]
+              },
+              {
+                "alt": "the figure flipped left to right",
+                "shapes": [
+                  {
+                    "kind": "triangle",
+                    "x": 56,
+                    "y": 52,
+                    "size": 46,
+                    "rotate": -135,
+                    "filled": false
+                  },
+                  {
+                    "kind": "dot",
+                    "x": 22,
+                    "y": 22,
+                    "size": 10,
+                    "rotate": 0,
+                    "filled": true
+                  },
+                  {
+                    "kind": "line",
+                    "x": 26,
+                    "y": 68,
+                    "size": 26,
+                    "rotate": -90,
+                    "filled": false
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "समस्या आकृति को उसके निचले किनारे के साथ शांत जल पर रखा गया है। कौन-सी उत्तर आकृति उसका जल प्रतिबिंब है?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "जल प्रतिबिंब में आकृति ऊपर-नीचे उलट जाती है: ऊपर का भाग नीचे जाता है और बायाँ बायाँ ही रहता है। केवल आकृति A ऐसी है।"
+            }
+          },
+          {
+            "id": "q10",
+            "section": "Logical Reasoning",
+            "chapter": "Number and letter patterns",
+            "topic": "Number and letter patterns",
+            "difficulty": "MEDIUM",
+            "prompt": "The square is divided into four parts that follow one rule, and one part is empty. Which answer figure fills the empty part?",
+            "options": [
+              "Figure A",
+              "Figure B",
+              "Figure C",
+              "Figure D"
+            ],
+            "answer": 1,
+            "explanation": "In each column the lower number is 4 times the upper one: 12 × 4 = 48 and 2 × 4 = 8. The bottom-right part needs 8: figure B.",
+            "figure": [
+              {
+                "alt": "A square divided into four parts. Top row: 12, 2; bottom row: 48, empty. The bottom-right part is empty.",
+                "shapes": [
+                  {
+                    "kind": "square",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 0,
+                    "filled": false
+                  },
+                  {
+                    "kind": "line",
+                    "x": 50,
+                    "y": 50,
+                    "size": 88,
+                    "rotate": 90,
+                    "filled": false
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "12"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 72,
+                    "y": 28,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "2"
+                  },
+                  {
+                    "kind": "text",
+                    "x": 28,
+                    "y": 72,
+                    "size": 20,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "48"
+                  }
+                ]
+              }
+            ],
+            "figureAsksNext": false,
+            "optionFigures": [
+              {
+                "alt": "4",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "4"
+                  }
+                ]
+              },
+              {
+                "alt": "8",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "8"
+                  }
+                ]
+              },
+              {
+                "alt": "9",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "9"
+                  }
+                ]
+              },
+              {
+                "alt": "12",
+                "shapes": [
+                  {
+                    "kind": "text",
+                    "x": 50,
+                    "y": 50,
+                    "size": 44,
+                    "rotate": 0,
+                    "filled": false,
+                    "text": "12"
+                  }
+                ]
+              }
+            ],
+            "hi": {
+              "prompt": "वर्ग चार भागों में बँटा है जो एक ही नियम पर चलते हैं, और एक भाग खाली है। कौन-सी उत्तर आकृति खाली भाग को भरेगी?",
+              "options": [
+                "आकृति A",
+                "आकृति B",
+                "आकृति C",
+                "आकृति D"
+              ],
+              "explanation": "हर स्तंभ में नीचे की संख्या ऊपर वाली की 4 गुनी है: 12 × 4 = 48 और 2 × 4 = 8। नीचे-दाएँ भाग में 8 चाहिए: आकृति B।"
+            }
+          }
+        ]
+      }
     }
   ]
 }
