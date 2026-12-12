@@ -8,10 +8,11 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useLocalList } from '../hooks/usePersonal';
 import { localAttempts, type LocalAttempt } from '../hooks/usePracticeProgress';
 import { examService, practiceService } from '../services/publicApi';
-import type { ExamDetail, PracticeBankQuestion, PracticeSetSummary } from '../types/api';
+import type { ExamDetail, ExamNotice, ExamNoticeKind, PracticeBankQuestion, PracticeSetSummary } from '../types/api';
 import { formatDate } from '../utils/format';
 import { countdown, daysBetween, formatExamDate, isoToday, lastDay, prepMilestones } from '../utils/exams';
 import { useLanguage } from './PracticePages';
+import { track } from '../utils/analytics';
 import { examGuideSection, sectionOf } from '../utils/sectionAddress';
 
 const pct = (c: number, t: number) => (t ? Math.round((c / t) * 100) : 0);
@@ -27,6 +28,75 @@ const HERO = {
   fullMocks: { en: 'full mock tests', hi: 'पूर्ण मॉक टेस्ट' },
   subjectTests: { en: 'subject-wise tests', hi: 'विषयवार टेस्ट' },
 } satisfies Record<string, Bi>;
+/** The latest official notices of the current cycle, each with the preparation step that fits it. */
+const NOTICES = {
+  title: { en: 'Latest official notices', hi: 'नवीनतम आधिकारिक सूचनाएँ' },
+  all: { en: 'All notices and dates', hi: 'सभी सूचनाएँ और तिथियाँ' },
+  open: { en: 'Official notice', hi: 'आधिकारिक सूचना' },
+} satisfies Record<string, Bi>;
+const NOTICE_KIND: Record<ExamNoticeKind, Bi> = {
+  NOTIFICATION: { en: 'Notification', hi: 'अधिसूचना' },
+  DATE_CHANGE: { en: 'Date change', hi: 'तिथि में बदलाव' },
+  ADMIT_CARD: { en: 'Admit card', hi: 'प्रवेश पत्र' },
+  ANSWER_KEY: { en: 'Answer key', hi: 'उत्तर कुंजी' },
+  RESULT: { en: 'Result', hi: 'परिणाम' },
+  COUNSELLING: { en: 'Counselling', hi: 'काउंसलिंग' },
+  OTHER: { en: 'Notice', hi: 'सूचना' },
+};
+const NOTICE_TONE: Partial<Record<ExamNoticeKind, string>> = {
+  ADMIT_CARD: 'bg-emerald-50 text-emerald-800 ring-emerald-200',
+  ANSWER_KEY: 'bg-violet-50 text-violet-800 ring-violet-200',
+  RESULT: 'bg-amber-50 text-amber-800 ring-amber-200',
+  DATE_CHANGE: 'bg-rose-50 text-rose-800 ring-rose-200',
+};
+/** What a visitor can do on this site after a notice of this kind; null when nothing fits. */
+function noticeAction(c: PrepConfig, kind: ExamNoticeKind): { to: string; label: Bi } | null {
+  switch (kind) {
+    case 'ADMIT_CARD': return { to: `/exams/practice/${c.firstMock}`, label: { en: 'Take a full mock test', hi: 'पूरा मॉक टेस्ट दीजिए' } };
+    case 'ANSWER_KEY': return c.answerKey ? { to: c.answerKey.to, label: { en: 'Check our answer key', hi: 'हमारी उत्तर कुंजी देखिए' } }
+      : { to: examGuideSection(c.exam, 'papers'), label: { en: 'Previous papers and keys', hi: 'पिछले प्रश्नपत्र और कुंजियाँ' } };
+    case 'RESULT': return { to: `/exams/leaderboard?exam=${encodeURIComponent(c.exam)}`, label: { en: 'View the leaderboard', hi: 'लीडरबोर्ड देखिए' } };
+    case 'NOTIFICATION':
+    case 'DATE_CHANGE': return { to: examGuideSection(c.exam, 'dates'), label: { en: 'Check dates and eligibility', hi: 'तिथियाँ और पात्रता देखिए' } };
+    default: return null;
+  }
+}
+function LatestNotices({ c, t, lang, detail }: { c: PrepConfig; t: Tr; lang: Lang; detail: ExamDetail | null }) {
+  const cycle = detail?.exam.currentCycle;
+  // Only this cycle's notices, so an earlier year's admit card is never read as this year's.
+  const notices: ExamNotice[] = (detail?.notices ?? []).filter((n) => !cycle || !n.cycle || n.cycle === cycle)
+    .slice().sort((a, b) => b.publishedOn.localeCompare(a.publishedOn)).slice(0, 5);
+  if (notices.length === 0) return null;
+  return (
+    <div className="mt-5 border-t border-slate-100 pt-4">
+      <h3 className="font-display text-base font-bold text-ink">{t(NOTICES.title)}</h3>
+      <ul className="mt-2 divide-y divide-slate-100 text-sm">
+        {notices.map((n) => {
+          const action = noticeAction(c, n.kind);
+          return (
+            <li key={n.url} className="py-2.5">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className={`rounded-full px-2 py-0.5 font-semibold ring-1 ${NOTICE_TONE[n.kind] ?? 'bg-slate-50 text-slate-700 ring-slate-200'}`}>{t(NOTICE_KIND[n.kind])}</span>
+                <time dateTime={n.publishedOn} className="text-slate-500">{formatDate(n.publishedOn)}</time>
+              </div>
+              <a href={n.url} target="_blank" rel="noopener noreferrer" lang="en" className="mt-1 block font-medium text-ink hover:text-brand-700"
+                onClick={() => track('official_notification_clicked', { exam_slug: c.exam, notice_kind: n.kind })}>
+                {n.title} <Icon name="external" className="inline h-3.5 w-3.5" /><span className="sr-only"> ({t(NOTICES.open)})</span>
+              </a>
+              {action && (
+                <Link to={action.to} className="mt-1 inline-block font-semibold text-brand-700 hover:underline"
+                  onClick={() => n.kind === 'ADMIT_CARD' && track('mock_test_clicked', { exam_slug: c.exam, from: 'notice' })}>{t(action.label)} →</Link>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <Link to={examGuideSection(c.exam, 'dates')} className="mt-2 inline-block text-sm font-semibold text-brand-700 hover:underline">{t(NOTICES.all)} →</Link>
+      {lang === 'hi' && <p className="mt-1 text-xs text-slate-500">सूचनाओं के शीर्षक आधिकारिक वेबसाइट के अनुसार अंग्रेज़ी में हैं।</p>}
+    </div>
+  );
+}
+
 /** The bank section names a preparation section covers (one, or one per language variant). */
 const sectionsOf = (s: PrepSection) => s.variants?.map((v) => v.section) ?? [s.section];
 /** The name a section chip matches in a bank question: its syllabus chapter, or (by default) its topic. */
@@ -197,6 +267,7 @@ export function ExamPrepPage({ config: c, extra }: { config: PrepConfig; extra?:
             {exam && exam.currentDates.length === 0 && c.T.noDates && (
               <p className="mt-3 text-sm text-slate-600">{t(c.T.noDates)} <Link to={examGuideSection(c.exam, 'dates')} className="link">{t(T.guide)}</Link></p>
             )}
+            <LatestNotices c={c} t={t} lang={lang} detail={detail.data} />
             {detail.error && <ErrorState error={detail.error} onRetry={detail.reload} />}
           </div>
           <div className="card p-5">

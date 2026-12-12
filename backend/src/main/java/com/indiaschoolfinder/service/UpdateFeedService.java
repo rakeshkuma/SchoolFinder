@@ -5,6 +5,7 @@ import com.indiaschoolfinder.dto.common.PageResponse;
 import com.indiaschoolfinder.dto.exam.ExamDateDto;
 import com.indiaschoolfinder.dto.exam.ExamNoticeDto;
 import com.indiaschoolfinder.dto.exam.ExamSummaryDto;
+import com.indiaschoolfinder.dto.update.UpdateDtos;
 import com.indiaschoolfinder.dto.update.UpdateDtos.Badge;
 import com.indiaschoolfinder.dto.update.UpdateDtos.Origin;
 import com.indiaschoolfinder.dto.update.UpdateDtos.UpdateItem;
@@ -96,6 +97,70 @@ public class UpdateFeedService {
      */
     public PageResponse<UpdateItem> feed(SiteUpdate.Category category, String topic, int page, int size) {
         LocalDate today = LocalDate.now(clock.withZone(INDIA));
+        List<Ranked> all = collect(category == null, today);
+
+        // The Admissions and Jobs tabs put open opportunities first (nearest last date first); All, Exams and Prep keep
+        // the order they always had.
+        boolean opportunities = category == SiteUpdate.Category.ADMISSION || category == SiteUpdate.Category.JOB;
+        List<UpdateItem> matching = all.stream()
+                .filter(r -> category == null || r.item().category() == category)
+                .filter(r -> topic == null || topic.equals(r.item().topic()))
+                .sorted(opportunities ? OPPORTUNITY_ORDER : ORDER)
+                .map(Ranked::item)
+                .toList();
+        int from = Math.min(page * size, matching.size());
+        int to = Math.min(from + size, matching.size());
+        int totalPages = (matching.size() + size - 1) / size;
+        return new PageResponse<>(matching.subList(from, to), page, size, matching.size(), totalPages, page == 0,
+                page >= totalPages - 1);
+    }
+
+    /**
+     * Counts for the top of /updates, all worked out from the same current items the tabs list (nothing stored or
+     * estimated): published today and this week, school jobs whose official dates say applications are open (and of
+     * those, closing within {@value ApplicationStatus#CLOSING_SOON_DAYS} days), exams with a date still ahead, and
+     * admissions open now. Posts outside school employment are not counted.
+     */
+    public UpdateDtos.Summary summary() {
+        LocalDate today = LocalDate.now(clock.withZone(INDIA));
+        List<UpdateItem> items = collect(false, today).stream().map(Ranked::item).toList();
+        int newToday = 0;
+        int newThisWeek = 0;
+        int currentJobs = 0;
+        int openJobs = 0;
+        int closingSoon = 0;
+        int openAdmissions = 0;
+        Set<String> upcomingExams = new java.util.HashSet<>();
+        for (UpdateItem i : items) {
+            if (today.equals(i.publishedOn())) newToday++;
+            if (i.publishedOn() != null && !i.publishedOn().isAfter(today) && !i.publishedOn().isBefore(today.minusDays(FRESH_DAYS - 1))) newThisWeek++;
+            ApplicationStatus s = i.applicationStatus();
+            switch (i.category()) {
+                case JOB -> {
+                    // As /jobs?status=OPEN and ?status=CLOSING_SOON list them.
+                    if (tier(i) == 4) continue;
+                    currentJobs++;
+                    if (s == ApplicationStatus.OPEN || s == ApplicationStatus.CLOSING_SOON) openJobs++;
+                    if (s == ApplicationStatus.CLOSING_SOON) closingSoon++;
+                }
+                case ADMISSION -> {
+                    if (s != null ? s.active() : i.badge() == Badge.OPEN || i.badge() == Badge.CLOSING_SOON) openAdmissions++;
+                }
+                case EXAM -> {
+                    if (i.eventDate() != null && !i.eventDate().isBefore(today)) upcomingExams.add(i.topic());
+                }
+                default -> { }
+            }
+        }
+        return new UpdateDtos.Summary(today, newToday, newThisWeek, currentJobs, openJobs, closingSoon, upcomingExams.size(),
+                openAdmissions);
+    }
+
+    /**
+     * Every current item before filtering. {@code combined}: for the All list, where an admission group announced by
+     * the same notice as an exam item is left out (the exam item stands for it).
+     */
+    private List<Ranked> collect(boolean combined, LocalDate today) {
         List<Ranked> all = new ArrayList<>(editorial(today));
         Map<String, ExamSummaryDto> examsBySlug = exams.list(
                         new ExamService.Filter(null, null, null, null, null, null, null, null, null, null, null, null),
@@ -113,27 +178,13 @@ public class UpdateFeedService {
         // AISSEE notice) is the same news twice: the exam item stands for it. Its own tab still lists it.
         Set<String> examSources = examItems.stream().map(UpdateItem::sourceUrl).filter(Objects::nonNull).collect(Collectors.toSet());
         for (UpdateItem a : admissionItems(today)) {
-            if (category == null && a.sourceUrl() != null && examSources.contains(a.sourceUrl())) {
+            if (combined && a.sourceUrl() != null && examSources.contains(a.sourceUrl())) {
                 continue;
             }
             all.add(new Ranked(a, 0));
         }
         practiceItems(examsBySlug, today).forEach(u -> all.add(new Ranked(u, 0)));
-
-        // The Admissions and Jobs tabs put open opportunities first (nearest last date first); All, Exams and Prep keep
-        // the order they always had.
-        boolean opportunities = category == SiteUpdate.Category.ADMISSION || category == SiteUpdate.Category.JOB;
-        List<UpdateItem> matching = all.stream()
-                .filter(r -> category == null || r.item().category() == category)
-                .filter(r -> topic == null || topic.equals(r.item().topic()))
-                .sorted(opportunities ? OPPORTUNITY_ORDER : ORDER)
-                .map(Ranked::item)
-                .toList();
-        int from = Math.min(page * size, matching.size());
-        int to = Math.min(from + size, matching.size());
-        int totalPages = (matching.size() + size - 1) / size;
-        return new PageResponse<>(matching.subList(from, to), page, size, matching.size(), totalPages, page == 0,
-                page >= totalPages - 1);
+        return all;
     }
 
     /** Editorial items pinned above the rest first, then the most urgent badge, then the newest. */

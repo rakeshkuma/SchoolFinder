@@ -670,7 +670,15 @@ export const updateService = {
   past: (params: { category?: UpdateCategory; page?: number; size?: number }) =>
     http.get<PageResponse<UpdateItem>>('/updates/past', { params: cleanParams(params) }).then((r) => r.data),
   syncStatus: () => http.get<UpdateSyncStatus>('/updates/sync-status').then((r) => r.data),
+  /** Live counts for the top of /updates, worked out from the current updates. */
+  summary: () => http.get<UpdateSummary>('/updates/summary').then((r) => r.data),
 };
+
+/** Counts for /updates (see UpdateFeedService.summary): nothing stored or estimated. */
+export interface UpdateSummary {
+  asOf: string; newToday: number; newThisWeek: number; currentJobs: number; openJobs: number; closingSoon: number;
+  upcomingExams: number; openAdmissions: number;
+}
 
 export const searchService = {
   /** Site-wide suggestions; pass the signal so a newer query cancels this one. */

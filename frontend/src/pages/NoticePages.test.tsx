@@ -86,7 +86,7 @@ describe('school jobs and notice pages', () => {
     await flush();
     expect(list).toHaveBeenCalledWith('JOB', expect.objectContaining({ state: 'DL', past: false, page: 0 }));
     const text = view.container.textContent ?? '';
-    expect(text).toContain('School Teacher & Staff Jobs');
+    expect(text).toContain('School Teacher Vacancy & Staff Jobs');
     expect(text).toContain('Sainik School Korukonda: TGT Maths');
     expect(text).toContain('2 notices matching your filters');
     const state = view.container.querySelector('select') as HTMLSelectElement;
@@ -95,6 +95,15 @@ describe('school jobs and notice pages', () => {
     // Cards open the notice's page here, not the PDF.
     expect(view.container.querySelector('a[href="/jobs/sainik-school-korukonda-tgt-maths"]')).not.toBeNull();
     expect(text).toContain('Clear filters');
+  });
+
+  it('passes a typed search to the list and keeps it in the address', async () => {
+    list.mockResolvedValue(listing([item('DSSSB: PGT Computer Science recruitment')]));
+    view = mount('/jobs?q=PGT%20computer%20science');
+    await flush();
+    expect(list).toHaveBeenCalledWith('JOB', expect.objectContaining({ q: 'PGT computer science', page: 0 }));
+    const box = view.container.querySelector('input[type="search"][name="q"]') as HTMLInputElement;
+    expect(box.value).toBe('PGT computer science');
   });
 
   it('says plainly when nothing matches', async () => {

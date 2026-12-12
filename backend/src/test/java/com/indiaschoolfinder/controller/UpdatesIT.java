@@ -90,6 +90,43 @@ class UpdatesIT extends AbstractIntegrationTest {
         assertThat(titles("?category=JOB")).isEmpty();
     }
 
+    /**
+     * /updates/summary counts the current items: a school job published yesterday with a last date in five days is new
+     * this week, open and closing soon, and the job counts agree with what /jobs lists under the same status filters.
+     */
+    @Test
+    void theSummaryCountsWhatTheListsShow() throws Exception {
+        long id = create(job());
+        mockMvc.perform(post("/api/v1/admin/updates/" + id + "/publish").header("Authorization", editorToken())).andExpect(status().isOk());
+        Map<String, Object> today = job();
+        today.put("title", "Fixture school clerk vacancy");
+        today.put("publishedOn", TODAY.toString());
+        today.put("eventDate", TODAY.plusDays(40).toString());
+        long second = create(today);
+        mockMvc.perform(post("/api/v1/admin/updates/" + second + "/publish").header("Authorization", editorToken())).andExpect(status().isOk());
+
+        JsonNode s = body(mockMvc.perform(get("/api/v1/updates/summary")).andExpect(status().isOk()).andReturn());
+        assertThat(s.get("asOf").asText()).isEqualTo(TODAY.toString());
+        // Other tests' exams and practice sets may share the database: count what each tab lists.
+        int publishedToday = 0;
+        for (String category : List.of("ADMISSION", "EXAM", "PREP", "JOB")) {
+            JsonNode tab = body(mockMvc.perform(get("/api/v1/updates").param("category", category).param("size", "50")).andReturn());
+            for (JsonNode n : tab.get("content")) {
+                if (TODAY.toString().equals(n.path("publishedOn").asText())) publishedToday++;
+            }
+        }
+        assertThat(s.get("newToday").asInt()).isEqualTo(publishedToday).isGreaterThanOrEqualTo(1);
+        assertThat(s.get("newThisWeek").asInt()).isGreaterThanOrEqualTo(s.get("newToday").asInt() + 1);
+        assertThat(s.get("currentJobs").asInt()).isEqualTo(2);
+
+        JsonNode facets = body(mockMvc.perform(get("/api/v1/notices").param("category", "JOB")).andExpect(status().isOk()).andReturn()).get("facets");
+        Map<String, Integer> statuses = new HashMap<>();
+        facets.get("statuses").forEach(f -> statuses.put(f.get("value").asText(), f.get("count").asInt()));
+        assertThat(s.get("openJobs").asInt()).isEqualTo(statuses.getOrDefault("OPEN", 0));
+        assertThat(s.get("closingSoon").asInt()).isEqualTo(statuses.getOrDefault("CLOSING_SOON", 0));
+        assertThat(s.get("openJobs").asInt()).isGreaterThanOrEqualTo(s.get("closingSoon").asInt());
+    }
+
     /** ?topic=jnvst: only the updates about that exam (the JNVST answer key page lists them), in the usual order. */
     @Test
     void theFeedCanBeNarrowedToOneExam() throws Exception {

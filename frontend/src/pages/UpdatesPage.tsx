@@ -4,6 +4,7 @@ import { Pagination } from '../components/common/Pagination';
 import { AsyncContent } from '../components/common/States';
 import { SyncNote, UpdateGrid } from '../components/home/HomeUpdates';
 import { UPDATE_TABS } from '../components/home/updateVisuals';
+import { UpdateSummaryTiles } from '../components/updates/UpdateSummaryTiles';
 import { useApi } from '../hooks/useApi';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { updateService, type UpdateCategory } from '../services/publicApi';
@@ -16,7 +17,7 @@ const PAGE_SIZE = 12;
  * ?view=past it lists updates that expired in the last 90 days instead.
  */
 export function UpdatesPage() {
-  useDocumentTitle('Latest School Admission & Entrance Exam Updates');
+  useDocumentTitle('Latest School Jobs, Admission & Entrance Exam Updates');
   const [params] = useSearchParams();
   const category = CATEGORIES.find((c) => c === params.get('category'));
   const page = Math.max(0, Number.parseInt(params.get('page') ?? '0', 10) || 0);
@@ -34,9 +35,10 @@ export function UpdatesPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Notifications" title="Latest School Admission & Entrance Exam Updates"
-        subtitle="Admission deadlines, entrance exam dates and notices from official sources, and new practice sets: the most urgent first." />
+      <PageHeader eyebrow="Notifications" title="Latest School Jobs, Admission & Entrance Exam Updates"
+        subtitle="Teacher and school staff vacancies, admission deadlines, entrance exam dates, admit cards and results from official sources, and new practice sets: the most urgent first." />
       <div className="container-page py-8">
+        {!past && <div className="mb-6"><UpdateSummaryTiles /></div>}
         <nav aria-label="Kind of update" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0">
           {UPDATE_TABS.map((t) => {
             const c = t.id === 'ALL' ? undefined : t.id;

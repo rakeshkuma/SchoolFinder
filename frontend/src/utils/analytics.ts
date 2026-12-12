@@ -36,6 +36,14 @@ export type AnalyticsEvent =
   | 'paper_print'
   | 'google_sign_in'
   | 'user_registration'
+  // School jobs and notices: the /jobs search (whether words were typed, never the words) and filters, a notice opened,
+  // its official notice or application page opened, and an official exam notice or its preparation step on a prep page.
+  | 'job_search'
+  | 'job_filter_used'
+  | 'job_details_viewed'
+  | 'official_notification_clicked'
+  | 'apply_now_clicked'
+  | 'mock_test_clicked'
   // The JNVST 2027 answer key page: opened, an explanation read, marks estimated, printed, PDF downloaded, shared.
   | 'jnvst_answer_key_view'
   | 'jnvst_solution_view'

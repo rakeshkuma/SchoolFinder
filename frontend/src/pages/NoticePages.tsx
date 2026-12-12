@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { track } from '../utils/analytics';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { MoreFilters } from '../components/common/FilterSheet';
 import { Icon } from '../components/common/Icon';
@@ -58,7 +60,7 @@ function FilterSelect({ filter, facets, value, onChange, className }: {
  * filtered list can be shared; search engines index only the plain /jobs page (its canonical address).
  */
 export function JobsPage() {
-  useDocumentTitle('School teacher jobs: government and private',
+  useDocumentTitle('School teacher vacancy and teaching jobs: government and private',
     'Teaching and school staff vacancies from official sources, by state, post and subject, with last dates.');
   const [params] = useSearchParams();
   const navigate = useNavigate();
@@ -67,6 +69,7 @@ export function JobsPage() {
     const v = params.get(f.key);
     if (v) (filters as Record<string, string>)[f.key] = v;
   }
+  if (params.get('q')) filters.q = params.get('q') ?? undefined;
   const page = Math.max(0, Number.parseInt(params.get('page') ?? '0', 10) || 0);
   const past = params.get('view') === 'past';
   const state = useApi(() => noticeService.list('JOB', { ...filters, past, page, size: PAGE_SIZE }),
@@ -79,27 +82,47 @@ export function JobsPage() {
     if (!('page' in changes)) q.delete('page');
     return `/jobs${q.size ? `?${q}` : ''}`;
   };
-  const active = FILTERS.some((f) => params.get(f.key));
+  const active = FILTERS.some((f) => params.get(f.key)) || !!params.get('q');
+  const [query, setQuery] = useState(params.get('q') ?? '');
+  useEffect(() => setQuery(params.get('q') ?? ''), [params]);
+  const filterTo = (key: string, v: string) => {
+    track('job_filter_used', { filter: key, value: v || 'any' });
+    navigate(href({ [key]: v || null }));
+  };
 
   return (
     <>
-      <PageHeader eyebrow="School jobs" title="School Teacher & Staff Jobs"
+      <PageHeader eyebrow="School jobs" title="School Teacher Vacancy & Staff Jobs"
         top={<Breadcrumbs items={[{ to: '/', label: 'Home' }, { to: '/jobs', label: 'School jobs' }]} />}
         subtitle={<>Teaching and school staff vacancies from official sources: government, private and boarding schools. Open ones come
           first, nearest last date first. Every notice links its official source; SchoolDhundo does not take applications.</>} />
       <div className="container-page py-8">
         <form aria-label="Filter school jobs" className="flex flex-wrap items-end gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200"
-          onSubmit={(e) => e.preventDefault()}>
+          onSubmit={(e) => {
+            e.preventDefault();
+            const q = query.trim();
+            // Only whether words were typed and how many: never the words themselves.
+            track('job_search', { has_query: q.length > 0, words: q ? q.split(/\s+/).length : 0 });
+            navigate(href({ q: q || null }));
+          }}>
+          <label className="min-w-0 flex-1 basis-full text-sm sm:basis-72">
+            <span className="label">Search jobs</span>
+            <span className="mt-1 flex gap-2">
+              <input type="search" name="q" value={query} onChange={(e) => setQuery(e.target.value)} enterKeyHint="search"
+                placeholder="e.g. PGT computer science, teacher jobs in Delhi, स्कूल क्लर्क" className="input min-w-0 flex-1" />
+              <button type="submit" className="btn btn-primary shrink-0">Search</button>
+            </span>
+          </label>
           {FILTERS.filter((f) => MAIN_FILTERS.includes(f.key)).map((f) => (
             <FilterSelect key={f.key} filter={f} facets={facets} value={params.get(f.key) ?? ''}
-              onChange={(v) => navigate(href({ [f.key]: v || null }))} className="min-w-0 flex-1 basis-56" />
+              onChange={(v) => filterTo(f.key, v)} className="min-w-0 flex-1 basis-56" />
           ))}
           <MoreFilters activeCount={FILTERS.filter((f) => !MAIN_FILTERS.includes(f.key) && params.get(f.key)).length}
             resultLabel={state.data ? `${state.data.page.totalElements.toLocaleString('en-IN')} notices` : undefined}
             onClearAll={() => navigate('/jobs')}>
             {FILTERS.filter((f) => !MAIN_FILTERS.includes(f.key)).map((f) => (
               <FilterSelect key={f.key} filter={f} facets={facets} value={params.get(f.key) ?? ''}
-                onChange={(v) => navigate(href({ [f.key]: v || null }))} className="block" />
+                onChange={(v) => filterTo(f.key, v)} className="block" />
             ))}
           </MoreFilters>
         </form>
@@ -186,6 +209,9 @@ export function NoticePage({ category }: { category: 'JOB' | 'ADMISSION' }) {
   const d = state.data;
   const job = category === 'JOB';
   useDocumentTitle(d?.title ?? (job ? 'School job notice' : 'Admission notice'), d?.summary);
+  useEffect(() => {
+    if (d && job) track('job_details_viewed', { notice_slug: slug, state: d.stateCode ?? undefined });
+  }, [d, job, slug]);
   if (state.error?.status === 404) {
     return (
       <div className="container-page py-12">
@@ -337,12 +363,14 @@ function NoticeView({ d }: { d: NoticeDetail }) {
             {d.sourceName && <p className="mt-1 text-sm text-slate-600">{d.sourceName}{d.sourceDomain ? ` (${d.sourceDomain})` : ''}</p>}
             <div className="mt-4 space-y-2">
               {d.sourceUrl && (
-                <a href={d.sourceUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full justify-center">
+                <a href={d.sourceUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full justify-center"
+                  onClick={() => track('official_notification_clicked', { notice_slug: d.slug, category: d.category })}>
                   Open the official notice <Icon name="arrowRight" className="h-4 w-4" /><span className="sr-only"> (opens in a new tab)</span>
                 </a>
               )}
               {d.applyUrl && (
-                <a href={d.applyUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary w-full justify-center">
+                <a href={d.applyUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary w-full justify-center"
+                  onClick={() => track('apply_now_clicked', { notice_slug: d.slug, category: d.category })}>
                   Official application page<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               )}

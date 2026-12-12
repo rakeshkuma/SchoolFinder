@@ -62,7 +62,7 @@ describe('official-source updates on the home page', () => {
     view = render(<Harness />);
     expect(view.container.textContent).toContain('Official sources checked daily at 6:00 AM IST');
 
-    const jobsTab = [...view.container.querySelectorAll('[role="tab"]')].find((t) => t.textContent?.includes('Jobs')) as HTMLButtonElement;
+    const jobsTab = [...view.container.querySelectorAll('[role="tab"]')].find((t) => t.textContent?.includes('School jobs')) as HTMLButtonElement;
     act(() => jobsTab.click());
     await flush();
     expect(list).toHaveBeenCalledTimes(1);

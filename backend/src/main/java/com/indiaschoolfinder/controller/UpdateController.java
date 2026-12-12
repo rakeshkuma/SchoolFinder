@@ -48,6 +48,13 @@ public class UpdateController {
         return feed.past(category, page, size);
     }
 
+    @Operation(summary = "Live counts for the updates page: new today and this week, open school jobs, closing soon, "
+            + "upcoming exams and open admissions, worked out from the current updates")
+    @GetMapping("/api/v1/updates/summary")
+    public UpdateDtos.Summary summary() {
+        return feed.summary();
+    }
+
     @Operation(summary = "When the official sources were last checked and when they are checked next. Read-only: the check "
             + "itself runs on a schedule and cannot be started from here")
     @GetMapping("/api/v1/updates/sync-status")

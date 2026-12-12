@@ -162,14 +162,14 @@ public class SeoHeadService {
             page("/admissions/guide", "School admission guide: process, eligibility and documents", "How school "
                     + "admission works in India: the steps, Class I age rules, RTE reserved seats and the documents commonly asked "
                     + "for. Also what to check about hostels."),
-            page("/updates", "Latest School Admission & Entrance Exam Updates", "Official notices for AISSEE, JNVST, Netarhat and "
-                    + "other entrance exams: admit cards, dates and results, plus open admissions and school jobs."),
+            page("/updates", "Latest School Jobs, Admission & Entrance Exam Updates", "Teacher vacancies, school admissions "
+                    + "and entrance exam notices (AISSEE, JNVST, RMS CET, Netarhat): admit cards, dates and results from official sources."),
             page("/admissions/notifications", "Latest school admission notifications", "School admission cycles "
                     + "recently added or updated from official notices, by state, class, category and status."),
-            // "teacher vacancy" and "school teacher jobs" are the searches; the page lists official notices only.
-            // Short enough to stay whole with the count in front of it ("12 current school job notices. ").
-            page("/jobs", "School teacher jobs: government and private", "School teacher and staff vacancies from official "
-                    + "sources: KVS, Navodaya, DSSSB, BPSC, Sainik and boarding schools."),
+            // "school vacancy", "teacher vacancy" and "teaching jobs" are the searches (Search Console, Nov–Dec 2026); the
+            // page lists official notices only. Short enough to stay whole with the count in front of it.
+            page("/jobs", "School teacher vacancy and teaching jobs: government and private", "Teacher (PRT, TGT, PGT) and "
+                    + "school staff vacancies from official sources: KVS, Navodaya, DSSSB, BPSC, Sainik and private schools."),
             page("/reviews", "Parent reviews of schools", "Moderated reviews of schools across India from parents, "
                     + "students and alumni."),
             page("/about", "About SchoolDhundo", "How SchoolDhundo lists schools, fees, admissions and "

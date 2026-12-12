@@ -7,7 +7,7 @@ export const UPDATE_TABS: { id: UpdateCategory | 'ALL'; label: string }[] = [
   { id: 'ADMISSION', label: 'Admissions' },
   { id: 'EXAM', label: 'Exams' },
   { id: 'PREP', label: 'Prep' },
-  { id: 'JOB', label: 'Jobs' },
+  { id: 'JOB', label: 'School jobs' },
 ];
 
 export const CATEGORY_LABEL: Record<UpdateCategory, string> = {

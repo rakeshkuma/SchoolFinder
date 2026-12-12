@@ -157,9 +157,15 @@ export function HomeUpdates({ all, refresh = 0, sync }: {
         {category ? <CategoryPanel key={category} category={category} refresh={refresh} /> : <UpdatesGrid state={all} tab="ALL" />}
       </div>
       <p className="mt-5 text-center sm:text-right">
-        <Link to={category ? `/updates?category=${category}` : '/updates'} className="inline-flex items-center gap-1.5 rounded-lg font-bold text-royal-700 hover:underline">
-          View All Updates <Icon name="arrowRight" className="h-4 w-4" />
-        </Link>
+        {category === 'JOB' ? (
+          <Link to="/jobs" className="inline-flex items-center gap-1.5 rounded-lg font-bold text-royal-700 hover:underline">
+            View All School Jobs <Icon name="arrowRight" className="h-4 w-4" />
+          </Link>
+        ) : (
+          <Link to={category ? `/updates?category=${category}` : '/updates'} className="inline-flex items-center gap-1.5 rounded-lg font-bold text-royal-700 hover:underline">
+            View All Updates <Icon name="arrowRight" className="h-4 w-4" />
+          </Link>
+        )}
       </p>
     </section>
   );

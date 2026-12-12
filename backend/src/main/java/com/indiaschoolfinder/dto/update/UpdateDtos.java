@@ -170,6 +170,16 @@ public final class UpdateDtos {
     public record SyncStatus(Instant lastCheckedAt, Instant nextCheckAt, String schedule, int sources) {
     }
 
+    /**
+     * Live counts for /updates, from the current items (never stored or estimated). {@code openJobs}: school job
+     * openings whose official dates say applications are open now (as /jobs?status=OPEN); {@code closingSoon}: those
+     * whose last date is within 14 days; {@code currentJobs} adds openings whose source gave no last date and later
+     * steps (results, schedules); {@code upcomingExams}: exams with a date still ahead.
+     */
+    public record Summary(LocalDate asOf, int newToday, int newThisWeek, int currentJobs, int openJobs, int closingSoon,
+                          int upcomingExams, int openAdmissions) {
+    }
+
     /** One source's result in one run. */
     public record SourceRow(String key, String name, String outcome, String error, long durationMs, int requests,
                             int listed, int relevant, int ignored, int created, int updated, int unchanged, int published,

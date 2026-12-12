@@ -144,12 +144,8 @@ public class NoticeService {
                 && Arrays.stream(String.valueOf(u.getClasses()).split(",\\s*")).noneMatch(c -> c.equalsIgnoreCase(f.classes()))) return false;
         if (f.session() != null && !f.session().isBlank() && !f.session().equals(u.getAcademicSession())) return false;
         if (f.status() != null && !f.status().isBlank() && !statusMatches(f.status(), u, today)) return false;
-        if (f.q() != null && !f.q().isBlank()) {
-            String q = f.q().toLowerCase(Locale.ROOT).trim();
-            String hay = (u.getTitle() + " " + Objects.toString(u.getInstitutionName(), "") + " " + Objects.toString(u.getCity(), "") + " "
-                    + Objects.toString(u.getSubjects(), "")).toLowerCase(Locale.ROOT);
-            if (!hay.contains(q)) return false;
-        }
+        // Read word by word, the way people type it ("teacher jobs in Delhi", "PGT computer science"): JobSearchQuery.
+        if (f.q() != null && !f.q().isBlank() && !com.indiaschoolfinder.notifications.opportunity.JobSearchQuery.matches(f.q(), u)) return false;
         return true;
     }
 
