@@ -102,6 +102,44 @@ class ExamContentMigrationIT extends AbstractIntegrationTest {
         assertThat(count("SELECT count(*) FROM exam_date")).isEqualTo(datesBefore + 2);
     }
 
+    private static final String V61 = "db/migration/V61__rimc_guide_2026_12_12.sql";
+
+    /** V61 on the RIMC row as it was before: the guide keys change, exam day stays, the result date and city notice come once. */
+    @Test
+    void rimcGuideUpdatesTheRowOnce() throws Exception {
+        Integer exams = jdbc.queryForObject("SELECT count(*) FROM exam WHERE slug = 'rimc'", Integer.class);
+        if (exams == null || exams < 1) {
+            mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/v1/admin/exams/import")
+                    .header("Authorization", editorToken()).contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                    .content(new ClassPathResource("seed/exams.json").getContentAsString(StandardCharsets.UTF_8)));
+        }
+        String sql = new ClassPathResource(V61).getContentAsString(StandardCharsets.UTF_8);
+        String examDay = jdbc.queryForObject("SELECT content->>'examDay' FROM exam WHERE slug = 'rimc'", String.class);
+        String verified = jdbc.queryForObject("SELECT last_verified_on::text FROM exam WHERE slug = 'rimc'", String.class);
+        jdbc.update("UPDATE exam SET content = content || '{\"fee\": \"old fee\", \"languages\": null}'::jsonb WHERE slug = 'rimc'");
+        jdbc.update("DELETE FROM exam_date d USING exam e WHERE e.id = d.exam_id AND e.slug = 'rimc' AND d.kind = 'RESULT'");
+        jdbc.update("DELETE FROM exam_notice WHERE url LIKE '%202611171769931499%'");
+        long noticesBefore = count("SELECT count(*) FROM exam_notice");
+        long datesBefore = count("SELECT count(*) FROM exam_date");
+
+        jdbc.execute(sql);
+
+        assertThat(jdbc.queryForObject("SELECT content->>'fee' FROM exam WHERE slug = 'rimc'", String.class)).contains("₹98,650");
+        assertThat(jdbc.queryForObject("SELECT content->>'languages' FROM exam WHERE slug = 'rimc'", String.class)).startsWith("English and Hindi");
+        assertThat(jdbc.queryForObject("SELECT jsonb_array_length(content->'faq') FROM exam WHERE slug = 'rimc'", Integer.class)).isEqualTo(11);
+        assertThat(jdbc.queryForObject("SELECT content->>'examDay' FROM exam WHERE slug = 'rimc'", String.class)).isEqualTo(examDay);
+        assertThat(jdbc.queryForObject("SELECT last_verified_on::text FROM exam WHERE slug = 'rimc'", String.class)).isEqualTo(verified);
+        assertThat(jdbc.queryForObject("SELECT d.starts_on || '/' || d.date_precision || '/' || d.confirmed FROM exam_date d JOIN exam e ON e.id = d.exam_id "
+                + "WHERE e.slug = 'rimc' AND d.kind = 'RESULT'", String.class)).isEqualTo("2027-02-01/MONTH/false");
+        assertThat(count("SELECT count(*) FROM exam_notice")).isEqualTo(noticesBefore + 1);
+        assertThat(count("SELECT count(*) FROM exam_date")).isEqualTo(datesBefore + 1);
+
+        // Running it again changes nothing.
+        jdbc.execute(sql);
+        assertThat(count("SELECT count(*) FROM exam_notice")).isEqualTo(noticesBefore + 1);
+        assertThat(count("SELECT count(*) FROM exam_date")).isEqualTo(datesBefore + 1);
+    }
+
     private long count(String sql) {
         Long n = jdbc.queryForObject(sql, Long.class);
         return n == null ? 0 : n;

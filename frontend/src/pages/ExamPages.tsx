@@ -33,6 +33,8 @@ const PAGE_SIZE = 12;
 
 /** Exams whose /exams/{slug} is a preparation dashboard; their guide is at /exams/{slug}/guide. */
 const PREP_PAGES: Record<string, string> = { jnvst: 'JNVST Class 6 preparation', aissee: 'AISSEE Class 6 preparation', netarhat: 'Netarhat entrance preparation' };
+/** Exams whose guide keeps /exams/{slug} and whose preparation dashboard has a route of its own. */
+const PREP_ELSEWHERE: Record<string, { to: string; label: string }> = { 'rms-cet': { to: '/exams/rms', label: 'RMS CET Class VI and IX preparation' } };
 
 const HERO_CHIP = 'chip bg-white/10 px-3 py-1.5 text-sm text-slate-100 ring-1 ring-white/15 transition hover:bg-white/20';
 const HERO_ACTION = 'btn w-full justify-start bg-white/10 text-white ring-1 ring-white/15 hover:bg-white/20';
@@ -552,9 +554,9 @@ export function ExamGuidePage() {
             <li aria-current="page" className="font-medium text-ink">{PREP_PAGES[exam.slug] ? 'Guide' : exam.shortName}</li>
           </ol>
         </nav>
-        {PREP_PAGES[exam.slug] && (
-          <Link to={`/exams/${exam.slug}`} className="card mb-6 flex flex-wrap items-center justify-between gap-3 border-brand-100 bg-brand-50/60 p-4 text-sm hover:shadow-lift">
-            <span><span className="font-semibold text-ink">{PREP_PAGES[exam.slug]}:</span> full mock tests, section quizzes and a study plan, in English and <span lang="hi">हिन्दी</span>.</span>
+        {(PREP_PAGES[exam.slug] || PREP_ELSEWHERE[exam.slug]) && (
+          <Link to={PREP_ELSEWHERE[exam.slug]?.to ?? `/exams/${exam.slug}`} className="card mb-6 flex flex-wrap items-center justify-between gap-3 border-brand-100 bg-brand-50/60 p-4 text-sm hover:shadow-lift">
+            <span><span className="font-semibold text-ink">{PREP_ELSEWHERE[exam.slug]?.label ?? PREP_PAGES[exam.slug]}:</span> full mock tests, section quizzes and a study plan, in English and <span lang="hi">हिन्दी</span>.</span>
             <span className="font-semibold text-brand-700">Open the dashboard →</span>
           </Link>
         )}

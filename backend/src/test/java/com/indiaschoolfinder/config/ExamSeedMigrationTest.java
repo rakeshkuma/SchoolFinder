@@ -35,6 +35,7 @@ class ExamSeedMigrationTest {
             "SET content = content \\|\\| '(.*?)'::jsonb,\\s*updated_at = now\\(\\)\\s*WHERE slug = '([a-z0-9-]+)';", Pattern.DOTALL);
 
     private static final String LATEST = "db/migration/V60__exam_notices_2026_12_12.sql";
+    private static final String RIMC_GUIDE = "db/migration/V61__rimc_guide_2026_12_12.sql";
 
     private final ObjectMapper json = new ObjectMapper();
 
@@ -182,6 +183,59 @@ class ExamSeedMigrationTest {
                 .contains("5 December 2026", "6 to 9 December", "10 to 12 December 2026").doesNotContain("until 2 December");
         // The list of rejected Netarhat applicants may name children: it is never linked.
         assertThat(migration).doesNotContain("rejctd");
+    }
+
+    /**
+     * V61: the RIMC guide from the RIMCEE-2026 Information Bulletin. Its content keys, result date and exam-city notice are
+     * the seed's, the numbers match the bulletin, and earlier RIMC content (V60's exam-day key) is left alone.
+     */
+    @Test
+    void rimcGuideIsTheSeeds() throws IOException {
+        JsonNode rimc = null;
+        for (JsonNode exam : json.readTree(read("seed/exams.json")).get("exams")) {
+            if (exam.get("slug").asText().equals("rimc")) rimc = exam;
+        }
+        assertThat(rimc).isNotNull();
+        String migration = read(RIMC_GUIDE);
+        Matcher m = CONTENT_ONLY.matcher(migration);
+        assertThat(m.find()).isTrue();
+        assertThat(m.group(2)).isEqualTo("rimc");
+        JsonNode patch = json.readTree(m.group(1).replace("''", "'"));
+        Set<String> keys = new HashSet<>();
+        patch.fieldNames().forEachRemaining(keys::add);
+        assertThat(keys).containsExactlyInAnyOrder("eligibility", "pattern", "syllabus", "selection", "fee", "languages",
+                "preparation", "faq", "officialLinks", "sources");
+        for (String key : keys) {
+            assertThat(patch.get(key)).as("rimc." + key).isEqualTo(rimc.get("content").get(key));
+        }
+        assertThat(m.find()).as("one content update").isFalse();
+        assertThat(replacedKeys(LATEST).get("rimc")).doesNotContainAnyElementsOf(keys);
+
+        // The bulletin's scheme: 125 + 200 + 75 = 400 marks in the written test, then a 50-mark viva-voce.
+        JsonNode written = patch.get("pattern").get(0).get("sections");
+        int marks = 0;
+        for (JsonNode s : written) marks += s.get("marks").asInt();
+        assertThat(marks).isEqualTo(400);
+        assertThat(patch.get("pattern").get(1).get("sections").get(0).get("marks").asInt()).isEqualTo(50);
+        assertThat(patch.get("eligibility").get(0).asText()).contains("2 July 2013", "1 January 2015");
+        assertThat(patch.get("fee").asText()).contains("₹98,650", "₹81,850", "₹50,000", "₹1,48,650");
+        assertThat(patch.get("faq")).hasSizeGreaterThanOrEqualTo(10);
+
+        int found = 0;
+        for (JsonNode d : rimc.get("dates")) {
+            if (d.get("kind").asText().equals("RESULT")) {
+                found++;
+                assertThat(d.get("confirmed").asBoolean()).isFalse();
+                assertThat(migration).contains("'" + d.get("label").asText() + "'", "DATE '" + d.get("startsOn").asText() + "'",
+                        "'" + d.get("precision").asText() + "'", "'" + d.get("note").asText() + "'", "'" + d.get("sourceUrl").asText() + "'");
+            }
+        }
+        assertThat(found).isEqualTo(1);
+        JsonNode city = rimc.get("notices").get(rimc.get("notices").size() - 1);
+        assertThat(city.get("url").asText()).endsWith("202611171769931499.pdf");
+        assertThat(migration).contains("'" + city.get("title").asText().replace("'", "''") + "'", "DATE '" + city.get("publishedOn").asText() + "'",
+                "'" + city.get("url").asText() + "'");
+        assertThat(migration).doesNotContain("last_verified_on");
     }
 
     private Map<String, Set<String>> replacedKeys(String path) throws IOException {
