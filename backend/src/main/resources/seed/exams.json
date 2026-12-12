@@ -924,7 +924,7 @@
           "Medical fitness and original-document verification at the allotted school.",
           "Approved New Sainik Schools fill at least 40% of seats from AISSEE merit (Category A)."
         ],
-        "fee": "AISSEE-2027 application fee: ₹850 (General / Defence / OBC-NCL), ₹700 (SC/ST), not refundable; late applications (3–6 Dec 2026) pay a ₹500 late fee. School fees differ by Sainik School — see each school’s fee structure.",
+        "fee": "AISSEE-2027 application fee: ₹850 (General / Defence / OBC-NCL), ₹700 (SC/ST), not refundable; late applications (6–9 Dec 2026) pay a ₹500 late fee. School fees differ by Sainik School — see each school’s fee structure.",
         "preparation": [
           {
             "step": "Download the current NTA bulletin",
@@ -959,7 +959,7 @@
         "faq": [
           {
             "question": "Have the AISSEE-2027 dates been announced?",
-            "answer": "Yes. NTA’s public notice of 3 November 2026 opened applications until 2 December 2026 (11:50 p.m.), with late applications and a ₹500 late fee from 3 to 6 December. The exam is on 31 January 2027 and admit cards are due on 25 January 2027.",
+            "answer": "Yes. NTA’s public notice of 3 November 2026 opened applications, and its notice of 2 December 2026 extended the last date to 5 December 2026, with late applications and a ₹500 late fee from 6 to 9 December. Corrections to the form were allowed once, from 10 to 12 December 2026 (11:50 p.m.). The exam is on 31 January 2027 and admit cards are due on 25 January 2027.",
             "guidance": false
           },
           {
@@ -1050,6 +1050,14 @@
             "url": "https://nta.ac.in/Download/Notice/Notice_20261103151121.PDF"
           },
           {
+            "label": "Extension of registration dates, 2 Dec 2026 (PDF)",
+            "url": "https://nta.ac.in/Download/Notice/Notice_20261202190130.pdf"
+          },
+          {
+            "label": "Correction window 10–12 Dec 2026, public notice (PDF)",
+            "url": "https://nta.ac.in/Download/Notice/Notice_20261210140310.pdf"
+          },
+          {
             "label": "AISSEE-2027 information bulletin (PDF)",
             "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/202611031403322790.pdf"
           },
@@ -1066,6 +1074,14 @@
           {
             "label": "NTA public notice, 3 Nov 2026 (AISSEE-2027 schedule)",
             "url": "https://nta.ac.in/Download/Notice/Notice_20261103151121.PDF"
+          },
+          {
+            "label": "Extension of registration dates, 2 Dec 2026 (PDF)",
+            "url": "https://nta.ac.in/Download/Notice/Notice_20261202190130.pdf"
+          },
+          {
+            "label": "Correction window 10–12 Dec 2026, public notice (PDF)",
+            "url": "https://nta.ac.in/Download/Notice/Notice_20261210140310.pdf"
           },
           {
             "label": "AISSEE-2026 information bulletin (PDF)",
@@ -1112,7 +1128,7 @@
         ]
       },
       "displayOrder": 20,
-      "lastVerifiedOn": "2026-11-25",
+      "lastVerifiedOn": "2026-12-12",
       "verificationStatus": "VERIFIED",
       "published": true,
       "dates": [
@@ -1177,32 +1193,32 @@
           "note": null,
           "cycle": "AISSEE-2027",
           "kind": "APPLICATION_END",
-          "label": "Last date to apply and pay the fee (11:50 p.m.)",
-          "startsOn": "2026-12-02",
+          "label": "Last date to apply (extended from 02.12.2026)",
+          "startsOn": "2026-12-05",
           "confirmed": true,
-          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261103151121.PDF"
-        },
-        {
-          "endsOn": "2026-12-06",
-          "precision": "DAY",
-          "note": null,
-          "cycle": "AISSEE-2027",
-          "kind": "LATE_APPLICATION_END",
-          "label": "Late applications with a ₹500 late fee",
-          "startsOn": "2026-12-03",
-          "confirmed": true,
-          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261103151121.PDF"
+          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261202190130.pdf"
         },
         {
           "endsOn": "2026-12-09",
           "precision": "DAY",
           "note": null,
           "cycle": "AISSEE-2027",
-          "kind": "OTHER",
-          "label": "Correction in particulars",
-          "startsOn": "2026-12-07",
+          "kind": "LATE_APPLICATION_END",
+          "label": "Late applications with a ₹500 late fee (extended from 03–06.12.2026)",
+          "startsOn": "2026-12-06",
           "confirmed": true,
-          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261103151121.PDF"
+          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261202190130.pdf"
+        },
+        {
+          "endsOn": "2026-12-12",
+          "precision": "DAY",
+          "note": null,
+          "cycle": "AISSEE-2027",
+          "kind": "OTHER",
+          "label": "Correction in particulars, once only, until 11:50 p.m. (moved from 07–09.12.2026)",
+          "startsOn": "2026-12-10",
+          "confirmed": true,
+          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261210140310.pdf"
         },
         {
           "endsOn": null,
@@ -1294,6 +1310,20 @@
           "title": "Inviting Online Application for All India Sainik Schools Entrance Examination (AISSEE) – 2027",
           "publishedOn": "2026-11-03",
           "url": "https://nta.ac.in/Download/Notice/Notice_20261103151121.PDF"
+        },
+        {
+          "cycle": "AISSEE-2027",
+          "kind": "DATE_CHANGE",
+          "title": "Extension of Registration Dates for the All India Sainik Schools Entrance Examination (AISSEE)–2027",
+          "publishedOn": "2026-12-02",
+          "url": "https://nta.ac.in/Download/Notice/Notice_20261202190130.pdf"
+        },
+        {
+          "cycle": "AISSEE-2027",
+          "kind": "OTHER",
+          "title": "Correction in the particulars of the Online Application Form of All India Sainik Schools Entrance Examination (AISSEE)-2027",
+          "publishedOn": "2026-12-10",
+          "url": "https://nta.ac.in/Download/Notice/Notice_20261210140310.pdf"
         }
       ]
     },
@@ -1470,11 +1500,12 @@
           "Read the NTA Information Bulletin for the scheme, syllabus and other details before applying, and check the NTA website for updates."
         ],
         "examDay": [
-          "The written test is pen and paper, at an NTA examination centre in one of 39 cities; your centre is on the admit card."
+          "The written test is pen and paper, at an NTA examination centre in one of 39 cities; your centre is on the admit card.",
+          "In the December 2026 test all three papers were on one day: English 10:00 a.m. – 12:00 noon, a 45-minute lunch break, Mathematics 1:00 – 2:30 p.m., a 15-minute break, and General Knowledge 3:00 – 4:00 p.m. Entry closed at 9:30 a.m., candidates could not leave before the last paper, and they brought their own lunch."
         ]
       },
       "displayOrder": 30,
-      "lastVerifiedOn": "2026-10-26",
+      "lastVerifiedOn": "2026-12-12",
       "verificationStatus": "VERIFIED",
       "published": true,
       "dates": [
@@ -1516,11 +1547,22 @@
           "precision": "DAY",
           "note": null,
           "cycle": "RIMCEE-2026",
+          "kind": "ADMIT_CARD",
+          "label": "Admit cards on the NTA RIMCEE website",
+          "startsOn": "2026-11-30",
+          "confirmed": true,
+          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261130212307.pdf"
+        },
+        {
+          "endsOn": null,
+          "precision": "DAY",
+          "note": null,
+          "cycle": "RIMCEE-2026",
           "kind": "EXAM",
-          "label": "Written examination (pen and paper, 39 cities)",
+          "label": "Written examination: English, Mathematics and General Knowledge, 10:00 a.m. – 4:00 p.m. (pen and paper)",
           "startsOn": "2026-12-06",
           "confirmed": true,
-          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20260901232135.pdf"
+          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261125175249.pdf"
         },
         {
           "endsOn": null,
@@ -1548,6 +1590,20 @@
           "title": "Inviting Online Application Form for Rashtriya Indian Military College Entrance Examination (RIMCEE) - 2026",
           "publishedOn": "2026-09-01",
           "url": "https://nta.ac.in/Download/Notice/Notice_20260901232135.pdf"
+        },
+        {
+          "cycle": "RIMCEE-2026",
+          "kind": "OTHER",
+          "title": "Important Advisory to Candidates Regarding Examination Schedule, Reporting Time, Lunch Break and Other Instructions for RIMC Entrance Examination Scheduled on 06 December 2026",
+          "publishedOn": "2026-11-25",
+          "url": "https://nta.ac.in/Download/Notice/Notice_20261125175249.pdf"
+        },
+        {
+          "cycle": "RIMCEE-2026",
+          "kind": "ADMIT_CARD",
+          "title": "Release of Admit Cards for Rashtriya Indian Military College Entrance Examination (RIMCEE) – 2026",
+          "publishedOn": "2026-11-30",
+          "url": "https://nta.ac.in/Download/Notice/Notice_20261130212307.pdf"
         }
       ]
     },
@@ -1809,7 +1865,7 @@
         "examDay": null
       },
       "displayOrder": 40,
-      "lastVerifiedOn": "2026-12-02",
+      "lastVerifiedOn": "2026-12-12",
       "verificationStatus": "VERIFIED",
       "published": true,
       "dates": [
@@ -1852,10 +1908,10 @@
           "note": null,
           "cycle": "Netarhat 2026-27",
           "kind": "EXAM",
-          "label": "Entrance examination (revised from 22.11.2026)",
+          "label": "Entrance examination in two sittings, at the five divisional headquarters (revised from 22.11.2026)",
           "startsOn": "2026-12-06",
           "confirmed": true,
-          "sourceUrl": "https://www.netarhatvidyalaya.com/master_login/dashboard/assest/file/24_09_26_dt_ext_notc_304_net_2627.pdf"
+          "sourceUrl": "https://www.netarhatvidyalaya.com/master_login/dashboard/assest/file/exam_notice_03122026.pdf"
         }
       ],
       "notices": [
@@ -1879,6 +1935,20 @@
           "title": "Advertisement no. 262: Netarhat entrance examination 2026-27 (Class 6, 100 boys)",
           "publishedOn": "2026-08-13",
           "url": "https://www.netarhatvidyalaya.com/master_login/dashboard/assest/file/140826_advt_net_2627_ntrht.pdf"
+        },
+        {
+          "cycle": "Netarhat 2026-27",
+          "kind": "OTHER",
+          "title": "Notice no. 410: last chance for applicants whose applications were rejected to send certificates issued before 08.10.2026, by 29.11.2026 (5:00 p.m.)",
+          "publishedOn": "2026-11-27",
+          "url": "https://www.netarhatvidyalaya.com/master_login/dashboard/assest/file/notice_doc_27112026.pdf"
+        },
+        {
+          "cycle": "Netarhat 2026-27",
+          "kind": "OTHER",
+          "title": "Notice no. 418: exam centres and roll-number ranges for the entrance examination on 06.12.2026 (two sittings)",
+          "publishedOn": "2026-12-03",
+          "url": "https://www.netarhatvidyalaya.com/master_login/dashboard/assest/file/exam_notice_03122026.pdf"
         }
       ]
     },
@@ -2299,7 +2369,7 @@
         "faq": [
           {
             "question": "When is RMS CET 2026?",
-            "answer": "On 13 December 2026 (Sunday). NTA conducts it as a pen-and-paper (OMR) test for admission to Class VI and Class IX in the 2027-28 session. NTA released the advance exam-city slips on 26 November 2026 and issues admit cards separately on its RMS CET website.",
+            "answer": "On 13 December 2026 (Sunday), from 2:00 p.m. to 4:30 p.m. NTA conducts it as a pen-and-paper (OMR) test for admission to Class VI and Class IX in the 2027-28 session. NTA released the admit cards on 8 December 2026 on its RMS CET website (log in with the application number and password); the exam-city slip of 26 November 2026 is not an admit card.",
             "guidance": false
           },
           {
@@ -2346,6 +2416,10 @@
             "url": "https://exams.nta.nic.in/rmscet/"
           },
           {
+            "label": "Admit card release notice (8 Dec 2026, PDF)",
+            "url": "https://nta.ac.in/Download/Notice/Notice_20261208150038.pdf"
+          },
+          {
             "label": "RMS CET-2026 information bulletin (NTA, PDF)",
             "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/10/20261015369621797.pdf"
           },
@@ -2378,17 +2452,21 @@
           {
             "label": "NTA notice, 26 Nov 2026: exam city intimation and exam date",
             "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/20261126721409967.pdf"
+          },
+          {
+            "label": "Admit card release notice (8 Dec 2026, PDF)",
+            "url": "https://nta.ac.in/Download/Notice/Notice_20261208150038.pdf"
           }
         ],
         "languages": "Class VI: English and Hindi (the English section in English). Class IX: English (the Hindi section in Hindi).",
         "applicationSteps": null,
         "examDay": [
-          "13 December 2026 (Sunday): one sitting of 150 minutes, pen and paper; answers are marked on an OMR sheet.",
-          "Take the admit card from the NTA RMS CET website; the exam-city slip is not an admit card."
+          "13 December 2026 (Sunday), 2:00 p.m. to 4:30 p.m.: one sitting of 150 minutes, pen and paper; answers are marked on an OMR sheet.",
+          "Download the admit card (released 8 December 2026) from the NTA RMS CET website with your application number and password. It is not sent by post, and the exam-city slip is not an admit card."
         ]
       },
       "displayOrder": 50,
-      "lastVerifiedOn": "2026-12-05",
+      "lastVerifiedOn": "2026-12-12",
       "verificationStatus": "VERIFIED",
       "published": true,
       "dates": [
@@ -2427,14 +2505,25 @@
         },
         {
           "cycle": "RMS-CET-2026",
+          "kind": "ADMIT_CARD",
+          "label": "Admit cards on the NTA RMS CET website",
+          "startsOn": "2026-12-08",
+          "endsOn": null,
+          "precision": "DAY",
+          "confirmed": true,
+          "note": null,
+          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261208150038.pdf"
+        },
+        {
+          "cycle": "RMS-CET-2026",
           "kind": "EXAM",
-          "label": "Entrance test (pen and paper, OMR)",
+          "label": "Entrance test, 2:00 – 4:30 p.m. (pen and paper, OMR)",
           "startsOn": "2026-12-13",
           "endsOn": null,
           "precision": "DAY",
           "confirmed": true,
           "note": null,
-          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/20261126721409967.pdf"
+          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261208150038.pdf"
         }
       ],
       "notices": [
@@ -2458,6 +2547,13 @@
           "title": "Advance Intimation of Examination City allotted to the applicants of the Rashtriya Military School Common Entrance Test (RMS CET)-2026",
           "publishedOn": "2026-11-26",
           "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/20261126721409967.pdf"
+        },
+        {
+          "cycle": "RMS-CET-2026",
+          "kind": "ADMIT_CARD",
+          "title": "Release of Admit Cards for Rashtriya Military Schools Common Entrance Test (RMSs CET)-2026",
+          "publishedOn": "2026-12-08",
+          "url": "https://nta.ac.in/Download/Notice/Notice_20261208150038.pdf"
         }
       ]
     },

@@ -55,4 +55,55 @@ class ExamContentMigrationIT extends AbstractIntegrationTest {
                     before.get("last_verified_on"));
         }
     }
+
+    private static final String V60 = "db/migration/V60__exam_notices_2026_12_12.sql";
+
+    /** V60 on rows as they were before 12 Dec 2026: dates move, notices and admit-card dates are added once, other keys stay. */
+    @Test
+    void decemberNoticesUpdateExistingRowsOnce() throws Exception {
+        Integer exams = jdbc.queryForObject("SELECT count(*) FROM exam WHERE slug IN ('aissee', 'rms-cet', 'rimc', 'netarhat')", Integer.class);
+        if (exams == null || exams < 4) {
+            mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/v1/admin/exams/import")
+                    .header("Authorization", editorToken()).contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                    .content(new ClassPathResource("seed/exams.json").getContentAsString(StandardCharsets.UTF_8)));
+        }
+        String sql = new ClassPathResource(V60).getContentAsString(StandardCharsets.UTF_8);
+        String languages = jdbc.queryForObject("SELECT content->>'languages' FROM exam WHERE slug = 'aissee'", String.class);
+        // Back to the state of early December: the first AISSEE schedule, no admit-card dates, none of the new notices.
+        jdbc.update("UPDATE exam_date d SET starts_on = DATE '2026-12-02', label = 'Last date to apply and pay the fee (11:50 p.m.)' "
+                + "FROM exam e WHERE e.id = d.exam_id AND e.slug = 'aissee' AND d.cycle = 'AISSEE-2027' AND d.kind = 'APPLICATION_END'");
+        jdbc.update("UPDATE exam_date d SET starts_on = DATE '2026-12-07', ends_on = DATE '2026-12-09', label = 'Correction in particulars' "
+                + "FROM exam e WHERE e.id = d.exam_id AND e.slug = 'aissee' AND d.cycle = 'AISSEE-2027' AND d.kind = 'OTHER' AND d.starts_on = DATE '2026-12-10'");
+        jdbc.update("DELETE FROM exam_date d USING exam e WHERE e.id = d.exam_id AND e.slug IN ('rms-cet', 'rimc') AND d.kind = 'ADMIT_CARD'");
+        jdbc.update("DELETE FROM exam_notice WHERE url LIKE '%Notice_202612%' OR url LIKE '%Notice_20261130212307%' OR url LIKE '%Notice_20261125175249%' "
+                + "OR url LIKE '%notice_doc_27112026%' OR url LIKE '%exam_notice_03122026%'");
+        jdbc.update("UPDATE exam SET content = content || '{\"fee\": \"old fee\"}'::jsonb, last_verified_on = DATE '2026-11-25' WHERE slug = 'aissee'");
+        long noticesBefore = count("SELECT count(*) FROM exam_notice");
+        long datesBefore = count("SELECT count(*) FROM exam_date");
+
+        jdbc.execute(sql);
+
+        assertThat(jdbc.queryForObject("SELECT d.starts_on::text FROM exam_date d JOIN exam e ON e.id = d.exam_id "
+                + "WHERE e.slug = 'aissee' AND d.cycle = 'AISSEE-2027' AND d.kind = 'APPLICATION_END'", String.class)).isEqualTo("2026-12-05");
+        assertThat(jdbc.queryForObject("SELECT d.starts_on || '/' || d.ends_on FROM exam_date d JOIN exam e ON e.id = d.exam_id "
+                + "WHERE e.slug = 'aissee' AND d.kind = 'OTHER' AND d.label LIKE 'Correction in particulars%'", String.class)).isEqualTo("2026-12-10/2026-12-12");
+        assertThat(jdbc.queryForObject("SELECT d.starts_on::text FROM exam_date d JOIN exam e ON e.id = d.exam_id "
+                + "WHERE e.slug = 'rms-cet' AND d.kind = 'ADMIT_CARD'", String.class)).isEqualTo("2026-12-08");
+        assertThat(jdbc.queryForObject("SELECT content->>'fee' FROM exam WHERE slug = 'aissee'", String.class)).contains("6–9 Dec 2026");
+        assertThat(jdbc.queryForObject("SELECT content->>'languages' FROM exam WHERE slug = 'aissee'", String.class)).isEqualTo(languages);
+        assertThat(jdbc.queryForObject("SELECT string_agg(last_verified_on::text, ',' ORDER BY slug) FROM exam "
+                + "WHERE slug IN ('aissee', 'rms-cet', 'rimc', 'netarhat')", String.class)).isEqualTo("2026-12-12,2026-12-12,2026-12-12,2026-12-12");
+        assertThat(count("SELECT count(*) FROM exam_notice")).isEqualTo(noticesBefore + 7);
+        assertThat(count("SELECT count(*) FROM exam_date")).isEqualTo(datesBefore + 2);
+
+        // Running it again changes nothing.
+        jdbc.execute(sql);
+        assertThat(count("SELECT count(*) FROM exam_notice")).isEqualTo(noticesBefore + 7);
+        assertThat(count("SELECT count(*) FROM exam_date")).isEqualTo(datesBefore + 2);
+    }
+
+    private long count(String sql) {
+        Long n = jdbc.queryForObject(sql, Long.class);
+        return n == null ? 0 : n;
+    }
 }

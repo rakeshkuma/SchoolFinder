@@ -7,8 +7,12 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -30,6 +34,8 @@ class ExamSeedMigrationTest {
     private static final Pattern CONTENT_ONLY = Pattern.compile(
             "SET content = content \\|\\| '(.*?)'::jsonb,\\s*updated_at = now\\(\\)\\s*WHERE slug = '([a-z0-9-]+)';", Pattern.DOTALL);
 
+    private static final String LATEST = "db/migration/V60__exam_notices_2026_12_12.sql";
+
     private final ObjectMapper json = new ObjectMapper();
 
     @Test
@@ -40,6 +46,8 @@ class ExamSeedMigrationTest {
             seed.put(exam.get("slug").asText(), exam.get("content"));
             verified.put(exam.get("slug").asText(), exam.get("lastVerifiedOn").asText());
         }
+        // A key a later migration replaces again (V60: AISSEE's fee, FAQ and links) is checked against that migration instead.
+        Map<String, Set<String>> later = replacedKeys(LATEST);
         Matcher m = UPDATE.matcher(read(MIGRATION));
         int updates = 0;
         while (m.find()) {
@@ -47,9 +55,15 @@ class ExamSeedMigrationTest {
             String slug = m.group(3);
             JsonNode patch = json.readTree(m.group(1).replace("''", "'"));
             assertThat(seed).containsKey(slug);
-            assertThat(m.group(2)).as("last_verified_on of " + slug).isEqualTo(verified.get(slug));
-            patch.fieldNames().forEachRemaining(key ->
-                    assertThat(patch.get(key)).as(slug + "." + key).isEqualTo(seed.get(slug).get(key)));
+            if (!later.containsKey(slug)) {
+                assertThat(m.group(2)).as("last_verified_on of " + slug).isEqualTo(verified.get(slug));
+            }
+            Set<String> replacedLater = later.getOrDefault(slug, Set.of());
+            patch.fieldNames().forEachRemaining(key -> {
+                if (!replacedLater.contains(key)) {
+                    assertThat(patch.get(key)).as(slug + "." + key).isEqualTo(seed.get(slug).get(key));
+                }
+            });
         }
         assertThat(updates).isEqualTo(2);
     }
@@ -86,7 +100,8 @@ class ExamSeedMigrationTest {
         Matcher m = UPDATE.matcher(migration);
         assertThat(m.find()).isTrue();
         assertThat(m.group(3)).isEqualTo("netarhat");
-        assertThat(m.group(2)).isEqualTo(netarhat.get("lastVerifiedOn").asText());
+        // V60 checked Netarhat again on 12 Dec 2026 and moved last_verified_on on; V58's own date stays as it was.
+        assertThat(m.group(2)).isEqualTo("2026-12-02");
         JsonNode content = netarhat.get("content");
         JsonNode patch = json.readTree(m.group(1).replace("''", "'"));
         patch.fieldNames().forEachRemaining(key -> assertThat(patch.get(key)).as(key).isEqualTo(content.get(key)));
@@ -112,6 +127,72 @@ class ExamSeedMigrationTest {
         String migration = read(MIGRATION);
         assertThat(migration).contains("born 01.04.2015 to 31.03.2017", "born 01.04.2012 to 31.03.2014", "2 December 2026")
                 .doesNotContain("31.03.2026", "Not as of 25 October 2026", "AISSEE-2026 application fee");
+    }
+
+    /**
+     * V60: the notices of 25 Nov – 10 Dec 2026 for AISSEE, RMS CET, RIMC and Netarhat. Its content keys, verification dates,
+     * changed dates and new notices are the seed's, so a fresh install and the live site say the same.
+     */
+    @Test
+    void decemberNoticesAreTheSeeds() throws IOException {
+        Map<String, JsonNode> exams = new HashMap<>();
+        for (JsonNode exam : json.readTree(read("seed/exams.json")).get("exams")) {
+            exams.put(exam.get("slug").asText(), exam);
+        }
+        String migration = read(LATEST);
+        Matcher m = UPDATE.matcher(migration);
+        List<String> updated = new ArrayList<>();
+        while (m.find()) {
+            String slug = m.group(3);
+            updated.add(slug);
+            JsonNode exam = exams.get(slug);
+            assertThat(m.group(2)).as("last_verified_on of " + slug).isEqualTo(exam.get("lastVerifiedOn").asText()).isEqualTo("2026-12-12");
+            JsonNode patch = json.readTree(m.group(1).replace("''", "'"));
+            patch.fieldNames().forEachRemaining(key -> assertThat(patch.get(key)).as(slug + "." + key).isEqualTo(exam.get("content").get(key)));
+        }
+        assertThat(updated).containsExactly("aissee", "rms-cet", "rimc");
+        assertThat(migration).containsPattern("SET last_verified_on = DATE '2026-12-12',\\s*updated_at = now\\(\\)\\s*WHERE slug = 'netarhat';");
+        assertThat(exams.get("netarhat").get("lastVerifiedOn").asText()).isEqualTo("2026-12-12");
+
+        List<String> sources = List.of("Notice_20261202190130", "Notice_20261210140310", "Notice_20261208150038",
+                "Notice_20261130212307", "Notice_20261125175249", "notice_doc_27112026", "exam_notice_03122026");
+        int notices = 0;
+        int dates = 0;
+        for (String slug : List.of("aissee", "rms-cet", "rimc", "netarhat")) {
+            for (JsonNode n : exams.get(slug).get("notices")) {
+                if (sources.stream().anyMatch(n.get("url").asText()::contains)) {
+                    notices++;
+                    assertThat(migration).contains("'" + n.get("title").asText().replace("'", "''") + "'", "'" + n.get("url").asText() + "'",
+                            "DATE '" + n.get("publishedOn").asText() + "'", "'" + n.get("kind").asText() + "'");
+                }
+            }
+            for (JsonNode d : exams.get(slug).get("dates")) {
+                if (sources.stream().anyMatch(d.get("sourceUrl").asText()::contains)) {
+                    dates++;
+                    assertThat(migration).contains("'" + d.get("label").asText() + "'", "DATE '" + d.get("startsOn").asText() + "'");
+                    if (!d.get("endsOn").isNull()) {
+                        assertThat(migration).contains("DATE '" + d.get("endsOn").asText() + "'");
+                    }
+                }
+            }
+        }
+        assertThat(notices).isEqualTo(7);
+        assertThat(dates).isEqualTo(8);
+        assertThat(exams.get("aissee").get("content").get("faq").get(0).get("answer").asText())
+                .contains("5 December 2026", "6 to 9 December", "10 to 12 December 2026").doesNotContain("until 2 December");
+        // The list of rejected Netarhat applicants may name children: it is never linked.
+        assertThat(migration).doesNotContain("rejctd");
+    }
+
+    private Map<String, Set<String>> replacedKeys(String path) throws IOException {
+        Map<String, Set<String>> keys = new HashMap<>();
+        Matcher m = UPDATE.matcher(read(path));
+        while (m.find()) {
+            Set<String> names = new HashSet<>();
+            json.readTree(m.group(1).replace("''", "'")).fieldNames().forEachRemaining(names::add);
+            keys.put(m.group(3), names);
+        }
+        return keys;
     }
 
     private static String read(String path) throws IOException {
