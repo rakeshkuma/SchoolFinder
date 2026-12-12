@@ -62,7 +62,9 @@ duplicate rules as `build.mjs` (against every question in practice.json, the `-1
 - Set 3 (`olympiad-class{3,4,5}-{subject}-3`), Classes III–V: `set3.mjs` (maths), `set3b.mjs` (science, English,
   reasoning, `FIGURES3`) and the top-up `set3c.mjs`. Built and deployed 12 Dec 2026 (53017fd): 118 questions in 12 sets.
 - Set 3, Classes VI–VIII: `set3d.mjs` (maths, science), `set3e.mjs` (English, reasoning, `FIGURES3E`) and the top-up
-  `set3f.mjs`. Built 12 Dec 2026: 108 questions in 12 sets.
+  `set3f.mjs`. Built and deployed 12 Dec 2026 (0a431cb): 108 questions in 12 sets.
+- Set 3, Classes I, II, IX and X: `set3g.mjs` (maths, science), `set3h.mjs` (English, reasoning, `FIGURES3H`) and the
+  top-up `set3i.mjs`. Built 12 Dec 2026: 176 questions in 16 sets. This completes set 3 for Classes I–X.
 
 **Deployed sets must come out byte-identical.** The live database never changes a set it already holds, so a rerun has
 to reproduce them exactly. The builder therefore runs its batches (`buildBatch`) in the order they were deployed, on one

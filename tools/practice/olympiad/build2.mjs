@@ -28,6 +28,9 @@ import { SCIENCE3C, ENGLISH3C, REASONING3C } from './set3c.mjs';
 import { MATHS3D, SCIENCE3D } from './set3d.mjs';
 import { ENGLISH3E, REASONING3E, FIGURES3E } from './set3e.mjs';
 import { MATHS3F, SCIENCE3F, ENGLISH3F } from './set3f.mjs';
+import { MATHS3G, SCIENCE3G } from './set3g.mjs';
+import { ENGLISH3H, REASONING3H, FIGURES3H } from './set3h.mjs';
+import { SCIENCE3I, ENGLISH3I, REASONING3I } from './set3i.mjs';
 
 const args = process.argv.slice(2);
 const file = args[0];
@@ -220,7 +223,8 @@ function buildBatch(set, classes, src, orders) {
 //   1. set 2, Classes III–VIII (d95c9d5);
 //   2. set 2, Classes I, II, IX, X (set2c.mjs + set2d.mjs, 1ce6f30);
 //   3. set 3, Classes III–V (set3.mjs + set3b.mjs, topped up by set3c.mjs; 53017fd);
-//   4. set 3, Classes VI–VIII (set3d.mjs + set3e.mjs, topped up by set3f.mjs).
+//   4. set 3, Classes VI–VIII (set3d.mjs + set3e.mjs, topped up by set3f.mjs; 0a431cb);
+//   5. set 3, Classes I, II, IX, X (set3g.mjs + set3h.mjs, topped up by set3i.mjs).
 const FIRST = classesOf(MATHS2, SCIENCE2, ENGLISH2, REASONING2);
 const LATER = classesOf(MATHS2C, SCIENCE2C, ENGLISH2C, REASONING2C);
 if (LATER.some((n) => FIRST.includes(n))) throw new Error('set2c.mjs repeats a class that the first batch already builds');
@@ -232,6 +236,8 @@ buildBatch(3, classesOf(MATHS3, SCIENCE3, ENGLISH3, REASONING3),
   { maths: [MATHS3], science: [SCIENCE3, SCIENCE3C], english: [ENGLISH3, ENGLISH3C], reasoning: [REASONING3, REASONING3C], figures: [FIGURES3] }, [6, 7, 8, 9]);
 buildBatch(3, classesOf(MATHS3D, SCIENCE3D, ENGLISH3E, REASONING3E),
   { maths: [MATHS3D, MATHS3F], science: [SCIENCE3D, SCIENCE3F], english: [ENGLISH3E, ENGLISH3F], reasoning: [REASONING3E], figures: [FIGURES3E] }, [6, 7, 8, 9]);
+buildBatch(3, classesOf(MATHS3G, SCIENCE3G, ENGLISH3H, REASONING3H),
+  { maths: [MATHS3G], science: [SCIENCE3G, SCIENCE3I], english: [ENGLISH3H, ENGLISH3I], reasoning: [REASONING3H, REASONING3I], figures: [FIGURES3H] }, [6, 7, 8, 9]);
 const CLASSES = [...new Set(sets.map((s) => ROMAN.indexOf(s.level.replace('Class ', ''))))];
 
 // --- write ----------------------------------------------------------------------------------------------------------
