@@ -86,7 +86,15 @@ id schooldhundo >/dev/null 2>&1 || sudo useradd --system --home /opt/schooldhund
 sudo install -d -o schooldhundo -g schooldhundo /opt/schooldhundo
 sudo chgrp schooldhundo "$ENV_FILE" /etc/schooldhundo
 sudo install -o schooldhundo -g schooldhundo -m 640 "$UPLOAD/app.jar" /opt/schooldhundo/app.jar
-sudo tee /etc/systemd/system/schooldhundo.service >/dev/null <<'EOF'
+# Java memory follows the server: the 1 GB micro server keeps a small heap, serial GC and a light JIT; a server with
+# 4 GB or more (the free Ampere A1) gets a 2 GB heap, G1 and the full JIT.
+mem_mb=$(awk '/MemTotal/ {print int($2/1024)}' /proc/meminfo)
+if [ "$mem_mb" -ge 3500 ]; then
+  JAVA_OPTS="-Xms512m -Xmx2g -XX:MaxMetaspaceSize=300m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError"
+else
+  JAVA_OPTS="-Xms128m -Xmx400m -XX:MaxMetaspaceSize=200m -Xss512k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:+ExitOnOutOfMemoryError"
+fi
+sudo tee /etc/systemd/system/schooldhundo.service >/dev/null <<EOF
 [Unit]
 Description=SchoolDhundo backend (Spring Boot)
 After=network-online.target
@@ -96,8 +104,7 @@ Wants=network-online.target
 User=schooldhundo
 WorkingDirectory=/opt/schooldhundo
 EnvironmentFile=/etc/schooldhundo/backend.env
-# Sized for a 1 GB server: small heap, serial GC, JIT kept light.
-ExecStart=/usr/bin/java -Xms128m -Xmx400m -XX:MaxMetaspaceSize=200m -Xss512k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:+ExitOnOutOfMemoryError -jar /opt/schooldhundo/app.jar
+ExecStart=/usr/bin/java $JAVA_OPTS -jar /opt/schooldhundo/app.jar
 Restart=always
 RestartSec=10
 TimeoutStartSec=300
