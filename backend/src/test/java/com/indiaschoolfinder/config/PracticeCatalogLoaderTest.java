@@ -60,6 +60,32 @@ class PracticeCatalogLoaderTest {
         verify(practice, never()).importSets(any());
     }
 
+    /**
+     * Every slug the release lists in app.exams.practice-add-missing is in the seed file and passes the import rules: a
+     * misspelt slug would otherwise be skipped without a word and the set would never go live.
+     */
+    @Test
+    void everyListedSetOfTheReleaseIsInTheSeedAndValid() throws Exception {
+        java.util.Properties config = new java.util.Properties();
+        try (var in = getClass().getResourceAsStream("/application.properties")) {
+            config.load(in);
+        }
+        List<String> listed = java.util.Arrays.stream(config.getProperty("app.exams.practice-add-missing").split(","))
+                .map(String::trim).filter(s -> !s.isEmpty()).toList();
+        assertThat(listed).contains("olympiad-class3-maths-2", "olympiad-class8-reasoning-2");
+        properties.getExams().setPracticeAddMissing(listed);
+        when(repository.count()).thenReturn(300L);
+        when(repository.findBySlug(anyString())).thenReturn(Optional.empty());
+
+        loader().run(null);
+
+        ArgumentCaptor<PracticeImportRequest> imported = ArgumentCaptor.forClass(PracticeImportRequest.class);
+        verify(practice).importSets(imported.capture());
+        assertThat(imported.getValue().sets()).extracting(PracticeImportRequest.SetRecord::slug)
+                .containsExactlyInAnyOrderElementsOf(listed);
+        assertThat(Validation.buildDefaultValidatorFactory().getValidator().validate(imported.getValue())).isEmpty();
+    }
+
     @Test
     void respectsTheSeedSwitch() throws Exception {
         properties.getExams().setSeedOnEmpty(false);

@@ -256,9 +256,10 @@ public class SeoHeadService {
      * The Olympiad page lives at {@link OlympiadPages#PATH}, with a page for each class. It used to be the practice
      * centre filtered to Olympiads (/exams/practice?category=OLYMPIAD, with class=5 for a class); that old address is
      * still served, described as the page it stands for (whose canonical link it then carries), and the app moves
-     * visitors on to the new address.
+     * visitors on to the new address. "olympiad exam" is searched 40,500 times a month in India (Ubersuggest, 12 Dec
+     * 2026), so the title says "Olympiad Exam Preparation"; the page's own heading stays "Olympiad Preparation & Practice".
      */
-    static final String OLYMPIAD_TITLE = "Olympiad Preparation & Practice: Classes 1 to 10";
+    static final String OLYMPIAD_TITLE = "Olympiad Exam Preparation: Free Practice, Classes 1 to 10";
     static final String OLYMPIAD_DESCRIPTION = "Free class-wise Olympiad practice for Classes 1 to 10: original Maths, Science, English, "
             + "reasoning and IOQM-style questions, mock tests and explained answers.";
     private static final Pattern OLYMPIAD_CLASS = Pattern.compile("^" + OlympiadPages.PATH + "/class-(\\d{1,2})$");
@@ -1592,8 +1593,10 @@ public class SeoHeadService {
             case "aissee" -> {
                 // Searched as "aissee 2027", "aissee class 6", "aissee mock test" (Ubersuggest, India, 2026-11-16) and
                 // "aissee mock test class 9" (320 a month, difficulty 11, no practice page in the results; 2026-12-05).
-                // Class 9 is the same page at ?class=9 (one canonical address).
-                title = "AISSEE 2027 Mock Test for Class 6 and 9: Free Practice";
+                // Class 9 is the same page at ?class=9 (one canonical address). Search Console, 28 days to 12 Dec 2026: the
+                // page's impressions came mostly from "sainik school mock test …" queries ("… class 6 with answers" at
+                // position 9, "mock test for sainik school class 6 2027" at 10), so the title names Sainik School too.
+                title = "AISSEE 2027 Sainik School Mock Test: Class 6 and 9, Free";
                 // The number of mocks is counted from the published sets, so the description follows the bank.
                 List<com.indiaschoolfinder.dto.practice.PracticeSetSummaryDto> sets = practiceService.list("aissee", null);
                 int six = PrepCounts.of(sets, "aissee-class6-").mocks(), nine = PrepCounts.of(sets, "aissee-class9-").mocks();

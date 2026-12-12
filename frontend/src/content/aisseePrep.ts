@@ -212,7 +212,7 @@ export const AISSEE_PREP: PrepConfig = {
   level: LEVEL,
   setPrefix: 'aissee-class6-',
   coverage: true,
-  docTitle: 'AISSEE 2027 Mock Test for Class 6 and 9: Free Practice',
+  docTitle: 'AISSEE 2027 Sainik School Mock Test: Class 6 and 9, Free',
   breadcrumb: 'AISSEE',
   firstMock: 'aissee-class6-mock-1',
   T,

@@ -1,6 +1,11 @@
 // Builds the class-wise Olympiad practice sets (Classes I–X) from the question files in this folder and writes them
-// into practice.json. It owns only the sets whose slug starts with "olympiad-class"; every other set, including the
-// older "olympiad-maths-class5-1", is left byte-for-byte unchanged (checked before writing).
+// into practice.json. It owns only the first sets, olympiad-class{N}-{subject}-1; every other set, including the older
+// "olympiad-maths-class5-1" and the later sets that build2.mjs owns (olympiad-class{N}-{subject}-2 and on), is left
+// byte-for-byte unchanged (checked before writing).
+//
+// Frozen since December 2026: the "-1" sets are live and have attempts, and later JNVST sets now use some of the figure
+// questions this builder generated, so a rerun stops at "could not make a new … figure question". Add new questions
+// through build2.mjs (set 2 and on) instead of rerunning this file.
 //
 // Usage: node tools/practice/olympiad/build.mjs backend/src/main/resources/seed/practice.json [--import-file out.json]
 //   --import-file also writes just the new sets, in the admin import format, for loading into a running server.
@@ -29,6 +34,10 @@ const importFile = args.includes('--import-file') ? args[args.indexOf('--import-
 const here = dirname(fileURLToPath(import.meta.url));
 
 const OWN = 'olympiad-class';
+/** The slugs this builder owns: the first set of each class and subject. */
+const owned = (slug) => /^olympiad-class\d{1,2}-[a-z-]+-1$/.test(slug);
+/** Sets built later by build2.mjs from questions already checked against these; not compared again. */
+const later = (slug) => slug.startsWith(OWN) && !owned(slug);
 const REVIEWED = '2026-11-16';
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 const DIFF = { E: 'EASY', M: 'MEDIUM', H: 'HARD' };
@@ -37,7 +46,7 @@ const r = rng(20261116);
 
 const raw = readFileSync(file, 'utf8');
 const data = JSON.parse(raw);
-const others = data.sets.filter((s) => !s.slug.startsWith(OWN));
+const others = data.sets.filter((s) => !owned(s.slug));
 const othersBefore = JSON.stringify(others);
 
 // --- duplicate detection -------------------------------------------------------------------------------------------
@@ -52,7 +61,7 @@ const figKey = (q) => (q.figure ? JSON.stringify([q.figure, (q.optionFigures ?? 
 const bank = [];
 const remember = (where, q) => bank.push({ where, prompt: norm(q.prompt), shape: shape(q.prompt), words: words(q.prompt), options: new Set(q.options.map(norm)),
   key: norm(q.options[q.answer]), fig: figKey(q) });
-for (const s of others) for (const q of s.content.questions) remember(`${s.slug}/${q.id}`, q);
+for (const s of others) if (!later(s.slug)) for (const q of s.content.questions) remember(`${s.slug}/${q.id}`, q);
 const existingCount = bank.length;
 const common = (a, b) => [...a].filter((x) => b.has(x)).length;
 
@@ -258,13 +267,14 @@ for (const s of sets) {
     ids.add(q.id);
   }
 }
-if (JSON.stringify(data.sets.filter((s) => !s.slug.startsWith(OWN))) !== othersBefore) throw new Error('another set changed');
-const before = data.sets.filter((s) => s.slug.startsWith(OWN)).map((s) => s.slug);
+if (JSON.stringify(data.sets.filter((s) => !owned(s.slug))) !== othersBefore) throw new Error('another set changed');
+const before = data.sets.filter((s) => owned(s.slug)).map((s) => s.slug);
 data.sets = [...others, ...sets];
-// The seed loader imports the whole file at once, and an import holds at most 200 sets (PracticeImportRequest).
-if (data.sets.length > 200) throw new Error(`practice.json would hold ${data.sets.length} sets; one import accepts at most 200`);
+// The first start-up on an empty database imports the whole file at once; one import holds at most 500 sets
+// (PracticeImportRequest).
+if (data.sets.length > 500) throw new Error(`practice.json would hold ${data.sets.length} sets; one import accepts at most 500`);
 writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
-if (JSON.stringify(JSON.parse(readFileSync(file, 'utf8')).sets.filter((s) => !s.slug.startsWith(OWN))) !== othersBefore) throw new Error('other sets were altered on write');
+if (JSON.stringify(JSON.parse(readFileSync(file, 'utf8')).sets.filter((s) => !owned(s.slug))) !== othersBefore) throw new Error('other sets were altered on write');
 if (importFile) writeFileSync(importFile, JSON.stringify({ sets }, null, 2) + '\n');
 
 // --- report --------------------------------------------------------------------------------------------------------

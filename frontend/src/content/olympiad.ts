@@ -34,7 +34,7 @@ export const olympiadSetHeading = (slug: string, level: string | null | undefine
 
 export const OLYMPIAD_TITLE = 'Olympiad Preparation & Practice';
 /** The same title and description as the server's head for this page (SeoHeadService.OLYMPIAD_TITLE). */
-export const OLYMPIAD_DOC_TITLE = 'Olympiad Preparation & Practice: Classes 1 to 10';
+export const OLYMPIAD_DOC_TITLE = 'Olympiad Exam Preparation: Free Practice, Classes 1 to 10';
 export const OLYMPIAD_DESCRIPTION = 'Free class-wise Olympiad practice for Classes 1 to 10: original Maths, Science, English, '
   + 'reasoning and IOQM-style questions, mock tests and explained answers.';
 export const OLYMPIAD_SUBTITLE = 'Prepare smarter with class-wise Olympiad questions, topic practice, mock tests and detailed explanations.';

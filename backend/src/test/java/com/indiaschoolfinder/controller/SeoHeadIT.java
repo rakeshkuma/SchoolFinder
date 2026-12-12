@@ -182,7 +182,7 @@ class SeoHeadIT extends AbstractIntegrationTest {
         }
         // /exams/olympiad is a page of its own: its own title, description and canonical address.
         assertThat(head("/exams/olympiad"))
-                .contains("<title>Olympiad Preparation &amp; Practice: Classes 1 to 10</title>")
+                .contains("<title>Olympiad Exam Preparation: Free Practice, Classes 1 to 10</title>")
                 .contains("href=\"http://localhost/exams/olympiad\"")
                 .contains("IOQM-style").contains("\"@type\":\"BreadcrumbList\"")
                 .doesNotContain("noindex");
@@ -210,7 +210,7 @@ class SeoHeadIT extends AbstractIntegrationTest {
         // The old address (the practice centre filtered to Olympiads) stands for the new one, whose canonical link it
         // carries; the app moves visitors on.
         assertThat(head("/exams/practice?category=OLYMPIAD")).contains("href=\"http://localhost/exams/olympiad\"")
-                .contains("<title>Olympiad Preparation &amp; Practice: Classes 1 to 10</title>").doesNotContain("noindex");
+                .contains("<title>Olympiad Exam Preparation: Free Practice, Classes 1 to 10</title>").doesNotContain("noindex");
         assertThat(head("/exams/practice?category=OLYMPIAD&class=5")).contains("href=\"http://localhost/exams/olympiad/class-5\"");
         // The practice centre, and its other filters, keep the practice centre's head.
         assertThat(head("/exams/practice")).contains("href=\"http://localhost/exams/practice\"").doesNotContain("olympiad\"");
@@ -316,7 +316,7 @@ class SeoHeadIT extends AbstractIntegrationTest {
             assertThat(head("/exams/jnvst/guide")).contains("\"dateModified\":\"" + checked + "\"");
             assertThat(guideBody).contains("Checked against these sources on <time datetime=\"" + checked + "\">");
         }
-        assertThat(head("/exams/aissee")).contains("<title>AISSEE 2027 Mock Test for Class 6 and 9: Free Practice</title>")
+        assertThat(head("/exams/aissee")).contains("<title>AISSEE 2027 Sainik School Mock Test: Class 6 and 9, Free</title>")
                 .contains("10 for Class 6 in English and Hindi, 10 for Class 9")
                 .contains("href=\"http://localhost/exams/aissee\"").doesNotContain("noindex");
         assertThat(head("/exams/aissee/guide")).contains("AISSEE 2027: exam date, registration, eligibility, syllabus")
