@@ -657,6 +657,8 @@ export interface Sitting {
   home?: { to: string; label: string };
   /** Filters added to follow-up practice links from the result (retry, weak topics), e.g. an Olympiad class. */
   scope?: Record<string, string>;
+  /** What the sitting covers, sent with quiz_start and quiz_complete: a category, class level, subject or mock kind. */
+  context?: QuizContext;
   /** A challenge: already started and timed by the server, which also scores it; it has no intro or retake. */
   challenge?: {
     slug: string;
@@ -666,6 +668,16 @@ export interface Sitting {
     pointsNote: string;
     submit: (answers: Record<string, number>) => Promise<ChallengeSubmitted>;
   };
+}
+
+/** Analytics context of a sitting. Only page-level filters chosen from fixed lists, never anything a student typed. */
+export interface QuizContext { category?: string; level?: string; section?: string; mock?: string }
+
+/** The context of a practice session, from its address; the values are cut to the platform's own short codes. */
+export function sessionContext(params: URLSearchParams): QuizContext {
+  const pick = (key: string, ok: RegExp) => { const v = params.get(key); return v && ok.test(v) ? v : undefined; };
+  return { category: pick('category', /^[A-Z_]{2,30}$/), level: pick('level', /^Class [IVX]{1,4}$/),
+    section: pick('section', /^[A-Za-z &-]{2,40}$/), mock: pick('mock', /^[a-z0-9_-]{2,30}$/) };
 }
 
 export function PracticeTestPage() {
@@ -685,6 +697,7 @@ export function PracticeTestPage() {
       bankId: (id) => `${set.slug}/${id}`,
       guestScore: (answers) => practiceService.score(set.slug, answers),
       ...(set.category === 'OLYMPIAD' ? { home: olympiadHome(set.level), scope: { category: 'OLYMPIAD', level: set.level } } : {}),
+      context: { category: set.category ?? undefined, level: set.level ?? undefined },
     };
   }, [state.data]);
   if (state.error instanceof ApiError && state.error.status === 404) return <NotFoundPage />;
@@ -781,6 +794,7 @@ export function PracticeSessionPage() {
       guestScore: (answers) => practiceService.scoreSession(ids, answers),
       ...(params.get('category') === 'OLYMPIAD'
         ? { home: olympiadHome(params.get('level')), scope: { category: 'OLYMPIAD', ...(params.get('level') ? { level: params.get('level')! } : {}) } } : {}),
+      context: sessionContext(params),
     };
   }, [state.data, params, location.key, timer]);
 
@@ -930,7 +944,8 @@ export function Player({ sitting }: { sitting: Sitting }) {
     setEndsAt(sitting.challenge?.deadline ?? (from ? from.endsAt : sitting.minutes ? Date.now() + sitting.minutes * 60_000 : null));
     setSaved(null);
     setPhase('test');
-    track('quiz_start', { mode: sitting.mode, set_slug: sitting.setSlug ?? undefined, exam_slug: sitting.examSlug ?? undefined, resumed: !!from });
+    track('quiz_start', { mode: sitting.mode, set_slug: sitting.setSlug ?? undefined, exam_slug: sitting.examSlug ?? undefined, resumed: !!from,
+      ...sitting.context });
   };
   // A challenge's rules were on its page and its clock is already running, so it opens straight on the first question.
   useEffect(() => {
@@ -999,7 +1014,7 @@ export function Player({ sitting }: { sitting: Sitting }) {
       setResult({ score: { ...score, questions: score.questions.map((r) => ({ ...r, id: own.get(r.id) ?? r.id })) }, seconds, saved,
         points, input });
       track('quiz_complete', { mode: sitting.mode, set_slug: sitting.setSlug ?? undefined, exam_slug: sitting.examSlug ?? undefined,
-        questions: questions.length, seconds });
+        questions: questions.length, seconds, ...sitting.context });
       setPhase('result');
       window.scrollTo({ top: 0 });
     } catch (e) {
