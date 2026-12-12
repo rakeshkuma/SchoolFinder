@@ -11,6 +11,7 @@ import {
   TRACKS, leaderboardService, useGuestToken, type LeaderboardPage as Board, type LeaderboardParams,
   type LeaderboardPeriod, type LeaderboardRow,
 } from '../services/participantApi';
+import { OLYMPIAD_PATH, olympiadClassPath } from '../content/olympiad';
 import { examService, locationService, practiceService } from '../services/publicApi';
 import type { PracticeSetSummary } from '../types/api';
 import { track } from '../utils/analytics';
@@ -30,6 +31,21 @@ const SCOPES: { key: string; label: string; params: Partial<LeaderboardParams>; 
 ];
 
 const SIZES = [10, 50, 100];
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+/** The separate Olympiad leaderboard's own address; like every leaderboard it is kept out of search results. */
+export const OLYMPIAD_LEADERBOARD_PATH = '/exams/leaderboard/olympiad';
+
+/** ?class=5 on the Olympiad leaderboard: a class from 1 to 12, else 0 (all classes). */
+export function olympiadClassParam(value: string | null): number {
+  const n = Number(value);
+  return Number.isInteger(n) && n >= 1 && n <= 12 && String(n) === value ? n : 0;
+}
+
+/** "Class V" to 5; 0 for anything else. */
+export function classNumber(level: string | null | undefined): number {
+  const m = /^Class ([IVX]+)$/.exec(level ?? '');
+  return m ? Math.max(0, ROMAN.indexOf(m[1])) : 0;
+}
 /** Below this many students a percentile says more about chance than about the student, so it is not shown. */
 export const PERCENTILE_MIN = 20;
 
@@ -110,14 +126,18 @@ export function improvement(recent: number[] | undefined): number | null {
  * attempt. Every filter is in the address, so a view can be shared. Students who are not publicly listed keep their
  * place but show as "Private learner".
  */
-export function LeaderboardPage() {
-  useDocumentTitle('Practice leaderboard: free mock test ranks');
+export function LeaderboardPage({ olympiad = false }: { olympiad?: boolean } = {}) {
+  useDocumentTitle(olympiad ? 'Olympiad leaderboard: class-wise practice ranks' : 'Practice leaderboard: free mock test ranks');
   const [sp, setSp] = useSearchParams();
   const { status } = useMember();
   const token = useGuestToken();
   const period = (PERIODS.some(([p]) => p === sp.get('period')) ? sp.get('period') : 'ALL') as LeaderboardPeriod;
   const exam = sp.get('exam') ?? '';
-  const scope = scopeFor(sp.get('scope'), exam);
+  const cls = olympiad ? olympiadClassParam(sp.get('class')) : 0;
+  const level = cls ? `Class ${ROMAN[cls]}` : '';
+  const scope = olympiad
+    ? { ...scopeFor('olympiad', ''), prep: cls ? olympiadClassPath(cls) : OLYMPIAD_PATH }
+    : scopeFor(sp.get('scope'), exam);
   const section = sp.get('section') ?? '';
   const state = sp.get('state') ?? '';
   const trackCode = sp.get('track') ?? '';
@@ -127,18 +147,20 @@ export function LeaderboardPage() {
   const page = Math.max(0, Number(sp.get('page')) || 0);
   const [search, setSearch] = useState(q);
   // An exam outside the presets (from an exam guide's link) is ranked on its own and named in the menu.
-  const otherExam = !!exam && !SCOPES.some((s) => s.key === exam) && !sp.get('scope');
+  const otherExam = !olympiad && !!exam && !SCOPES.some((s) => s.key === exam) && !sp.get('scope');
   const exams = useApi(() => examService.all(), [], otherExam);
   const examName = exams.data?.find((e) => e.slug === exam)?.shortName;
   const examOfView = scope.params.exam ?? (otherExam ? exam : '');
-  const sets = useApi(() => (examOfView ? practiceService.list(examOfView) : Promise.resolve([] as PracticeSetSummary[])), [examOfView]);
+  const sets = useApi(() => (examOfView ? practiceService.list(examOfView)
+    : olympiad && level ? practiceService.list().then((all) => all.filter((s) => s.category === 'OLYMPIAD' && s.level === level))
+      : Promise.resolve([] as PracticeSetSummary[])), [examOfView, olympiad, level]);
   const testSet = test ? sets.data?.find((s) => s.slug === test) : undefined;
   const testView = !!test;
 
   const params: LeaderboardParams = testView
     ? { period, test, state: state || undefined, track: trackCode || undefined, q: q || undefined, page, size }
     : {
-      period, ...scope.params, ...(exam && !scope.params.exam && !scope.key ? { exam } : {}), section: section || undefined,
+      period, ...scope.params, ...(exam && !scope.params.exam && !scope.key ? { exam } : {}), level: level || undefined, section: section || undefined,
       state: state || undefined, track: trackCode || undefined, q: q || undefined, page, size,
     };
   const board = useApi(() => leaderboardService.get(params), [JSON.stringify(params), status, token]);
@@ -147,10 +169,13 @@ export function LeaderboardPage() {
   const stateName = useMemo(() => new Map((states.data ?? []).map((s) => [s.code, s.name])), [states.data]);
   const subjects = useMemo(() => {
     const counts = new Map<string, number>();
-    (bank.data?.questions ?? []).filter((x) => !examOfView || x.examSlug === examOfView)
+    (bank.data?.questions ?? []).filter((x) => (olympiad ? x.category === 'OLYMPIAD' && (!level || x.level === level) : !examOfView || x.examSlug === examOfView))
       .forEach((x) => counts.set(x.section, (counts.get(x.section) ?? 0) + 1));
     return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-  }, [bank.data, examOfView]);
+  }, [bank.data, examOfView, olympiad, level]);
+  /** Classes that have Olympiad questions, for the class menu (counted from the bank, never typed in). */
+  const classes = useMemo(() => [...new Set((bank.data?.questions ?? []).filter((x) => x.category === 'OLYMPIAD')
+    .map((x) => classNumber(x.level)).filter((n) => n > 0))].sort((a, b) => a - b), [bank.data]);
   const mocks = (sets.data ?? []).filter((s) => s.kind === 'MOCK');
   const quizzes = (sets.data ?? []).filter((s) => s.kind === 'QUIZ');
 
@@ -158,8 +183,8 @@ export function LeaderboardPage() {
   useEffect(() => {
     if (viewed.current) return;
     viewed.current = true;
-    track('leaderboard_view', { scope: scope.key || 'all', test_view: testView });
-  }, [scope.key, testView]);
+    track('leaderboard_view', { scope: olympiad ? 'olympiad_page' : scope.key || 'all', test_view: testView, ...(olympiad ? { level: level || 'all' } : {}) });
+  }, [scope.key, testView, olympiad, level]);
 
   const update = (changes: Record<string, string | null>, keepPage = false) => {
     const next = new URLSearchParams(sp);
@@ -176,10 +201,13 @@ export function LeaderboardPage() {
 
   return (
     <>
-      <ArenaHero data={data} testView={testView} period={PERIODS.find(([p]) => p === period)?.[1] ?? 'All time'}>
+      <ArenaHero data={data} testView={testView} period={PERIODS.find(([p]) => p === period)?.[1] ?? 'All time'} olympiad={olympiad} level={level}>
         <div className="flex flex-wrap gap-2">
-          <Link to="/exams/practice/session?mode=DAILY&timer=1" className="btn-accent">Take today’s quiz</Link>
-          {prep && <Link to={prep} className="btn bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20">{scope.label.replace(/ \(.*\)$/, '')} mock tests</Link>}
+          {olympiad
+            ? <Link to={scope.prep ?? OLYMPIAD_PATH} className="btn-accent">{level ? `Practise ${level} Olympiad` : 'Start Olympiad practice'}</Link>
+            : <Link to="/exams/practice/session?mode=DAILY&timer=1" className="btn-accent">Take today’s quiz</Link>}
+          {olympiad && <Link to="/exams/leaderboard" className="btn bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20">All-exam leaderboard</Link>}
+          {!olympiad && prep && <Link to={prep} className="btn bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20">{scope.label.replace(/ \(.*\)$/, '')} mock tests</Link>}
           <Link to="/exams/achievements" className="btn bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20"><Icon name="trophy" className="h-4 w-4" /> Badges</Link>
           <Link to="/exams/practice" className="btn bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20">Practice centre</Link>
         </div>
@@ -195,6 +223,16 @@ export function LeaderboardPage() {
             ))}
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {olympiad ? (
+              <label className="block text-sm">
+                <span className="label">Class</span>
+                <select className="input" value={cls ? String(cls) : ''} onChange={(e) => update({ class: e.target.value || null, test: null, section: null })}>
+                  <option value="">All classes</option>
+                  {classes.map((n) => <option key={n} value={n}>Class {ROMAN[n]}</option>)}
+                  {cls > 0 && !classes.includes(cls) && <option value={cls}>Class {ROMAN[cls]}</option>}
+                </select>
+              </label>
+            ) : (
             <label className="block text-sm">
               <span className="label">Ranking</span>
               <select className="input" value={otherExam ? `exam:${exam}` : scope.key}
@@ -205,11 +243,12 @@ export function LeaderboardPage() {
                 {otherExam && <option value={`exam:${exam}`}>{examName ?? exam} (this exam)</option>}
               </select>
             </label>
-            {examOfView ? (
+            )}
+            {examOfView || (olympiad && level) ? (
               <label className="block text-sm">
                 <span className="label">Test</span>
                 <select className="input" value={test} onChange={(e) => update({ test: e.target.value || null, section: null })}>
-                  <option value="">All tests (points)</option>
+                  <option value="">{olympiad ? 'All Olympiad tests (points)' : 'All tests (points)'}</option>
                   {mocks.length > 0 && (
                     <optgroup label="Full mock tests">
                       {mocks.map((s) => <option key={s.slug} value={s.slug}>{s.title}</option>)}
@@ -261,6 +300,11 @@ export function LeaderboardPage() {
               ))}
             </div>
           </div>
+          {!olympiad && scope.key === 'olympiad' && (
+            <p className="text-xs text-slate-600">
+              Want one class at a time? <Link to={OLYMPIAD_LEADERBOARD_PATH} className="link font-semibold">Open the class-wise Olympiad leaderboard →</Link>
+            </p>
+          )}
           {testView && (
             <p className="text-xs text-slate-600">
               {testSet ? <><strong className="text-ink">{testSet.title}</strong> · {testSet.questionCount} questions · </> : null}
@@ -279,8 +323,11 @@ export function LeaderboardPage() {
                 {testView
                   ? <>Finish the test, timed, with at least half the questions answered, and your score is ranked here.{' '}
                     <Link to={`/exams/practice/${test}`} className="link">Take the test →</Link></>
-                  : <>Be the first: every practice test and the daily quiz earn points.{' '}
-                    <Link to="/exams/practice/session?mode=DAILY&timer=1" className="link">Take today’s quiz →</Link></>}
+                  : olympiad
+                    ? <>Be the first: every Olympiad practice question you get right earns points.{' '}
+                      <Link to={scope.prep ?? OLYMPIAD_PATH} className="link">{level ? `Practise ${level} →` : 'Start Olympiad practice →'}</Link></>
+                    : <>Be the first: every practice test and the daily quiz earn points.{' '}
+                      <Link to="/exams/practice/session?mode=DAILY&timer=1" className="link">Take today’s quiz →</Link></>}
               </EmptyState>
             ) : (
               <>
@@ -319,6 +366,9 @@ export function LeaderboardPage() {
               Under-18s are shown only if they state that a parent or guardian agrees. You can switch to private, or delete your
               results, at any time from <Link to="/exams/practice/progress" className="link">your progress page</Link>.</li>
             <li>Browser tests cannot rule out every kind of help; unusual results are reviewed.</li>
+            {olympiad && <li>The Olympiad leaderboard counts points from SchoolDhundo’s own Olympiad practice questions, which are
+              original and not taken from any Olympiad paper. A class ranking counts only that class’s questions. It is a practice
+              ranking, not a result or ranking of SOF or any other Olympiad organiser.</li>}
           </ul>
         </details>
       </div>
@@ -536,7 +586,9 @@ function MyRankCard({ data, joined, stateName, testView }: { data: Board; joined
 }
 
 /** The page header: what the board is, the live numbers of this view, and where to go next. */
-function ArenaHero({ data, testView, period, children }: { data: Board | null; testView: boolean; period: string; children: React.ReactNode }) {
+function ArenaHero({ data, testView, period, olympiad = false, level = '', children }: {
+  data: Board | null; testView: boolean; period: string; olympiad?: boolean; level?: string; children: React.ReactNode;
+}) {
   const leader = data?.rows.find((r) => r.rank === 1);
   const climb = data ? Math.max(0, ...data.rows.map((r) => r.movement ?? 0)) : 0;
   const sharpest = data ? Math.max(-1, ...data.rows.map((r) => r.accuracy ?? -1)) : -1;
@@ -552,12 +604,18 @@ function ArenaHero({ data, testView, period, children }: { data: Board | null; t
       <div className="container-page relative grid gap-8 py-10 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:py-14">
         <div className="min-w-0">
           <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-accent-300 ring-1 ring-white/15">
-            <Icon name="trophy" className="h-4 w-4" /> Practice centre · {period}
+            <Icon name="trophy" className="h-4 w-4" /> {olympiad ? 'Olympiad practice' : 'Practice centre'} · {period}
           </p>
-          <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl">Leaderboard</h1>
+          <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl">
+            {olympiad ? (level ? `${level} Olympiad leaderboard` : 'Olympiad leaderboard') : 'Leaderboard'}
+          </h1>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-200">
-            Free mock tests and practice, ranked. Points for every question you get right the first time, or one test ranked by
-            your best complete score. Nicknames only.
+            {olympiad
+              ? <>Class-wise ranks from free Olympiad practice in Maths, Science, English and Logical Reasoning. Points for every
+                question you get right the first time, or one test ranked by your best complete score. Nicknames only; a practice
+                ranking, not an official Olympiad result.</>
+              : <>Free mock tests and practice, ranked. Points for every question you get right the first time, or one test ranked by
+                your best complete score. Nicknames only.</>}
           </p>
           <div className="mt-6">{children}</div>
         </div>
@@ -676,4 +734,9 @@ function BoardSkeleton() {
       ))}
     </div>
   );
+}
+
+/** The separate Olympiad leaderboard, at {@link OLYMPIAD_LEADERBOARD_PATH}: Olympiad points only, class by class. */
+export function OlympiadLeaderboardPage() {
+  return <LeaderboardPage olympiad />;
 }

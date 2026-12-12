@@ -27,7 +27,7 @@ export function roundedCount(n: number): string {
  * The home page's opening: the promise, the school search (with the same suggestions as the directory) and four ways
  * in. Counts appear only once the server has answered; until then each stat says what it opens, never a made-up number.
  */
-export function HomeHero({ schools, practiceSets }: { schools: number | null; practiceSets: number | null }) {
+export function HomeHero({ schools, practiceSets, questions = null }: { schools: number | null; practiceSets: number | null; questions?: number | null }) {
   const navigate = useNavigate();
   const [q, setQ] = useState('');
   const latest = useRef<SearchSuggestions | null>(null);
@@ -65,8 +65,10 @@ export function HomeHero({ schools, practiceSets }: { schools: number | null; pr
     { to: '/admissions', icon: 'file', tone: 'bg-sky-50 text-sky-600', title: 'Admissions', sub: 'Latest updates', label: 'Admissions: latest updates' },
     {
       to: '/exams/practice', icon: 'target', tone: 'bg-violet-50 text-violet-600',
-      title: 'Mock Tests', sub: practiceSets ? `${practiceSets} practice sets` : 'Exam preparation',
-      label: practiceSets ? `Mock tests: ${practiceSets} practice sets` : 'Mock tests and exam preparation',
+      title: 'Mock Tests',
+      sub: questions ? `${roundedCount(questions)} questions` : practiceSets ? `${practiceSets} practice sets` : 'Exam preparation',
+      label: questions ? `Mock tests: ${questions.toLocaleString('en-IN')} practice questions`
+        : practiceSets ? `Mock tests: ${practiceSets} practice sets` : 'Mock tests and exam preparation',
     },
   ];
 

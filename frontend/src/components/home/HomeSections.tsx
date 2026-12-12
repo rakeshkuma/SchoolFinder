@@ -251,7 +251,13 @@ export function TrendingNow({ updates, posts }: { updates: UpdateItem[]; posts: 
 
 /* ------------------------------------------------------------------ Popular exam preparation */
 
-export interface PracticeCounts { byExam: Record<string, { sets: number; questions: number }>; sets: number; questions: number }
+export interface PracticeCounts {
+  byExam: Record<string, { sets: number; questions: number }>;
+  sets: number;
+  questions: number;
+  /** Olympiad sets and questions, with questions per class number ("5"); absent in a copy remembered before it was counted. */
+  olympiad?: { sets: number; questions: number; byClass: Record<string, number> };
+}
 
 const EXAMS: { slug: string; name: string; tag: string; to: string; text: string; image: HomeImageId; icon: IconName; accent: string; tagTone: string; button: string; action: string }[] = [
   {
@@ -265,9 +271,19 @@ const EXAMS: { slug: string; name: string; tag: string; to: string; text: string
     accent: 'bg-flame-600', tagTone: 'bg-amber-50 text-amber-800', button: 'bg-flame-700 hover:bg-flame-800', action: 'Start Preparation',
   },
   {
+    slug: 'rms-cet', name: 'RMS CET', tag: 'Military Schools', to: '/exams/rms', image: 'cadets-ceremony', icon: 'flag',
+    text: 'Rashtriya Military School entrance practice for Class 6 and Class 9, with mock tests in the exam’s pattern.',
+    accent: 'bg-sky-700', tagTone: 'bg-sky-50 text-sky-800', button: 'bg-sky-700 hover:bg-sky-800', action: 'Start Preparation',
+  },
+  {
     slug: 'netarhat', name: 'Netarhat', tag: 'Entrance Prep', to: '/exams/netarhat', image: 'netarhat', icon: 'tree',
     text: 'Syllabus, exam pattern, dates, practice sets and full mock tests for the Netarhat entrance exam.',
     accent: 'bg-emerald-600', tagTone: 'bg-emerald-50 text-emerald-800', button: 'bg-emerald-700 hover:bg-emerald-800', action: 'Start Preparation',
+  },
+  {
+    slug: 'olympiad', name: 'Olympiads', tag: 'Class-wise', to: '/exams/olympiad', image: 'calculator', icon: 'trophy',
+    text: 'Maths, Science, English and Logical Reasoning practice for each class, with timed mocks and a daily challenge.',
+    accent: 'bg-rose-600', tagTone: 'bg-rose-50 text-rose-700', button: 'bg-rose-600 hover:bg-rose-700', action: 'Practise by Class',
   },
   {
     slug: '*', name: 'Mock Tests & Daily Quiz', tag: 'All Exams', to: '/exams/practice', image: 'computer-lab', icon: 'target',
@@ -284,19 +300,37 @@ export function prepFlag(prep: UpdateItem[], slug: string): 'New' | 'Updated' | 
   return null;
 }
 
+/** "40 practice sets · 1,415 questions" for an exam card; null when there is nothing (or nothing counted yet). */
+export function prepCountLine(counts: PracticeCounts | null, slug: string): string | null {
+  if (!counts) return null;
+  const c = slug === '*' ? { sets: counts.sets, questions: counts.questions } : slug === 'olympiad' ? counts.olympiad : counts.byExam[slug];
+  if (!c || c.sets === 0) return null;
+  return `${c.sets} practice ${c.sets === 1 ? 'set' : 'sets'} · ${c.questions.toLocaleString('en-IN')} questions`;
+}
+
+/** The classes with Olympiad questions, in order, with how many each has. */
+export function olympiadClasses(counts: PracticeCounts | null): [number, number][] {
+  return Object.entries(counts?.olympiad?.byClass ?? {}).map(([n, q]) => [Number(n), q] as [number, number])
+    .filter(([n, q]) => Number.isInteger(n) && n > 0 && q > 0).sort((a, b) => a[0] - b[0]);
+}
+
+const COMPETE: { to: string; icon: IconName; title: string; text: string; tone: string }[] = [
+  { to: '/exams/practice/session?mode=DAILY&timer=1', icon: 'sun', title: 'Daily quiz', text: 'A fresh timed quiz every day', tone: 'bg-amber-50 text-amber-600' },
+  { to: '/exams/leaderboard', icon: 'crown', title: 'Leaderboard', text: 'All India ranks by exam and state', tone: 'bg-violet-50 text-violet-600' },
+  { to: '/exams/practice/progress', icon: 'barsUp', title: 'Your progress', text: 'Scores, weak topics and revision', tone: 'bg-emerald-50 text-emerald-600' },
+];
+
 export function HomeExamPrep({ counts, prep }: { counts: PracticeCounts | null; prep: UpdateItem[] }) {
-  const countLine = (slug: string) => {
-    if (!counts) return null;
-    const c = slug === '*' ? { sets: counts.sets, questions: counts.questions } : counts.byExam[slug];
-    if (!c || c.sets === 0) return null;
-    return `${c.sets} practice ${c.sets === 1 ? 'set' : 'sets'} · ${c.questions.toLocaleString('en-IN')} questions`;
-  };
+  const countLine = (slug: string) => prepCountLine(counts, slug);
+  const classes = olympiadClasses(counts);
   return (
     <section aria-labelledby="prep-heading" className={SECTION}>
-      <SectionHead id="prep-heading" title="Popular Exam Preparation"
-        sub="Study material, practice sets and mock tests for top school entrance exams."
+      <SectionHead id="prep-heading" title="Exam Preparation & Olympiad Practice"
+        sub={counts && counts.questions > 0
+          ? `Free original practice for school entrance exams and Olympiads: ${counts.questions.toLocaleString('en-IN')} questions in ${counts.sets} sets, every answer explained.`
+          : 'Free practice sets, mock tests and a daily quiz for school entrance exams and Olympiads.'}
         action={<MoreLink to="/exams">All entrance exams</MoreLink>} />
-      <ul className={`mt-6 ${RAIL} xl:grid-cols-4`}>
+      <ul className={`mt-6 ${RAIL} lg:grid-cols-3`}>
         {EXAMS.map((e) => {
           const flag = prepFlag(prep, e.slug);
           const line = countLine(e.slug);
@@ -325,6 +359,45 @@ export function HomeExamPrep({ counts, prep }: { counts: PracticeCounts | null; 
             </li>
           );
         })}
+      </ul>
+      {classes.length > 0 && (
+        <div className="mt-6 overflow-hidden rounded-2xl bg-gradient-to-r from-navy via-royal-800 to-violet-900 p-5 text-white shadow-[0_18px_40px_-26px_rgba(15,37,87,0.8)] sm:p-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="min-w-0">
+              <h3 className="font-display text-xl font-extrabold text-white">Olympiad practice by class</h3>
+              <p className="mt-1 text-sm text-blue-100">Original questions written by SchoolDhundo, not past papers. Pick a class to start.</p>
+            </div>
+            <Link to="/exams/leaderboard/olympiad" className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-sm font-bold ring-1 ring-white/20 transition hover:bg-white/20">
+              <Icon name="trophy" className="h-4 w-4 text-amber-300" /> Olympiad leaderboard
+            </Link>
+          </div>
+          <ul aria-label="Olympiad practice by class" className="mt-4 flex flex-wrap gap-2">
+            {classes.map(([n, q]) => (
+              <li key={n}>
+                <Link to={`/exams/olympiad/class-${n}`} aria-label={`Class ${n} Olympiad practice: ${q.toLocaleString('en-IN')} questions`}
+                  className="flex w-[4.4rem] flex-col items-center rounded-xl bg-white/10 py-2 ring-1 ring-white/15 transition hover:bg-white/20">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-200">Class</span>
+                  <span className="font-display text-xl font-extrabold leading-tight">{n}</span>
+                  <span className="text-[10.5px] tabular-nums text-blue-100">{q.toLocaleString('en-IN')} q</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <ul aria-label="Practise every day" className="mt-4 grid gap-3 sm:grid-cols-3">
+        {COMPETE.map((c) => (
+          <li key={c.to}>
+            <Link to={c.to} className={`group flex items-center gap-3 p-4 ${CARD} transition hover:ring-royal-300`}>
+              <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${c.tone}`}><Icon name={c.icon} className="h-5 w-5" /></span>
+              <span className="min-w-0 leading-tight">
+                <span className="block font-display font-extrabold text-navy group-hover:text-royal-700">{c.title}</span>
+                <span className="block text-[13px] text-slate-600">{c.text}</span>
+              </span>
+              <Icon name="chevronRight" className="ml-auto h-4 w-4 shrink-0 text-slate-400 group-hover:text-royal-600" />
+            </Link>
+          </li>
+        ))}
       </ul>
     </section>
   );

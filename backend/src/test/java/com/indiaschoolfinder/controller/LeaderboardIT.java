@@ -120,6 +120,32 @@ class LeaderboardIT extends AbstractIntegrationTest {
     }
 
     @Test
+    void ranksOlympiadStudentsClassByClass() throws Exception {
+        String asha = join("Asha Star", "BR", "ADULT", true);
+        String ravi = join("Ravi Kumar", "UP", "ADULT", true);
+        take(asha, setIds("olympiad-class5-maths-2").subList(0, 3), 3); // 30 Olympiad points, all from Class V
+        take(ravi, setIds("olympiad-class6-maths-2").subList(0, 2), 2); // 20 Olympiad points, all from Class VI
+        take(ravi, jnvst(0, 2), 2);                                    // entrance points: not Olympiad, not a class
+
+        mockMvc.perform(get("/api/v1/leaderboard").param("category", "OLYMPIAD"))
+                .andExpect(jsonPath("$.participants").value(2))
+                .andExpect(jsonPath("$.rows[0].nickname").value("Asha S."));
+        mockMvc.perform(get("/api/v1/leaderboard").param("category", "OLYMPIAD").param("level", "Class V"))
+                .andExpect(jsonPath("$.participants").value(1))
+                .andExpect(jsonPath("$.rows[0].nickname").value("Asha S."))
+                .andExpect(jsonPath("$.rows[0].points").value(30))
+                .andExpect(jsonPath("$.rows[0].tests").value(1));
+        mockMvc.perform(get("/api/v1/leaderboard").param("category", "OLYMPIAD").param("level", "Class VI"))
+                .andExpect(jsonPath("$.participants").value(1))
+                .andExpect(jsonPath("$.rows[0].nickname").value("Ravi K."))
+                .andExpect(jsonPath("$.rows[0].points").value(20));
+        mockMvc.perform(get("/api/v1/leaderboard").param("category", "OLYMPIAD").param("level", "Class X"))
+                .andExpect(jsonPath("$.participants").value(0));
+        mockMvc.perform(get("/api/v1/leaderboard").param("level", "Class XIII")).andExpect(status().isBadRequest());
+        mockMvc.perform(get("/api/v1/leaderboard").param("level", "5")).andExpect(status().isBadRequest());
+    }
+
+    @Test
     void ranksByPointsThenAccuracyThenWhoGotThereFirstAndHidesPrivateStudents() throws Exception {
         String asha = join("Asha Star", "BR", "ADULT", true);
         String esha = join("Esha Bright", "BR", "ADULT", true);

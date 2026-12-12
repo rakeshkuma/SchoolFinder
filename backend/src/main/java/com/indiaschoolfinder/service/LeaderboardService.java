@@ -319,6 +319,10 @@ public class LeaderboardService {
         if (f.category() != null) { scope.append(" AND l.category = :category"); params.addValue("category", f.category()); }
         if (f.section() != null) { scope.append(" AND l.section = :section"); params.addValue("section", f.section()); }
         if (f.daily()) scope.append(" AND l.source = 'DAILY'");
+        if (f.level() != null) {
+            scope.append(" AND l.set_slug IN (SELECT s.slug FROM practice_set s WHERE s.level = :level)");
+            params.addValue("level", f.level());
+        }
         boolean scoped = !scope.isEmpty();
         StringBuilder who = new StringBuilder();
         appendWho(f, params, who);

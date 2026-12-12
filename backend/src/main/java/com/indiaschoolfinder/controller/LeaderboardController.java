@@ -42,7 +42,7 @@ public class LeaderboardController {
     @Operation(summary = "Ranked students by practice points",
             description = "Filters combine: period (TODAY, WEEK, MONTH, ALL), exam, category (ENTRANCE, SCHOOL, OLYMPIAD, "
                     + "COMPETITIVE), section (subject), daily (daily quiz only), state, city (students who show it), track "
-                    + "and q (nickname search). test (a practice set's slug) ranks that one test by each student's best complete attempt "
+                    + "and q (nickname search). level (\"Class V\") counts only points from that class's practice sets. test (a practice set's slug) ranks that one test by each student's best complete attempt "
                     + "(marks, then accuracy, then the earlier submission) instead of points. 'me' is filled for a signed-in member or a guest sending X-Participant-Token.")
     @GetMapping("/api/v1/leaderboard")
     public LeaderboardDtos.Page leaderboard(
@@ -58,11 +58,12 @@ public class LeaderboardController {
             @RequestParam(required = false) @Pattern(regexp = "[A-Z0-9_]{2,40}") String track,
             @RequestParam(required = false) @Size(max = 24) String q,
             @RequestParam(required = false) @Pattern(regexp = "[a-z0-9]+(-[a-z0-9]+)*") @Size(max = 80) String test,
+            @RequestParam(required = false) @Pattern(regexp = "Class (I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)") String level,
             @RequestParam(defaultValue = "0") @Min(0) @Max(10000) int page,
             @RequestParam(defaultValue = "50") @Min(1) @Max(100) int size) {
         Long me = participants.find(member == null ? null : member.accountId(), token);
         return leaderboard.page(new LeaderboardDtos.Filter(period, exam, category, blankToNull(section), daily, state,
-                blankToNull(city), track, blankToNull(q), test), page, size, me);
+                blankToNull(city), track, blankToNull(q), test, level), page, size, me);
     }
 
     private static String blankToNull(String s) {

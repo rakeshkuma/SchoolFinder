@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  PERCENTILE_MIN, RISING_STAR, durationText, shareOfLeader, gapToNext, improvement, marksText, movementText, scopeFor, tagsFor, topPercent,
+  PERCENTILE_MIN, RISING_STAR, classNumber, durationText, olympiadClassParam, shareOfLeader, gapToNext, improvement, marksText, movementText,
+  scopeFor, tagsFor, topPercent,
 } from './LeaderboardPage';
 import type { LeaderboardRow } from '../services/participantApi';
 
@@ -81,5 +82,24 @@ describe('rank movement, tags and trend', () => {
     expect(improvement([80, 70])).toBe(-10);
     expect(improvement([90])).toBeNull();
     expect(improvement(undefined)).toBeNull();
+  });
+});
+
+describe('Olympiad leaderboard classes', () => {
+  it('reads ?class= as a whole class from 1 to 12 and ignores anything else', () => {
+    expect(olympiadClassParam('5')).toBe(5);
+    expect(olympiadClassParam('12')).toBe(12);
+    for (const bad of [null, '', '0', '13', '5.5', ' 5', '05', 'V', 'class-5']) expect(olympiadClassParam(bad)).toBe(0);
+  });
+  it('turns a set level into its class number', () => {
+    expect(classNumber('Class V')).toBe(5);
+    expect(classNumber('Class X')).toBe(10);
+    expect(classNumber('Class XII')).toBe(12);
+    expect(classNumber('Class 5')).toBe(0);
+    expect(classNumber(null)).toBe(0);
+    expect(classNumber('Class XX')).toBe(0);
+  });
+  it('ranks the Olympiad category on its page', () => {
+    expect(scopeFor('olympiad', '').params).toEqual({ category: 'OLYMPIAD' });
   });
 });

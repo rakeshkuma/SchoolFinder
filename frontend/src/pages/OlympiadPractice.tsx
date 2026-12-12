@@ -193,6 +193,11 @@ export function OlympiadPractice({ sets, setsError, bank, bankError, onRetry, po
             <aside className="space-y-4 lg:sticky lg:top-24 lg:h-fit">
               <YourOlympiadPractice bank={olympiad} cls={cls} />
               {pointsNote}
+              <Link to={cls ? `/exams/leaderboard/olympiad?class=${cls}` : '/exams/leaderboard/olympiad'}
+                className="card flex items-center gap-3 p-4 text-sm font-semibold text-ink hover:border-brand-300">
+                <Icon name="trophy" className="h-5 w-5 text-flame-600" />
+                <span>{cls ? `Class ${ROMAN[cls]} Olympiad leaderboard` : 'Olympiad leaderboard, class by class'} →</span>
+              </Link>
             </aside>
           </div>
         )}

@@ -1681,8 +1681,23 @@ public class SeoBodyService {
         List<Object[]> related = set.getExamSlug() != null ? practiceSets.findPublishedOutlineByExam(set.getExamSlug())
                 : practiceSets.findPublishedOutlineByCategory(set.getCategory());
         java.util.stream.Stream<Object[]> rest = related.stream().filter(s -> !set.getSlug().equals(s[0]));
-        if (olympiadClass > 0) rest = rest.sorted(Comparator.comparingInt((Object[] s) -> relatedRank(set.getSlug(), olympiadClass, s)));
-        List<Object[]> others = rest.limit(12).toList();
+        List<Object[]> others;
+        if (olympiadClass > 0) {
+            // The class's own sets first, but two places are kept for the same subject in the nearest classes, so a class
+            // with many sets still links to its neighbours.
+            Comparator<Object[]> byRank = Comparator.comparingInt((Object[] s) -> relatedRank(set.getSlug(), olympiadClass, s));
+            List<Object[]> ranked = rest.sorted(byRank).toList();
+            List<Object[]> near = ranked.stream().filter(s -> {
+                int r = relatedRank(set.getSlug(), olympiadClass, s);
+                return r > 0 && r < 100;
+            }).limit(2).toList();
+            List<Object[]> picked = new java.util.ArrayList<>(ranked.stream().filter(s -> !near.contains(s)).limit(12 - near.size()).toList());
+            picked.addAll(near);
+            picked.sort(byRank);
+            others = picked;
+        } else {
+            others = rest.limit(12).toList();
+        }
         if (!others.isEmpty()) {
             h.append("<h2>More practice</h2><ul class=\"pr-list\">");
             others.forEach(s -> h.append(link("/exams/practice/" + s[0], olympiadSetName(s))));

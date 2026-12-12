@@ -20,18 +20,31 @@ import type { PracticeSetSummary } from '../types/api';
  */
 export const REFRESH_MS = 15 * 60_000;
 
-/** Practice sets per exam, kept small for the browser's remembered copy (the full list is about 50 KB). */
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+
+/**
+ * Practice sets per exam, and Olympiad questions per class, kept small for the browser's remembered copy (the full list
+ * is about 50 KB). Every number on the home page's practice section comes from here, so none is ever typed in.
+ */
 export function countPractice(sets: PracticeSetSummary[]): PracticeCounts {
   const byExam: PracticeCounts['byExam'] = {};
+  const olympiad: NonNullable<PracticeCounts['olympiad']> = { sets: 0, questions: 0, byClass: {} };
   let questions = 0;
   for (const s of sets) {
     questions += s.questionCount;
+    if (s.category === 'OLYMPIAD') {
+      olympiad.sets += 1;
+      olympiad.questions += s.questionCount;
+      const m = /^Class ([IVX]+)$/.exec(s.level ?? '');
+      const n = m ? ROMAN.indexOf(m[1]) : -1;
+      if (n > 0) olympiad.byClass[n] = (olympiad.byClass[n] ?? 0) + s.questionCount;
+    }
     if (!s.examSlug) continue;
     const c = (byExam[s.examSlug] ??= { sets: 0, questions: 0 });
     c.sets += 1;
     c.questions += s.questionCount;
   }
-  return { byExam, sets: sets.length, questions };
+  return { byExam, sets: sets.length, questions, olympiad };
 }
 
 export function HomePage() {
@@ -59,7 +72,7 @@ export function HomePage() {
 
   return (
     <div className="bg-[linear-gradient(180deg,#f6f8ff_0%,#ffffff_28%,#f8f7ff_100%)]">
-      <HomeHero schools={stats.data?.activeSchools ?? null} practiceSets={practice.data?.sets ?? null} />
+      <HomeHero schools={stats.data?.activeSchools ?? null} practiceSets={practice.data?.sets ?? null} questions={practice.data?.questions ?? null} />
       <LiveTicker state={feed} />
       <HomeUpdates all={feed} refresh={tick} sync={sync.data} />
       <ExploreCategories />

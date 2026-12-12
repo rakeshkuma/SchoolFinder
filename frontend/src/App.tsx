@@ -60,6 +60,7 @@ const PracticePaperPage = page(() => import('./pages/PracticePaperPage'), 'Pract
 const PracticeSessionPage = page(() => import('./pages/PracticePages'), 'PracticeSessionPage');
 const PracticeProgressPage = page(() => import('./pages/PracticeProgressPage'), 'PracticeProgressPage');
 const LeaderboardPage = page(() => import('./pages/LeaderboardPage'), 'LeaderboardPage');
+const OlympiadLeaderboardPage = page(() => import('./pages/LeaderboardPage'), 'OlympiadLeaderboardPage');
 const AchievementsPage = page(() => import('./pages/AchievementsPage'), 'AchievementsPage');
 const ChallengesPage = page(() => import('./pages/ChallengePages'), 'ChallengesPage');
 const ChallengeDetailPage = page(() => import('./pages/ChallengePages'), 'ChallengeDetailPage');
@@ -224,6 +225,7 @@ export default function App() {
               <Route path="exams/practice/session" element={<PracticeSessionPage />} />
               <Route path="exams/practice/progress" element={<PracticeProgressPage />} />
               <Route path="exams/leaderboard" element={<LeaderboardPage />} />
+              <Route path="exams/leaderboard/olympiad" element={<OlympiadLeaderboardPage />} />
               <Route path="exams/achievements" element={<AchievementsPage />} />
               <Route path="exams/challenges" element={<ChallengesPage />} />
               <Route path="exams/challenges/:slug" element={<ChallengeDetailPage />} />

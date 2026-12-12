@@ -125,6 +125,8 @@ export interface LeaderboardParams {
   q?: string;
   /** one practice set's slug: rank that test by each student's best complete attempt instead of points */
   test?: string;
+  /** "Class V": only points from that class's practice sets (the class-wise Olympiad leaderboard) */
+  level?: string;
   page?: number;
   size?: number;
 }

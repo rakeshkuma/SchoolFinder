@@ -14,14 +14,20 @@ public final class LeaderboardDtos {
      * Which points count and who is compared. All null/false: every point, all of India. {@code daily}: only the daily
      * quiz. State, city and track narrow the participants; city matches only students who chose to show it.
      * {@code test}: one practice set's own ranking (each student's best complete, unflagged attempt, by marks) instead
-     * of points.
+     * of points. {@code level}: only points from questions of that class's practice sets ("Class V"), so an Olympiad
+     * ranking can be class-wise.
      */
     public record Filter(Period period, String exam, String category, String section, boolean daily, String state,
-                         String city, String track, String q, String test) {
+                         String city, String track, String q, String test, String level) {
 
         public Filter(Period period, String exam, String category, String section, boolean daily, String state,
                       String city, String track, String q) {
-            this(period, exam, category, section, daily, state, city, track, q, null);
+            this(period, exam, category, section, daily, state, city, track, q, null, null);
+        }
+
+        public Filter(Period period, String exam, String category, String section, boolean daily, String state,
+                      String city, String track, String q, String test) {
+            this(period, exam, category, section, daily, state, city, track, q, test, null);
         }
     }
 
