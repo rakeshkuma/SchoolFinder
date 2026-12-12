@@ -52,7 +52,7 @@ class RegistrySourceAdapterTest {
     void theRegistryFileIsCleanAndComplete() {
         assertThat(REGISTRY.problems()).isEmpty();
         List<OfficialSourceAdapter> all = REGISTRY.adapters();
-        assertThat(all).filteredOn(a -> a.family() == null).hasSize(15);
+        assertThat(all).filteredOn(a -> a.family() == null).hasSize(24);
         assertThat(all).filteredOn(a -> a.family() != null).hasSize(1107);
         Set<String> keys = new HashSet<>();
         for (OfficialSourceAdapter a : all) {
@@ -218,6 +218,52 @@ class RegistrySourceAdapterTest {
                 .isEqualTo("https://www.sainikschoolkorukonda.org/wp-content/uploads/2026/11/Final-Result-for-the-Post-of-TGT-Social-Science-on-Regular-Basis.pdf");
         assertThat(l.notices()).allMatch(n -> n.reviewNote() == null);
         assertThat(korukonda.autoPublish()).isTrue();
+    }
+
+    /** Air Force and Army Public School feeds (saved 12 Dec 2026): adverts kept, staff lists, tenders and forms for pupils left out. */
+    private static SourceListing defenceSchoolFeed(String key, String fixture) throws Exception {
+        RegistrySourceAdapter a = source(key);
+        RegistrySourceAdapter.Collector c = new RegistrySourceAdapter.Collector(
+                new RegistrySourceAdapter.Rules(a.definition(), a.profile().noticeTypes()), LocalDate.of(2026, 12, 12));
+        try (InputStream in = RegistrySourceAdapterTest.class.getResourceAsStream("/notifications/" + fixture)) {
+            RegistrySourceAdapter.parseWpMedia(JSON.readTree(in), c);
+        }
+        return c.listing();
+    }
+
+    @Test
+    void defenceSchoolsVacancyAdvertsAreKeptAndTheirStaffListsAreNot() throws Exception {
+        SourceListing jodhpur = defenceSchoolFeed("air-force-school-jodhpur", "wp-media-afs-jodhpur.json");
+        assertThat(jodhpur.notices()).extracting(FoundNotice::title, FoundNotice::publishedOn, FoundNotice::category)
+                .containsExactly(
+                        tuple("Detailed Advertisment for TGT Spl Educator – Regular", LocalDate.of(2026, 11, 23), Category.JOB),
+                        tuple("Application Form 2026-27", LocalDate.of(2026, 11, 21), Category.JOB),
+                        tuple("Detailed Advertisement for Clerk Post", LocalDate.of(2026, 8, 20), Category.JOB),
+                        tuple("Detailed Advertisement for Regular Post", LocalDate.of(2026, 7, 18), Category.JOB));
+        // A bare "Application Form" might be for pupils: an editor checks it.
+        assertThat(jodhpur.notices().get(0).reviewNote()).isNull();
+        assertThat(jodhpur.notices().get(1).reviewNote()).contains("Application Form");
+
+        // Teacher lists with photos and the administrative staff list name people: never notices.
+        SourceListing kota = defenceSchoolFeed("army-public-school-kota", "wp-media-aps-kota.json");
+        assertThat(kota.listed()).isEqualTo(24);
+        assertThat(kota.notices()).extracting(FoundNotice::title)
+                .containsExactly("Advertisement LSB", "Advertisement", "Advertisement for LSB – 2026")
+                .noneMatch(t -> t.contains("Teachers") || t.contains("Staff"));
+
+        SourceListing panchwati = defenceSchoolFeed("air-force-school-panchwati", "wp-media-afs-panchwati.json");
+        assertThat(panchwati.notices()).extracting(FoundNotice::title)
+                .contains("vacancy (1)", "Notice for vacancy")
+                .doesNotContain("RFP for Procurement of Desktop Computers at Air Force School Panchwati", "The buzz series jul-sep 2026 (2)");
+        // Interview lists name candidates: they wait for an editor.
+        assertThat(panchwati.notices()).filteredOn(n -> n.title().startsWith("SELECTED CANDIDATE"))
+                .allMatch(n -> n.reviewNote() != null);
+
+        RegistrySourceAdapter afs = source("air-force-school-jodhpur");
+        assertThat(afs.autoPublish()).isTrue();
+        assertThat(afs.profile().schoolSlug()).isEqualTo("air-force-school-a-f-s-old-pali-road");
+        assertThat(afs.profile().prefixTitles()).isTrue();
+        assertThat(afs.profile().sector()).isNull(); // run by a defence society: neither a government nor a private school
     }
 
     @Test

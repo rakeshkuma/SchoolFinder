@@ -183,7 +183,18 @@ editor read them (20 Nov 2026).
 | `good-shepherd-ooty` | Good Shepherd International School, Ooty (boarding) | WP_MEDIA | Its "AP Registration" PDFs (Advanced Placement) go to review, not to admissions |
 | `dps-rk-puram` | Delhi Public School R. K. Puram | WP_MEDIA | No recent PDFs on 19 Nov 2026 (`mayBeEmpty`) |
 | `doon-international-bbsr` | Doon International School, Bhubaneswar (private) | JOB_POSTINGS | 28 openings on 20 Nov 2026 (posted 21 Sep, open until 26 Jan 2027); complete listing: an opening taken off the page is withdrawn |
+| `air-force-school-jodhpur`, `-panchwati`, `-bagdogra`, `-race-course`, `-bhuj`, `-sulur`, `-naliya`, `-pathankot` | Air Force Schools (IAF educational society), added 12 Dec 2026 | WP_MEDIA, `prefixTitles` | Vacancy adverts, qualification requirements and application forms; tenders, newsletters and pupils' forms left out. No sector: neither government nor private |
+| `army-public-school-kota` | Army Public School Kota, RJ, added 12 Dec 2026 | WP_MEDIA, `prefixTitles` | LSB (selection board) adverts; the feed also carries teacher lists with photos, which the classifier leaves out (tested) |
 | `kv-*` | 1,107 Kendriya Vidyalaya websites | HTML_ITEMS family (`TEXT`, `readDocuments`) | See *Site families* above |
+
+Investigated on 12 December 2026 and **not** added (676 school profiles with a website were checked for a WordPress media API,
+honouring robots.txt; 67 answered with PDFs, 17 disallow `/wp-json/`):
+
+- **DPS Nalco Nagar, DPS Kollur, G.D. Goenka Sonepat** and most other DPS feeds: their PDFs titled "PGT", "TGT", "PRT" are
+  CBSE mandatory-disclosure staff lists naming teachers, which the classifier would take for vacancies. Not added.
+- **Air Force School Kalaikunda**: staff lists and pupils' transfer certificates by name on the same feed; "Employment News"
+  copies are not the school's own adverts. Not added.
+- **Sainik School Chittorgarh**: nothing job-like on its feed (homework, PTM notices, file-number titles).
 
 Investigated on 19 November 2026 and **not** added:
 
