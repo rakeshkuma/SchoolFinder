@@ -57,13 +57,15 @@ duplicate rules as `build.mjs` (against every question in practice.json, the `-1
 - Classes III–VIII: `maths2.mjs`, `science2.mjs` + `science2b.mjs`, `english2.mjs` + `english2b.mjs`, `reasoning2.mjs` +
   `reasoning2b.mjs` and `FIGURES2` (the `b` files were written after the first build left rows out as duplicates).
   Built and deployed 12 Dec 2026 (d95c9d5): 337 questions in 24 sets.
-- Classes I, II, IX and X: `set2c.mjs` (rows and `FIGURES2C`) and its top-up `set2d.mjs`. Built 12 Dec 2026: 160
-  questions in 16 sets.
+- Classes I, II, IX and X: `set2c.mjs` (rows and `FIGURES2C`) and its top-up `set2d.mjs`. Built and deployed 12 Dec
+  2026 (1ce6f30): 160 questions in 16 sets.
+- Set 3 (`olympiad-class{3,4,5}-{subject}-3`), Classes III–V: `set3.mjs` (maths), `set3b.mjs` (science, English,
+  reasoning, `FIGURES3`) and the top-up `set3c.mjs`. Built 12 Dec 2026: 118 questions in 12 sets.
 
 **Deployed sets must come out byte-identical.** The live database never changes a set it already holds, so a rerun has
-to reproduce them exactly. That is why the builder runs Classes III–VIII first (same random stream, same duplicate bank)
-and the later classes after them: add new rows only to classes that are not deployed yet, or at the end of the class
-order, and compare the rebuilt seed with the previous one before committing. The series and geometrical-figure-completion
+to reproduce them exactly. The builder therefore runs its batches (`buildBatch`) in the order they were deployed, on one
+random stream and one growing duplicate bank. Add a new batch only after the last one, never add rows to a deployed
+batch, and compare the rebuilt seed with the previous one before committing: every existing set must be unchanged. The series and geometrical-figure-completion
 makers have no unused figures left; use pattern, mirror, water, embedded or alnum.
 
 ## Sources and originality

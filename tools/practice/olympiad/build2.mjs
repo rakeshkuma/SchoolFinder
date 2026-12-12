@@ -22,6 +22,9 @@ import { ENGLISH2B } from './english2b.mjs';
 import { REASONING2B } from './reasoning2b.mjs';
 import { MATHS2C, SCIENCE2C, ENGLISH2C, REASONING2C, FIGURES2C } from './set2c.mjs';
 import { MATHS2D, ENGLISH2D, REASONING2D } from './set2d.mjs';
+import { MATHS3 } from './set3.mjs';
+import { SCIENCE3, ENGLISH3, REASONING3, FIGURES3 } from './set3b.mjs';
+import { SCIENCE3C, ENGLISH3C, REASONING3C } from './set3c.mjs';
 
 const args = process.argv.slice(2);
 const file = args[0];
@@ -31,7 +34,6 @@ const here = dirname(fileURLToPath(import.meta.url));
 
 /** The slugs this builder owns: set 2 to 9 of the four main subjects. */
 export const OWNED = /^olympiad-class\d{1,2}-(maths|science|english|reasoning)-[2-9]$/;
-const SET = 2;
 const REVIEWED = '2026-12-12';
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 const DIFF = { E: 'EASY', M: 'MEDIUM', H: 'HARD' };
@@ -162,54 +164,69 @@ function accept(list, q, where) {
 const sets = [];
 const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 const listOf = (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
-function addSet(n, subject, title, about, order, questions) {
+function addSet(set, n, subject, title, about, order, questions) {
   if (questions.length === 0) return;
-  const slug = `olympiad-class${n}-${subject}-${SET}`;
+  const slug = `olympiad-class${n}-${subject}-${set}`;
   if (!OWNED.test(slug) || slug.length > 80) throw new Error(`${slug}: not a slug this builder owns`);
   const chapters = [...new Set(questions.map((q) => q.chapter))];
   const hindi = questions.every((q) => q.hi);
   const hots = questions.filter((q) => q.difficulty === 'HARD').length;
-  const description = `Set ${SET}: ${questions.length} more questions for Class ${ROMAN[n]} on ${listOf(chapters.map(lower))}${hots ? `, including ${hots} higher-order thinking question${hots === 1 ? '' : 's'}` : ''}. ${about}${hindi ? ' In English and Hindi.' : ''} Every answer is explained. ${ORIGINAL}`;
+  const description = `Set ${set}: ${questions.length} more questions for Class ${ROMAN[n]} on ${listOf(chapters.map(lower))}${hots ? `, including ${hots} higher-order thinking question${hots === 1 ? '' : 's'}` : ''}. ${about}${hindi ? ' In English and Hindi.' : ''} Every answer is explained. ${ORIGINAL}`;
   if (description.length > 1000) throw new Error(`${slug}: description too long (${description.length})`);
   sets.push({ slug, examSlug: null, category: 'OLYMPIAD', kind: 'QUIZ', level: `Class ${ROMAN[n]}`, title, description, durationMinutes: null,
     marksPerQuestion: 1, negativeMarks: 0, displayOrder: 600 + n * 10 + order, published: true, reviewedOn: REVIEWED, content: { passages: [], questions } });
 }
 
-// Classes III–VIII were built and deployed first (d95c9d5); the live database never changes a set once it holds it, so
-// those sets must come out byte-identical. They are therefore built first, with the same random stream and duplicate
-// bank as before, and the classes added later (set2c.mjs and its top-up set2d.mjs: I, II, IX, X) only after them.
 const classesOf = (...maps) => [...new Set(maps.flatMap((m) => Object.keys(m).map(Number)))].sort((a, b) => a - b);
-const FIRST = classesOf(MATHS2, SCIENCE2, ENGLISH2, REASONING2);
-const LATER = classesOf(MATHS2C, SCIENCE2C, ENGLISH2C, REASONING2C);
-if (LATER.some((n) => FIRST.includes(n))) throw new Error('set2c.mjs repeats a class that the first batch already builds');
-const CLASSES = [...FIRST, ...LATER];
 const rowsOf = (n, ...maps) => maps.flatMap((m) => m[n] ?? []);
-for (const n of CLASSES) {
-  const R = ROMAN[n];
-  const subject = (rows, section, key, english = false) => {
-    const pos = positions(rows.length);
-    const out = [];
-    rows.forEach((row, i) => { const where = `class ${n} ${key} ${i + 1}`; accept(out, fromRow(row, section, pos[i], where, english), where); });
-    return out;
-  };
-  addSet(n, 'maths', `Olympiad Mathematics practice: Class ${R} (Set ${SET})`, 'Mathematical reasoning and everyday mathematics in the style of school Olympiads.', 1,
-    subject(rowsOf(n, MATHS2, MATHS2C, MATHS2D), 'Mathematics', 'maths'));
-  addSet(n, 'science', `Olympiad Science practice: Class ${R} (Set ${SET})`, 'Concepts and everyday science, with reasoning-based questions.', 3,
-    subject(rowsOf(n, SCIENCE2, SCIENCE2B, SCIENCE2C), 'Science', 'science'));
-  addSet(n, 'english', `Olympiad English practice: Class ${R} (Set ${SET})`, 'Word and structure knowledge and spoken and written expression. English only, because these questions test English itself.', 4,
-    subject(rowsOf(n, ENGLISH2, ENGLISH2B, ENGLISH2C, ENGLISH2D), 'English', 'english', true));
-  {
-    const out = subject(rowsOf(n, REASONING2, REASONING2B, REASONING2C, REASONING2D), 'Logical Reasoning', 'reasoning');
-    for (const kind of FIGURES2[n] ?? FIGURES2C[n] ?? []) {
-      const where = `class ${n} reasoning figure ${kind}`;
+
+/**
+ * Builds one batch: for each class, a maths, science, English and reasoning set numbered `set`. Display order within a
+ * class: set 2 uses 1, 3, 4, 5 and set 3 uses 6, 7, 8, 9 (set 1 keeps its own, lower numbers).
+ */
+function buildBatch(set, classes, src, orders) {
+  for (const n of classes) {
+    const R = ROMAN[n];
+    const subject = (rows, section, key, english = false) => {
+      const pos = positions(rows.length);
+      const out = [];
+      rows.forEach((row, i) => { const where = `set ${set} class ${n} ${key} ${i + 1}`; accept(out, fromRow(row, section, pos[i], where, english), where); });
+      return out;
+    };
+    addSet(set, n, 'maths', `Olympiad Mathematics practice: Class ${R} (Set ${set})`, 'Mathematical reasoning and everyday mathematics in the style of school Olympiads.', orders[0],
+      subject(rowsOf(n, ...src.maths), 'Mathematics', 'maths'));
+    addSet(set, n, 'science', `Olympiad Science practice: Class ${R} (Set ${set})`, 'Concepts and everyday science, with reasoning-based questions.', orders[1],
+      subject(rowsOf(n, ...src.science), 'Science', 'science'));
+    addSet(set, n, 'english', `Olympiad English practice: Class ${R} (Set ${set})`, 'Word and structure knowledge and spoken and written expression. English only, because these questions test English itself.', orders[2],
+      subject(rowsOf(n, ...src.english), 'English', 'english', true));
+    const out = subject(rowsOf(n, ...src.reasoning), 'Logical Reasoning', 'reasoning');
+    for (const kind of src.figures.map((f) => f[n]).find(Boolean) ?? []) {
+      const where = `set ${set} class ${n} reasoning figure ${kind}`;
       const q = figureQuestion(kind, where);
       check(q, where);
       remember(where, q);
       out.push({ id: `q${out.length + 1}`, ...q });
     }
-    addSet(n, 'reasoning', `Logical Reasoning practice: Class ${R} (Set ${SET})`, 'Verbal and non-verbal reasoning as tested in the Logical Reasoning section of school Olympiads.', 5, out);
+    addSet(set, n, 'reasoning', `Logical Reasoning practice: Class ${R} (Set ${set})`, 'Verbal and non-verbal reasoning as tested in the Logical Reasoning section of school Olympiads.', orders[3], out);
   }
 }
+
+// Deployed sets must come out byte-identical: the live database never changes a set once it holds it. Batches therefore
+// run in the order they were first deployed, on one random stream and one growing duplicate bank, and a new batch only
+// ever goes after the last one:
+//   1. set 2, Classes III–VIII (d95c9d5);
+//   2. set 2, Classes I, II, IX, X (set2c.mjs + set2d.mjs, 1ce6f30);
+//   3. set 3, Classes III–V (set3.mjs + set3b.mjs, topped up by set3c.mjs).
+const FIRST = classesOf(MATHS2, SCIENCE2, ENGLISH2, REASONING2);
+const LATER = classesOf(MATHS2C, SCIENCE2C, ENGLISH2C, REASONING2C);
+if (LATER.some((n) => FIRST.includes(n))) throw new Error('set2c.mjs repeats a class that the first batch already builds');
+const SET2 = { maths: [MATHS2, MATHS2C, MATHS2D], science: [SCIENCE2, SCIENCE2B, SCIENCE2C], english: [ENGLISH2, ENGLISH2B, ENGLISH2C, ENGLISH2D],
+  reasoning: [REASONING2, REASONING2B, REASONING2C, REASONING2D], figures: [FIGURES2, FIGURES2C] };
+buildBatch(2, FIRST, SET2, [1, 3, 4, 5]);
+buildBatch(2, LATER, SET2, [1, 3, 4, 5]);
+buildBatch(3, classesOf(MATHS3, SCIENCE3, ENGLISH3, REASONING3),
+  { maths: [MATHS3], science: [SCIENCE3, SCIENCE3C], english: [ENGLISH3, ENGLISH3C], reasoning: [REASONING3, REASONING3C], figures: [FIGURES3] }, [6, 7, 8, 9]);
+const CLASSES = [...new Set(sets.map((s) => ROMAN.indexOf(s.level.replace('Class ', ''))))];
 
 // --- write ----------------------------------------------------------------------------------------------------------
 for (const s of sets) {
@@ -233,7 +250,7 @@ const all = sets.flatMap((s) => s.content.questions.map((q) => ({ ...q, n: ROMAN
 const tally = (key) => all.reduce((m, q) => ({ ...m, [key(q)]: (m[key(q)] ?? 0) + 1 }), {});
 const answers = tally((q) => 'ABCD'[q.answer]);
 const md = [
-  '# Olympiad question bank, set 2: build report',
+  '# Olympiad question bank, sets 2 and later: build report',
   '',
   `Generated by \`node tools/practice/olympiad/build2.mjs\`. Reviewed on ${REVIEWED}.`,
   '',
@@ -267,7 +284,7 @@ const md = [
   '',
 ];
 writeFileSync(join(here, 'REPORT2.md'), md.join('\n'));
-console.log(`${sets.length} Olympiad set-${SET} sets, ${all.length} questions; ${stats.verified} answers machine-checked; ${stats.figures} figures; ${stats.rejected.length} left out as duplicates; practice.json now has ${data.sets.length} sets.`);
+console.log(`${sets.length} Olympiad sets (set 2 and later), ${all.length} questions; ${stats.verified} answers machine-checked; ${stats.figures} figures; ${stats.rejected.length} left out as duplicates; practice.json now has ${data.sets.length} sets.`);
 console.log(`slugs: ${sets.map((s) => s.slug).join(',')}`);
 for (const x of stats.rejected) console.log(`  duplicate: ${x.where}: ${x.prompt.slice(0, 90)} — ${x.duplicateOf}`);
 const gone = before.filter((slug) => !sets.some((s) => s.slug === slug));
