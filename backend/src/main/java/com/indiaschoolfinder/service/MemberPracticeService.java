@@ -115,7 +115,7 @@ public class MemberPracticeService {
     /** Bookmarks a published question; bookmarking it again changes nothing. */
     @Transactional
     public List<String> addBookmark(long accountId, String questionId) {
-        if (!practiceService.bankIndex().containsKey(questionId)) {
+        if (!practiceService.bankMeta().containsKey(questionId)) {
             throw new ResourceNotFoundException("Practice question", questionId);
         }
         bookmark(accountId, questionId);
@@ -131,7 +131,7 @@ public class MemberPracticeService {
     /** Adds bookmarks made before signing in; questions no longer in the bank are skipped, and so is anything over the limit. */
     @Transactional
     public List<String> mergeBookmarks(long accountId, List<String> questionIds) {
-        Set<String> known = practiceService.bankIndex().keySet();
+        Set<String> known = practiceService.bankMeta().keySet();
         List<String> wanted = new java.util.ArrayList<>(new java.util.LinkedHashSet<>(questionIds));
         java.util.Collections.reverse(wanted); // oldest first, so the newest bookmark stays newest
         for (String id : wanted) {
@@ -234,7 +234,7 @@ public class MemberPracticeService {
                 if (q.chosen() != null) latest.putIfAbsent(q.id(), !q.correct());
             }
         }
-        Set<String> published = practiceService.bankIndex().keySet();
+        Set<String> published = practiceService.bankMeta().keySet();
         List<String> ids = new ArrayList<>();
         latest.forEach((id, wrong) -> {
             if (wrong && published.contains(id) && ids.size() < 100) ids.add(id);

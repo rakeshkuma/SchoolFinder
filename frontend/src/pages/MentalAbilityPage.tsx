@@ -36,7 +36,7 @@ export function MentalAbilityPage() {
   const [lang, setLang] = useLanguage();
   const t: Tr = (b) => b[lang];
   const sets = useApi(() => practiceService.list('jnvst'), []);
-  const bank = useApi(() => practiceService.bank(), []);
+  const bank = useApi(() => practiceService.bankFor('jnvst'), []);
   useDocumentTitle(c.title, c.description);
   const papers = (sets.data ?? []).filter((s) => s.slug.startsWith('jnvst-mat-'));
   const mocks = (sets.data ?? []).filter((s) => s.kind === 'MOCK');

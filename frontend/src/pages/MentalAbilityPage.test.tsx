@@ -27,7 +27,7 @@ vi.mock('../services/publicApi', () => ({
       set('jnvst-mat-2', 'JNVST Mental Ability practice 2', 'QUIZ', 20, 30),
       set('jnvst-arithmetic-1', 'JNVST Arithmetic practice 1', 'QUIZ', 20, 30),
     ]),
-    bank: () => Promise.resolve({ questions: [
+    bankFor: () => Promise.resolve({ questions: [
       bankQuestion(1, 'Pattern completion'), bankQuestion(2, 'Pattern completion'), bankQuestion(3, 'Water image'),
       bankQuestion(4, 'Arithmetic topic', { section: 'Arithmetic' }), bankQuestion(5, 'Pattern completion', { examSlug: 'aissee' }),
     ] }),

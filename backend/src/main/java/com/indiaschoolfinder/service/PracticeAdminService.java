@@ -263,7 +263,7 @@ public class PracticeAdminService {
     @Transactional
     public void report(String setSlug, String questionId, QuestionReportRequest r, Long accountId) {
         String id = setSlug + "/" + questionId;
-        if (!practiceService.bankIndex().containsKey(id)) {
+        if (!practiceService.bankMeta().containsKey(id)) {
             throw new ResourceNotFoundException("Practice question", id);
         }
         if (r.website() != null && !r.website().isBlank()) {

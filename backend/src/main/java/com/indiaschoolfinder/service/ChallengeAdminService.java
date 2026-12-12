@@ -188,7 +188,7 @@ public class ChallengeAdminService {
 
     private void apply(Challenge c, ChallengeDtos.SaveRequest r) {
         if (!r.endsAt().isAfter(r.startsAt())) throw new BusinessValidationException("endsAt", "the end must be after the start");
-        Set<String> known = practice.bankIndex().keySet();
+        Set<String> known = practice.bankMeta().keySet();
         if (new HashSet<>(r.questionIds()).size() != r.questionIds().size()) {
             throw new BusinessValidationException("questionIds", "a question appears more than once");
         }

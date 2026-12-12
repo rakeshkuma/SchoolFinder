@@ -481,6 +481,19 @@ export const practiceService = {
     http.post<PracticeScore>(`/practice-sets/${encodeURIComponent(slug)}/score`, { answers }).then((r) => r.data),
   /** What the question bank holds, for building filters (no question text or answers). */
   bank: () => cached('practice-bank', () => http.get<PracticeBank>('/practice-bank').then((r) => r.data)),
+  /**
+   * One exam guide's part of the bank: an exam page needs only its own questions (JNVST's list is a tenth of the
+   * whole bank). If the whole bank is already here, it is filtered instead of asked for again.
+   */
+  bankFor: (exam: string): Promise<PracticeBank> => {
+    if (referenceCache.has('practice-bank')) {
+      return practiceService.bank().then((b) => {
+        const questions = b.questions.filter((q) => q.examSlug === exam);
+        return { questionCount: questions.length, questions };
+      });
+    }
+    return cached(`practice-bank:${exam}`, () => http.get<PracticeBank>('/practice-bank', { params: { exam } }).then((r) => r.data));
+  },
   /** Questions for one sitting, drawn from the bank (or exactly `ids`, in order), without answers. */
   session: (params: PracticeSessionParams) =>
     http.get<PracticeSession>('/practice-sessions', {

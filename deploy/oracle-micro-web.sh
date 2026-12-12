@@ -94,6 +94,8 @@ if [ "$mem_mb" -ge 3500 ]; then
 else
   JAVA_OPTS="-Xms128m -Xmx400m -XX:MaxMetaspaceSize=200m -Xss512k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:+ExitOnOutOfMemoryError"
 fi
+# A small rotating GC log (5 x 5 MB) to measure heap use and pauses; it changes nothing about how memory is managed.
+JAVA_OPTS="$JAVA_OPTS -Xlog:gc:file=/var/log/schooldhundo/gc.log:time,uptime,level:filecount=5,filesize=5m"
 sudo tee /etc/systemd/system/schooldhundo.service >/dev/null <<EOF
 [Unit]
 Description=SchoolDhundo backend (Spring Boot)
@@ -104,6 +106,7 @@ Wants=network-online.target
 User=schooldhundo
 WorkingDirectory=/opt/schooldhundo
 EnvironmentFile=/etc/schooldhundo/backend.env
+LogsDirectory=schooldhundo
 ExecStart=/usr/bin/java $JAVA_OPTS -jar /opt/schooldhundo/app.jar
 Restart=always
 RestartSec=10
@@ -247,4 +250,28 @@ if [ -f "$UPLOAD/crawler-report.sh" ]; then
   sed 's/\r$//' "$UPLOAD/crawler-report.sh" | sudo tee /usr/local/bin/schooldhundo-crawler-report >/dev/null
   sudo chmod 755 /usr/local/bin/schooldhundo-crawler-report
 fi
+# Health record and alerts every 5 minutes (deploy/health-check.sh): memory, swap, Java, HTTP, 5xx, TLS.
+if [ -f "$UPLOAD/health-check.sh" ]; then
+  sed 's/\r$//' "$UPLOAD/health-check.sh" | sudo tee /usr/local/sbin/schooldhundo-health >/dev/null
+  sudo chmod 755 /usr/local/sbin/schooldhundo-health
+  echo "*/5 * * * * root /usr/local/sbin/schooldhundo-health web >/dev/null 2>&1" | sudo tee /etc/cron.d/schooldhundo-health >/dev/null
+fi
+# Weekly encrypted off-server copy of this configuration (deploy/offsite-backup.sh). It needs the owner's upload URL and
+# public key in /etc/schooldhundo/offsite (see docs/DISASTER_RECOVERY.md); without them it is installed but not scheduled.
+if [ -f "$UPLOAD/offsite-backup.sh" ]; then
+  sed 's/\r$//' "$UPLOAD/offsite-backup.sh" | sudo tee /usr/local/sbin/schooldhundo-offsite-backup >/dev/null
+  sudo chmod 755 /usr/local/sbin/schooldhundo-offsite-backup
+  if sudo test -s /etc/schooldhundo/offsite/par.url; then
+    echo "40 3 * * 0 root /usr/local/sbin/schooldhundo-offsite-backup config >/dev/null 2>&1" | sudo tee /etc/cron.d/schooldhundo-offsite-backup >/dev/null
+  fi
+fi
+# Services a cloud VM never uses (modems, desktop disk mounting, firmware updates): about 15-30 MB of memory. Undo with
+# systemctl enable --now ModemManager udisks2 fwupd-refresh.timer. multipathd, snapd (the Oracle Cloud agent) and
+# unattended-upgrades stay. The journal is capped at 250 MB (the default allows 10% of the disk).
+sudo systemctl disable --now ModemManager udisks2 fwupd-refresh.timer >/dev/null 2>&1 || true
+sudo systemctl stop fwupd >/dev/null 2>&1 || true
+sudo install -d /etc/systemd/journald.conf.d
+printf '[Journal]\nSystemMaxUse=250M\n' | sudo tee /etc/systemd/journald.conf.d/50-schooldhundo.conf >/dev/null
+sudo systemctl restart systemd-journald
+sudo apt-get clean
 free -m

@@ -75,7 +75,7 @@ public class PointsService {
     private void finish(PracticeAttempt attempt, String flag, LocalDate daily) {
         int points = 0;
         if (flag == null) {
-            Map<String, PracticeService.BankItem> bank = practiceService.bankIndex();
+            Map<String, PracticeService.BankItem> bank = practiceService.bankItems(correctIds(attempt));
             for (ScoreResultDto.QuestionResult q : attempt.getResponses().score().questions()) {
                 PracticeService.BankItem item = bank.get(q.id());
                 if (!q.correct() || item == null) continue;
@@ -96,6 +96,12 @@ public class PointsService {
         attempt.setDailyDate(daily);
     }
 
+    /** The ids an attempt answered correctly: the only questions whose sets points need. */
+    private static List<String> correctIds(PracticeAttempt attempt) {
+        return attempt.getResponses().score().questions().stream().filter(ScoreResultDto.QuestionResult::correct)
+                .map(ScoreResultDto.QuestionResult::id).toList();
+    }
+
     /**
      * Awards a challenge attempt by the challenge's own scoring: its points for each correct answer, once per question
      * for that challenge, and its completion bonus once. An implausibly fast attempt earns nothing and is flagged,
@@ -105,7 +111,7 @@ public class PointsService {
         String flag = timingReviewed ? null : timingFlag(attempt);
         int points = 0;
         if (flag == null) {
-            Map<String, PracticeService.BankItem> bank = practiceService.bankIndex();
+            Map<String, PracticeService.BankItem> bank = practiceService.bankItems(correctIds(attempt));
             String category = c.getCategory() == null ? null : c.getCategory().name();
             for (ScoreResultDto.QuestionResult q : attempt.getResponses().score().questions()) {
                 PracticeService.BankItem item = bank.get(q.id());

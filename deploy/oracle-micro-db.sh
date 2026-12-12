@@ -67,5 +67,43 @@ sudo tee /etc/cron.d/schooldhundo-backup >/dev/null <<EOF
 30 2 * * * postgres pg_dump -Fc $DB_NAME > /var/backups/schooldhundo/$DB_NAME-\$(date +\%F).dump && find /var/backups/schooldhundo -name '*.dump' -mtime +7 -delete
 EOF
 
+# Swap only under real pressure: PostgreSQL relies on the page cache, and the default 60 swapped idle memory out early.
+echo 'vm.swappiness=10' | sudo tee /etc/sysctl.d/99-schooldhundo.conf >/dev/null
+sudo sysctl -q -p /etc/sysctl.d/99-schooldhundo.conf
+# Log what spills to disk (sorts and hashes over 10 MB) and statements slower than 1 s, with their plans (auto_explain
+# loads per session, so no restart is needed). Changed only here, never in postgresql.conf by hand.
+sudo -u postgres psql -q -v ON_ERROR_STOP=1 >/dev/null <<'SQL'
+ALTER SYSTEM SET log_temp_files = '10MB';
+ALTER SYSTEM SET log_min_duration_statement = '1s';
+LOAD 'auto_explain';
+ALTER SYSTEM SET auto_explain.log_min_duration = '1s';
+ALTER SYSTEM SET session_preload_libraries = 'auto_explain';
+SELECT pg_reload_conf();
+SQL
+
+# Encrypted off-server copy of each nightly dump, and the health record (both scripts sit next to this one).
+here=$(dirname "$0")
+if [ -f "$here/offsite-backup.sh" ]; then
+  sed 's/\r$//' "$here/offsite-backup.sh" | sudo tee /usr/local/sbin/schooldhundo-offsite-backup >/dev/null
+  sudo chmod 755 /usr/local/sbin/schooldhundo-offsite-backup
+  if sudo test -s /etc/schooldhundo/offsite/par.url; then
+    echo "15 3 * * * root /usr/local/sbin/schooldhundo-offsite-backup db >/dev/null 2>&1" | sudo tee /etc/cron.d/schooldhundo-offsite-backup >/dev/null
+  fi
+fi
+if [ -f "$here/health-check.sh" ]; then
+  sed 's/\r$//' "$here/health-check.sh" | sudo tee /usr/local/sbin/schooldhundo-health >/dev/null
+  sudo chmod 755 /usr/local/sbin/schooldhundo-health
+  echo "*/5 * * * * root /usr/local/sbin/schooldhundo-health db >/dev/null 2>&1" | sudo tee /etc/cron.d/schooldhundo-health >/dev/null
+fi
+
+# Services a cloud VM never uses (modems, desktop disk mounting, firmware updates): about 15-30 MB of memory. Undo with
+# systemctl enable --now ModemManager udisks2 fwupd-refresh.timer. multipathd, snapd (the Oracle Cloud agent) and
+# unattended-upgrades stay. The journal is capped at 250 MB (the default allows 10% of the disk).
+sudo systemctl disable --now ModemManager udisks2 fwupd-refresh.timer >/dev/null 2>&1 || true
+sudo systemctl stop fwupd >/dev/null 2>&1 || true
+sudo install -d /etc/systemd/journald.conf.d
+printf '[Journal]\nSystemMaxUse=250M\n' | sudo tee /etc/systemd/journald.conf.d/50-schooldhundo.conf >/dev/null
+sudo systemctl restart systemd-journald
+sudo apt-get clean
 say "Done"
 sudo -u postgres psql -tAc "SELECT 'PostgreSQL ' || current_setting('server_version') || ', listening on ' || current_setting('listen_addresses')"

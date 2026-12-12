@@ -139,7 +139,7 @@ public class ChallengeService {
             expireOverdue(c.getId(), who.getId(), now);
             throw conflict("CHALLENGE_TIME_UP", "The time for this attempt ended before your answers arrived.");
         }
-        List<String> ids = c.getQuestionIds().stream().filter(practice.bankIndex()::containsKey).toList();
+        List<String> ids = c.getQuestionIds().stream().filter(practice.bankMeta()::containsKey).toList();
         if (ids.isEmpty()) throw conflict("CHALLENGE_CLOSED", "This challenge's questions are no longer available.");
         ScoreResultDto score = practice.scoreBank(ids, answers); // refuses bad answers before the attempt is used up
         int claimed = jdbc.update("UPDATE challenge_attempt SET submitted_at = ? WHERE id = ? AND submitted_at IS NULL",

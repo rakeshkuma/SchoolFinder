@@ -285,7 +285,21 @@ class PracticeApiIT extends AbstractIntegrationTest {
                     .andExpect(jsonPath("$.correct").value(key.size()));
         }
         assertThat(total).as("questions in the bank").isGreaterThanOrEqualTo(300);
-        mockMvc.perform(get("/api/v1/practice-bank")).andExpect(jsonPath("$.questionCount").value(total));
+        String etag = mockMvc.perform(get("/api/v1/practice-bank")).andExpect(jsonPath("$.questionCount").value(total))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.header()
+                        .string("Cache-Control", org.hamcrest.Matchers.containsString("max-age=300")))
+                .andReturn().getResponse().getHeader("ETag");
+        assertThat(etag).isNotBlank();
+        // An unchanged bank is answered 304 without the list.
+        mockMvc.perform(get("/api/v1/practice-bank").header("If-None-Match", etag)).andExpect(status().isNotModified());
+        // One exam's part holds only that exam's questions, and has its own ETag.
+        String jnvst = mockMvc.perform(get("/api/v1/practice-bank").param("exam", "jnvst")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        JsonNode part = objectMapper.readTree(jnvst);
+        assertThat(part.get("questionCount").asInt()).isPositive().isLessThan(total).isEqualTo(part.get("questions").size());
+        part.get("questions").forEach(q -> assertThat(q.get("examSlug").asText()).isEqualTo("jnvst"));
+        mockMvc.perform(get("/api/v1/practice-bank").param("exam", "jnvst").header("If-None-Match", etag)).andExpect(status().isOk());
+        mockMvc.perform(get("/api/v1/practice-bank").param("exam", "JNVST <x>")).andExpect(status().isBadRequest());
         // Every offered category is represented, and some sets can be practised in Hindi. Competitive exams, and the
         // Class 10 and 12 sets, were retired on 2026-11-17 and are no longer shipped.
         for (String category : List.of("SCHOOL", "ENTRANCE", "OLYMPIAD")) {

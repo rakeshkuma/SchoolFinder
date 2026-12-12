@@ -55,7 +55,7 @@ export function ExamPrepPage({ config: c, extra }: { config: PrepConfig; extra?:
   const T = c.T;
   const detail = useApi(() => examService.get(c.exam), [c.exam]);
   const sets = useApi(() => practiceService.list(c.exam), [c.exam]);
-  const bank = useApi(() => practiceService.bank(), []);
+  const bank = useApi(() => practiceService.bankFor(c.exam), [c.exam]);
   const attempts = useLocalList(localAttempts);
   useDocumentTitle(c.docTitle);
   const sessionUrl = (q: Record<string, string | undefined>) => {

@@ -17,6 +17,8 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import org.springframework.http.CacheControl;
+import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,7 +26,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.context.request.WebRequest;
 
+import java.time.Duration;
 import java.util.List;
 
 @Tag(name = "Practice", description = "SchoolDhundo practice quizzes, mock tests and question bank (original questions, not official)")
@@ -56,10 +60,24 @@ public class PracticeController {
         return practiceService.score(slug, request);
     }
 
-    @Operation(summary = "What the question bank holds (exam, class, subject, topic, difficulty per question; no text or answers)")
+    /**
+     * The bank list is the same for everyone and changes only when sets are published or edited, so browsers and the
+     * nginx cache may keep it for five minutes and then ask again with If-None-Match: an unchanged bank is answered
+     * 304 without building or sending the list (it was 3.4 MB of JSON for every visit).
+     */
+    static final CacheControl BANK_CACHE = CacheControl.maxAge(Duration.ofMinutes(5)).cachePublic();
+
+    @Operation(summary = "What the question bank holds (exam, class, subject, topic, difficulty per question; no text or answers)",
+            description = "exam and category, when given, keep only that exam guide's or category's questions.")
     @GetMapping("/api/v1/practice-bank")
-    public PracticeBankDto bank() {
-        return practiceService.bank();
+    public ResponseEntity<PracticeBankDto> bank(@RequestParam(required = false) @Pattern(regexp = "[a-z0-9-]{1,80}") String exam,
+                                                @RequestParam(required = false) PracticeSet.Category category,
+                                                WebRequest request) {
+        String etag = "\"" + practiceService.bankVersion() + "-" + (exam == null ? "" : exam) + "-" + (category == null ? "" : category) + "\"";
+        if (request.checkNotModified(etag)) {
+            return null; // 304, with the ETag
+        }
+        return ResponseEntity.ok().cacheControl(BANK_CACHE).eTag(etag).body(practiceService.bank(exam, category));
     }
 
     @Operation(summary = "Questions for one practice session, drawn from the bank, without answers",

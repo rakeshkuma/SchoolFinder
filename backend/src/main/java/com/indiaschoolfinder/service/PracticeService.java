@@ -21,6 +21,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
@@ -33,6 +34,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
+import java.util.stream.Stream;
 
 /**
  * Practice quizzes, mock tests and the question bank built from them. Questions are served without answers; an
@@ -124,25 +126,108 @@ public class PracticeService {
 
     // --- question bank ----------------------------------------------------------------------------------------------
 
-    /** Every published question as "set-slug/question-id", in set display order. */
+    /**
+     * Every published question as "set-slug/question-id", in set display order, with its whole set. This reads every
+     * set's questions in every language (tens of megabytes on the 1 GB server), so requests use {@link #bankMeta()}
+     * to find questions and {@link #bankItems} to load the few sets they need; this is for tests and tools.
+     */
     public Map<String, BankItem> bankIndex() {
-        Map<String, BankItem> index = new LinkedHashMap<>();
-        for (PracticeSet set : repository.findByPublishedTrueOrderByDisplayOrderAscTitleAsc()) {
-            Map<String, PracticeContent.Passage> passages = new LinkedHashMap<>();
+        return bankItems(bankMeta().keySet());
+    }
+
+    /**
+     * The published questions of these "set-slug/question-id" ids, in the order given; unknown and unpublished ids are
+     * left out. Only the sets the ids name are read.
+     */
+    public Map<String, BankItem> bankItems(Collection<String> ids) {
+        Map<String, BankItem> found = new LinkedHashMap<>();
+        Set<String> slugs = new HashSet<>();
+        for (String id : ids) {
+            int slash = id == null ? -1 : id.indexOf('/');
+            if (slash > 0) slugs.add(id.substring(0, slash));
+        }
+        if (slugs.isEmpty()) return found;
+        Map<String, Map<String, BankItem>> bySet = new HashMap<>();
+        for (PracticeSet set : repository.findBySlugInAndPublishedTrue(slugs)) {
+            Map<String, PracticeContent.Passage> passages = new HashMap<>();
             set.getContent().passages().forEach(p -> passages.put(p.id(), p));
+            Map<String, BankItem> items = new HashMap<>();
             for (PracticeContent.Question q : set.getContent().questions()) {
                 String id = set.getSlug() + "/" + q.id();
-                index.put(id, new BankItem(id, set, q, q.passageId() == null ? null : passages.get(q.passageId())));
+                items.put(id, new BankItem(id, set, q, q.passageId() == null ? null : passages.get(q.passageId())));
             }
+            bySet.put(set.getSlug(), items);
         }
-        return index;
+        for (String id : ids) {
+            int slash = id == null ? -1 : id.indexOf('/');
+            BankItem item = slash > 0 ? bySet.getOrDefault(id.substring(0, slash), Map.of()).get(id) : null;
+            if (item != null) found.put(id, item);
+        }
+        return found;
+    }
+
+    /** The bank's question list as last built, and the {@link PracticeSetRepository#publishedSignature()} it was built at. */
+    private record BankMeta(List<Object> signature, Map<String, PracticeBankDto.QuestionMeta> questions) {
+    }
+
+    /** Built set by set from every published question (no text: about 2 MB of heap), rebuilt when a published set changes. */
+    private volatile BankMeta bankMeta;
+    private final Object bankMetaLock = new Object();
+
+    /**
+     * Every published question's id and grouping (exam, class, subject, topic, difficulty, chapter, Hindi or not), in
+     * set display order, without any question text: what the bank endpoint lists, what sessions draw from and what
+     * "is this a published question?" is checked against.
+     */
+    public Map<String, PracticeBankDto.QuestionMeta> bankMeta() {
+        List<Object> signature = Arrays.asList(repository.publishedSignature().get(0));
+        BankMeta current = bankMeta;
+        if (current != null && current.signature().equals(signature)) {
+            return current.questions();
+        }
+        synchronized (bankMetaLock) {
+            current = bankMeta;
+            if (current == null || !current.signature().equals(signature)) {
+                Map<String, PracticeBankDto.QuestionMeta> questions = new LinkedHashMap<>();
+                Map<String, String> same = new HashMap<>(); // one copy of each repeated name (topics repeat thousands of times)
+                java.util.function.UnaryOperator<String> one = s -> s == null ? null : same.computeIfAbsent(s, k -> k);
+                try (Stream<Object[]> rows = repository.streamPublishedContent()) {
+                    rows.forEach(row -> {
+                        String slug = (String) row[0];
+                        PracticeContent content = (PracticeContent) row[4];
+                        Set<String> hindiPassages = new HashSet<>();
+                        content.passages().forEach(p -> { if (p.hi() != null) hindiPassages.add(p.id()); });
+                        for (PracticeContent.Question q : content.questions()) {
+                            String id = slug + "/" + q.id();
+                            boolean hindi = q.hi() != null && (q.passageId() == null || hindiPassages.contains(q.passageId()));
+                            questions.put(id, new PracticeBankDto.QuestionMeta(id, one.apply(slug), one.apply((String) row[1]),
+                                    one.apply((String) row[2]), one.apply(q.section()), one.apply(q.topic()), one.apply(q.difficulty()),
+                                    (PracticeSet.Category) row[3], one.apply(q.chapter()), hindi));
+                        }
+                    });
+                }
+                current = new BankMeta(signature, Collections.unmodifiableMap(questions));
+                bankMeta = current;
+            }
+            return current.questions();
+        }
+    }
+
+    /** Changes whenever the published bank does (and when this list's format does): the bank endpoint's ETag. */
+    public String bankVersion() {
+        List<Object> s = Arrays.asList(repository.publishedSignature().get(0));
+        return "b2-" + s.get(0) + "-" + Integer.toHexString(Objects.hashCode(s.get(1)));
     }
 
     public PracticeBankDto bank() {
-        List<PracticeBankDto.QuestionMeta> meta = bankIndex().values().stream()
-                .map(i -> new PracticeBankDto.QuestionMeta(i.id(), i.set().getSlug(), i.set().getExamSlug(), i.set().getLevel(),
-                        i.question().section(), i.question().topic(), i.question().difficulty(), i.set().getCategory(),
-                        i.question().chapter(), hasHindi(i)))
+        return bank(null, null);
+    }
+
+    /** The bank's question list, optionally for one exam guide and/or one category only. */
+    public PracticeBankDto bank(String examSlug, PracticeSet.Category category) {
+        List<PracticeBankDto.QuestionMeta> meta = bankMeta().values().stream()
+                .filter(q -> examSlug == null || examSlug.isBlank() || examSlug.equals(q.examSlug()))
+                .filter(q -> category == null || category == q.category())
                 .toList();
         return new PracticeBankDto(meta.size(), meta);
     }
@@ -158,11 +243,11 @@ public class PracticeService {
             this(exam, level, section, topic, difficulty, null, null, false);
         }
 
-        boolean accepts(BankItem i) {
-            return any(exam, i.set().getExamSlug()) && any(level, i.set().getLevel()) && any(section, i.question().section())
-                    && any(topic, i.question().topic()) && any(difficulty, i.question().difficulty())
-                    && (category == null || category == i.set().getCategory()) && any(chapter, i.question().chapter())
-                    && (!hindi || hasHindi(i));
+        boolean accepts(PracticeBankDto.QuestionMeta q) {
+            return any(exam, q.examSlug()) && any(level, q.level()) && any(section, q.section())
+                    && any(topic, q.topic()) && any(difficulty, q.difficulty())
+                    && (category == null || category == q.category()) && any(chapter, q.chapter())
+                    && (!hindi || q.hindi());
         }
 
         private static boolean any(String wanted, String value) {
@@ -177,12 +262,14 @@ public class PracticeService {
      * everyone on a given date (for the same exam filter).
      */
     public PracticeSessionDto session(PracticeMode mode, BankFilter filter, Integer count, List<String> ids, Long seed) {
-        Map<String, BankItem> index = bankIndex();
         List<BankItem> chosen;
         if (ids != null && !ids.isEmpty()) {
-            chosen = new LinkedHashSet<>(ids).stream().limit(MAX_SESSION).map(index::get).filter(Objects::nonNull).toList();
+            List<String> wanted = new LinkedHashSet<>(ids).stream().limit(MAX_SESSION).toList();
+            Map<String, BankItem> items = bankItems(wanted);
+            chosen = wanted.stream().map(items::get).filter(Objects::nonNull).toList();
         } else {
-            List<BankItem> pool = index.values().stream().filter(filter::accepts).toList();
+            // Drawn from the question list (no text), then only the drawn questions' sets are read.
+            List<PracticeBankDto.QuestionMeta> pool = bankMeta().values().stream().filter(filter::accepts).toList();
             int wanted = switch (mode) {
                 case QUICK -> 5;
                 case MINI_MOCK, DAILY -> 10;
@@ -193,9 +280,11 @@ public class PracticeService {
             Random random = mode == PracticeMode.DAILY
                     ? new Random(LocalDate.now(clock).toEpochDay() * 31 + Objects.hashCode(filter.exam()))
                     : new Random(seed != null ? seed : System.nanoTime());
-            List<BankItem> shuffled = new ArrayList<>(pool);
+            List<PracticeBankDto.QuestionMeta> shuffled = new ArrayList<>(pool);
             Collections.shuffle(shuffled, random);
-            chosen = groupForSitting(shuffled.subList(0, Math.min(wanted, shuffled.size())));
+            List<String> drawn = shuffled.subList(0, Math.min(wanted, shuffled.size())).stream().map(PracticeBankDto.QuestionMeta::id).toList();
+            Map<String, BankItem> items = bankItems(drawn);
+            chosen = groupForSitting(drawn.stream().map(items::get).filter(Objects::nonNull).toList());
         }
         List<PracticeContent.Passage> passages = chosen.stream().map(BankItem::passage).filter(Objects::nonNull)
                 .distinct().map(p -> passageFor(p, chosen)).toList();
@@ -207,8 +296,8 @@ public class PracticeService {
 
     /** Scores bank questions by their "set/question" ids. */
     public ScoreResultDto scoreBank(List<String> questionIds, Map<String, Integer> answers) {
-        Map<String, BankItem> index = bankIndex();
         Set<String> unique = new LinkedHashSet<>(questionIds);
+        Map<String, BankItem> index = bankItems(unique);
         if (unique.size() != questionIds.size()) {
             throw new BusinessValidationException("questionIds", "a question appears more than once");
         }
@@ -222,11 +311,6 @@ public class PracticeService {
                     item.set().getNegativeMarks()));
         }
         return score(questions, answers);
-    }
-
-    /** A question counts as available in Hindi only when its passage (if any) is too. */
-    private static boolean hasHindi(BankItem i) {
-        return i.question().hi() != null && (i.passage() == null || i.passage().hi() != null);
     }
 
     /** Sections stay together (in order of first appearance) and questions on the same passage follow each other. */
