@@ -291,7 +291,7 @@ for (let n = 1; n <= LANGUAGE_QUIZZES; n++) {
   const evsMcqs = EVS_HARD.map((row, i) => evsRow(row, `e${i + 1}`));
   const evsPassage = block(EVS_PASSAGE_HARD, 'Environmental Studies', 'Reading passage (EVS)', (i) => `e${16 + i}`);
   if (evsMcqs.length !== 15) throw new Error(`jnvst-evs-5 needs 15 rows, has ${evsMcqs.length}`);
-  hardQuiz('jnvst-evs-5', 'JNVST Environmental Studies practice 5: thinking questions (सोचने वाले प्रश्न)',
+  hardQuiz('jnvst-evs-5', 'JNVST Environmental Studies practice 5: harder thinking questions (कठिन प्रश्न)',
     `15 harder questions that ask why and what happens next — food chains, seeds, the body during exercise, vitamins, heat, condensation, separating mixtures, the panchayat and maps — and a passage on how water travels from a village pond to the clouds and back. For students who already score well in practice sets 1 to 4. In English and Hindi. ${ORIGINAL}`,
     125, { questions: hardOnly('jnvst-evs-5', [...evsMcqs, ...evsPassage.questions]), passages: [evsPassage.passage] });
 

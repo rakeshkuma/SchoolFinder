@@ -6,9 +6,9 @@ import type { Bi, Lang, PrepConfig, PrepSection } from '../content/examPrep';
 import { useApi } from '../hooks/useApi';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useLocalList } from '../hooks/usePersonal';
-import { localAttempts } from '../hooks/usePracticeProgress';
+import { localAttempts, type LocalAttempt } from '../hooks/usePracticeProgress';
 import { examService, practiceService } from '../services/publicApi';
-import type { ExamDetail, PracticeBankQuestion } from '../types/api';
+import type { ExamDetail, PracticeBankQuestion, PracticeSetSummary } from '../types/api';
 import { formatDate } from '../utils/format';
 import { countdown, daysBetween, formatExamDate, isoToday, lastDay, prepMilestones } from '../utils/exams';
 import { useLanguage } from './PracticePages';
@@ -174,31 +174,11 @@ export function ExamPrepPage({ config: c, extra }: { config: PrepConfig; extra?:
       </section>
 
       <div className="container-page space-y-10 py-8">
+        <MockSeries c={c} t={t} mocks={mocks} mine={mine} error={sets.error} reload={sets.reload} loading={!sets.data && !sets.error} />
         <Pattern c={c} t={t} lang={lang} detail={detail.data} />
         <Sections c={c} t={t} lang={lang} bank={examBank} quizzes={quizzes} sessionUrl={sessionUrl} detail={detail.data} />
         <SmartPractice c={c} t={t} lang={lang} bank={examBank} sessionUrl={sessionUrl} />
 
-        <section aria-labelledby="mocks">
-          <h2 id="mocks" className="section-title">{t(T.mocks)}</h2>
-          <p className="mt-1 text-sm text-slate-600">{t(T.mocksHelp)}</p>
-          {sets.error && <ErrorState error={sets.error} onRetry={sets.reload} />}
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            {mocks.map((m) => {
-              const done = mine.filter((a) => a.setSlug === m.slug);
-              const best = done.reduce((b, a) => Math.max(b, a.correct), 0);
-              return (
-                <Link key={m.slug} to={`/exams/practice/${m.slug}`} className="card group flex items-center gap-4 p-5 hover:shadow-lift">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700"><Icon name="clock" className="h-6 w-6" /></span>
-                  <span className="min-w-0">
-                    <span className="block font-semibold text-ink group-hover:text-brand-700">{m.title}</span>
-                    <span className="block text-sm text-slate-600">{c.mockLine(m, t)}</span>
-                    {done.length > 0 && <span className="mt-1 block text-xs font-semibold text-emerald-700">{done.length}× · best {best}/{m.questionCount}</span>}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
 
         <Progress c={c} t={t} lang={lang} attempts={mine} sessionUrl={sessionUrl} />
         <Roadmap c={c} lang={lang} t={t} />
@@ -353,11 +333,16 @@ function Sections({ c, t, lang, bank, quizzes, sessionUrl, detail }: {
                       {t(T.practiseSection)}{v.label ? ` · ${t(v.label)}` : ''}
                     </Link>
                   ))}
-                  {sectionQuizzes.map((q, i) => (
-                    <Link key={q.slug} to={`/exams/practice/${q.slug}`} className="btn-secondary py-1.5 text-sm" title={q.title}>
-                      {t(T.quizzes)} {s.variants ? `${i + 1}${quizSuffix(s, q.sections[0], t)}` : i + 1}
-                    </Link>
-                  ))}
+                  {sectionQuizzes.map((q, i) => {
+                    const harder = isHarder(q.title);
+                    return (
+                      <Link key={q.slug} to={`/exams/practice/${q.slug}`} title={q.title}
+                        className={`btn py-1.5 text-sm ${harder ? 'bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-sm hover:from-rose-600 hover:to-orange-600' : 'btn-secondary'}`}>
+                        {t(T.quizzes)} {s.variants ? `${i + 1}${quizSuffix(s, q.sections[0], t)}` : i + 1}
+                        {harder && <span className="ml-1.5 rounded-full bg-white/20 px-1.5 text-[11px] font-bold uppercase tracking-wide">{t(SERIES.harder)}</span>}
+                      </Link>
+                    );
+                  })}
                 </div>
                 <p className="text-xs text-slate-500 tabular-nums">{inSection.length} {t(T.inBank)}</p>
               </div>
@@ -365,6 +350,101 @@ function Sections({ c, t, lang, bank, quizzes, sessionUrl, detail }: {
           );
         })}
       </div>
+    </section>
+  );
+}
+
+/** A practice set written to be harder than the rest (its title says so). */
+const isHarder = (title: string) => /harder|कठिन/i.test(title);
+
+const SERIES = {
+  done: { en: 'done', hi: 'पूरे' },
+  of: { en: 'of', hi: 'में से' },
+  nextUp: { en: 'Next up', hi: 'अगला' },
+  start: { en: 'Start', hi: 'शुरू करें' },
+  retake: { en: 'Retake', hi: 'दोबारा' },
+  best: { en: 'Best', hi: 'सर्वश्रेष्ठ' },
+  mock: { en: 'Mock', hi: 'मॉक' },
+  notYet: { en: 'Not attempted', hi: 'अभी नहीं दिया' },
+  harder: { en: 'Harder', hi: 'कठिन' },
+  allDone: { en: 'Every mock attempted — retake the weakest one.', hi: 'सभी मॉक दे दिए — सबसे कमज़ोर वाला दोबारा दीजिए।' },
+} satisfies Record<string, Bi>;
+
+/**
+ * The full mock tests as a numbered series: one tile per mock with the student's best score from this browser, the
+ * next one to take highlighted, and how many of the series are done.
+ */
+function MockSeries({ c, t, mocks, mine, error, reload, loading }: {
+  c: PrepConfig; t: Tr; mocks: PracticeSetSummary[]; mine: LocalAttempt[]; error: Parameters<typeof ErrorState>[0]['error'] | null; reload: () => void; loading: boolean;
+}) {
+  const T = c.T;
+  const tiles = mocks.map((m, i) => {
+    const done = mine.filter((a) => a.setSlug === m.slug && a.total > 0);
+    const best = done.reduce((b, a) => Math.max(b, Math.round((a.correct / a.total) * 100)), -1);
+    return { m, n: i + 1, tries: done.length, best };
+  });
+  const attempted = tiles.filter((x) => x.tries > 0).length;
+  const next = tiles.find((x) => x.tries === 0);
+  const share = tiles.length ? Math.round((attempted / tiles.length) * 100) : 0;
+  return (
+    <section aria-labelledby="mocks" className="overflow-hidden rounded-3xl bg-gradient-to-br from-ink via-slate-900 to-brand-900 p-5 text-white shadow-lift sm:p-7">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="min-w-0">
+          <h2 id="mocks" className="font-display text-2xl font-extrabold text-white sm:text-3xl">{t(T.mocks)}</h2>
+          <p className="mt-1 max-w-2xl text-sm text-slate-300">{t(T.mocksHelp)}</p>
+        </div>
+        {tiles.length > 0 && (
+          <div className="w-full sm:w-64" aria-label={`${attempted} ${t(SERIES.of)} ${tiles.length} ${t(SERIES.done)}`}>
+            <p className="flex items-baseline justify-between text-sm text-slate-300">
+              <span><span className="font-display text-2xl font-bold tabular-nums text-white">{attempted}</span> / {tiles.length} {t(SERIES.done)}</span>
+              <span className="tabular-nums">{share}%</span>
+            </p>
+            <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/10">
+              <div className="h-full rounded-full bg-gradient-to-r from-accent-400 to-emerald-400 transition-all" style={{ width: `${share}%` }} />
+            </div>
+          </div>
+        )}
+      </div>
+      {error ? <div className="mt-4 rounded-2xl bg-white p-4 text-ink"><ErrorState error={error} onRetry={reload} /></div> : null}
+      <ol className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" aria-label={t(T.mocks)}>
+        {loading && Array.from({ length: 5 }, (_, i) => <li key={i} className="h-36 animate-pulse rounded-2xl bg-white/10 motion-reduce:animate-none" />)}
+        {tiles.map(({ m, n, tries, best }) => {
+          const isNext = next?.m.slug === m.slug;
+          return (
+            <li key={m.slug}>
+              <Link to={`/exams/practice/${m.slug}`} title={m.title}
+                className={`group relative flex h-full min-h-[9rem] flex-col justify-between overflow-hidden rounded-2xl p-4 ring-1 transition hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${isNext
+                  ? 'bg-gradient-to-br from-accent-400 to-amber-500 text-ink ring-accent-300 shadow-lg shadow-amber-500/20'
+                  : tries > 0 ? 'bg-white/10 ring-emerald-400/40 hover:bg-white/15' : 'bg-white/5 ring-white/10 hover:bg-white/10'}`}>
+                <span aria-hidden className={`pointer-events-none absolute -right-2 -top-4 font-display text-7xl font-extrabold ${isNext ? 'text-white/30' : 'text-white/5'}`}>{n}</span>
+                <span className="relative">
+                  <span className={`block text-[11px] font-bold uppercase tracking-widest ${isNext ? 'text-ink/70' : 'text-slate-400'}`}>
+                    {isNext ? t(SERIES.nextUp) : `${t(SERIES.mock)} ${n}`}
+                  </span>
+                  <span className={`mt-1 block font-display text-3xl font-extrabold tabular-nums ${isNext ? 'text-ink' : 'text-white'}`}>{String(n).padStart(2, '0')}</span>
+                </span>
+                <span className="relative mt-3 block text-xs">
+                  {tries > 0 ? (
+                    <>
+                      <span className="flex justify-between font-semibold text-emerald-300"><span>{t(SERIES.best)}</span><span className="tabular-nums">{best}%</span></span>
+                      <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-white/10"><span className="block h-full rounded-full bg-emerald-400" style={{ width: `${best}%` }} /></span>
+                      <span className="mt-1.5 block text-slate-400">{t(SERIES.retake)} →</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className={`block ${isNext ? 'text-ink/80' : 'text-slate-400'}`}>{m.questionCount} Q · {m.durationMinutes ? `${m.durationMinutes} min` : ''}</span>
+                      <span className={`mt-1.5 inline-flex items-center gap-1 font-semibold ${isNext ? 'text-ink' : 'text-slate-300 group-hover:text-white'}`}>
+                        {isNext ? t(SERIES.start) : t(SERIES.notYet)} {isNext && <Icon name="arrowRight" className="h-3.5 w-3.5" />}
+                      </span>
+                    </>
+                  )}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+      {tiles.length > 0 && !next && <p className="mt-4 text-sm text-emerald-300">{t(SERIES.allDone)}</p>}
     </section>
   );
 }

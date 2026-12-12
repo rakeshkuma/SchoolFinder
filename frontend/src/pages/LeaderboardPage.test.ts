@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  PERCENTILE_MIN, RISING_STAR, durationText, gapToNext, improvement, marksText, movementText, scopeFor, tagsFor, topPercent,
+  PERCENTILE_MIN, RISING_STAR, durationText, shareOfLeader, gapToNext, improvement, marksText, movementText, scopeFor, tagsFor, topPercent,
 } from './LeaderboardPage';
 import type { LeaderboardRow } from '../services/participantApi';
 
@@ -66,6 +66,14 @@ describe('rank movement, tags and trend', () => {
     expect(tagsFor(row({}))).toEqual([]);
     expect(tagsFor(row({ badges: ['MATHEMATICS_MASTER', 'MENTAL_ABILITY_CHAMPION'] })))
       .toEqual(['Mathematics master', 'Mental ability champion']);
+  });
+
+  it('sizes the bar under a name against the leader, never in a test ranking', () => {
+    const leader = row({ points: 400 });
+    expect(shareOfLeader(row({ points: 200 }), leader, false)).toBe(50);
+    expect(shareOfLeader(row({ points: 1 }), leader, false)).toBe(2);
+    expect(shareOfLeader(row({ points: 200 }), leader, true)).toBeNull();
+    expect(shareOfLeader(row({ points: 200 }), undefined, false)).toBeNull();
   });
 
   it('measures improvement from the first recent score to the latest', () => {

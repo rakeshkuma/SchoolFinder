@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Icon } from '../components/common/Icon';
+import { Icon, type IconName } from '../components/common/Icon';
 import { SignInOptions } from '../components/common/SignInOptions';
-import { PageHeader } from '../components/common/PageHeader';
 import { EmptyState, ErrorState } from '../components/common/States';
 import { POINTS_RULES } from '../components/exam/LeaderboardJoin';
 import { useApi } from '../hooks/useApi';
@@ -177,15 +176,14 @@ export function LeaderboardPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Practice centre" title="Leaderboard"
-        subtitle="Free mock tests and practice, ranked. Points for every question you get right the first time, or one test ranked by your best complete score. Nicknames only.">
+      <ArenaHero data={data} testView={testView} period={PERIODS.find(([p]) => p === period)?.[1] ?? 'All time'}>
         <div className="flex flex-wrap gap-2">
-          <Link to="/exams/practice" className="chip bg-white/10 px-3 py-1.5 text-sm text-slate-100 ring-1 ring-white/15 hover:bg-white/20">← Practice centre</Link>
-          {prep && <Link to={prep} className="chip bg-white/10 px-3 py-1.5 text-sm text-slate-100 ring-1 ring-white/15 hover:bg-white/20">{scope.label.replace(/ \(.*\)$/, '')} mock tests</Link>}
-          <Link to="/exams/achievements" className="chip bg-white/10 px-3 py-1.5 text-sm text-slate-100 ring-1 ring-white/15 hover:bg-white/20">Badges</Link>
-          <Link to="/exams/practice/session?mode=DAILY&timer=1" className="chip bg-accent-400 px-3 py-1.5 text-sm font-semibold text-ink">Today’s quiz</Link>
+          <Link to="/exams/practice/session?mode=DAILY&timer=1" className="btn-accent">Take today’s quiz</Link>
+          {prep && <Link to={prep} className="btn bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20">{scope.label.replace(/ \(.*\)$/, '')} mock tests</Link>}
+          <Link to="/exams/achievements" className="btn bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20"><Icon name="trophy" className="h-4 w-4" /> Badges</Link>
+          <Link to="/exams/practice" className="btn bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20">Practice centre</Link>
         </div>
-      </PageHeader>
+      </ArenaHero>
       <div className="container-page space-y-6 py-8">
         <section className="card space-y-4 p-4 sm:p-5" aria-label="Leaderboard filters">
           <div className="flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1" role="radiogroup" aria-label="Period">
@@ -291,9 +289,15 @@ export function LeaderboardPage() {
                   {q && <> · {data.matches} {data.matches === 1 ? 'match' : 'matches'} for “{q}” (public nicknames only)</>}
                 </p>
                 {showPodium && <Podium rows={data.rows.slice(0, 3)} stateName={stateName} testView={testView} />}
-                {data.rows.length === 0 ? <EmptyState title="No public nickname matches this search." />
-                  : <RankList rows={showPodium ? data.rows.slice(3) : data.rows} stateName={stateName} testView={testView} />}
-                <Pager page={data.page} size={data.size} total={data.matches} onPage={(p) => update({ page: p === 0 ? null : String(p) }, true)} />
+                <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+                  <div className="min-w-0 space-y-4">
+                    {data.rows.length === 0 ? <EmptyState title="No public nickname matches this search." />
+                      : <RankList rows={showPodium ? data.rows.slice(3) : data.rows} stateName={stateName} testView={testView}
+                        leader={page === 0 && !q ? data.rows[0] : undefined} />}
+                    <Pager page={data.page} size={data.size} total={data.matches} onPage={(p) => update({ page: p === 0 ? null : String(p) }, true)} />
+                  </div>
+                  <SidePanel rows={data.rows} testView={testView} />
+                </div>
               </>
             )}
           </>
@@ -345,57 +349,72 @@ function score(row: LeaderboardRow, testView: boolean) {
 }
 
 const MEDAL = [
-  { ring: 'ring-amber-300', bg: 'from-amber-300 to-amber-500', label: 'Gold', height: 'h-28 sm:h-36' },
-  { ring: 'ring-slate-300', bg: 'from-slate-200 to-slate-400', label: 'Silver', height: 'h-20 sm:h-28' },
-  { ring: 'ring-orange-300', bg: 'from-orange-300 to-orange-500', label: 'Bronze', height: 'h-16 sm:h-20' },
+  { ring: 'ring-amber-300', bg: 'from-amber-300 to-amber-600', label: 'Gold', height: 'h-32 sm:h-44' },
+  { ring: 'ring-slate-300', bg: 'from-slate-300 to-slate-500', label: 'Silver', height: 'h-24 sm:h-32' },
+  { ring: 'ring-orange-300', bg: 'from-orange-300 to-orange-600', label: 'Bronze', height: 'h-20 sm:h-24' },
 ];
 
 /** The top three as a podium (2nd, 1st, 3rd from left), with medals by rank. */
 export function Podium({ rows, stateName, testView = false }: { rows: LeaderboardRow[]; stateName: Map<string, string>; testView?: boolean }) {
   const order = rows.length >= 3 ? [1, 0, 2] : rows.map((_, i) => i);
   return (
-    <ol className={`mx-auto grid items-end gap-2 sm:gap-4 ${rows.length >= 3 ? 'grid-cols-3' : rows.length === 2 ? 'max-w-xl grid-cols-2' : 'max-w-xs grid-cols-1'}`} aria-label="Top three">
-      {order.map((i) => {
-        const r = rows[i];
-        const medal = MEDAL[Math.min(r.rank, 3) - 1] ?? MEDAL[2];
-        return (
-          <li key={i} className="flex min-w-0 flex-col items-center text-center">
-            <Avatar row={r} size={`h-12 w-12 text-base ring-4 ${medal.ring} sm:h-16 sm:w-16 sm:text-lg`} />
-            <p className={`mt-2 w-full truncate font-display text-sm font-bold sm:text-base ${r.nickname ? 'text-ink' : 'text-slate-500'}`}>
-              {r.nickname ?? 'Private learner'}{r.me && ' (you)'}
-            </p>
-            <p className="w-full truncate text-xs text-slate-500">{place(r, stateName) || ' '}</p>
-            <p className="mt-1 text-sm font-semibold tabular-nums text-ink">{score(r, testView)}</p>
-            {r.accuracy !== null && <p className="text-xs tabular-nums text-slate-500">{r.accuracy}% accuracy</p>}
-            <Movement row={r} />
-            <div className={`mt-2 grid w-full place-items-start justify-center rounded-t-2xl bg-gradient-to-b pt-2 ${medal.bg} ${medal.height}`}>
-              <span className="font-display text-2xl font-extrabold text-white drop-shadow sm:text-3xl">{r.rank}</span>
-              <span className="sr-only">{medal.label}</span>
-            </div>
-          </li>
-        );
-      })}
-    </ol>
+    <section aria-label="Top three" className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-ink via-slate-900 to-brand-950 px-3 pt-8 shadow-lift sm:px-8 sm:pt-10">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 mx-auto h-48 max-w-md rounded-full bg-accent-400/20 blur-3xl" />
+      <ol className={`relative mx-auto grid max-w-3xl items-end gap-2 sm:gap-5 ${rows.length >= 3 ? 'grid-cols-3' : rows.length === 2 ? 'max-w-xl grid-cols-2' : 'max-w-xs grid-cols-1'}`}>
+        {order.map((i) => {
+          const r = rows[i];
+          const medal = MEDAL[Math.min(r.rank, 3) - 1] ?? MEDAL[2];
+          const first = r.rank === 1;
+          return (
+            <li key={i} className="flex min-w-0 flex-col items-center text-center">
+              {first ? <Icon name="crown" className="mb-1 h-7 w-7 text-accent-300 drop-shadow sm:h-9 sm:w-9" /> : <span className="mb-1 h-7 sm:h-9" aria-hidden />}
+              <Avatar row={r} size={`ring-4 ${medal.ring} ${first ? 'h-16 w-16 text-lg sm:h-24 sm:w-24 sm:text-2xl' : 'h-12 w-12 text-base sm:h-16 sm:w-16 sm:text-lg'}`} />
+              <p className={`mt-2 w-full truncate font-display text-sm font-bold sm:text-lg ${r.nickname ? 'text-white' : 'text-slate-400'}`}>
+                {r.nickname ?? 'Private learner'}{r.me && ' (you)'}
+              </p>
+              <p className="w-full truncate text-xs text-slate-400">{place(r, stateName) || ' '}</p>
+              <p className={`mt-1 font-display font-extrabold tabular-nums text-white ${first ? 'text-xl sm:text-3xl' : 'text-base sm:text-xl'}`}>{score(r, testView)}</p>
+              {r.accuracy !== null && <p className="text-xs tabular-nums text-slate-400">{r.accuracy}% accuracy</p>}
+              <span className="[&>span]:text-emerald-300"><Movement row={r} /></span>
+              <div className={`mt-3 grid w-full place-items-start justify-center rounded-t-2xl bg-gradient-to-b pt-3 shadow-inner ${medal.bg} ${medal.height}`}>
+                <span className="font-display text-3xl font-extrabold text-white drop-shadow sm:text-5xl">{r.rank}</span>
+                <span className="text-[11px] font-extrabold uppercase tracking-widest text-white drop-shadow">{medal.label}</span>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
   );
 }
 
-export function RankList({ rows, stateName, testView = false }: { rows: LeaderboardRow[]; stateName: Map<string, string>; testView?: boolean }) {
+export function RankList({ rows, stateName, testView = false, leader }: {
+  rows: LeaderboardRow[]; stateName: Map<string, string>; testView?: boolean; leader?: LeaderboardRow;
+}) {
   if (rows.length === 0) return null;
   return (
     <ol className="card divide-y divide-slate-100 overflow-hidden" aria-label="Ranking">
-      {rows.map((r, i) => <RankRow key={`${r.rank}-${i}`} row={r} stateName={stateName} testView={testView} />)}
+      {rows.map((r, i) => <RankRow key={`${r.rank}-${i}`} row={r} stateName={stateName} testView={testView} leader={leader} />)}
     </ol>
   );
 }
 
-function RankRow({ row: r, stateName, testView }: { row: LeaderboardRow; stateName: Map<string, string>; testView: boolean }) {
+/** How far a row is from the leader, 0–100, for the bar under a name; null in a test ranking or without a leader. */
+export function shareOfLeader(row: LeaderboardRow, leader: LeaderboardRow | undefined, testView: boolean): number | null {
+  if (testView || !leader || leader.points <= 0) return null;
+  return Math.max(2, Math.min(100, Math.round((row.points / leader.points) * 100)));
+}
+
+function RankRow({ row: r, stateName, testView, leader }: { row: LeaderboardRow; stateName: Map<string, string>; testView: boolean; leader?: LeaderboardRow }) {
+  const bar = shareOfLeader(r, leader, testView);
   const where = place(r, stateName);
   const trackName = trackLabel(r.track);
   const accuracy = r.accuracy === null ? '–' : `${r.accuracy}%`;
   return (
-    <li className={`flex items-center gap-3 px-4 py-3 sm:gap-4 ${r.me ? 'bg-brand-50' : ''}`}>
-      <span className="flex w-10 shrink-0 flex-col items-end">
-        <span className="font-display text-lg font-bold tabular-nums text-slate-700">{r.rank}</span>
+    <li className={`flex items-center gap-3 px-4 py-3 transition hover:bg-slate-50 sm:gap-4 ${r.me ? 'bg-brand-50 ring-2 ring-inset ring-brand-300' : ''}`}>
+      <span className="flex w-11 shrink-0 flex-col items-center">
+        <span className={`grid h-8 min-w-[2rem] place-items-center rounded-lg px-1 font-display text-sm font-bold tabular-nums ${r.rank <= 10
+          ? 'bg-gradient-to-br from-brand-600 to-violet-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700'}`}>{r.rank}</span>
         <Movement row={r} />
       </span>
       <Avatar row={r} />
@@ -405,6 +424,11 @@ function RankRow({ row: r, stateName, testView }: { row: LeaderboardRow; stateNa
         </p>
         <Tags row={r} />
         <p className="truncate text-xs text-slate-500">{[where, trackName].filter(Boolean).join(' · ') || ' '}</p>
+        {bar !== null && (
+          <span className="mt-1 block h-1.5 max-w-xs overflow-hidden rounded-full bg-slate-100" aria-hidden>
+            <span className="block h-full rounded-full bg-gradient-to-r from-brand-500 to-violet-500" style={{ width: `${bar}%` }} />
+          </span>
+        )}
         <p className="text-xs tabular-nums text-slate-500 md:hidden">
           {accuracy} accuracy · {testView ? `${durationText(r.seconds)} · ${r.tests} ${r.tests === 1 ? 'attempt' : 'attempts'}` : testsWord(r.tests)}
         </p>
@@ -508,6 +532,89 @@ function MyRankCard({ data, joined, stateName, testView }: { data: Board; joined
         {below && <RankRow row={below} stateName={stateName} testView={testView} />}
       </ol>
     </section>
+  );
+}
+
+/** The page header: what the board is, the live numbers of this view, and where to go next. */
+function ArenaHero({ data, testView, period, children }: { data: Board | null; testView: boolean; period: string; children: React.ReactNode }) {
+  const leader = data?.rows.find((r) => r.rank === 1);
+  const climb = data ? Math.max(0, ...data.rows.map((r) => r.movement ?? 0)) : 0;
+  const sharpest = data ? Math.max(-1, ...data.rows.map((r) => r.accuracy ?? -1)) : -1;
+  const stats: [string, string, IconName][] = [
+    [data ? data.participants.toLocaleString('en-IN') : '–', 'students ranked', 'users'],
+    [leader ? score(leader, testView) : '–', testView ? 'top score' : 'leader’s points', 'crown'],
+    climb > 0 ? [`▲ ${climb}`, 'best climb this week', 'barsUp'] : [sharpest >= 0 ? `${sharpest}%` : '–', 'best accuracy here', 'target'],
+  ];
+  return (
+    <section className="relative overflow-hidden bg-gradient-to-br from-ink via-brand-900 to-violet-900 text-white">
+      <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-accent-400/20 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-violet-500/30 blur-3xl" />
+      <div className="container-page relative grid gap-8 py-10 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:py-14">
+        <div className="min-w-0">
+          <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-accent-300 ring-1 ring-white/15">
+            <Icon name="trophy" className="h-4 w-4" /> Practice centre · {period}
+          </p>
+          <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl">Leaderboard</h1>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-200">
+            Free mock tests and practice, ranked. Points for every question you get right the first time, or one test ranked by
+            your best complete score. Nicknames only.
+          </p>
+          <div className="mt-6">{children}</div>
+        </div>
+        <dl className="grid grid-cols-3 gap-3">
+          {stats.map(([value, label, icon]) => (
+            <div key={label} className="rounded-2xl bg-white/10 p-4 text-center ring-1 ring-white/15 backdrop-blur">
+              <Icon name={icon} className="mx-auto h-5 w-5 text-accent-300" />
+              <dd className="mt-2 font-display text-xl font-extrabold tabular-nums text-white sm:text-2xl">{value}</dd>
+              <dt className="mt-0.5 text-xs text-slate-300">{label}</dt>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+/** Beside the list: the biggest climbers this week, and the badges students can earn. */
+function SidePanel({ rows, testView }: { rows: LeaderboardRow[]; testView: boolean }) {
+  const climbers = rows.filter((r) => (r.movement ?? 0) > 0).sort((a, b) => (b.movement ?? 0) - (a.movement ?? 0)).slice(0, 5);
+  return (
+    <aside className="space-y-4" aria-label="Highlights">
+      {!testView && climbers.length > 0 && (
+        <section className="card overflow-hidden" aria-labelledby="climbers">
+          <h2 id="climbers" className="flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-500 px-4 py-3 font-display text-base font-bold text-white">
+            <Icon name="barsUp" className="h-5 w-5" /> Top climbers this week
+          </h2>
+          <ol className="divide-y divide-slate-100">
+            {climbers.map((r) => (
+              <li key={r.rank} className="flex items-center gap-3 px-4 py-2.5 text-sm">
+                <Avatar row={r} size="h-8 w-8 text-xs" />
+                <span className={`min-w-0 flex-1 truncate font-semibold ${r.nickname ? 'text-ink' : 'text-slate-500'}`}>{r.nickname ?? 'Private learner'}</span>
+                <span className="font-semibold tabular-nums text-emerald-700">▲ {r.movement}</span>
+                <span className="w-8 text-right text-xs tabular-nums text-slate-500">#{r.rank}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      <section className="card p-4" aria-labelledby="earn">
+        <h2 id="earn" className="flex items-center gap-2 font-display text-base font-bold text-ink"><Icon name="star" className="h-5 w-5 text-accent-500" /> Badges to earn</h2>
+        <ul className="mt-3 flex flex-wrap gap-1.5">
+          {['Mathematics master', 'Mental ability champion', 'Accuracy champion', 'Consistent learner', 'JNVST champion', 'Top 10 performer'].map((b) => (
+            <li key={b} className="chip bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-amber-200">{b}</li>
+          ))}
+        </ul>
+        <Link to="/exams/achievements" className="link mt-3 inline-flex items-center gap-1 text-sm font-semibold">How to earn them <Icon name="arrowRight" className="h-3.5 w-3.5" /></Link>
+      </section>
+      <section className="card p-4 text-sm text-slate-700" aria-labelledby="climb">
+        <h2 id="climb" className="flex items-center gap-2 font-display text-base font-bold text-ink"><Icon name="fire" className="h-5 w-5 text-rose-500" /> How to climb</h2>
+        <ul className="mt-2 space-y-1.5">
+          <li>Take the daily quiz: 10 new questions every day.</li>
+          <li>Finish a full mock test, timed, for a test rank.</li>
+          <li>Retry your mistakes — accuracy breaks ties.</li>
+        </ul>
+      </section>
+    </aside>
   );
 }
 
