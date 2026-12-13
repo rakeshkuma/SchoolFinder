@@ -7,6 +7,7 @@
 import type { ExamDetail } from '../types/api';
 import type { PatternRow, PrepConfig, PrepSection, PrepTexts, RoadmapStage } from './examPrep';
 import { T as JT } from './jnvstPrep';
+import { NETARHAT_ANSWER_KEY_PATH } from './netarhatLinks';
 
 const LEVEL = 'Class V';
 const SITE = 'https://www.netarhatvidyalaya.com/';
@@ -237,6 +238,12 @@ export const NETARHAT_PREP: PrepConfig = {
     [ADVERT, { en: '2026-27 admission advertisement (PDF, Hindi)', hi: '2026-27 प्रवेश विज्ञापन (PDF, हिंदी)' }],
     ['https://www.netarhatvidyalaya.com/gdln.php', { en: 'Official sample question papers', hi: 'आधिकारिक नमूना प्रश्न-पत्र' }],
   ],
+  answerKey: {
+    to: NETARHAT_ANSWER_KEY_PATH,
+    tag: { en: 'Exam held on 6 Dec 2026', hi: 'परीक्षा 6 दिसंबर 2026 को हुई' },
+    label: { en: 'Netarhat answer key 2026-27', hi: 'नेतरहाट आंसर की 2026-27' },
+    note: { en: 'Official status, both papers and a marks calculator', hi: 'आधिकारिक स्थिति, दोनों पेपर और अंक-गणक' },
+  },
   findSchools: { to: '/boarding/netarhat', label: { en: 'About Netarhat Vidyalaya', hi: 'नेतरहाट विद्यालय के बारे में' } },
   pattern: {
     year: { en: 'Session 2026-27, as listed in the Netarhat guide on SchoolDhundo', hi: 'सत्र 2026-27, SchoolDhundo की नेतरहाट गाइड के अनुसार' },

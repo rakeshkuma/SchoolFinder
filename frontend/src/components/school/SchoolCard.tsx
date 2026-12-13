@@ -38,30 +38,37 @@ export function SchoolCard({ school }: { school: SchoolSummary }) {
   const facilities = school.facilityCategories ?? [];
   const verified = school.verificationStatus === 'VERIFIED';
   const checkedOn = verified ? school.lastVerifiedDate : school.sourceRetrievedDate;
+  // A bare board listing has a noindex profile that repeats this card: name it, don't link it.
+  const linked = school.indexable !== false;
+  const cover = (
+    <SchoolImage src={school.coverImageUrl} name={school.name} caption={school.city ?? school.districtName ?? school.stateName}
+      credit={school.coverImageCredit} illustrative={school.coverImageIllustrative}>
+      {school.logoUrl && (
+        <img src={school.logoUrl} alt="" loading="lazy" className="absolute bottom-3 left-3 h-12 w-12 rounded-xl bg-white object-contain p-1 shadow-md" />
+      )}
+      <div className="absolute right-3 top-3 flex gap-1.5">
+        {board && <span className="chip bg-white/95 font-semibold text-ink shadow-sm">{board}</span>}
+        {school.admissionStatus === 'OPEN' && (
+          <span className="chip bg-emerald-700 font-semibold text-white shadow-sm">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" /> Admissions open
+          </span>
+        )}
+        {school.admissionStatus === 'UPCOMING' && <span className="chip bg-accent-400 font-semibold text-ink shadow-sm">Admissions soon</span>}
+      </div>
+    </SchoolImage>
+  );
   return (
     <article className="card card-hover group flex flex-col overflow-hidden">
-      <Link to={`/schools/${school.slug}`} className="block" tabIndex={-1} aria-hidden>
-        <SchoolImage src={school.coverImageUrl} name={school.name} caption={school.city ?? school.districtName ?? school.stateName}
-          credit={school.coverImageCredit} illustrative={school.coverImageIllustrative}>
-        {school.logoUrl && (
-          <img src={school.logoUrl} alt="" loading="lazy" className="absolute bottom-3 left-3 h-12 w-12 rounded-xl bg-white object-contain p-1 shadow-md" />
-        )}
-        <div className="absolute right-3 top-3 flex gap-1.5">
-          {board && <span className="chip bg-white/95 font-semibold text-ink shadow-sm">{board}</span>}
-          {school.admissionStatus === 'OPEN' && (
-            <span className="chip bg-emerald-700 font-semibold text-white shadow-sm">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" /> Admissions open
-            </span>
-          )}
-          {school.admissionStatus === 'UPCOMING' && <span className="chip bg-accent-400 font-semibold text-ink shadow-sm">Admissions soon</span>}
-        </div>
-        </SchoolImage>
-      </Link>
+      {linked ? (
+        <Link to={`/schools/${school.slug}`} className="block" tabIndex={-1} aria-hidden>{cover}</Link>
+      ) : <div className="block">{cover}</div>}
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-display text-[17px] font-bold leading-snug">
-          <Link to={`/schools/${school.slug}`} className="hover:text-brand-700">
-            {school.name}
-          </Link>
+          {linked ? (
+            <Link to={`/schools/${school.slug}`} className="hover:text-brand-700">
+              {school.name}
+            </Link>
+          ) : school.name}
         </h3>
         <p className="mt-1 flex items-start gap-1 text-sm text-slate-500">
           <Icon name="pin" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -131,9 +138,15 @@ export function SchoolCard({ school }: { school: SchoolSummary }) {
             </div>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-            <Link to={`/schools/${school.slug}`} className="btn-primary rounded-full px-4 py-1.5 text-sm">
-              View details<span className="sr-only">: {school.name}</span>
-            </Link>
+            {linked ? (
+              <Link to={`/schools/${school.slug}`} className="btn-primary rounded-full px-4 py-1.5 text-sm">
+                View details<span className="sr-only">: {school.name}</span>
+              </Link>
+            ) : (
+              <Link to={`/suggest?school=${encodeURIComponent(school.slug)}`} rel="nofollow" className="text-slate-600 hover:text-ink">
+                Add details<span className="sr-only"> for {school.name}</span>
+              </Link>
+            )}
             {school.websiteUrl && (
               <a href={school.websiteUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-slate-600 hover:text-ink">
                 Website <Icon name="external" className="h-3 w-3" /><span className="sr-only"> of {school.name} (opens in a new tab)</span>
@@ -143,7 +156,7 @@ export function SchoolCard({ school }: { school: SchoolSummary }) {
               <a href={school.admissionPortalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-slate-600 hover:text-ink">
                 Admissions <Icon name="external" className="h-3 w-3" /><span className="sr-only"> for {school.name} (opens in a new tab)</span>
               </a>
-            ) : school.admissionStatus && (
+            ) : linked && school.admissionStatus && (
               <Link to={`/schools/${school.slug}`} className="text-slate-600 hover:text-ink">
                 Admissions<span className="sr-only"> at {school.name}</span>
               </Link>

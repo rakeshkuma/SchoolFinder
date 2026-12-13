@@ -121,6 +121,7 @@ public class SeoBodyService {
     private final MentalAbilityPage mentalAbilityPage;
     private final JnvstAnswerKeyPage jnvstAnswerKeyPage;
     private final JnvstAnswerKeySets jnvstAnswerKeySets;
+    private final NetarhatAnswerKeyPage netarhatAnswerKeyPage;
     private final com.indiaschoolfinder.notifications.NotificationSyncStatusService syncStatus;
 
     public SeoBodyService(SeoHeadService seoHeadService, SchoolService schoolService, LocationService locationService,
@@ -130,10 +131,11 @@ public class SeoBodyService {
                           BestPlacesService bestPlaces, SchoolListService schoolLists, OlympiadPages olympiadPages,
                           AdmissionService admissions, NoticeService notices, ReferenceDataService referenceData,
                           MentalAbilityPage mentalAbilityPage, JnvstAnswerKeyPage jnvstAnswerKeyPage,
-                          JnvstAnswerKeySets jnvstAnswerKeySets,
+                          JnvstAnswerKeySets jnvstAnswerKeySets, NetarhatAnswerKeyPage netarhatAnswerKeyPage,
                           com.indiaschoolfinder.notifications.NotificationSyncStatusService syncStatus,
                           PracticeService practiceService) {
         this.practiceService = practiceService;
+        this.netarhatAnswerKeyPage = netarhatAnswerKeyPage;
         this.syncStatus = syncStatus;
         this.mentalAbilityPage = mentalAbilityPage;
         this.jnvstAnswerKeyPage = jnvstAnswerKeyPage;
@@ -200,6 +202,8 @@ public class SeoBodyService {
                 main = jnvstAnswerKey();
             } else if (p.equals(JnvstAnswerKeySets.PATH)) {
                 main = jnvstAnswerKeySets();
+            } else if (p.equals(NetarhatAnswerKeyPage.PATH)) {
+                main = netarhatAnswerKey();
             } else if (p.equals(SeoHeadService.RMS_PREP)) {
                 main = rmsPrep(heading, description);
             } else if ((m = EXAM_GUIDE.matcher(p)).matches()) {
@@ -375,7 +379,8 @@ public class SeoBodyService {
     }
 
     /** Who runs the site and how it checks facts: given their text here, as the app shows it, for crawlers that run no script. */
-    static final java.util.Set<String> TRUST_PAGES = java.util.Set.of("/about", "/editorial-policy", "/corrections-policy");
+    static final java.util.Set<String> TRUST_PAGES = java.util.Set.of("/about", "/editorial-policy", "/corrections-policy",
+            "/privacy", "/terms", "/disclaimer", "/contact");
 
     /**
      * The About, Editorial policy and Corrections policy pages as the app shows them (InfoPages.tsx, with the creator and
@@ -469,10 +474,205 @@ public class SeoBodyService {
                     .append("we update ours.</li></ul>")
                     .append("<h2>Reviews</h2><p>To ask for a review to be removed or corrected, <a href=\"/contact\">contact us</a> with the ")
                     .append("school and the review.</p>");
+            case "/privacy", "/terms", "/disclaimer", "/contact" -> policyPage(path, h);
             default -> { }
         }
         return h.toString();
     }
+
+    private static void item(StringBuilder h, String label, String text) {
+        h.append("<li><strong>").append(label).append(":</strong> ").append(text).append("</li>");
+    }
+
+    /**
+     * The Privacy policy, Terms, Disclaimer and Contact pages as the app shows them (InfoPages.tsx and ContactPage.tsx, with
+     * CONTACT_EMAIL of content/site.ts): keep them in step. Until 13 Dec 2026 these pages sent a heading and one line (60 to
+     * 80 words with the menu), which is what a crawler that runs no script saw on the day AdSense marked the site
+     * "low value content".
+     */
+    private void policyPage(String path, StringBuilder h) {
+        switch (path) {
+            case "/privacy" -> {
+                h.append("<h2>What we collect</h2><ul class=\"pr-list\">");
+                item(h, "Reviews", "your rating, review text, relationship to the school and an optional display name. We don’t collect "
+                        + "email addresses, phone numbers, IP-linked profiles or children’s details.");
+                item(h, "Consent", "a review is stored only if you confirm it may be published. It is published after moderation.");
+                item(h, "Suggested updates", "the school, what should change, the link to the official page and whether you are from the "
+                        + "school or a parent. Your e-mail address is optional, used only to reply to you, and deleted as soon as an editor "
+                        + "has handled the suggestion.");
+                item(h, "Location", "“Schools near me” uses your browser’s location only to search; it isn’t stored. Distances on the "
+                        + "compare page are worked out in your browser, and your location is not sent to us.");
+                item(h, "Shared links", "a shared comparison or shortlist link contains only school numbers, nothing about you.");
+                item(h, "Browser storage", "your comparison list, saved schools, saved exams, recently viewed schools and recent searches "
+                        + "(which you can clear or pause) are kept in your own browser (localStorage) and never sent to us.");
+                h.append("</ul><h2 id=\"accounts\">Accounts (optional)</h2><p>You can use the whole site without an account. If you create one:</p>")
+                        .append("<ul class=\"pr-list\">");
+                item(h, "What we keep", "your name, email address, your mobile number if you choose to give it, the optional state and city "
+                        + "you choose, when you accepted these terms, and when you last signed in.");
+                item(h, "Why", "to let you sign in and, later, keep your saved schools and exams across devices. Your area only sets search defaults.");
+                item(h, "Email", "we email you only about your account, such as a notice that Google sign-in was added or that your account "
+                        + "was deleted. No marketing email unless you separately agree to it.");
+                item(h, "Sign-in", "a secure, HttpOnly session cookie keeps you signed in; it holds a random identifier, not your details. "
+                        + "It ends when you sign out, after two hours of inactivity, or after 30 days if you chose “Keep me signed in”.");
+                item(h, "Protection", "you sign in with Google, so we never see or store a password. Your session is kept on our server and "
+                        + "your browser holds only a cookie that scripts cannot read.");
+                item(h, "Your control", "you can change your name, area and mobile number, and delete your account on your account page. "
+                        + "Deletion removes your account details at once and signs you out everywhere.");
+                item(h, "Children", "accounts are open to all ages. If you are under 18, please ask a parent or guardian before creating one. "
+                        + "Parents do not need to give us information about their children.");
+                item(h, "Sign in with Google", "accounts are created and signed in with Google only. Google tells us your name, your email "
+                        + "address, whether Google has verified that address, a Google account ID and the address of your Google profile photo; "
+                        + "we keep the email, the name (which you can change), the account ID and the photo address (refreshed each time you "
+                        + "sign in with Google, and shown only to you in your account menu), so you can sign in again. We ask Google for nothing "
+                        + "else and do not keep Google access tokens, so we cannot read your Gmail, contacts or files. Google learns that you "
+                        + "signed in to SchoolDhundo, under Google’s own privacy policy. If an account with the same email was created earlier "
+                        + "with a password, Google sign-in is added to it, the old password is removed, and we email you to say so.");
+                h.append("</ul><h2 id=\"leaderboard\">Practice leaderboard (optional)</h2><p>Practice works without joining. If you join the ")
+                        .append("leaderboard, as a guest or with an account:</p><ul class=\"pr-list\">");
+                item(h, "What we keep", "a nickname, your state, your city and what you prepare for if you give them, an age choice (18 or "
+                        + "older, or under 18), your choice about public listing, and your practice attempts, answers, scores, points and "
+                        + "badges. Guests have a random key kept in their browser; we store only a hash of it.");
+                item(h, "Why", "to work out your points, rank, streak and progress. Answers that come implausibly fast earn no points and may "
+                        + "be reviewed for fair play: a moderator sees your nickname and the attempt, not your name or email, and can remove an "
+                        + "attempt or hide a nickname.");
+                item(h, "What others see", "nothing unless you opt in. You are ranked privately by default and show as “Private learner”. If "
+                        + "you opt in, others see your nickname, state, your city only if you chose to show it, what you prepare for, and your "
+                        + "points, tests, accuracy and streak. Your progress and badges are shown only to you. Email addresses, phone numbers "
+                        + "and real names are never shown. Leaderboard pages are not offered to search engines.");
+                item(h, "Under 18", "anyone can take part, with an account or as a guest. An under-18’s nickname is shown only if they state "
+                        + "that a parent or guardian agrees, and we cannot check this. Otherwise they are ranked privately.");
+                item(h, "Your control", "you can change your nickname or turn off public listing at any time on your progress page. Guests "
+                        + "can delete their entry there, with its results and points; deleting an account removes them too.");
+                h.append("</ul><h2 id=\"contact\">Contact form (optional)</h2><ul class=\"pr-list\">");
+                item(h, "What we keep", "your name, email address, the subject and your message.");
+                item(h, "Why", "to read and answer your message. Staff read messages in the admin area, and they may also be sent to the "
+                        + "site’s email inbox.");
+                item(h, "How long", "your name and email are deleted when your message has been dealt with. The rest of the message is kept "
+                        + "as a record, so please don’t include personal details in it.");
+                h.append("</ul><h2 id=\"enquiries\">Admission enquiries (optional)</h2><ul class=\"pr-list\">");
+                item(h, "What we keep", "your name, mobile number, email address if you give one, the class and year you ask about, your "
+                        + "question, and the time you agreed to share it.");
+                item(h, "Why", "to pass your enquiry to the one school you chose, as you agree on the form. Staff read enquiries in the admin "
+                        + "area and may receive them in the site’s email inbox. We never sell your details, and we never share them with any "
+                        + "other school or company.");
+                item(h, "How long", "your name, number, email and question are deleted when the enquiry is closed. A record without them "
+                        + "(school, class and date) is kept to count demand. To withdraw an enquiry earlier, <a href=\"/contact\">contact us</a>.");
+                h.append("</ul><h2 id=\"analytics\">Cookies and analytics</h2><ul class=\"pr-list\">");
+                item(h, "Needed cookies", "signed-in members get the session cookie described above, and forms use a security (CSRF) "
+                        + "cookie. These are needed for the site to work and are not used for tracking.");
+                item(h, "Google Analytics (cookies only if you accept)", "the site loads Google Tag Manager, which runs Google Analytics "
+                        + "using Google’s Consent Mode, and a banner asks whether we may use analytics cookies. If you accept, Google Analytics "
+                        + "sets cookies and records pages viewed and actions such as searching for schools, opening a school profile, "
+                        + "comparing schools, starting or finishing a practice quiz and signing up, together with your browser, device and "
+                        + "approximate location as Google works them out. We use this only to understand which pages help families. We never "
+                        + "send your name, email, mobile number, answers, passwords or sign-in details to Google, and advertising features are "
+                        + "turned off. If you decline, or until you choose, no analytics or advertising cookies are set and Google receives "
+                        + "only basic signals without cookies that it uses to estimate overall visits. You can change your choice under "
+                        + "“Cookie settings” at the bottom of every page.");
+                h.append("</ul><h2 id=\"advertising\">Advertising</h2><p>The site shows no advertisements today, loads no advertising code ")
+                        .append("and sets no advertising cookies.</p><ul class=\"pr-list\">");
+                item(h, "Google AdSense", "we are setting up Google AdSense. Each page and our <a href=\"/ads.txt\">ads.txt</a> file carry "
+                        + "our AdSense publisher ID, so Google can confirm that this site is ours. The ID is plain text: it runs no code, sets "
+                        + "no cookies and sends nothing about you to Google.");
+                item(h, "Before any ads are shown", "we will update this policy and ask for your choice about advertising cookies. This is "
+                        + "separate from Google Analytics: accepting analytics cookies does not allow advertising cookies. In the European "
+                        + "Economic Area, the UK and Switzerland, personalised ads will be shown only after you agree through a consent tool "
+                        + "certified by Google.");
+                item(h, "How Google ads use cookies, if we show them", "third-party vendors, including Google, use cookies to serve ads "
+                        + "based on your earlier visits to this website or other websites. Google’s advertising cookies enable it and its "
+                        + "partners to serve ads to you based on your visits to this site and other sites on the internet. See "
+                        + "<a href=\"https://policies.google.com/technologies/partner-sites\" rel=\"noopener\">how Google uses information "
+                        + "from sites that use its services</a>.");
+                item(h, "Opting out of personalised ads", "use Google’s <a href=\"https://www.google.com/settings/ads\" rel=\"noopener\">Ads "
+                        + "Settings</a>. For some other vendors, use <a href=\"https://www.aboutads.info/choices/\" rel=\"noopener\">"
+                        + "aboutads.info</a>. You may still see ads that are not personalised.");
+                item(h, "Children", "practice tests, quizzes, mock tests and the leaderboard will stay free of advertisements. We will not "
+                        + "use visits to pages meant for children, or anything children do there, to personalise ads.");
+                item(h, "Labels", "any ad will be labelled “Advertisement” and kept apart from school information and rankings. Ads will "
+                        + "never change either.");
+                h.append("</ul><h2>Who else processes data</h2><ul class=\"pr-list\">");
+                item(h, "Hosting", "the site and its database run on servers rented from Oracle Cloud in Mumbai, India.");
+                item(h, "Google", "Google Tag Manager loads on every page, so Google receives standard web requests (such as your IP "
+                        + "address) and, without analytics consent, the basic signals described above. It receives more only if you use "
+                        + "“Sign in with Google” or accept analytics. AdSense is not running on the site.");
+                item(h, "Email", "account emails are sent through an email delivery service once one is set up; it receives the address "
+                        + "and the message.");
+                item(h, "Maps", "map tiles are loaded from OpenStreetMap, which receives standard web requests (such as your IP address) "
+                        + "when tiles are displayed.");
+                h.append("</ul><h2>How long we keep information</h2><ul class=\"pr-list\">")
+                        .append("<li>Account details: until you delete the account. Email links expire as described above and are cleared ")
+                        .append("after a week.</li>")
+                        .append("<li>Contact messages and suggestions: your name and email are deleted once the message has been dealt with.</li>")
+                        .append("<li>Admission enquiries: your name, number, email and question are deleted when the enquiry is closed.</li>")
+                        .append("<li>Backups: the database is backed up every night and each backup is kept for seven days, so deleted ")
+                        .append("information disappears from backups within about a week.</li>")
+                        .append("<li>A record that an account was deleted, without your name or email, is kept in our administration log.</li></ul>")
+                        .append("<p>How to delete your account or other information: see <a href=\"/data-deletion\">Account and data deletion</a>.</p>")
+                        .append("<h2>What we don’t do</h2><ul class=\"pr-list\"><li>No sale of data.</li><li>No marketing email by default.</li></ul>")
+                        .append("<h2>Removal requests and questions</h2><p>You can ask us what information we hold about you, ask us to correct ")
+                        .append("or delete it, withdraw a consent you gave, or make a complaint about how we handle it. A parent or guardian can ")
+                        .append("ask for their child. For any of these, to ask for a review to be removed or corrected, or with any question ")
+                        .append("about your information, <a href=\"/contact\">contact us</a> or email <a href=\"mailto:").append(CONTACT_EMAIL)
+                        .append("\">").append(CONTACT_EMAIL).append("</a>.</p><p>Last updated: 1 December 2026.</p>");
+            }
+            case "/terms" -> h.append("<h2>Using the site</h2><ul class=\"pr-list\">")
+                    .append("<li>SchoolDhundo is an independent directory. Information is collected from official and public sources and ")
+                    .append("linked to them; it can be out of date or incomplete. Always confirm fees, dates and eligibility with the school ")
+                    .append("or the official notice before acting. See the <a href=\"/disclaimer\">disclaimer</a>.</li>")
+                    .append("<li>Rankings and practice questions are our own work, not official rankings or exam questions.</li>")
+                    .append("<li>Do not misuse the site: no automated scraping that harms the service, no attempts to break its security, and ")
+                    .append("no false or abusive reviews or suggestions.</li></ul>")
+                    .append("<h2>Accounts</h2><ul class=\"pr-list\">")
+                    .append("<li>Accounts are optional and open to all ages. If you are under 18, please ask a parent or guardian first. Give ")
+                    .append("your real name and an email address you control.</li>")
+                    .append("<li>Keep your Google account secure, and sign out on shared computers. Tell us if you think someone else has ")
+                    .append("used your account.</li>")
+                    .append("<li>You can delete your account at any time from your account page. We may suspend accounts used to break these ")
+                    .append("terms.</li>")
+                    .append("<li>How we handle account information is described in the <a href=\"/privacy#accounts\">Privacy Policy</a>.</li></ul>")
+                    .append("<h2>Changes</h2><p>If these terms change in a way that matters, we will say so on this page and ask account ")
+                    .append("holders to accept the new version. This version took effect on 27 October 2026.</p>")
+                    .append("<h2>Contact</h2><p>Questions about these terms: <a href=\"/contact\">contact us</a>.</p>");
+            case "/disclaimer" -> {
+                h.append("<p>").append(DISCLAIMER).append("</p>")
+                        .append("<p>Information on SchoolDhundo is collected from official and public sources and is provided for general ")
+                        .append("guidance. Fees, admission schedules and eligibility rules change; always confirm with the school and the ")
+                        .append("relevant state or central education authority before making decisions or payments.</p>")
+                        .append("<p>SchoolDhundo rankings are calculated by this website using its published methodology. They are not an ")
+                        .append("official ranking by any government body, education board or school, and are not endorsed by them. ")
+                        .append("Independently published rankings are shown separately and belong to their publishers.</p>")
+                        .append("<p>School names, logos and photographs belong to their respective owners and are shown for identification, ")
+                        .append("with credit, under the licence or permission stated next to each image.</p>")
+                        .append("<h2>How we label information</h2><ul class=\"pr-list\">");
+                for (String[] kind : INFORMATION_KINDS) item(h, kind[0], kind[1]);
+                h.append("</ul><p>SchoolDhundo is not affiliated with CBSE, CISCE, IIRF, Navodaya Vidyalaya Samiti, Netarhat Awasiya ")
+                        .append("Vidyalaya or the Sainik Schools Society.</p>");
+            }
+            case "/contact" -> {
+                h.append("<h2>Send a message</h2><p>Use the contact form on this page and choose what your message is about:</p>")
+                        .append("<ul class=\"pr-list\">");
+                for (String topic : CONTACT_TOPICS) h.append("<li>").append(topic).append("</li>");
+                h.append("</ul><p>For a mistake on one school’s page, the <a href=\"/suggest\">suggest an update</a> form is quicker: it ")
+                        .append("attaches the school and asks for the official page.</p>")
+                        .append("<p>Please don’t include information about children that we don’t need. We use your name and email only to ")
+                        .append("reply, and delete them when your message has been dealt with. <a href=\"/privacy#contact\">Privacy policy</a></p>")
+                        .append("<h2>Email</h2><p><a href=\"mailto:").append(CONTACT_EMAIL).append("\">").append(CONTACT_EMAIL).append("</a></p>")
+                        .append("<h2>Schools</h2><p>To correct a fee, date or fact, use <a href=\"/suggest\">suggest an update</a> and link the ")
+                        .append("official page that states it. An editor checks every suggestion before anything changes.</p>")
+                        .append("<p>How we check and correct information is set out in our <a href=\"/editorial-policy\">editorial policy</a> ")
+                        .append("and <a href=\"/corrections-policy\">corrections policy</a>.</p>");
+            }
+            default -> { }
+        }
+    }
+
+    /** content/site.ts CONTACT_EMAIL: the site's public brand address, shown on the Contact and Privacy pages. */
+    private static final String CONTACT_EMAIL = "schooldhundo.in@gmail.com";
+    /** ContactPage.tsx CONTACT_TOPICS, in its order. */
+    private static final String[] CONTACT_TOPICS = {
+            "Website feedback", "School information correction", "School listing request", "Ranking correction", "Technical issue",
+            "Claim or manage a school profile", "Advertising and featured listings",
+    };
 
     /** content/site.ts: the creator as supplied by the creator, and how each kind of information is told apart. */
     private static final String CREATOR_NAME = "Rakesh Kumar";
@@ -2202,8 +2402,14 @@ public class SeoBodyService {
         return h.toString();
     }
 
-    /** On the JNVST pages only: the links to the Mental Ability page and to the 2027 answer keys. */
+    /**
+     * On the JNVST pages: the links to the Mental Ability page and to the 2027 answer keys; on the Netarhat pages: the link
+     * to the 2026-27 answer key page.
+     */
     private static void mentalAbilityLink(StringBuilder h, String examSlug) {
+        if ("netarhat".equals(examSlug)) {
+            h.append("<p><a href=\"").append(NetarhatAnswerKeyPage.PATH).append("\">").append(esc(NETARHAT_ANSWER_KEY_LINK)).append("</a></p>");
+        }
         if ("jnvst".equals(examSlug)) {
             h.append("<p><a href=\"").append(MentalAbilityPage.PATH).append("\">").append(esc(MENTAL_ABILITY_LINK)).append("</a></p>");
             h.append("<p><a href=\"").append(JnvstAnswerKeySets.PATH).append("\">").append(esc(ANSWER_KEY_SETS_LINK)).append("</a></p>");
@@ -2214,6 +2420,68 @@ public class SeoBodyService {
     /** The link to the JNVST 2027 answer keys for every booklet set from the other JNVST pages (the app words it the same way). */
     static final String ANSWER_KEY_SETS_LINK = "Navodaya (JNVST) answer key 2027: Class 6, sets A to J (28 November 2026), with solutions "
             + "and a marks calculator";
+
+    /** The link to the Netarhat 2026-27 answer key page from the other Netarhat pages (the app words it the same way). */
+    static final String NETARHAT_ANSWER_KEY_LINK = "Netarhat answer key 2026-27: status for the 6 December 2026 exam, pattern and "
+            + "marks calculator";
+
+    /**
+     * The Netarhat 2026-27 answer key page as the app shows it (NetarhatAnswerKeyPage; pages/NetarhatAnswerKeyPage.tsx), in
+     * English with the Hindi alongside: the official status, how many questions are verified, both papers, what the school
+     * has published, the selection stages and the questions parents ask. The calculator itself needs the app.
+     */
+    String netarhatAnswerKey() {
+        NetarhatAnswerKeyPage.Content c = netarhatAnswerKeyPage.content();
+        StringBuilder h = new StringBuilder();
+        crumbs(h, "/exams", "Exams", "/exams/netarhat", "Netarhat");
+        heading(h, esc(c.heading().en()), esc(c.intro().en()));
+        h.append("<p lang=\"hi\"><strong>").append(esc(c.heading().hi())).append("</strong> ").append(esc(c.intro().hi())).append("</p>");
+        h.append("<p><strong>").append(esc(c.status().en())).append("</strong></p><p lang=\"hi\">").append(esc(c.status().hi()))
+                .append("</p><p>Last updated ").append(time(c.updatedOn())).append(". Official sources checked on ")
+                .append(time(c.checkedOn())).append(".</p>");
+
+        h.append("<h2>Quick answers</h2><dl class=\"pr-faq\">");
+        c.faq().forEach(f -> h.append("<dt>").append(esc(f.q().en())).append("</dt><dd>").append(esc(f.a().en())).append("</dd>")
+                .append("<dt lang=\"hi\">").append(esc(f.q().hi())).append("</dt><dd lang=\"hi\">").append(esc(f.a().hi())).append("</dd>"));
+        h.append("</dl>");
+
+        h.append("<h2>The exam at a glance</h2><dl class=\"pr-facts\">");
+        c.facts().forEach(f -> fact(h, esc(f.label().en()), f.value().en()));
+        h.append("</dl>");
+
+        h.append("<h2>Answer key and solutions: what is verified</h2>");
+        for (NetarhatAnswerKeyPage.Paper p : c.papers()) {
+            h.append("<h3>").append(esc(p.name().en())).append(", ").append(esc(p.time().en())).append("</h3><p>")
+                    .append(esc(p.about().en())).append("</p><p lang=\"hi\">").append(esc(p.about().hi())).append("</p><ul class=\"pr-list\">");
+            p.subjects().forEach(s -> h.append("<li>").append(esc(s.name().en())).append(" (").append(esc(s.name().hi())).append("): ")
+                    .append(s.questions() > 0 ? s.questions() + " questions, " : "").append(s.marks()).append(" marks</li>"));
+            h.append("</ul><p>Verified by SchoolDhundo: ").append(p.verified()).append(" of ").append(p.total())
+                    .append("objective".equals(p.kind()) ? " questions" : " subjects").append(".</p>");
+        }
+        h.append("<p>").append(esc(c.coverageNote().en())).append("</p><p lang=\"hi\">").append(esc(c.coverageNote().hi())).append("</p>");
+
+        h.append("<h2>Marks calculator</h2><p>").append(esc(c.scoring().note().en())).append("</p><p>")
+                .append(esc(c.scoring().disclaimer().en())).append("</p><p>The calculator works in the browser.</p>");
+
+        h.append("<h2>What the school has published</h2><dl class=\"pr-faq\">");
+        c.official().forEach(o -> h.append("<dt>").append(esc(o.label().en())).append("</dt><dd>").append(esc(o.value().en())).append("</dd>"));
+        h.append("</dl><h2>After the written exam</h2><ol class=\"pr-list\">");
+        c.stages().forEach(s -> h.append("<li>").append(esc(s.en())).append("</li>"));
+        h.append("</ol>");
+
+        h.append("<h2>Updates to this page</h2><ul class=\"pr-list\">");
+        c.changes().forEach(ch -> h.append("<li>").append(time(ch.date())).append(": ").append(esc(ch.text().en())).append("</li>"));
+        h.append("</ul><h2>Sources</h2><ul class=\"pr-list\">");
+        c.sources().forEach(s -> h.append("<li><a href=\"").append(esc(s.url())).append("\" rel=\"noopener\">").append(esc(s.label()))
+                .append("</a></li>"));
+        h.append("</ul><p>Have a copy of the 6 December paper, or found a mistake? <a href=\"/contact?topic=CORRECTION\" rel=\"nofollow\">")
+                .append("Tell us</a>.</p><ul class=\"pr-grid\">")
+                .append(link("/exams/netarhat", "Netarhat preparation: free practice in all five Paper 1 subjects and full mock tests"))
+                .append(link("/exams/practice/netarhat-paper1-mock-1", "Netarhat Paper 1 mock test 1: 100 questions, 2½ hours"))
+                .append(link("/exams/netarhat/guide", "Netarhat eligibility, dates, selection and sample papers"))
+                .append("</ul>");
+        return h.toString();
+    }
 
     /** The link to the JNVST 2027 answer key from the other JNVST pages (the app words it the same way). */
     static final String ANSWER_KEY_LINK = "JNVST 2027 answer key: Class 6, Set F (28 November 2026), with solutions and a marks calculator";
@@ -2480,7 +2748,12 @@ public class SeoBodyService {
                     about.add(part.trim());
                 }
             }
-            h.append("<li><a href=\"/schools/").append(s.slug()).append("\">").append(esc(s.name())).append("</a>");
+            // A bare board listing (noindex) is named, not linked: crawlers and reviewers should land on full profiles only.
+            if (Boolean.FALSE.equals(s.indexable())) {
+                h.append("<li>").append(esc(s.name()));
+            } else {
+                h.append("<li><a href=\"/schools/").append(s.slug()).append("\">").append(esc(s.name())).append("</a>");
+            }
             if (!about.isEmpty()) {
                 h.append(" <span>").append(esc(String.join(" · ", about))).append("</span>");
             }

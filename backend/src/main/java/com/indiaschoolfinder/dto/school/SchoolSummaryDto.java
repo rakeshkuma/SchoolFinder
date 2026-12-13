@@ -59,5 +59,8 @@ public record SchoolSummaryDto(
         /* true when the cover is an illustration, not a photograph of this school */
         boolean coverImageIllustrative,
         /* highest class the board affiliates the school for ("Class XII"), from its official record; null if unstated */
-        String affiliatedUpTo) {
+        String affiliatedUpTo,
+        /* false for a bare board listing (SchoolRepository.INDEXABLE): its profile is noindex, so cards show it as text
+           without a link (AdSense, 13 Dec 2026); null when not worked out, which keeps the link */
+        Boolean indexable) {
 }

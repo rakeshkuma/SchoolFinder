@@ -824,6 +824,9 @@ public class UniversalSearchService {
                         "/exams/resources", "question paper previous year sample answer key official resources"),
                 new HubPage(Category.STUDY, "JNVST answer keys 2027: all sets", "Navodaya Class 6 answer keys",
                         "/exams/jnvst/2027-answer-keys", "jnvst jnv navodaya answer key set 2027 class 6"),
+                new HubPage(Category.STUDY, "Netarhat answer key 2026-27", "Status for the 6 Dec 2026 exam and marks calculator",
+                        com.indiaschoolfinder.service.NetarhatAnswerKeyPage.PATH,
+                        "netarhat answer key 2026 2026-27 question paper solution class 6 cut off result"),
                 new HubPage(Category.PRACTICE, "JNVST Mental Ability practice", "Figure and reasoning questions",
                         "/exams/jnvst/mental-ability", "jnvst jnv navodaya mental ability reasoning figure practice"),
                 // The RMS CET preparation page has its own address beside the exam's guide (/exams/rms-cet).

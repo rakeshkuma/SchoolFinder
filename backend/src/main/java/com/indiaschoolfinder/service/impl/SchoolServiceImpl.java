@@ -483,6 +483,8 @@ public class SchoolServiceImpl implements SchoolService {
                         .add(f.getCategory());
             }
         }
+        Set<Long> indexable = new java.util.HashSet<>();
+        schoolRepository.findIndexableIds(schoolIds).forEach(n -> indexable.add(n.longValue()));
         Map<Long, SchoolMapper.Highlights> result = new HashMap<>();
         for (Long id : schoolIds) {
             SchoolFee fee = cheapest.get(id);
@@ -493,7 +495,8 @@ public class SchoolServiceImpl implements SchoolService {
                     fee == null ? null : fee.getAcademicYear(),
                     admission.get(id), boarding.get(id),
                     from == null ? null : (String) from[0], to == null ? null : (String) to[0],
-                    List.copyOf(facilities.getOrDefault(id, java.util.EnumSet.noneOf(FacilityCategory.class)))));
+                    List.copyOf(facilities.getOrDefault(id, java.util.EnumSet.noneOf(FacilityCategory.class))),
+                    indexable.contains(id)));
         }
         return result;
     }

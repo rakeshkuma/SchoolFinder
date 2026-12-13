@@ -13,6 +13,7 @@ import { AsyncContent, EmptyState, ErrorState, Spinner } from '../components/com
 import { Tabs } from '../components/common/Tabs';
 import { BOARDING_SCHOOLS } from '../content/boarding';
 import { ANSWER_KEY_LINK, ANSWER_KEY_PATH, ANSWER_KEY_SETS_LINK, ANSWER_KEY_SETS_PATH, MENTAL_ABILITY_LINK, MENTAL_ABILITY_PATH } from '../content/jnvstLinks';
+import { NETARHAT_ANSWER_KEY_LINK, NETARHAT_ANSWER_KEY_PATH } from '../content/netarhatLinks';
 import { useApi } from '../hooks/useApi';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { savedExams, useLocalList } from '../hooks/usePersonal';
@@ -568,6 +569,12 @@ export function ExamGuidePage() {
             </Link>
             <p className="mt-2 text-sm"><Link to={ANSWER_KEY_PATH} className="link">{ANSWER_KEY_LINK.en}</Link></p>
           </div>
+        )}
+        {exam.slug === 'netarhat' && (
+          <Link to={NETARHAT_ANSWER_KEY_PATH} className="card mb-6 flex flex-wrap items-center justify-between gap-3 border-accent-200 bg-accent-50/60 p-4 text-sm hover:shadow-lift">
+            <span><span className="font-semibold text-ink">Exam held on 6 Dec 2026:</span> {NETARHAT_ANSWER_KEY_LINK.en}.</span>
+            <span className="font-semibold text-brand-700">Check the status →</span>
+          </Link>
         )}
 
         <section aria-label="Current status" className="card mb-6 flex flex-wrap items-center gap-x-6 gap-y-3 p-4 text-sm">

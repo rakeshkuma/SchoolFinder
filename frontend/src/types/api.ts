@@ -217,6 +217,11 @@ export interface SchoolSummary {
   coverImageIllustrative: boolean;
   /** Highest class the board affiliates the school for ("Class XII"), from its official record; null if unstated. */
   affiliatedUpTo: string | null;
+  /**
+   * false for a bare board listing: its profile is noindex, so the card names it without linking it (AdSense "low value
+   * content", 13 Dec 2026). Missing or null keeps the link.
+   */
+  indexable?: boolean | null;
 }
 
 export type UpdateTopic = 'FEES' | 'ADMISSIONS' | 'CLASSES' | 'CONTACT' | 'FACILITIES' | 'PHOTOS' | 'CORRECTION' | 'OTHER';

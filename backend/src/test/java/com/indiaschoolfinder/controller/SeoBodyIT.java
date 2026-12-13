@@ -27,6 +27,9 @@ class SeoBodyIT extends AbstractIntegrationTest {
     private com.indiaschoolfinder.service.JnvstAnswerKeyPage jnvstAnswerKeyPage;
 
     @org.springframework.beans.factory.annotation.Autowired
+    private com.indiaschoolfinder.service.NetarhatAnswerKeyPage netarhatAnswerKeyPage;
+
+    @org.springframework.beans.factory.annotation.Autowired
     private com.indiaschoolfinder.service.JnvstAnswerKeySets jnvstAnswerKeySets;
 
     private String fetch(String url) throws Exception {
@@ -129,11 +132,15 @@ class SeoBodyIT extends AbstractIntegrationTest {
     @Test
     void aProfileLinksToOtherSchoolsInTheSamePlaceAsTheAppDoes() throws Exception {
         long id = createSchool(school("Fixture Lakeside School", Map.of("stateCode", "UK", "city", "Bhimtal")));
-        createSchool(school("Fixture Hillside Academy", Map.of("stateCode", "UK", "city", "Bhimtal")));
+        createSchool(school("Fixture Hillside Academy", Map.of("stateCode", "UK", "city", "Bhimtal",
+                "description", "Fixture Hillside Academy is a day school in Bhimtal. ".repeat(8))));
+        createSchool(school("Fixture Bare Listing School", Map.of("stateCode", "UK", "city", "Bhimtal")));
         createSchool(school("Fixture Far Away School", Map.of("stateCode", "UK", "city", "Almora")));
         String slug = body(mockMvc.perform(get("/api/v1/schools/{id}", id)).andReturn()).get("slug").asText();
         String page = fetch("/api/v1/seo/body/schools/" + slug);
         assertThat(page).contains("<h2>Other schools in Bhimtal</h2>").contains(">Fixture Hillside Academy</a>")
+                // A bare board listing (noindex) is named without a link (AdSense "low value content", 13 Dec 2026).
+                .contains("<li>Fixture Bare Listing School").doesNotContain(">Fixture Bare Listing School</a>")
                 .doesNotContain("Fixture Far Away School")
                 // the school itself is not among its "other schools"
                 .containsOnlyOnce(">Fixture Lakeside School<");
@@ -200,6 +207,30 @@ class SeoBodyIT extends AbstractIntegrationTest {
                 .contains("href=\"/contact?topic=CORRECTION\"");
     }
 
+    /** Privacy, Terms, Disclaimer and Contact in full without the app (13 Dec 2026, AdSense "low value content": 60–80 words before). */
+    @Test
+    void policyPagesAreSentInFull() throws Exception {
+        String privacy = fetch("/api/v1/seo/body/privacy");
+        assertThat(privacy).contains("<h2 id=\"advertising\">Advertising</h2>").contains("third-party vendors, including Google, use cookies")
+                .contains("href=\"https://www.google.com/settings/ads\"").contains("href=\"/data-deletion\"")
+                .contains("mailto:schooldhundo.in@gmail.com");
+        assertThat(words(privacy)).isGreaterThan(1200);
+        String terms = fetch("/api/v1/seo/body/terms");
+        assertThat(terms).contains("<h2>Using the site</h2>").contains("27 October 2026").contains("href=\"/privacy#accounts\"");
+        assertThat(words(terms)).isGreaterThan(250);
+        String disclaimer = fetch("/api/v1/seo/body/disclaimer");
+        assertThat(disclaimer).contains("<h2>How we label information</h2>").contains("SchoolDhundo is not affiliated with CBSE");
+        assertThat(words(disclaimer)).isGreaterThan(250);
+        String contact = fetch("/api/v1/seo/body/contact");
+        assertThat(contact).contains("<li>School listing request</li>").contains("mailto:schooldhundo.in@gmail.com")
+                .contains("href=\"/suggest\"").contains("href=\"/privacy#contact\"");
+        assertThat(words(contact)).isGreaterThan(150);
+    }
+
+    private static int words(String html) {
+        return html.replaceAll("<[^>]+>", " ").trim().split("\\s+").length;
+    }
+
     /** /exams/jnvst/answer-key-2027: its head, every answer for crawlers in English and Hindi, its links and sitemap entry. */
     @Test
     void theJnvstAnswerKeyIsSentInFullAndLinkedFromTheJnvstPages() throws Exception {
@@ -245,6 +276,39 @@ class SeoBodyIT extends AbstractIntegrationTest {
         assertThat(fetch("/api/v1/seo/body/exams/aissee")).doesNotContain("/exams/jnvst/answer-key-2027");
         assertThat(fetch("/sitemaps/exams.xml"))
                 .contains("<loc>http://localhost/exams/jnvst/answer-key-2027</loc><lastmod>" + page.updatedOn() + "</lastmod>");
+    }
+
+    /** /exams/netarhat/2026-27-answer-key: its head, the status and both papers for crawlers, its links and sitemap entry. */
+    @Test
+    void theNetarhatAnswerKeyStatusIsSentAndLinkedFromTheNetarhatPages() throws Exception {
+        mockMvc.perform(post("/api/v1/admin/exams/import").header("Authorization", editorToken())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(new org.springframework.core.io.ClassPathResource("seed/exams.json").getContentAsString(java.nio.charset.StandardCharsets.UTF_8)))
+                .andExpect(status().isOk());
+        var page = netarhatAnswerKeyPage.content();
+        String head = fetch("/api/v1/seo/head/exams/netarhat/2026-27-answer-key");
+        assertThat(head).contains("<title>" + page.title())
+                .contains("<link rel=\"canonical\" href=\"http://localhost/exams/netarhat/2026-27-answer-key\" />").doesNotContain("noindex")
+                .contains("\"@type\":\"BreadcrumbList\"").contains("\"name\":\"Answer key 2026-27\"")
+                .contains("\"@type\":\"Article\"").contains("\"datePublished\":\"" + page.publishedOn() + "\"")
+                .contains("\"dateModified\":\"" + page.updatedInIndia() + "\"")
+                .contains("<meta property=\"og:type\" content=\"article\"")
+                .contains("\"@type\":\"FAQPage\"").contains("\"name\":\"Is the Netarhat answer key 2026-27 out?\"");
+        String body = fetch("/api/v1/seo/body/exams/netarhat/2026-27-answer-key");
+        assertThat(body).contains("<h1>" + page.heading().en() + "</h1>")
+                .contains("<p lang=\"hi\"><strong>नेतरहाट प्रवेश परीक्षा आंसर की 2026-27")
+                .contains("<h2>Quick answers</h2>").contains("<dt>Is the Netarhat answer key 2026-27 out?</dt>")
+                .contains("Verified by SchoolDhundo: 0 of 100 questions.").contains("Verified by SchoolDhundo: 0 of 4 subjects.")
+                .contains("<h2>What the school has published</h2>").contains("<dt>Answer key</dt>")
+                .contains("Last updated <time datetime=\"" + page.updatedOn() + "\">")
+                .contains("href=\"/exams/practice/netarhat-paper1-mock-1\"")
+                .doesNotContain("Answer: (");
+        // Linked from the Netarhat preparation page and guide (not from other exams), and listed in the exams sitemap.
+        assertThat(fetch("/api/v1/seo/body/exams/netarhat")).contains("<a href=\"/exams/netarhat/2026-27-answer-key\">");
+        assertThat(fetch("/api/v1/seo/body/exams/netarhat/guide")).contains("<a href=\"/exams/netarhat/2026-27-answer-key\">");
+        assertThat(fetch("/api/v1/seo/body/exams/jnvst")).doesNotContain("/exams/netarhat/2026-27-answer-key");
+        assertThat(fetch("/sitemaps/exams.xml"))
+                .contains("<loc>http://localhost/exams/netarhat/2026-27-answer-key</loc><lastmod>" + page.updatedOn() + "</lastmod>");
     }
 
     /** /exams/jnvst/2027-answer-keys: one page with every set's key, each question once, its head, links and sitemap. */
@@ -372,9 +436,13 @@ class SeoBodyIT extends AbstractIntegrationTest {
 
     @Test
     void boardDirectoryAndPracticePagesCarryTheirLinksButNoAnswers() throws Exception {
-        createSchool(school("Fixture Board Listed School", Map.of("stateCode", "UK", "boardCode", "CBSE")));
+        createSchool(school("Fixture Board Listed School", Map.of("stateCode", "UK", "boardCode", "CBSE",
+                "description", "Fixture Board Listed School is a CBSE school in Uttarakhand. ".repeat(7))));
+        createSchool(school("Fixture Bare Board School", Map.of("stateCode", "UK", "boardCode", "CBSE")));
         assertThat(fetch("/api/v1/seo/body/boards/CBSE")).contains(">Fixture Board Listed School</a>").contains("href=\"/boards/CISCE\"")
-                .doesNotContain("href=\"/boards/CBSE\"");
+                .doesNotContain("href=\"/boards/CBSE\"")
+                // a bare listing is named, not linked
+                .contains("<li>Fixture Bare Board School").doesNotContain(">Fixture Bare Board School</a>");
         assertThat(fetch("/api/v1/seo/body/schools")).contains("href=\"/states/uttarakhand\"").contains(">Fixture Board Listed School</a>");
 
         Map<String, Object> set = new java.util.HashMap<>();

@@ -65,6 +65,7 @@ public class SitemapController {
     private final com.indiaschoolfinder.service.MentalAbilityPage mentalAbilityPage;
     private final com.indiaschoolfinder.service.JnvstAnswerKeyPage jnvstAnswerKeyPage;
     private final com.indiaschoolfinder.service.JnvstAnswerKeySets jnvstAnswerKeySets;
+    private final com.indiaschoolfinder.service.NetarhatAnswerKeyPage netarhatAnswerKeyPage;
 
     public SitemapController(SchoolRepository schoolRepository, ExamRepository examRepository, LocationService locationService,
                              AppProperties properties, com.indiaschoolfinder.repository.PracticeSetRepository practiceSetRepository,
@@ -76,7 +77,9 @@ public class SitemapController {
                              com.indiaschoolfinder.service.NoticeService notices,
                              com.indiaschoolfinder.service.MentalAbilityPage mentalAbilityPage,
                              com.indiaschoolfinder.service.JnvstAnswerKeyPage jnvstAnswerKeyPage,
-                             com.indiaschoolfinder.service.JnvstAnswerKeySets jnvstAnswerKeySets) {
+                             com.indiaschoolfinder.service.JnvstAnswerKeySets jnvstAnswerKeySets,
+                             com.indiaschoolfinder.service.NetarhatAnswerKeyPage netarhatAnswerKeyPage) {
+        this.netarhatAnswerKeyPage = netarhatAnswerKeyPage;
         this.mentalAbilityPage = mentalAbilityPage;
         this.jnvstAnswerKeyPage = jnvstAnswerKeyPage;
         this.jnvstAnswerKeySets = jnvstAnswerKeySets;
@@ -209,7 +212,14 @@ public class SitemapController {
         var posts = blogPosts.findVisible(java.time.Instant.now());
         if (!posts.isEmpty()) url(xml, base + "/blog", null);
         posts.forEach(p -> url(xml, base + "/blog/" + p.getSlug(), p.getUpdatedAt()));
-        posts.stream().map(p -> p.getCategory()).distinct().forEach(c -> url(xml, base + "/blog/category/" + c.slug(), null));
+        // A category is listed only once it is indexable (SeoHeadService.MIN_CATEGORY_ARTICLES): a heading over one or two
+        // cards repeats the blog list and reads as thin content.
+        posts.stream().collect(java.util.stream.Collectors.groupingBy(p -> p.getCategory(), java.util.TreeMap::new,
+                        java.util.stream.Collectors.counting()))
+                .forEach((c, n) -> {
+                    if (n >= com.indiaschoolfinder.service.SeoHeadService.MIN_CATEGORY_ARTICLES)
+                        url(xml, base + "/blog/category/" + c.slug(), null);
+                });
         return xml(xml.append("</urlset>\n"));
     }
 
@@ -276,6 +286,11 @@ public class SitemapController {
                 // Sets A to J on one page, dated the same way.
                 url(xml, base + com.indiaschoolfinder.service.JnvstAnswerKeySets.PATH,
                         jnvstAnswerKeySets.content().updatedOn().atStartOfDay(ZoneOffset.UTC).toInstant());
+            }
+            if ("netarhat".equals(exam.getSlug())) {
+                // Dated by when its text last changed, the time the page shows.
+                url(xml, base + com.indiaschoolfinder.service.NetarhatAnswerKeyPage.PATH,
+                        netarhatAnswerKeyPage.content().updatedOn().atStartOfDay(ZoneOffset.UTC).toInstant());
             }
         }
         // Class pages only for classes with an entrance test; state pages only for states with their own exam

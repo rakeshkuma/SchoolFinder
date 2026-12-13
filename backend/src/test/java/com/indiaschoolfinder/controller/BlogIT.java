@@ -173,9 +173,9 @@ class BlogIT extends AbstractIntegrationTest {
                 .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
         assertThat(index).contains("<a href=\"/blog/documents-for-admission\">Documents for admission</a>")
                 .contains("href=\"/blog/category/school-admissions\"").doesNotContain("unpublished-thoughts");
+        // A category with one article is noindex (SeoHeadService.MIN_CATEGORY_ARTICLES), so crawlers get no body for it.
         assertThat(mockMvc.perform(get("/api/v1/seo/body/blog/category/school-admissions")).andReturn().getResponse()
-                .getContentAsString(java.nio.charset.StandardCharsets.UTF_8))
-                .contains("<a href=\"/blog/documents-for-admission\">").contains("href=\"/blog\">Blog</a>");
+                .getContentAsString(java.nio.charset.StandardCharsets.UTF_8)).isEmpty();
     }
 
     @Test
@@ -184,5 +184,24 @@ class BlogIT extends AbstractIntegrationTest {
         create(draft("Hidden draft", "PARENTING_TIPS", false));
         String xml = mockMvc.perform(get("/sitemaps/blog.xml")).andReturn().getResponse().getContentAsString();
         assertThat(xml).contains("/blog/sitemap-post").doesNotContain("/blog/hidden-draft");
+    }
+
+    @Test
+    void aCategoryIsIndexedOnlyOnceItHoldsThreeArticles() throws Exception {
+        // AdSense, 13 Dec 2026: category pages over a single card read as thin, so they stay noindex and out of the sitemap.
+        create(draft("Fee receipts explained", "FEES_SCHOLARSHIPS", true));
+        create(draft("CBSE or ICSE", "BOARD_COMPARISON", true));
+        create(draft("State board basics", "BOARD_COMPARISON", true));
+        create(draft("Choosing a stream", "BOARD_COMPARISON", true));
+        String xml = mockMvc.perform(get("/sitemaps/blog.xml")).andReturn().getResponse().getContentAsString();
+        assertThat(xml).contains("/blog/category/academic-guidance").doesNotContain("/blog/category/fees-and-scholarships")
+                .contains("/blog/fee-receipts-explained");
+        assertThat(mockMvc.perform(get("/api/v1/seo/head/blog/category/fees-and-scholarships")).andReturn().getResponse()
+                .getContentAsString()).contains("noindex");
+        assertThat(mockMvc.perform(get("/api/v1/seo/head/blog/category/academic-guidance")).andReturn().getResponse()
+                .getContentAsString()).doesNotContain("noindex");
+        assertThat(mockMvc.perform(get("/api/v1/seo/body/blog/category/academic-guidance")).andReturn().getResponse()
+                .getContentAsString(java.nio.charset.StandardCharsets.UTF_8))
+                .contains("<a href=\"/blog/cbse-or-icse\">").contains("href=\"/blog\">Blog</a>");
     }
 }

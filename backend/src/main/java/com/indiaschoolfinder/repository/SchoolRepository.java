@@ -121,6 +121,10 @@ public interface SchoolRepository extends JpaRepository<School, Long>, JpaSpecif
     @Query(value = "select count(*) from school s where s.active and " + INDEXABLE, nativeQuery = true)
     long countIndexable();
 
+    /** Which of these schools are indexable: one query for a page of cards. */
+    @Query(value = "select s.id from school s where s.id in (:ids) and s.active and " + INDEXABLE, nativeQuery = true)
+    List<Number> findIndexableIds(@Param("ids") java.util.Collection<Long> ids);
+
     @Query(value = "select count(*) > 0 from school s where s.id = :id and s.active and " + INDEXABLE, nativeQuery = true)
     boolean isIndexable(@Param("id") long id);
 

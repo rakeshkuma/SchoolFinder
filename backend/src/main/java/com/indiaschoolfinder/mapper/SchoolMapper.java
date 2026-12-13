@@ -31,8 +31,8 @@ public class SchoolMapper {
     public record Highlights(java.math.BigDecimal annualFeeFrom, String annualFeeYear,
                              com.indiaschoolfinder.enums.AdmissionStatus admissionStatus, SchoolBoarding boarding,
                              String classesFrom, String classesTo,
-                             List<com.indiaschoolfinder.enums.FacilityCategory> facilityCategories) {
-        public static final Highlights NONE = new Highlights(null, null, null, null, null, null, List.of());
+                             List<com.indiaschoolfinder.enums.FacilityCategory> facilityCategories, Boolean indexable) {
+        public static final Highlights NONE = new Highlights(null, null, null, null, null, null, List.of(), null);
     }
 
     /** State and district rows a batch of summaries refers to, loaded once per batch. */
@@ -70,7 +70,7 @@ public class SchoolMapper {
                 b == null ? null : b.getSummary(), b == null ? null : b.getVerificationStatus(),
                 h.classesFrom(), h.classesTo(), h.facilityCategories(), s.getAdmissionPortalUrl(),
                 s.getSourceRetrievedDate(), cover != null && cover.isIllustrative(),
-                com.indiaschoolfinder.util.AffiliationLevels.highestClass(s.getDescription()));
+                com.indiaschoolfinder.util.AffiliationLevels.highestClass(s.getDescription()), h.indexable());
     }
 
     public SchoolDetailDto toDetail(School s, EducationBoard board, State state, District district, SchoolBoarding boarding) {

@@ -56,6 +56,17 @@ describe('SchoolCard', () => {
     expect(view.container.querySelector('img')?.getAttribute('title')).toBe('Photo: Example / CC BY-SA 4.0');
   });
 
+  it('names a bare board listing without linking its noindex profile', () => {
+    view = render(<SchoolCard school={school({ indexable: false, admissionStatus: 'OPEN' })} />);
+    const hrefs = [...view.container.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+    expect(hrefs.some((h) => h?.startsWith('/schools/'))).toBe(false);
+    expect(view.container.textContent).toContain('Fixture Valley School');
+    expect(hrefs).toContain('/suggest?school=fixture-valley-school');
+    view.unmount();
+    view = render(<SchoolCard school={school({ indexable: true })} />);
+    expect([...view.container.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toContain('/schools/fixture-valley-school');
+  });
+
   it('shows the highest affiliated class when the class list is not published', () => {
     view = render(<SchoolCard school={school({ affiliatedUpTo: 'Class XII' })} />);
     const text = view.container.textContent ?? '';

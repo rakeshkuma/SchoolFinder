@@ -326,6 +326,7 @@ public class SeoHeadService {
     private final MentalAbilityPage mentalAbilityPage;
     private final JnvstAnswerKeyPage jnvstAnswerKeyPage;
     private final JnvstAnswerKeySets jnvstAnswerKeySets;
+    private final NetarhatAnswerKeyPage netarhatAnswerKeyPage;
     private final PracticeService practiceService;
 
     public SeoHeadService(SchoolService schoolService, LocationService locationService,
@@ -337,8 +338,9 @@ public class SeoHeadService {
                           com.indiaschoolfinder.repository.SchoolFacilityRepository facilityRepository,
                           OlympiadPages olympiadPages, NoticeService notices, MentalAbilityPage mentalAbilityPage,
                           JnvstAnswerKeyPage jnvstAnswerKeyPage, JnvstAnswerKeySets jnvstAnswerKeySets,
-                          PracticeService practiceService) {
+                          NetarhatAnswerKeyPage netarhatAnswerKeyPage, PracticeService practiceService) {
         this.practiceService = practiceService;
+        this.netarhatAnswerKeyPage = netarhatAnswerKeyPage;
         this.mentalAbilityPage = mentalAbilityPage;
         this.jnvstAnswerKeyPage = jnvstAnswerKeyPage;
         this.jnvstAnswerKeySets = jnvstAnswerKeySets;
@@ -452,6 +454,9 @@ public class SeoHeadService {
             }
             if (p.equals(JnvstAnswerKeySets.PATH)) {
                 return jnvstAnswerKeySets(baseUrl);
+            }
+            if (p.equals(NetarhatAnswerKeyPage.PATH)) {
+                return netarhatAnswerKey(baseUrl);
             }
             if ((m = EXAM.matcher(p)).matches()) {
                 return PREP_PAGES.contains(m.group(1)) ? prepPage(examService.get(m.group(1)), baseUrl) : exam(examService.get(m.group(1)), baseUrl);
@@ -845,7 +850,14 @@ public class SeoHeadService {
         return person;
     }
 
-    /** A blog category page exists only once the category has a published article; until then it is noindex. */
+    /**
+     * How many published articles a blog category needs before its page is offered to search engines. A category with one
+     * article is a heading over a single card, about 100 words, that repeats the blog's own list: on 13 Dec 2026 all seven
+     * category pages were like that, in the sitemap, when AdSense rejected the site for "low value content".
+     */
+    public static final int MIN_CATEGORY_ARTICLES = 3;
+
+    /** A blog category page is noindex (and out of the sitemap) until it holds {@link #MIN_CATEGORY_ARTICLES} articles. */
     private String blogCategory(String slug, String baseUrl) {
         var category = com.indiaschoolfinder.entity.BlogPost.Category.bySlug(slug)
                 .orElseThrow(() -> new ResourceNotFoundException("Blog category", slug));
@@ -853,7 +865,7 @@ public class SeoHeadService {
         String url = baseUrl + "/blog/category/" + category.slug();
         return tags(category.label() + ": articles for parents and students | " + SITE,
                 category.label() + " on the SchoolDhundo blog: original guides for Indian parents and students, with official sources linked.",
-                url, null, articles == 0, null);
+                url, null, articles < MIN_CATEGORY_ARTICLES, null);
     }
 
     /** Says the questions are our own; short, so the description still has room for what the set covers. */
@@ -1570,6 +1582,39 @@ public class SeoHeadService {
                 + meta("property", "article:modified_time", c.updatedInIndia().toString())
                 + meta("name", "twitter:card", "summary_large_image") + meta("name", "twitter:title", c.title())
                 + meta("name", "twitter:description", c.description()) + meta("name", "twitter:image", image);
+    }
+
+    /**
+     * The Netarhat 2026-27 answer key page (NetarhatAnswerKeyPage): an Article by the site under the Netarhat preparation
+     * page, with the questions it answers (FAQPage). It claims no answers: its headline and text give the official status
+     * and how many questions are verified (none until the real paper can be read). The link preview is the site's default.
+     */
+    private String netarhatAnswerKey(String baseUrl) {
+        NetarhatAnswerKeyPage.Content c = netarhatAnswerKeyPage.content();
+        String url = baseUrl + NetarhatAnswerKeyPage.PATH;
+        Map<String, Object> article = new LinkedHashMap<>();
+        article.put("@context", "https://schema.org");
+        article.put("@type", "Article");
+        article.put("headline", c.heading().en());
+        article.put("alternativeHeadline", c.heading().hi());
+        article.put("description", c.description());
+        article.put("url", url);
+        article.put("mainEntityOfPage", Map.of("@type", "WebPage", "@id", url));
+        article.put("inLanguage", List.of("en-IN", "hi-IN"));
+        article.put("about", Map.of("@type", "Thing", "name", "Netarhat Awasiya Vidyalaya Class 6 entrance examination 2026-27"));
+        article.put("datePublished", c.publishedOn().toString());
+        article.put("dateModified", c.updatedInIndia().toString());
+        article.put("citation", c.sources().stream().map(NetarhatAnswerKeyPage.Source::url).toList());
+        article.put("author", publisher(baseUrl));
+        article.put("publisher", publisher(baseUrl));
+        String head = tags(c.title(), c.description(), url, null, false, List.of(
+                crumbs(listItem(1, "Home", baseUrl + "/"), listItem(2, "Entrance exams", baseUrl + "/exams"),
+                        listItem(3, "Netarhat preparation", baseUrl + "/exams/netarhat"), listItem(4, "Answer key 2026-27", url)),
+                article,
+                faqPage(c.faq().stream().map(f -> new SchoolFaqService.Faq(f.q().en(), f.a().en())).toList())))
+                .replace(meta("property", "og:type", "website"), meta("property", "og:type", "article"));
+        return head + meta("property", "article:published_time", c.publishedOn().toString())
+                + meta("property", "article:modified_time", c.updatedInIndia().toString());
     }
 
     /**

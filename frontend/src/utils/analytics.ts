@@ -51,6 +51,13 @@ export type AnalyticsEvent =
   | 'jnvst_answer_key_print'
   | 'jnvst_pdf_download'
   | 'jnvst_whatsapp_share'
+  // The Netarhat 2026-27 answer key page: opened, Paper 1 marks estimated (how many subjects were filled, never the marks),
+  // a mock test opened from it, the "send the paper or report an error" link followed. The question-paper, answer-key
+  // download and solution events will join these only when the page has a verified paper to offer.
+  | 'netarhat_answer_key_view'
+  | 'netarhat_marks_calculator_used'
+  | 'netarhat_mock_test_clicked'
+  | 'netarhat_answer_reported'
   // The ranking pages (components/ranking/RankingAnalytics): opened, another chosen, filters changed, a school opened.
   | 'ranking_view'
   | 'ranking_category_select'
