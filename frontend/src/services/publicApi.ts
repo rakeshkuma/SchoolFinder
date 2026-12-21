@@ -404,6 +404,8 @@ export interface BestPlaceSummary {
   kind: 'STATE' | 'CITY';
   ranked: number;
   listed: number;
+  /** The state the page belongs to (two states can have a town of the same name). */
+  stateCode?: string;
 }
 
 export interface BestPlace {

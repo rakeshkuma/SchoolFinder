@@ -23,6 +23,7 @@ class RankingCatalogIT extends AbstractIntegrationTest {
     private static final String TAIL = ",https://example.org/list,2026-10-01\n";
 
     @org.springframework.beans.factory.annotation.Autowired com.indiaschoolfinder.config.SchoolListLoader listLoader;
+    @org.springframework.beans.factory.annotation.Autowired com.indiaschoolfinder.service.BestPlacesService bestPlaces;
 
     private String aaa;
     private String bbb;
@@ -150,6 +151,14 @@ class RankingCatalogIT extends AbstractIntegrationTest {
                         .getContentAsString(java.nio.charset.StandardCharsets.UTF_8))
                 .contains("<h2>Quick answers</h2>").contains("Aaa Rank School").contains("That is its place in this list only.")
                 .contains("from this ranking, not all of it");
+        // The place's directory page links to its best-schools page once that page is indexable (Delhi: 3), not before (Bihar: 1).
+        bestPlaces.forgetIndexedPages();
+        org.assertj.core.api.Assertions.assertThat(mockMvc.perform(get("/api/v1/seo/body/states/delhi")).andReturn().getResponse()
+                        .getContentAsString(java.nio.charset.StandardCharsets.UTF_8))
+                .contains("<a href=\"/rankings/best-schools-in-delhi\">Best schools in Delhi</a>: 3 schools in published rankings and lists");
+        org.assertj.core.api.Assertions.assertThat(mockMvc.perform(get("/api/v1/seo/body/states/bihar")).andReturn().getResponse()
+                .getContentAsString(java.nio.charset.StandardCharsets.UTF_8)).doesNotContain("best-schools-in-bihar");
+        mockMvc.perform(get("/api/v1/rankings/best")).andExpect(jsonPath("$[?(@.slug == 'delhi')].stateCode").value("DL"));
         // Bihar has one ranked school: still noindex, so no server content is sent for it.
         org.assertj.core.api.Assertions.assertThat(mockMvc.perform(get("/api/v1/seo/body/rankings/best-schools-in-bihar"))
                 .andReturn().getResponse().getContentAsString()).isEmpty();

@@ -42,7 +42,7 @@ public class BestPlacesService {
     public record FeeRange(String lowSchool, int low, String lowPer, String highSchool, int high, String highPer) {
     }
 
-    public record Related(String slug, String name, Kind kind, long ranked, long listed) {
+    public record Related(String slug, String name, Kind kind, long ranked, long listed, String stateCode) {
     }
 
     private final NamedParameterJdbcTemplate jdbc;
@@ -108,15 +108,49 @@ public class BestPlacesService {
         List<Related> out = new ArrayList<>();
         for (StateDto s : locations.states()) {
             Counts n = counts.getOrDefault(s.code(), new Counts(0, 0));
-            if (n.total() > 0) out.add(new Related(s.slug(), s.name(), Kind.STATE, n.ranked(), n.listed()));
+            if (n.total() > 0) out.add(new Related(s.slug(), s.name(), Kind.STATE, n.ranked(), n.listed(), s.code()));
         }
         Map<String, IndiaCityDto> cities = cityBySlug(counts);
         cities.values().forEach(c -> {
             Counts n = counts.get(cityKey(c.stateCode(), c.name()));
-            out.add(new Related(c.slug(), c.name(), Kind.CITY, n.ranked(), n.listed()));
+            out.add(new Related(c.slug(), c.name(), Kind.CITY, n.ranked(), n.listed(), c.stateCode()));
         });
         out.sort(Comparator.comparingLong((Related r) -> -(r.ranked() + r.listed())).thenComparing(Related::name));
         return out;
+    }
+
+    private volatile Map<String, Related> indexedPages = Map.of();
+    private volatile long indexedPagesAt;
+
+    /**
+     * The indexable "best schools" page of a state ({@code citySlug} null) or of one of its towns, if there is one, so that
+     * the place's directory page can link to it. Search Console (Dec 2026) showed "top 10 schools in X" searches landing on
+     * the directory page, which did not link to the ranking page. Kept for ten minutes: the counts take two queries, and
+     * every place page asks.
+     */
+    @Transactional(readOnly = true)
+    public java.util.Optional<Related> indexedPageFor(String stateCode, String citySlug) {
+        long now = System.currentTimeMillis();
+        if (now - indexedPagesAt > 600_000L) {
+            Map<String, Counts> counts = counts();
+            Map<String, Related> pages = new HashMap<>();
+            for (StateDto s : locations.states()) {
+                Counts n = counts.get(s.code());
+                if (n != null && n.total() >= MIN_TO_INDEX) pages.put(s.code(), new Related(s.slug(), s.name(), Kind.STATE, n.ranked(), n.listed(), s.code()));
+            }
+            cityBySlug(counts).values().forEach(c -> {
+                Counts n = counts.get(cityKey(c.stateCode(), c.name()));
+                if (n.total() >= MIN_TO_INDEX) pages.put(c.stateCode() + "|" + c.slug(), new Related(c.slug(), c.name(), Kind.CITY, n.ranked(), n.listed(), c.stateCode()));
+            });
+            indexedPages = pages;
+            indexedPagesAt = now;
+        }
+        return java.util.Optional.ofNullable(indexedPages.get(citySlug == null ? stateCode : stateCode + "|" + citySlug));
+    }
+
+    /** Makes the next {@link #indexedPageFor} read the counts again (tests that change rankings). */
+    public void forgetIndexedPages() {
+        indexedPagesAt = 0;
     }
 
     /**
@@ -147,10 +181,10 @@ public class BestPlacesService {
             List<Related> related = new ArrayList<>();
             // The state's cities with data first, then other states with the most.
             cityBySlug(counts).values().stream().filter(c -> c.stateCode().equals(s.code()))
-                    .map(c -> { Counts k = counts.get(cityKey(c.stateCode(), c.name())); return new Related(c.slug(), c.name(), Kind.CITY, k.ranked(), k.listed()); })
+                    .map(c -> { Counts k = counts.get(cityKey(c.stateCode(), c.name())); return new Related(c.slug(), c.name(), Kind.CITY, k.ranked(), k.listed(), c.stateCode()); })
                     .sorted(Comparator.comparingLong((Related r) -> -(r.ranked() + r.listed()))).limit(8).forEach(related::add);
             locations.states().stream().filter(o -> !o.code().equals(s.code()) && counts.containsKey(o.code()))
-                    .map(o -> new Related(o.slug(), o.name(), Kind.STATE, counts.get(o.code()).ranked(), counts.get(o.code()).listed()))
+                    .map(o -> new Related(o.slug(), o.name(), Kind.STATE, counts.get(o.code()).ranked(), counts.get(o.code()).listed(), o.code()))
                     .sorted(Comparator.comparingLong((Related r) -> -(r.ranked() + r.listed()))).limit(6).forEach(related::add);
             // A state page shows its state's lists whole, so its fees are every published fee on them (none on Jharkhand's).
             List<PublishedFees.Named> onPage = schoolLists.feesForPlace(s.code(), null);
@@ -165,9 +199,9 @@ public class BestPlacesService {
         Counts n = counts.get(cityKey(city.stateCode(), city.name()));
         List<Related> related = new ArrayList<>();
         Counts st = counts.getOrDefault(city.stateCode(), new Counts(0, 0));
-        related.add(new Related(city.stateSlug(), city.stateName(), Kind.STATE, st.ranked(), st.listed()));
+        related.add(new Related(city.stateSlug(), city.stateName(), Kind.STATE, st.ranked(), st.listed(), city.stateCode()));
         cityBySlug(counts).values().stream().filter(c -> c.stateCode().equals(city.stateCode()) && !c.slug().equals(city.slug()))
-                .map(c -> { Counts k = counts.get(cityKey(c.stateCode(), c.name())); return new Related(c.slug(), c.name(), Kind.CITY, k.ranked(), k.listed()); })
+                .map(c -> { Counts k = counts.get(cityKey(c.stateCode(), c.name())); return new Related(c.slug(), c.name(), Kind.CITY, k.ranked(), k.listed(), c.stateCode()); })
                 .sorted(Comparator.comparingLong((Related r) -> -(r.ranked() + r.listed()))).limit(8).forEach(related::add);
         // Fees are those on the page: the city's own list, or its state's lists narrowed to the city (Noida).
         List<PublishedFees.Named> onPage = schoolLists.feesForPlace(city.stateCode(), city.name());

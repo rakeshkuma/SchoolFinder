@@ -978,6 +978,7 @@ public class SeoBodyService {
                             .append("\">").append(count(c.schoolCount())).append(" schools in ").append(esc(c.name())).append("</a></p>"));
         }
         var summary = placeSummary.summary(state.slug(), districtSlug, null);
+        if (districtSlug == null) bestPlaces.indexedPageFor(state.code(), null).ifPresent(p -> rankingLink(h, p));
         placeIntro(h, summary);
         if (districtSlug == null) {
             List<DistrictDto> districts = locationService.districts(state.code()).stream().filter(d -> d.schoolCount() > 0)
@@ -1022,10 +1023,19 @@ public class SeoBodyService {
                         .append("\">").append(count(d.schoolCount())).append(" schools in ").append(esc(SeoHeadService.districtName(d.name())))
                         .append("</a></p>"));
         var summary = placeSummary.summary(state.slug(), null, city.slug());
+        bestPlaces.indexedPageFor(state.code(), city.slug()).ifPresent(p -> rankingLink(h, p));
         placeIntro(h, summary);
         schools(h, criteria(state.code(), null, city.name()), "Schools in " + city.name());
         placeQuestions(h, summary);
         return h.toString();
+    }
+
+    /** "Best schools in Lucknow: 12 schools in published rankings and lists", above the directory (as the app's StatePage). */
+    private static void rankingLink(StringBuilder h, BestPlacesService.Related p) {
+        long n = p.ranked() + p.listed();
+        h.append("<p class=\"pr-ranking\"><a href=\"/rankings/best-schools-in-").append(p.slug()).append("\">")
+                .append(esc("Best schools in " + p.name())).append("</a>: ").append(count(n)).append(n == 1 ? " school" : " schools")
+                .append(" in published rankings and lists</p>");
     }
 
     /** The place's introduction and its numbers at a glance, as the app's PlaceSummary shows them. */

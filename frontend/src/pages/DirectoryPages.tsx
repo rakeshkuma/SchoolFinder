@@ -17,7 +17,7 @@ import { SchoolsHero, type HeroSearch } from '../components/school/SchoolsHero';
 import { useApi } from '../hooks/useApi';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { recentSchools, savedSchools, useLocalList, type SchoolRef } from '../hooks/usePersonal';
-import { locationService, rankingService, referenceService, schoolService, type RankingPlaces } from '../services/publicApi';
+import { locationService, rankingService, referenceService, schoolService, type BestPlaceSummary, type RankingPlaces } from '../services/publicApi';
 import type { IndianState, SchoolSearchParams, SchoolStage, SchoolType } from '../types/api';
 import { networkLabel, placeLine, stageLabel } from '../utils/format';
 import { NotFoundPage } from './InfoPages';
@@ -152,6 +152,7 @@ export function StatePage() {
     const list = (await rankingService.editions()).find((e) => !e.ratingBased);
     return list ? rankingService.places(list.id) : null;
   }, []);
+  const best = useApi(() => rankingService.bestPlaces(), []);
   const summary = useApi(() => locationService.summary(stateSlug, districtSlug, citySlug),
     [stateSlug, districtSlug ?? '', citySlug ?? '']);
   const district = districtSlug ? districts.data?.find((d) => d.slug === districtSlug) : undefined;
@@ -172,6 +173,7 @@ export function StatePage() {
   if (citySlug && !city) return <AsyncContent state={cities} loading={<Spinner />}>{() => null}</AsyncContent>;
   if (!state.data) return <AsyncContent state={state} loading={<Spinner />}>{() => null}</AsyncContent>;
   const s = state.data;
+  const bestHere = best.data ? bestPlaceFor(best.data, s.code, districtSlug ? undefined : citySlug ? city?.slug : null) : undefined;
 
   return (
     <>
@@ -200,7 +202,8 @@ export function StatePage() {
                   {sameNameDistrict.schoolCount.toLocaleString('en-IN')} schools in {districtName(sameNameDistrict.name)}</Link>
               </span>
             )}
-            {ranked.data && <PlaceRankingsLink places={ranked.data} state={s} district={district} city={city} />}
+            {bestHere ? <BestPlaceLink place={bestHere} />
+              : ranked.data && <PlaceRankingsLink places={ranked.data} state={s} district={district} city={city} />}
             {s.schoolCount === 0 && (
               <span className="mt-2 block">No schools in {s.name} are listed yet. We add schools only when they can be linked to an official source.</span>
             )}
@@ -533,6 +536,28 @@ export function StagePage() {
       </PageHeader>
       <div className="container-page py-8"><SchoolDirectory key={value} fixed={{ stage: value }} /></div>
     </>
+  );
+}
+
+/** Minimum schools ranked or listed for a "best schools" page to be indexable (BestPlacesService.MIN_TO_INDEX). */
+const MIN_BEST_PLACE = 3;
+
+/**
+ * The indexable "best schools" page of a state (citySlug null) or one of its towns. District pages pass undefined: their
+ * page is not the town's. "top 10 schools in X" searches land on the directory page (Search Console, Dec 2026).
+ */
+export function bestPlaceFor(places: BestPlaceSummary[], stateCode: string, citySlug: string | null | undefined): BestPlaceSummary | undefined {
+  if (citySlug === undefined) return undefined;
+  return places.find((p) => p.ranked + p.listed >= MIN_BEST_PLACE && p.stateCode === stateCode
+    && (citySlug === null ? p.kind === 'STATE' : p.kind === 'CITY' && p.slug === citySlug));
+}
+
+function BestPlaceLink({ place }: { place: BestPlaceSummary }) {
+  const n = place.ranked + place.listed;
+  return (
+    <Link className="mt-2 inline-flex items-center gap-1 text-accent-300 underline-offset-2 hover:underline" to={`/rankings/best-schools-in-${place.slug}`}>
+      Best schools in {place.name}: {n.toLocaleString('en-IN')} in published rankings and lists →
+    </Link>
   );
 }
 
