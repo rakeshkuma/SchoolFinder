@@ -13,7 +13,7 @@ import { useLanguage } from './PracticePages';
 
 type Tr = (b: Bi) => string;
 const SITE = 'https://schooldhundo.in';
-const MOCKS = [1, 2, 3, 4];
+const MOCKS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const PAPER1 = c.papers.find((p) => p.kind === 'objective')!;
 
 /** "13 Dec 2026, 8:40 am" in India time, from the content's ISO timestamp. */

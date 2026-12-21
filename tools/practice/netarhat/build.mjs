@@ -7,6 +7,8 @@ import { hindiSet } from './hindi.mjs';
 import { GENERATORS as MATHS, mathsSet } from './maths.mjs';
 import { GENERATORS as MENTAL, mentalSet } from './mental.mjs';
 import { HINDI_MOCK_34, SCIENCE_MOCK, SCIENCE_MOCK_34, SOCIAL_MOCK, SOCIAL_MOCK_34, hindiMockSet } from './mock.mjs';
+import { HINDI_MOCK_56, HINDI_MOCK_78, HINDI_MOCK_910, RELATIONS_LATE, SCIENCE_MOCK_56, SCIENCE_MOCK_78, SCIENCE_MOCK_910,
+  SOCIAL_MOCK_56, SOCIAL_MOCK_78, SOCIAL_MOCK_910 } from './mock-late.mjs';
 import { SCIENCE } from './science.mjs';
 import { SOCIAL } from './social.mjs';
 
@@ -59,7 +61,7 @@ for (const s of SUBJECTS) {
   }
 }
 
-// Two full Paper 1 mock tests: 100 questions in the order of the 2026-27 advertisement (Mental Ability, Hindi,
+// Ten full Paper 1 mock tests: 100 questions in the order of the 2026-27 advertisement (Mental Ability, Hindi,
 // Mathematics, Science, Social Studies; 20 each, 1 mark, no negative marking), 2½ hours. Every question is new: the
 // rule-based subjects skip anything already in a quiz (`seen`), and Hindi, Science and Social Studies come from
 // mock.mjs. A separate seed keeps the quizzes above exactly as they were.
@@ -94,8 +96,33 @@ const letterValues = () => {
     en: [`If A = 1, B = 2, C = 3 and so on up to Z = 26, what is the total value of the letters of ${w}?`, `${parts}; total = ${v}.`],
     hi: [`यदि A = 1, B = 2, C = 3 … Z = 26 हो, तो ${w} के अक्षरों के मानों का योग क्या होगा?`, `${parts}; योग = ${v}।`] };
 };
+// Mocks 5–10 (setNo 10–15): the geometric and square series and the shared relations table are used up, so those three
+// rules get their own questions: a "double it, then add" series, a series with alternating differences and RELATIONS_LATE.
+const doublePlus = () => {
+  const a = int(rm, 3, 9), c = pick(rm, [1, 2, 3]), xs = [a];
+  while (xs.length < 4) xs.push(xs[xs.length - 1] * 2 + c);
+  const n = xs[3] * 2 + c;
+  return { topic: 'Number series', difficulty: 'MEDIUM', correct: n, wrong: [n + 1, n - c, 2 * xs[3] - xs[2], 2 * n],
+    en: [`What comes next? ${xs.join(', ')}, ?`, `Each number is double the one before, plus ${c}: ${xs[3]} × 2 + ${c} = ${n}.`],
+    hi: [`आगे क्या आएगा? ${xs.join(', ')}, ?`, `हर संख्या पिछली की दुगुनी जमा ${c} है: ${xs[3]} × 2 + ${c} = ${n}।`] };
+};
+const upDown = () => {
+  const p = int(rm, 4, 9), q = int(rm, 1, 3), a = int(rm, 2, 20), xs = [a];
+  while (xs.length < 6) xs.push(xs[xs.length - 1] + (xs.length % 2 ? p : -q));
+  const n = xs[5] + p;
+  return { topic: 'Number series', difficulty: 'MEDIUM', correct: n, wrong: [xs[5] - q, n + 1, n + 2, xs[5] + p - q],
+    en: [`What comes next? ${xs.join(', ')}, ?`, `The numbers go up by ${p} and down by ${q} in turn; next is ${xs[5]} + ${p} = ${n}.`],
+    hi: [`आगे क्या आएगा? ${xs.join(', ')}, ?`, `संख्याएँ बारी-बारी से ${p} बढ़ती और ${q} घटती हैं; अगली ${xs[5]} + ${p} = ${n}।`] };
+};
+const lateRelation = (setNo) => {
+  const [en, hi, a, ah, w, wh, why, whyHi] = RELATIONS_LATE[setNo - 10];
+  return { topic: 'Blood relations', difficulty: 'MEDIUM', correct: a, wrong: w, hiMap: Object.fromEntries([[a, ah], ...w.map((x, i) => [x, wh[i]])]),
+    en: [en, why], hi: [hi, whyHi] };
+};
 const mockMental = (setNo) => MENTAL.map((g, i) => fresh(() => {
-  const x = i === 3 ? bigSquares() : i === 6 && setNo > 7 ? letterValues() : g(rm, setNo);
+  const late = setNo >= 10;
+  const x = late && i === 1 ? doublePlus() : late && i === 3 ? upDown() : late && i === 17 ? lateRelation(setNo)
+    : i === 3 ? bigSquares() : i === 6 && setNo > 7 ? letterValues() : g(rm, setNo);
   const hiFmt = x.hiMap ? (v) => x.hiMap[v] ?? String(v) : undefined;
   return mcq(rm, { id: 'x', section: 'Mental Ability', topic: x.topic, difficulty: x.difficulty, prompt: x.en[0], correct: x.correct,
     wrong: x.wrong, explanation: x.en[1], hi: { prompt: x.hi[0], explanation: x.hi[1], fmt: hiFmt } });
@@ -124,12 +151,17 @@ const mockRows = (rows, section, k) => rows.filter((_, i) => i % 2 === k).map((r
   return shuffleFixed(rm, fixed({ id: 'x', section, topic, difficulty, prompt: en, options: enOpts, answer, explanation: enWhy,
     hi: { prompt: hi, options: hiOpts, explanation: hiWhy } }));
 });
-// Mocks 3 and 4 (added 3 Dec 2026) come after 1 and 2 and use their own tables, so mocks 1 and 2 stay exactly as they were.
-for (const n of [1, 2, 3, 4]) {
-  const late = n > 2, k = (n - 1) % 2;
-  const hindi = hindiMockSet(rm, k, late ? HINDI_MOCK_34 : undefined);
-  const parts = [mockMental(5 + n), hindi.questions, mockMaths(late), mockRows(late ? SCIENCE_MOCK_34 : SCIENCE_MOCK, 'Science', k),
-    mockRows(late ? SOCIAL_MOCK_34 : SOCIAL_MOCK, 'Social Studies', k)];
+// Mocks 3 and 4 (added 3 Dec 2026) and 5 to 10 (added 21 Dec 2026) come after the earlier ones and each pair uses its
+// own tables, so the earlier mocks stay exactly as they were.
+const TABLES = {
+  1: [undefined, SCIENCE_MOCK, SOCIAL_MOCK], 3: [HINDI_MOCK_34, SCIENCE_MOCK_34, SOCIAL_MOCK_34],
+  5: [HINDI_MOCK_56, SCIENCE_MOCK_56, SOCIAL_MOCK_56], 7: [HINDI_MOCK_78, SCIENCE_MOCK_78, SOCIAL_MOCK_78],
+  9: [HINDI_MOCK_910, SCIENCE_MOCK_910, SOCIAL_MOCK_910],
+};
+for (let n = 1; n <= 10; n++) {
+  const late = n > 2, k = (n - 1) % 2, [hindiT, scienceT, socialT] = TABLES[n - k];
+  const hindi = hindiMockSet(rm, k, hindiT);
+  const parts = [mockMental(5 + n), hindi.questions, mockMaths(late), mockRows(scienceT, 'Science', k), mockRows(socialT, 'Social Studies', k)];
   parts.forEach((p, i) => { if (p.length !== 20) throw new Error(`mock ${n}, part ${i + 1}: ${p.length} questions`); });
   const questions = parts.flat().map((q, i) => check({ ...q, id: `q${i + 1}` }));
   sets.push({
@@ -139,7 +171,7 @@ for (const n of [1, 2, 3, 4]) {
       + ' in 2½ hours — Mental Ability 1–20, Hindi 21–40, Mathematics 41–60, Science 61–80 and Social Studies 81–100. No marks are taken'
       + ' off for wrong answers. Hindi is in Hindi; the other subjects can be read in English or Hindi. Paper 1 is qualifying; the written'
       + ' Paper 2 is not covered here. Written by SchoolDhundo for practice; these are not official or previous-year questions.',
-    durationMinutes: 150, marksPerQuestion: 1, negativeMarks: 0, displayOrder: 290 + n, published: true, reviewedOn: late ? '2026-12-03' : '2026-11-15',
+    durationMinutes: 150, marksPerQuestion: 1, negativeMarks: 0, displayOrder: 290 + n, published: true, reviewedOn: n > 4 ? '2026-12-21' : late ? '2026-12-03' : '2026-11-15',
     content: { questions, passages: hindi.passages },
   });
 }

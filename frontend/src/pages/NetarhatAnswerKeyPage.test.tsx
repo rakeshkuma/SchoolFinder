@@ -118,9 +118,9 @@ describe('NetarhatAnswerKeyPage', () => {
     expect(container.textContent).not.toContain('Estimated Paper 1 marks');
   });
 
-  it('leads to the four mock tests and switches to Hindi', async () => {
+  it('leads to the ten mock tests and switches to Hindi', async () => {
     await render();
-    for (const n of [1, 2, 3, 4]) {
+    for (let n = 1; n <= 10; n++) {
       expect(container.querySelector(`a[href="/exams/practice/netarhat-paper1-mock-${n}"]`)).not.toBeNull();
     }
     act(() => container.querySelector<HTMLAnchorElement>('a[href="/exams/practice/netarhat-paper1-mock-2"]')!.click());

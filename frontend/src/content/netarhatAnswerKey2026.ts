@@ -101,8 +101,8 @@ export const NK_T = {
   stagesHeading: { en: 'After the written exam', hi: 'लिखित परीक्षा के बाद' },
   practiceHeading: { en: 'Keep practising for Paper 1', hi: 'पेपर 1 का अभ्यास जारी रखें' },
   practiceIntro: {
-    en: 'Our four free Paper 1 mock tests follow the same pattern: 100 questions in 2½ hours, in Hindi and English. They are original questions written by SchoolDhundo, not the 6 December paper.',
-    hi: 'हमारे चार मुफ़्त पेपर 1 मॉक टेस्ट उसी पैटर्न पर हैं: 2½ घंटे में 100 प्रश्न, हिंदी और अंग्रेज़ी में। ये SchoolDhundo के लिखे मौलिक प्रश्न हैं, 6 दिसंबर का प्रश्न-पत्र नहीं।',
+    en: 'Our ten free Paper 1 mock tests follow the same pattern: 100 questions in 2½ hours, in Hindi and English. They are original questions written by SchoolDhundo, not the 6 December paper.',
+    hi: 'हमारे दस मुफ़्त पेपर 1 मॉक टेस्ट उसी पैटर्न पर हैं: 2½ घंटे में 100 प्रश्न, हिंदी और अंग्रेज़ी में। ये SchoolDhundo के लिखे मौलिक प्रश्न हैं, 6 दिसंबर का प्रश्न-पत्र नहीं।',
   },
   mockN: { en: 'Mock test', hi: 'मॉक टेस्ट' },
   prep: { en: 'All Netarhat practice', hi: 'नेतरहाट की सारी तैयारी' },
