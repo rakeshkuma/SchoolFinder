@@ -8,6 +8,7 @@ import { Icon } from '../common/Icon';
 import { CompareButton } from './CompareBar';
 import { SaveButton } from './SaveButton';
 import { SchoolImage } from './SchoolImage';
+import { suggestHref } from '../../utils/suggestLink';
 
 export { SchoolCover } from './SchoolImage';
 
@@ -143,7 +144,7 @@ export function SchoolCard({ school }: { school: SchoolSummary }) {
                 View details<span className="sr-only">: {school.name}</span>
               </Link>
             ) : (
-              <Link to={`/suggest?school=${encodeURIComponent(school.slug)}`} rel="nofollow" className="text-slate-600 hover:text-ink">
+              <Link to={suggestHref(school.slug)} rel="nofollow" className="text-slate-600 hover:text-ink">
                 Add details<span className="sr-only"> for {school.name}</span>
               </Link>
             )}

@@ -46,6 +46,7 @@ import { EnquiryButton } from '../components/school/EnquiryForm';
 import { NETWORK_PAGES } from '../content/networks';
 import { profileLink } from '../utils/profileLink';
 import { PREP_EXAMS as PREP_PAGES, useSectionAddress } from '../utils/sectionAddress';
+import { suggestHref } from '../utils/suggestLink';
 
 // The charts library is only needed in the Ranking tab, so it is not part of the profile's first download.
 const RankingBreakdown = lazy(() => import('../components/school/RankingBreakdown').then((m) => ({ default: m.RankingBreakdown })));
@@ -494,7 +495,7 @@ function Overview({ school: s, onTab }: { school: SchoolDetail; onTab: (id: stri
           {unknown.length > 0 && (
             <p className="mt-4 text-sm text-slate-600">
               <span className="font-medium text-slate-700">Not yet published by a source:</span> {unknown.join(' · ')}.{' '}
-              <Link to={`/suggest?school=${encodeURIComponent(s.slug)}`} rel="nofollow" className="link">Know where the school publishes these? Tell us</Link>
+              <Link to={suggestHref(s.slug)} rel="nofollow" className="link">Know where the school publishes these? Tell us</Link>
             </p>
           )}
         </section>
@@ -559,7 +560,7 @@ function SourcesCard({ school: s, onTab }: { school: SchoolDetail; onTab: (id: s
       <p className="mt-3 text-xs text-slate-500">Missing details are left blank, never estimated. SchoolDhundo is independent; listing a school does not mean the school endorses this site.</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" onClick={() => onTab('sources')} className="btn-secondary rounded-full px-3 py-1.5 text-xs">All sources</button>
-        <Link to={`/suggest?school=${encodeURIComponent(s.slug)}&topic=CORRECTION`} rel="nofollow" className="btn-secondary rounded-full px-3 py-1.5 text-xs">
+        <Link to={suggestHref(s.slug, 'CORRECTION')} rel="nofollow" className="btn-secondary rounded-full px-3 py-1.5 text-xs">
           <Icon name="info" className="h-3.5 w-3.5" /> Report incorrect information
         </Link>
       </div>

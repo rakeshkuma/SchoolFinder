@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { PageHeader } from '../components/common/PageHeader';
 import { AsyncContent, EmptyState } from '../components/common/States';
 import { SchoolPicker } from '../components/school/SchoolPicker';
@@ -10,6 +10,7 @@ import { ApiError } from '../services/http';
 import { schoolService } from '../services/publicApi';
 import type { SchoolDetail, UpdateSubmissionRequest, UpdateTopic } from '../types/api';
 import { placeLine } from '../utils/format';
+import { suggestParams } from '../utils/suggestLink';
 
 const TOPICS: { value: UpdateTopic; label: string }[] = [
   { value: 'FEES', label: 'Fees (new fee circular or schedule)' },
@@ -29,7 +30,8 @@ const TOPICS: { value: UpdateTopic; label: string }[] = [
 export function SuggestUpdatePage() {
   useDocumentTitle('Suggest an update');
   const [searchParams, setSearchParams] = useSearchParams();
-  const slug = searchParams.get('school') ?? '';
+  const { hash } = useLocation();
+  const { school: slug, topic } = suggestParams(searchParams, hash);
   const school = useApi(() => schoolService.bySlug(slug), [slug], slug.length > 0);
 
   return (
@@ -41,11 +43,11 @@ export function SuggestUpdatePage() {
           {!slug ? (
             <div className="card space-y-3 p-5">
               <h2 className="font-semibold">Which school is this about?</h2>
-              <SchoolPicker onPick={(s) => setSearchParams({ school: s.slug, ...(searchParams.get('topic') ? { topic: searchParams.get('topic') as string } : {}) })} />
+              <SchoolPicker onPick={(s) => setSearchParams({ school: s.slug, ...(topic ? { topic } : {}) })} />
             </div>
           ) : (
             <AsyncContent state={school} empty={<EmptyState title="School not found." />}>
-              {(s) => <SuggestForm school={s} initialTopic={searchParams.get('topic') as UpdateTopic | null} />}
+              {(s) => <SuggestForm school={s} initialTopic={topic as UpdateTopic | null} />}
             </AsyncContent>
           )}
         </div>

@@ -61,7 +61,7 @@ describe('SchoolCard', () => {
     const hrefs = [...view.container.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(hrefs.some((h) => h?.startsWith('/schools/'))).toBe(false);
     expect(view.container.textContent).toContain('Fixture Valley School');
-    expect(hrefs).toContain('/suggest?school=fixture-valley-school');
+    expect(hrefs).toContain('/suggest#school=fixture-valley-school');
     view.unmount();
     view = render(<SchoolCard school={school({ indexable: true })} />);
     expect([...view.container.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toContain('/schools/fixture-valley-school');

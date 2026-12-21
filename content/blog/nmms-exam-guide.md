@@ -3,8 +3,8 @@ slug: nmms-exam-pattern-eligibility-renewal
 category: FEES_SCHOLARSHIPS
 excerpt: How the National Means-cum-Merit Scholarship works from Class 8 to Class 12: who can sit the state test, the MAT and SAT pattern, the 40% (32% for SC/ST) cut-off, the ₹12,000 a year award, NSP application and the rules for keeping it.
 tags: NMMS, NMMSS, NMMS exam pattern, MAT, SAT, Class 8, Scholarship, National Scholarship Portal
-metaTitle: NMMS Exam 2026-27: Pattern, Cut-off, Eligibility, Renewal
-metaDescription: NMMS for Class 8: 55% in Class 7, income up to ₹3.5 lakh, MAT and SAT of 90 questions each, 40% cut-off (32% SC/ST), ₹12,000 a year and renewal rules.
+metaTitle: NMMS Qualifying Marks & Cut-off 2026-27: SC/ST, Pattern
+metaDescription: NMMS qualifying marks: 40% in MAT and SAT together (32% for SC/ST). Clearing it does not by itself give the ₹12,000 scholarship: see how state quotas decide.
 lastReviewedOn: 2026-12-13
 source: myScheme (Government of India): National Means-cum-Merit Scholarship Scheme | https://www.myscheme.gov.in/schemes/nmmss | 2026-12-13
 source: NMMSS 2026-27: last date extended till 15 November 2026, Ministry of Education (PIB, 31 October 2026) | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936 | 2026-12-13
