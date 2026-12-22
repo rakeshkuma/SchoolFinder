@@ -98,8 +98,11 @@ else
   # 39.8 s). Live data after a full GC stayed between 75 and 190 MB, and at 190 MB the nightly ranking, which now streams
   # its schools, was holding all of them at once. 320 MB still leaves room for that peak. MaxHeapFreeRatio lets the heap
   # give memory back after a full GC frees most of it, and MALLOC_ARENA_MAX (in the unit below) caps glibc's per-thread
-  # memory pools.
-  JAVA_OPTS="-Xms128m -Xmx320m -XX:MinHeapFreeRatio=20 -XX:MaxHeapFreeRatio=50 -XX:MaxMetaspaceSize=200m -Xss512k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:+ExitOnOutOfMemoryError"
+  # memory pools. The C1-only JIT gets a 48 MB code cache, and Java 25 runs a full GC each time compiled code grows by
+  # 15% of it (about 7 MB): 22 of those between 13 and 22 Dec, up to 13.5 s each. 96 MB at 40% means a full GC only
+  # after 38 MB of new code, which a fixed set of classes rarely reaches. The code cache only uses memory for code
+  # actually compiled.
+  JAVA_OPTS="-Xms128m -Xmx320m -XX:MinHeapFreeRatio=20 -XX:MaxHeapFreeRatio=50 -XX:ReservedCodeCacheSize=96m -XX:SweeperThreshold=40 -XX:MaxMetaspaceSize=200m -Xss512k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:+ExitOnOutOfMemoryError"
 fi
 # A small rotating GC log (5 x 5 MB) to measure heap use and pauses; it changes nothing about how memory is managed.
 JAVA_OPTS="$JAVA_OPTS -Xlog:gc:file=/var/log/schooldhundo/gc.log:time,uptime,level:filecount=5,filesize=5m"
@@ -114,6 +117,10 @@ User=schooldhundo
 WorkingDirectory=/opt/schooldhundo
 EnvironmentFile=/etc/schooldhundo/backend.env
 Environment=MALLOC_ARENA_MAX=2
+# The backend's memory stays in RAM: other idle processes are swapped instead. With swap allowed, the kernel moved up
+# to 300 MB of Java's heap into swap even with swappiness 10, and every full GC then waited for it to be read back.
+# Java is bounded (heap 320 MB, metaspace 200 MB, code 96 MB), and the cgroup has no memory limit of its own.
+MemorySwapMax=0
 LogsDirectory=schooldhundo
 ExecStart=/usr/bin/java $JAVA_OPTS -jar /opt/schooldhundo/app.jar
 Restart=always
