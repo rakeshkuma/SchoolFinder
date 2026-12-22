@@ -92,7 +92,14 @@ mem_mb=$(awk '/MemTotal/ {print int($2/1024)}' /proc/meminfo)
 if [ "$mem_mb" -ge 3500 ]; then
   JAVA_OPTS="-Xms512m -Xmx2g -XX:MaxMetaspaceSize=300m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError"
 else
-  JAVA_OPTS="-Xms128m -Xmx400m -XX:MaxMetaspaceSize=200m -Xss512k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:+ExitOnOutOfMemoryError"
+  # The heap was 400 MB until 22 Dec 2026. Java then took about 630 MB (heap plus 250 MB outside it) on a 952 MB server,
+  # so the kernel moved up to 300 MB of the heap's unused old objects into swap. A full GC has to read that swap back
+  # in, and between 13 and 22 Dec those full GCs paused the site for 20-40 s, almost daily (gc.log; the longest was
+  # 39.8 s). Live data after a full GC stayed between 75 and 190 MB, and at 190 MB the nightly ranking, which now streams
+  # its schools, was holding all of them at once. 320 MB still leaves room for that peak. MaxHeapFreeRatio lets the heap
+  # give memory back after a full GC frees most of it, and MALLOC_ARENA_MAX (in the unit below) caps glibc's per-thread
+  # memory pools.
+  JAVA_OPTS="-Xms128m -Xmx320m -XX:MinHeapFreeRatio=20 -XX:MaxHeapFreeRatio=50 -XX:MaxMetaspaceSize=200m -Xss512k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:+ExitOnOutOfMemoryError"
 fi
 # A small rotating GC log (5 x 5 MB) to measure heap use and pauses; it changes nothing about how memory is managed.
 JAVA_OPTS="$JAVA_OPTS -Xlog:gc:file=/var/log/schooldhundo/gc.log:time,uptime,level:filecount=5,filesize=5m"
@@ -106,6 +113,7 @@ Wants=network-online.target
 User=schooldhundo
 WorkingDirectory=/opt/schooldhundo
 EnvironmentFile=/etc/schooldhundo/backend.env
+Environment=MALLOC_ARENA_MAX=2
 LogsDirectory=schooldhundo
 ExecStart=/usr/bin/java $JAVA_OPTS -jar /opt/schooldhundo/app.jar
 Restart=always

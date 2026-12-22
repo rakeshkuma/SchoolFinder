@@ -40,6 +40,8 @@ import com.indiaschoolfinder.service.ReferenceDataService;
 import com.indiaschoolfinder.service.SchoolService;
 import com.indiaschoolfinder.specification.RankingSpecifications;
 import com.indiaschoolfinder.util.InputSanitizer;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -52,11 +54,13 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @Service
 @Transactional(readOnly = true)
@@ -79,6 +83,8 @@ public class RankingServiceImpl implements RankingService {
     private final AppProperties properties;
     private final Clock clock;
     private final LocationService locationService;
+    @PersistenceContext
+    private EntityManager entityManager;
 
     public RankingServiceImpl(SchoolRankingRepository rankingRepository, RankingCriterionRepository criterionRepository,
                               SchoolCriterionScoreRepository scoreRepository,
@@ -237,7 +243,13 @@ public class RankingServiceImpl implements RankingService {
         Map<Long, List<DocumentedEvidence.Item>> facilityItems = documentedFacilities();
 
         List<RankingEngine.Result> results = new ArrayList<>();
-        for (School school : schoolRepository.findAllByActiveTrue()) {
+        // Streamed and detached one at a time, so only a few hundred schools are in memory at once (see
+        // SchoolRepository.streamAllByActiveTrue). Nothing here changes a school, and the flush first writes any change a
+        // caller made earlier in this transaction (review moderation updates the school's rating), so detaching loses nothing.
+        entityManager.flush();
+        try (Stream<School> active = schoolRepository.streamAllByActiveTrue()) {
+          for (Iterator<School> it = active.iterator(); it.hasNext(); ) {
+            School school = it.next();
             Map<String, RankingEngine.Evidence> schoolEvidence = new HashMap<>(evidence.getOrDefault(school.getId(), Map.of()));
             addDocumentedEvidence(school, schoolEvidence, facilityItems.getOrDefault(school.getId(), List.of()),
                     codeById, cutoff);
@@ -253,6 +265,8 @@ public class RankingServiceImpl implements RankingService {
             if (result != null) {
                 results.add(result);
             }
+            entityManager.detach(school);
+          }
         }
 
         Map<Long, Integer> positions = engine.positions(results);

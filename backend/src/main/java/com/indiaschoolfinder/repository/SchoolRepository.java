@@ -4,12 +4,16 @@ import com.indiaschoolfinder.entity.School;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import jakarta.persistence.QueryHint;
+import org.hibernate.jpa.HibernateHints;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.jpa.repository.QueryHints;
 import org.springframework.data.repository.query.Param;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 public interface SchoolRepository extends JpaRepository<School, Long>, JpaSpecificationExecutor<School> {
 
@@ -59,6 +63,15 @@ public interface SchoolRepository extends JpaRepository<School, Long>, JpaSpecif
     Optional<School> findByEducationBoardCodeAndAffiliationNumber(String educationBoardCode, String affiliationNumber);
 
     List<School> findAllByActiveTrue();
+
+    /**
+     * Every active school, fetched from the database 500 rows at a time. Use it inside a transaction, close it, and
+     * detach each school once used. The nightly ranking used to hold all 33,609 schools in memory at once (Dec 2026);
+     * that filled the small server's heap and paused the site for 20-40 s every night at 01:30 IST.
+     */
+    @QueryHints(@QueryHint(name = HibernateHints.HINT_FETCH_SIZE, value = "500"))
+    @Query("select s from School s where s.active = true order by s.id")
+    Stream<School> streamAllByActiveTrue();
 
     @Query("select distinct s.locality from School s where s.active = true and s.locality is not null order by s.locality")
     List<String> findDistinctLocalities();
