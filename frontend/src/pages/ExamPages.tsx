@@ -513,6 +513,7 @@ export function ExamGuidePage() {
   const detail = state.data;
   useDocumentTitle(!detail ? undefined : detail.exam.slug === 'jnvst' ? 'Navodaya (JNVST): result date, eligibility, syllabus'
     : detail.exam.slug === 'aissee' ? 'AISSEE: exam date, registration, eligibility, syllabus'
+    : detail.exam.slug === 'jnv-class-9' ? 'Navodaya Class 9: exam date, syllabus, mock tests'
     : `${detail.exam.shortName}: eligibility, dates, pattern and syllabus`);
   useEffect(() => {
     if (detail) track('exam_page_view', { exam_slug: detail.exam.slug });

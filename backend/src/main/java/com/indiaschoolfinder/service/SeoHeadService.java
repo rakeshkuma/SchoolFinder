@@ -1391,6 +1391,12 @@ public class SeoHeadService {
             // syllabus terms 50–90 each (Ubersuggest, India, 5 Dec 2026). Mock tests are the /exams/rms page's terms.
             return examName(e) + ": exam date, eligibility, pattern, syllabus";
         }
+        if ("jnv-class-9".equals(e.slug())) {
+            // Parents search "navodaya class 9th syllabus 2027", "jnv class 9th exam date 2027" and "nvs 9th class entrance
+            // exam 2027 syllabus", not "Class IX" (Search Console, 28 days to 21 Dec 2026: positions 11–34, no click).
+            // The page's preparation section has full mock tests since 22 Dec 2026.
+            return "Navodaya Class 9" + examName(e).substring(e.shortName().length()) + ": exam date, syllabus, mock tests";
+        }
         String covers = e.kind() == ExamKind.SELECTION_PROCESS ? ": eligibility, dates and admission steps"
                 : ": eligibility, dates, pattern and syllabus";
         String dated = examName(e) + covers;

@@ -244,6 +244,4929 @@
       "category": "ENTRANCE"
     },
     {
+      "slug": "jnv-class-9-mock-1",
+      "examSlug": "jnv-class-9",
+      "category": "ENTRANCE",
+      "kind": "MOCK",
+      "level": "Class VIII",
+      "title": "JNV Class IX lateral entry full mock test 1",
+      "description": "A full-length practice paper in the pattern of the NVS Class IX prospectus 2027-28: 100 objective questions, 1 mark each, in 2½ hours — English 1–15, Hindi 16–30, Mathematics 31–65 and General Science 66–100, on the Class VIII syllabus the prospectus lists. No marks are taken off for wrong answers. Mathematics and General Science are in English. Written by SchoolDhundo for practice; these are not official or previous-year questions.",
+      "durationMinutes": 150,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 21,
+      "published": true,
+      "reviewedOn": "2026-12-22",
+      "content": {
+        "passages": [
+          {
+            "id": "jnv9-seed-keeper",
+            "title": "The Seed Keeper",
+            "text": "Every year after the harvest, Lalita walks from house to house in her village with a cloth bag. She is not asking for money. She is asking for a handful of seeds. Many families once grew their own kinds of rice, beans and millets, but over the years most of them switched to a few varieties sold in the market. The old seeds were forgotten, and some disappeared for ever. Lalita keeps the seeds she collects in clay pots sealed with cow dung and neem leaves, and she writes down where each kind came from. In spring, farmers borrow seeds from her. After their harvest they return twice the amount they took, so the store keeps growing. Some of the old rice varieties survive floods better; others need less water. \"A seed is a library,\" Lalita says. \"It remembers what our grandparents learned about this land.\""
+          },
+          {
+            "id": "jnv9-johad",
+            "title": "वर्षा की हर बूँद",
+            "text": "राजस्थान के कई गाँवों में बरसात बहुत कम होती है। वहाँ के लोग सदियों से वर्षा की हर बूँद को बचाने का काम करते आए हैं। घरों की छतों पर गिरा पानी नालियों से होकर ज़मीन के नीचे बने टाँकों में जमा किया जाता है। गाँव के बाहर छोटे-छोटे तालाब, जिन्हें जोहड़ कहते हैं, बरसात का पानी रोक लेते हैं। इससे आसपास के कुओं में भी पानी का स्तर बढ़ जाता है। गाँव के लोग मिलकर हर साल गर्मियों में जोहड़ की मिट्टी निकालते हैं, ताकि अगली वर्षा में उसमें अधिक पानी भर सके। बुज़ुर्ग कहते हैं, \"दौड़ते पानी को चलना सिखाओ और चलते पानी को रुकना।\""
+          }
+        ],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "English",
+            "chapter": "Comprehension",
+            "topic": "Comprehension",
+            "difficulty": "EASY",
+            "prompt": "Why does Lalita go from house to house after the harvest?",
+            "options": [
+              "To sell rice",
+              "To ask for money",
+              "To collect seeds",
+              "To teach children"
+            ],
+            "answer": 2,
+            "explanation": "The passage says she asks for a handful of seeds, not money.",
+            "passageId": "jnv9-seed-keeper"
+          },
+          {
+            "id": "q2",
+            "section": "English",
+            "chapter": "Comprehension",
+            "topic": "Comprehension",
+            "difficulty": "MEDIUM",
+            "prompt": "How do farmers pay Lalita back for the seeds they borrow?",
+            "options": [
+              "They return twice the amount of seed after their harvest",
+              "They pay her in money",
+              "They work in her field",
+              "They give her clay pots"
+            ],
+            "answer": 0,
+            "explanation": "This is why her store keeps growing.",
+            "passageId": "jnv9-seed-keeper"
+          },
+          {
+            "id": "q3",
+            "section": "English",
+            "chapter": "Comprehension",
+            "topic": "Comprehension",
+            "difficulty": "MEDIUM",
+            "prompt": "According to the passage, why are some old rice varieties valuable?",
+            "options": [
+              "They are sold at higher prices",
+              "They grow faster than market seeds",
+              "Some survive floods better and some need less water",
+              "They need no soil"
+            ],
+            "answer": 2,
+            "explanation": "The passage names these two qualities.",
+            "passageId": "jnv9-seed-keeper"
+          },
+          {
+            "id": "q4",
+            "section": "English",
+            "chapter": "Comprehension",
+            "topic": "Vocabulary",
+            "difficulty": "MEDIUM",
+            "prompt": "In the passage, \"switched to\" means",
+            "options": [
+              "ran away from",
+              "changed to",
+              "mixed with",
+              "turned off"
+            ],
+            "answer": 1,
+            "explanation": "Families stopped growing their own seeds and changed to market varieties.",
+            "passageId": "jnv9-seed-keeper"
+          },
+          {
+            "id": "q5",
+            "section": "English",
+            "chapter": "Comprehension",
+            "topic": "Inference",
+            "difficulty": "HARD",
+            "prompt": "What does Lalita mean by \"A seed is a library\"?",
+            "options": [
+              "Seeds should be kept in libraries",
+              "Books can be grown from seeds",
+              "A seed carries knowledge from the past about the land",
+              "Seeds are made of paper"
+            ],
+            "answer": 2,
+            "explanation": "She explains that a seed \"remembers\" what earlier farmers learned.",
+            "passageId": "jnv9-seed-keeper"
+          },
+          {
+            "id": "q6",
+            "section": "English",
+            "chapter": "Passivation",
+            "topic": "Active and passive voice",
+            "difficulty": "MEDIUM",
+            "prompt": "Choose the passive form of: \"The gardener waters the plants every morning.\"",
+            "options": [
+              "The plants were watered by the gardener every morning.",
+              "The plants is watered by the gardener every morning.",
+              "The plants are watered by the gardener every morning.",
+              "The plants are being watered by the gardener every morning."
+            ],
+            "answer": 2,
+            "explanation": "Simple present active (waters) becomes \"are + past participle\" with a plural subject."
+          },
+          {
+            "id": "q7",
+            "section": "English",
+            "chapter": "Reported Speech",
+            "topic": "Direct and indirect speech",
+            "difficulty": "MEDIUM",
+            "prompt": "Choose the correct indirect form of: Rahul said, \"I am tired.\"",
+            "options": [
+              "Rahul said that I was tired.",
+              "Rahul said me that he was tired.",
+              "Rahul said that he was tired.",
+              "Rahul said that he has been tired."
+            ],
+            "answer": 2,
+            "explanation": "\"I\" becomes \"he\" and the present \"am\" moves back to the past \"was\" after \"said\"."
+          },
+          {
+            "id": "q8",
+            "section": "English",
+            "chapter": "Degrees of Comparison",
+            "topic": "Superlative degree",
+            "difficulty": "EASY",
+            "prompt": "Mount Everest is ___ peak in the world.",
+            "options": [
+              "higher",
+              "the most high",
+              "high",
+              "the highest"
+            ],
+            "answer": 3,
+            "explanation": "One out of all peaks takes the superlative \"the highest\"."
+          },
+          {
+            "id": "q9",
+            "section": "English",
+            "chapter": "Modal Auxiliaries",
+            "topic": "Modals",
+            "difficulty": "EASY",
+            "prompt": "___ you please pass me the salt?",
+            "options": [
+              "Must",
+              "Ought",
+              "Could",
+              "Need"
+            ],
+            "answer": 2,
+            "explanation": "\"Could you please …?\" is a polite request."
+          },
+          {
+            "id": "q10",
+            "section": "English",
+            "chapter": "Prepositions",
+            "topic": "Prepositions",
+            "difficulty": "EASY",
+            "prompt": "The cat is hiding ___ the table.",
+            "options": [
+              "into",
+              "under",
+              "since",
+              "of"
+            ],
+            "answer": 1,
+            "explanation": "\"Under\" shows a place below something."
+          },
+          {
+            "id": "q11",
+            "section": "English",
+            "chapter": "Tense Forms",
+            "topic": "Present perfect",
+            "difficulty": "HARD",
+            "prompt": "She ___ in this town since 2015.",
+            "options": [
+              "lives",
+              "has lived",
+              "lived",
+              "is living"
+            ],
+            "answer": 1,
+            "explanation": "An action that began in the past and still goes on, with \"since\", takes the present perfect."
+          },
+          {
+            "id": "q12",
+            "section": "English",
+            "chapter": "Spelling",
+            "topic": "Spelling",
+            "difficulty": "MEDIUM",
+            "prompt": "Choose the correctly spelt word.",
+            "options": [
+              "Aquaintance",
+              "Acquaintance",
+              "Acquaintence",
+              "Acquantance"
+            ],
+            "answer": 1,
+            "explanation": "Note the \"cq\" and the ending \"-ance\": ac-quaint-ance."
+          },
+          {
+            "id": "q13",
+            "section": "English",
+            "chapter": "Jumbled Words",
+            "topic": "Rearranging words",
+            "difficulty": "EASY",
+            "prompt": "Arrange the words to make a sentence: rises / the sun / every morning / in the east",
+            "options": [
+              "The east rises in the sun every morning.",
+              "The sun rises in the east every morning.",
+              "In the sun the east rises every morning.",
+              "Every morning the east in the sun rises."
+            ],
+            "answer": 1,
+            "explanation": "Subject (the sun) + verb (rises) + place + time."
+          },
+          {
+            "id": "q14",
+            "section": "English",
+            "chapter": "Word and Sentence Structure",
+            "topic": "Synonyms",
+            "difficulty": "MEDIUM",
+            "prompt": "Choose the word closest in meaning to \"courteous\".",
+            "options": [
+              "rude",
+              "polite",
+              "angry",
+              "shy"
+            ],
+            "answer": 1,
+            "explanation": "A courteous person behaves politely; \"rude\" is its opposite."
+          },
+          {
+            "id": "q15",
+            "section": "English",
+            "chapter": "Word and Sentence Structure",
+            "topic": "Word formation",
+            "difficulty": "MEDIUM",
+            "prompt": "Choose the noun form of \"deep\".",
+            "options": [
+              "deeply",
+              "deepen",
+              "depth",
+              "deeper"
+            ],
+            "answer": 2,
+            "explanation": "\"Deeply\" is an adverb, \"deepen\" a verb and \"deeper\" the comparative adjective."
+          },
+          {
+            "id": "q16",
+            "section": "Hindi",
+            "chapter": "अपठित गद्यांश",
+            "topic": "अपठित गद्यांश",
+            "difficulty": "EASY",
+            "prompt": "छतों पर गिरा वर्षा का पानी कहाँ जमा किया जाता है?",
+            "options": [
+              "नदी में",
+              "खेतों में",
+              "ज़मीन के नीचे बने टाँकों में",
+              "मिट्टी के घड़ों में"
+            ],
+            "answer": 2,
+            "explanation": "गद्यांश के अनुसार यह पानी नालियों से होकर टाँकों में जाता है।",
+            "passageId": "jnv9-johad"
+          },
+          {
+            "id": "q17",
+            "section": "Hindi",
+            "chapter": "अपठित गद्यांश",
+            "topic": "अपठित गद्यांश",
+            "difficulty": "EASY",
+            "prompt": "गद्यांश के अनुसार 'जोहड़' क्या है?",
+            "options": [
+              "गहरा कुआँ",
+              "बरसात का पानी रोकने वाला छोटा तालाब",
+              "एक नदी",
+              "पानी की नाली"
+            ],
+            "answer": 1,
+            "explanation": "गाँव के बाहर बने छोटे तालाबों को जोहड़ कहते हैं।",
+            "passageId": "jnv9-johad"
+          },
+          {
+            "id": "q18",
+            "section": "Hindi",
+            "chapter": "अपठित गद्यांश",
+            "topic": "अपठित गद्यांश",
+            "difficulty": "MEDIUM",
+            "prompt": "जोहड़ में पानी रुकने से आसपास के कुओं पर क्या असर होता है?",
+            "options": [
+              "उनमें पानी का स्तर बढ़ जाता है",
+              "वे सूख जाते हैं",
+              "उनका पानी खारा हो जाता है",
+              "कोई असर नहीं होता"
+            ],
+            "answer": 0,
+            "explanation": "रुका हुआ पानी धीरे-धीरे ज़मीन में रिसकर कुओं तक पहुँचता है।",
+            "passageId": "jnv9-johad"
+          },
+          {
+            "id": "q19",
+            "section": "Hindi",
+            "chapter": "अपठित गद्यांश",
+            "topic": "अपठित गद्यांश",
+            "difficulty": "MEDIUM",
+            "prompt": "गाँव के लोग गर्मियों में जोहड़ की मिट्टी क्यों निकालते हैं?",
+            "options": [
+              "मिट्टी बेचने के लिए",
+              "मछलियाँ पकड़ने के लिए",
+              "खेल का मैदान बनाने के लिए",
+              "ताकि अगली वर्षा में उसमें अधिक पानी भर सके"
+            ],
+            "answer": 3,
+            "explanation": "मिट्टी निकालने से जोहड़ गहरा होता है।",
+            "passageId": "jnv9-johad"
+          },
+          {
+            "id": "q20",
+            "section": "Hindi",
+            "chapter": "अपठित गद्यांश",
+            "topic": "शब्दार्थ",
+            "difficulty": "MEDIUM",
+            "prompt": "'सदियों' शब्द का अर्थ है —",
+            "options": [
+              "सैकड़ों वर्षों",
+              "कुछ दिनों",
+              "सर्दियों में",
+              "कुछ घंटों"
+            ],
+            "answer": 0,
+            "explanation": "एक सदी सौ वर्ष की होती है।",
+            "passageId": "jnv9-johad"
+          },
+          {
+            "id": "q21",
+            "section": "Hindi",
+            "chapter": "संधि",
+            "topic": "संधि-विच्छेद",
+            "difficulty": "MEDIUM",
+            "prompt": "'महोत्सव' का सही संधि-विच्छेद है —",
+            "options": [
+              "मह + उत्सव",
+              "महा + उत्सव",
+              "महो + त्सव",
+              "महा + ओत्सव"
+            ],
+            "answer": 1,
+            "explanation": "आ + उ = ओ (गुण संधि): महा + उत्सव = महोत्सव।"
+          },
+          {
+            "id": "q22",
+            "section": "Hindi",
+            "chapter": "समास",
+            "topic": "समास के भेद",
+            "difficulty": "MEDIUM",
+            "prompt": "'पंचवटी' में कौन-सा समास है?",
+            "options": [
+              "द्वंद्व",
+              "द्विगु",
+              "तत्पुरुष",
+              "अव्ययीभाव"
+            ],
+            "answer": 1,
+            "explanation": "पाँच वटों (बरगद के पेड़ों) का समूह — पहला पद संख्यावाचक है, इसलिए द्विगु समास।"
+          },
+          {
+            "id": "q23",
+            "section": "Hindi",
+            "chapter": "पर्यायवाची शब्द",
+            "topic": "पर्यायवाची",
+            "difficulty": "EASY",
+            "prompt": "'पवन' का पर्यायवाची शब्द है —",
+            "options": [
+              "समीर",
+              "नीर",
+              "अनल",
+              "धरा"
+            ],
+            "answer": 0,
+            "explanation": "पवन, समीर, वायु, हवा एक ही अर्थ के हैं; नीर = जल, अनल = आग, धरा = धरती।"
+          },
+          {
+            "id": "q24",
+            "section": "Hindi",
+            "chapter": "विलोम शब्द",
+            "topic": "विलोम",
+            "difficulty": "MEDIUM",
+            "prompt": "'मौखिक' का विलोम शब्द है —",
+            "options": [
+              "मुखर",
+              "वाचिक",
+              "मौलिक",
+              "लिखित"
+            ],
+            "answer": 3,
+            "explanation": "मुँह से कही गई बात मौखिक, लिखी हुई बात लिखित। वाचिक का अर्थ भी मौखिक ही है।"
+          },
+          {
+            "id": "q25",
+            "section": "Hindi",
+            "chapter": "मुहावरे",
+            "topic": "मुहावरों के अर्थ",
+            "difficulty": "MEDIUM",
+            "prompt": "'दाल न गलना' मुहावरे का अर्थ है —",
+            "options": [
+              "खाना कच्चा रह जाना",
+              "युक्ति सफल न होना",
+              "भूख न लगना",
+              "पैसा बचाना"
+            ],
+            "answer": 1,
+            "explanation": "चोर ने बहुत बहाने बनाए, पर पुलिस के सामने उसकी दाल न गली।"
+          },
+          {
+            "id": "q26",
+            "section": "Hindi",
+            "chapter": "वाक्यांश के लिए एक शब्द",
+            "topic": "एक शब्द",
+            "difficulty": "MEDIUM",
+            "prompt": "'जो दूर की बात सोच ले' के लिए एक शब्द है —",
+            "options": [
+              "दूरस्थ",
+              "दूरगामी",
+              "दूरदर्शी",
+              "दूरभाष"
+            ],
+            "answer": 2,
+            "explanation": "दूरस्थ = दूर स्थित; दूरभाष = टेलीफ़ोन।"
+          },
+          {
+            "id": "q27",
+            "section": "Hindi",
+            "chapter": "उपसर्ग",
+            "topic": "उपसर्ग",
+            "difficulty": "EASY",
+            "prompt": "'अनुभव' शब्द में उपसर्ग है —",
+            "options": [
+              "अ",
+              "अनु",
+              "अन",
+              "भव"
+            ],
+            "answer": 1,
+            "explanation": "अनु + भव = अनुभव; इसी तरह अनु + शासन = अनुशासन।"
+          },
+          {
+            "id": "q28",
+            "section": "Hindi",
+            "chapter": "प्रत्यय",
+            "topic": "प्रत्यय",
+            "difficulty": "MEDIUM",
+            "prompt": "'चमकीला' शब्द में प्रत्यय है —",
+            "options": [
+              "ईला",
+              "ला",
+              "चमक",
+              "कीला"
+            ],
+            "answer": 0,
+            "explanation": "चमक + ईला = चमकीला; इसी तरह रंग + ईला = रंगीला।"
+          },
+          {
+            "id": "q29",
+            "section": "Hindi",
+            "chapter": "शुद्ध वर्तनी",
+            "topic": "वर्तनी",
+            "difficulty": "MEDIUM",
+            "prompt": "शुद्ध वर्तनी वाला शब्द चुनिए —",
+            "options": [
+              "सौंर्दय",
+              "सोंदर्य",
+              "सौंदर्य",
+              "सौंदर्या"
+            ],
+            "answer": 2,
+            "explanation": "सुंदर + य = सौंदर्य; 'र्' 'य' के ऊपर लगता है।"
+          },
+          {
+            "id": "q30",
+            "section": "Hindi",
+            "chapter": "शब्द-भेद",
+            "topic": "क्रिया",
+            "difficulty": "EASY",
+            "prompt": "'बच्चे मैदान में खेल रहे हैं।' इस वाक्य में क्रिया कौन-सी है?",
+            "options": [
+              "बच्चे",
+              "मैदान",
+              "में",
+              "खेल रहे हैं"
+            ],
+            "answer": 3,
+            "explanation": "जिस शब्द से किसी काम के होने का पता चले, वह क्रिया है।"
+          },
+          {
+            "id": "q31",
+            "section": "Mathematics",
+            "chapter": "Rational Numbers",
+            "topic": "Adding rational numbers",
+            "difficulty": "MEDIUM",
+            "prompt": "Find (−3/6) + (4/9).",
+            "options": [
+              "-1/18",
+              "1/15",
+              "17/18",
+              "1/18"
+            ],
+            "answer": 0,
+            "explanation": "Use the common denominator 54: (−27 + 24)/54 = -3/54 = -1/18."
+          },
+          {
+            "id": "q32",
+            "section": "Mathematics",
+            "chapter": "Squares and Square Roots",
+            "topic": "Square roots",
+            "difficulty": "MEDIUM",
+            "prompt": "Find √8,836.",
+            "options": [
+              "94",
+              "95",
+              "93",
+              "104"
+            ],
+            "answer": 0,
+            "explanation": "94 × 94 = 8,836, so √8,836 = 94."
+          },
+          {
+            "id": "q33",
+            "section": "Mathematics",
+            "chapter": "Cubes and Cube Roots",
+            "topic": "Cube roots",
+            "difficulty": "MEDIUM",
+            "prompt": "Find the cube root of 10,648.",
+            "options": [
+              "23",
+              "21",
+              "24",
+              "22"
+            ],
+            "answer": 3,
+            "explanation": "22 × 22 × 22 = 10,648, so ∛10,648 = 22."
+          },
+          {
+            "id": "q34",
+            "section": "Mathematics",
+            "chapter": "Exponents",
+            "topic": "Laws of exponents",
+            "difficulty": "MEDIUM",
+            "prompt": "Simplify: 3^9 × 3^5 ÷ 3^5",
+            "options": [
+              "59,049",
+              "6,561",
+              "19,683",
+              "27"
+            ],
+            "answer": 2,
+            "explanation": "Add the powers when multiplying and subtract when dividing: 3^(9 + 5 − 5) = 3^9 = 19,683."
+          },
+          {
+            "id": "q35",
+            "section": "Mathematics",
+            "chapter": "Direct and Inverse Proportion",
+            "topic": "Direct proportion",
+            "difficulty": "EASY",
+            "prompt": "8 kg of sugar costs ₹272. What will 20 kg cost?",
+            "options": [
+              "₹714",
+              "₹5,440",
+              "₹646",
+              "₹680"
+            ],
+            "answer": 3,
+            "explanation": "Cost of 1 kg = 272 ÷ 8 = ₹34; 20 kg = ₹680."
+          },
+          {
+            "id": "q36",
+            "section": "Mathematics",
+            "chapter": "Ratio",
+            "topic": "Dividing in a ratio",
+            "difficulty": "EASY",
+            "prompt": "Divide ₹10,400 between Asha and Bina in the ratio 7 : 6. How much does Asha get?",
+            "options": [
+              "₹4,800",
+              "₹5,200",
+              "₹5,600",
+              "₹6,400"
+            ],
+            "answer": 2,
+            "explanation": "13 parts = ₹10,400; 1 part = ₹800; Asha gets 7 × 800 = ₹5,600."
+          },
+          {
+            "id": "q37",
+            "section": "Mathematics",
+            "chapter": "Percentage",
+            "topic": "Percentage change",
+            "difficulty": "EASY",
+            "prompt": "The number of students in a school was 800. It decreased by 10%. What is the new number?",
+            "options": [
+              "720",
+              "880",
+              "810",
+              "80"
+            ],
+            "answer": 0,
+            "explanation": "10% of 800 = 80; 800 − 80 = 720."
+          },
+          {
+            "id": "q38",
+            "section": "Mathematics",
+            "chapter": "Profit and Loss",
+            "topic": "Discount",
+            "difficulty": "EASY",
+            "prompt": "A school bag is marked ₹2,050. A discount of 10% is given. What is the selling price?",
+            "options": [
+              "₹1,845",
+              "₹2,040",
+              "₹205",
+              "₹1,795"
+            ],
+            "answer": 0,
+            "explanation": "Discount = 10% of 2050 = ₹205; selling price = 2050 − 205 = ₹1,845."
+          },
+          {
+            "id": "q39",
+            "section": "Mathematics",
+            "chapter": "SI and CI",
+            "topic": "Simple interest",
+            "difficulty": "EASY",
+            "prompt": "Find the simple interest on ₹7,500 at 12% per annum for 3 years.",
+            "options": [
+              "₹2,700",
+              "₹3,600",
+              "₹900",
+              "₹5,400"
+            ],
+            "answer": 0,
+            "explanation": "SI = P × R × T ÷ 100 = 7500 × 12 × 3 ÷ 100 = ₹2,700."
+          },
+          {
+            "id": "q40",
+            "section": "Mathematics",
+            "chapter": "Algebraic Expressions and Identities",
+            "topic": "Using identities",
+            "difficulty": "MEDIUM",
+            "prompt": "Using an identity, find 54².",
+            "options": [
+              "2,516",
+              "2,916",
+              "3,316",
+              "2,900"
+            ],
+            "answer": 1,
+            "explanation": "54² = (50 + 4)² = 50² + 2 × 50 × 4 + 4² = 2,500 + 400 + 16 = 2,916."
+          },
+          {
+            "id": "q41",
+            "section": "Mathematics",
+            "chapter": "Factorisation",
+            "topic": "Factorising trinomials",
+            "difficulty": "HARD",
+            "prompt": "Factorise: x² + 2x − 3",
+            "options": [
+              "(x − 3)(x + 1)",
+              "(x + 3)(x + 1)",
+              "(x + 3)(x − 1)",
+              "(x − 3)(x − 1)"
+            ],
+            "answer": 2,
+            "explanation": "Find two numbers with product -3 and sum 2: 3 and -1. So x² + 2x − 3 = (x + 3)(x − 1)."
+          },
+          {
+            "id": "q42",
+            "section": "Mathematics",
+            "chapter": "Linear Equations",
+            "topic": "Solving equations",
+            "difficulty": "MEDIUM",
+            "prompt": "Solve: 6x + 5 = 4x + 9",
+            "options": [
+              "3",
+              "-2",
+              "2",
+              "0"
+            ],
+            "answer": 2,
+            "explanation": "6x − 4x = 9 − 5 → 2x = 4 → x = 2."
+          },
+          {
+            "id": "q43",
+            "section": "Mathematics",
+            "chapter": "Quadrilaterals",
+            "topic": "Parallelograms",
+            "difficulty": "EASY",
+            "prompt": "One angle of a parallelogram is 59°. What is the angle next to it?",
+            "options": [
+              "59°",
+              "121°",
+              "301°",
+              "31°"
+            ],
+            "answer": 1,
+            "explanation": "Adjacent angles of a parallelogram add up to 180°: 180 − 59 = 121°."
+          },
+          {
+            "id": "q44",
+            "section": "Mathematics",
+            "chapter": "Polygons",
+            "topic": "Angles of polygons",
+            "difficulty": "MEDIUM",
+            "prompt": "What is each interior angle of a regular decagon?",
+            "options": [
+              "36°",
+              "162°",
+              "144°",
+              "46°"
+            ],
+            "answer": 2,
+            "explanation": "Each interior angle = (n − 2) × 180° ÷ n = 8 × 180 ÷ 10 = 144°."
+          },
+          {
+            "id": "q45",
+            "section": "Mathematics",
+            "chapter": "Mensuration",
+            "topic": "Area of a trapezium",
+            "difficulty": "MEDIUM",
+            "prompt": "The parallel sides of a trapezium are 17 cm and 21 cm, and the distance between them is 6 cm. Find its area.",
+            "options": [
+              "228 cm²",
+              "178.5 cm²",
+              "120 cm²",
+              "114 cm²"
+            ],
+            "answer": 3,
+            "explanation": "Area = ½ × (sum of parallel sides) × height = ½ × 38 × 6 = 114 cm²."
+          },
+          {
+            "id": "q46",
+            "section": "Mathematics",
+            "chapter": "Area/Volume",
+            "topic": "Volume of a cylinder",
+            "difficulty": "HARD",
+            "prompt": "Find the volume of a cylinder of radius 14 cm and height 6 cm. (Take π = 22/7.)",
+            "options": [
+              "528 cm³",
+              "1,848 cm³",
+              "264 cm³",
+              "3,696 cm³"
+            ],
+            "answer": 3,
+            "explanation": "Volume = πr²h = 22/7 × 14 × 14 × 6 = 3,696 cm³."
+          },
+          {
+            "id": "q47",
+            "section": "Mathematics",
+            "chapter": "Volume of Cube/Cuboid",
+            "topic": "Surface area of a cuboid",
+            "difficulty": "MEDIUM",
+            "prompt": "Find the total surface area of a cuboid 14 cm long, 6 cm wide and 7 cm high.",
+            "options": [
+              "588 cm²",
+              "224 cm²",
+              "504 cm²",
+              "448 cm²"
+            ],
+            "answer": 3,
+            "explanation": "TSA = 2(lb + bh + hl) = 2(84 + 42 + 98) = 448 cm²."
+          },
+          {
+            "id": "q48",
+            "section": "Mathematics",
+            "chapter": "Unit Conversion of Area/Volume",
+            "topic": "Units of area and volume",
+            "difficulty": "MEDIUM",
+            "prompt": "How many litres of water will a tank of 3 m³ hold?",
+            "options": [
+              "300 L",
+              "3000 L",
+              "30 L",
+              "30000 L"
+            ],
+            "answer": 1,
+            "explanation": "1 m³ = 1,000 L, so 3 m³ = 3,000 L."
+          },
+          {
+            "id": "q49",
+            "section": "Mathematics",
+            "chapter": "Data Handling",
+            "topic": "Class intervals",
+            "difficulty": "EASY",
+            "prompt": "What is the size of the class interval 60–80?",
+            "options": [
+              "60",
+              "80",
+              "20",
+              "40"
+            ],
+            "answer": 2,
+            "explanation": "Class size = upper limit − lower limit = 80 − 60 = 20."
+          },
+          {
+            "id": "q50",
+            "section": "Mathematics",
+            "chapter": "Pie Chart",
+            "topic": "Central angle",
+            "difficulty": "MEDIUM",
+            "prompt": "In a survey of 180 students, 30 like hockey. What is the central angle for hockey in a pie chart?",
+            "options": [
+              "120°",
+              "30°",
+              "90°",
+              "60°"
+            ],
+            "answer": 3,
+            "explanation": "Central angle = 30/180 × 360° = 60°."
+          },
+          {
+            "id": "q51",
+            "section": "Mathematics",
+            "chapter": "Probability",
+            "topic": "Probability of an event",
+            "difficulty": "MEDIUM",
+            "prompt": "A bag has 3 red, 8 blue and 5 green balls. One ball is drawn at random. What is the probability that it is red?",
+            "options": [
+              "3/13",
+              "1/2",
+              "3/17",
+              "3/16"
+            ],
+            "answer": 3,
+            "explanation": "P(red) = red balls ÷ all balls = 3/16."
+          },
+          {
+            "id": "q52",
+            "section": "Mathematics",
+            "chapter": "Rational Numbers",
+            "topic": "Inverses",
+            "difficulty": "EASY",
+            "prompt": "What is the multiplicative inverse of −2/3?",
+            "options": [
+              "−3/2",
+              "−2/3",
+              "3/2",
+              "2/3"
+            ],
+            "answer": 2,
+            "explanation": "The multiplicative inverse (reciprocal) gives a product of 1: (−2/3) × (−3/2) = 1, so it is −3/2."
+          },
+          {
+            "id": "q53",
+            "section": "Mathematics",
+            "chapter": "Squares and Square Roots",
+            "topic": "Making a perfect square",
+            "difficulty": "HARD",
+            "prompt": "By what smallest number must 294 be multiplied to get a perfect square?",
+            "options": [
+              "2",
+              "6",
+              "3",
+              "5"
+            ],
+            "answer": 1,
+            "explanation": "294 = 6 × 7², so multiplying by 6 gives 6² × 7² = (42)² = 1,764."
+          },
+          {
+            "id": "q54",
+            "section": "Mathematics",
+            "chapter": "Exponents",
+            "topic": "Laws of exponents",
+            "difficulty": "MEDIUM",
+            "prompt": "Simplify: 2^5 × 2^4 ÷ 2^6",
+            "options": [
+              "16",
+              "4",
+              "16,384",
+              "8"
+            ],
+            "answer": 3,
+            "explanation": "Add the powers when multiplying and subtract when dividing: 2^(5 + 4 − 6) = 2^3 = 8."
+          },
+          {
+            "id": "q55",
+            "section": "Mathematics",
+            "chapter": "Direct and Inverse Proportion",
+            "topic": "Direct proportion",
+            "difficulty": "EASY",
+            "prompt": "8 kg of sugar costs ₹152. What will 11 kg cost?",
+            "options": [
+              "₹228",
+              "₹1,672",
+              "₹209",
+              "₹190"
+            ],
+            "answer": 2,
+            "explanation": "Cost of 1 kg = 152 ÷ 8 = ₹19; 11 kg = ₹209."
+          },
+          {
+            "id": "q56",
+            "section": "Mathematics",
+            "chapter": "Ratio",
+            "topic": "Dividing in a ratio",
+            "difficulty": "EASY",
+            "prompt": "Divide ₹3,100 between Asha and Bina in the ratio 7 : 3. How much does Asha get?",
+            "options": [
+              "₹2,170",
+              "₹930",
+              "₹1,550",
+              "₹2,480"
+            ],
+            "answer": 0,
+            "explanation": "10 parts = ₹3,100; 1 part = ₹310; Asha gets 7 × 310 = ₹2,170."
+          },
+          {
+            "id": "q57",
+            "section": "Mathematics",
+            "chapter": "Percentage",
+            "topic": "Percentage change",
+            "difficulty": "EASY",
+            "prompt": "The number of students in a school was 300. It decreased by 10%. What is the new number?",
+            "options": [
+              "270",
+              "330",
+              "310",
+              "30"
+            ],
+            "answer": 0,
+            "explanation": "10% of 300 = 30; 300 − 30 = 270."
+          },
+          {
+            "id": "q58",
+            "section": "Mathematics",
+            "chapter": "Profit and Loss",
+            "topic": "Profit and loss per cent",
+            "difficulty": "MEDIUM",
+            "prompt": "A cycle bought for ₹450 is sold for ₹396. Find the profit or loss per cent.",
+            "options": [
+              "12% profit",
+              "17% loss",
+              "12% loss",
+              "13.6% loss"
+            ],
+            "answer": 2,
+            "explanation": "Loss = ₹54; per cent = 54 ÷ 450 × 100 = 12% (always on the cost price)."
+          },
+          {
+            "id": "q59",
+            "section": "Mathematics",
+            "chapter": "SI and CI",
+            "topic": "Simple interest",
+            "difficulty": "EASY",
+            "prompt": "Find the simple interest on ₹8,500 at 4% per annum for 4 years.",
+            "options": [
+              "₹1,700",
+              "₹1,360",
+              "₹340",
+              "₹2,720"
+            ],
+            "answer": 1,
+            "explanation": "SI = P × R × T ÷ 100 = 8500 × 4 × 4 ÷ 100 = ₹1,360."
+          },
+          {
+            "id": "q60",
+            "section": "Mathematics",
+            "chapter": "Algebraic Expressions and Identities",
+            "topic": "Using identities",
+            "difficulty": "MEDIUM",
+            "prompt": "Using an identity, find 47².",
+            "options": [
+              "2,509",
+              "2,200",
+              "2,209",
+              "2,491"
+            ],
+            "answer": 2,
+            "explanation": "47² = (50 − 3)² = 50² − 2 × 50 × 3 + 3² = 2,500 − 300 + 9 = 2,209."
+          },
+          {
+            "id": "q61",
+            "section": "Mathematics",
+            "chapter": "Factorisation",
+            "topic": "Factorising trinomials",
+            "difficulty": "HARD",
+            "prompt": "Factorise: x² + 7x + 12",
+            "options": [
+              "(x − 3)(x − 4)",
+              "(x + 3)(x − 4)",
+              "(x − 3)(x + 4)",
+              "(x + 3)(x + 4)"
+            ],
+            "answer": 3,
+            "explanation": "Find two numbers with product 12 and sum 7: 3 and 4. So x² + 7x + 12 = (x + 3)(x + 4)."
+          },
+          {
+            "id": "q62",
+            "section": "Mathematics",
+            "chapter": "Linear Equations",
+            "topic": "Word problems",
+            "difficulty": "MEDIUM",
+            "prompt": "The sum of 4 consecutive odd numbers is 240. What is the largest of them?",
+            "options": [
+              "57",
+              "59",
+              "65",
+              "63"
+            ],
+            "answer": 3,
+            "explanation": "Let them be x, x + 2, …; 4x + 12 = 240 → x = 57. The largest is 63."
+          },
+          {
+            "id": "q63",
+            "section": "Mathematics",
+            "chapter": "Quadrilaterals",
+            "topic": "Parallelograms",
+            "difficulty": "EASY",
+            "prompt": "One angle of a parallelogram is 61°. What is the angle next to it?",
+            "options": [
+              "61°",
+              "299°",
+              "29°",
+              "119°"
+            ],
+            "answer": 3,
+            "explanation": "Adjacent angles of a parallelogram add up to 180°: 180 − 61 = 119°."
+          },
+          {
+            "id": "q64",
+            "section": "Mathematics",
+            "chapter": "Mensuration",
+            "topic": "Area of a trapezium",
+            "difficulty": "MEDIUM",
+            "prompt": "The parallel sides of a trapezium are 20 cm and 27 cm, and the distance between them is 8 cm. Find its area.",
+            "options": [
+              "188 cm²",
+              "376 cm²",
+              "270 cm²",
+              "196 cm²"
+            ],
+            "answer": 0,
+            "explanation": "Area = ½ × (sum of parallel sides) × height = ½ × 47 × 8 = 188 cm²."
+          },
+          {
+            "id": "q65",
+            "section": "Mathematics",
+            "chapter": "Area/Volume",
+            "topic": "Volume of a cylinder",
+            "difficulty": "HARD",
+            "prompt": "Find the volume of a cylinder of radius 7 cm and height 14 cm. (Take π = 22/7.)",
+            "options": [
+              "616 cm³",
+              "1,078 cm³",
+              "2,156 cm³",
+              "308 cm³"
+            ],
+            "answer": 2,
+            "explanation": "Volume = πr²h = 22/7 × 7 × 7 × 14 = 2,156 cm³."
+          },
+          {
+            "id": "q66",
+            "section": "General Science",
+            "chapter": "Crop Production and Management",
+            "topic": "Selecting seeds",
+            "difficulty": "MEDIUM",
+            "prompt": "Wheat seeds are put in a vessel of water. Some float on top. These floating seeds are",
+            "options": [
+              "the healthiest seeds",
+              "damaged or hollow, and are not used for sowing",
+              "the heaviest seeds",
+              "seeds that have already sprouted"
+            ],
+            "answer": 1,
+            "explanation": "Damaged seeds are light and float; good seeds are heavier and sink."
+          },
+          {
+            "id": "q67",
+            "section": "General Science",
+            "chapter": "Crop Production and Management",
+            "topic": "Protection from weeds",
+            "difficulty": "MEDIUM",
+            "prompt": "2,4-D is sprayed in fields as a",
+            "options": [
+              "fertiliser",
+              "manure",
+              "seed treatment that makes seeds sprout",
+              "weedicide"
+            ],
+            "answer": 3,
+            "explanation": "It kills weeds without harming the crop; farmers should cover their nose and mouth while spraying it."
+          },
+          {
+            "id": "q68",
+            "section": "General Science",
+            "chapter": "Crop Production and Management",
+            "topic": "Storage",
+            "difficulty": "HARD",
+            "prompt": "Freshly harvested grain is dried in the sun before it is stored mainly to",
+            "options": [
+              "make the grain heavier",
+              "add protein to the grain",
+              "remove moisture, so that insects and microbes cannot spoil it",
+              "help the grain sprout in the store"
+            ],
+            "answer": 2,
+            "explanation": "Damp grain is attacked by pests, fungi and bacteria and loses its ability to sprout."
+          },
+          {
+            "id": "q69",
+            "section": "General Science",
+            "chapter": "Microorganisms",
+            "topic": "Viruses",
+            "difficulty": "HARD",
+            "prompt": "Viruses are different from other microorganisms because they",
+            "options": [
+              "can be seen without a microscope",
+              "make their own food",
+              "are always useful",
+              "multiply only inside the cells of a host"
+            ],
+            "answer": 3,
+            "explanation": "Outside a living cell a virus cannot reproduce."
+          },
+          {
+            "id": "q70",
+            "section": "General Science",
+            "chapter": "Microorganisms",
+            "topic": "Food preservation",
+            "difficulty": "HARD",
+            "prompt": "In pasteurisation, milk is heated to about 70 °C for 15 to 30 seconds and then",
+            "options": [
+              "suddenly chilled and stored",
+              "boiled for an hour",
+              "frozen for a week",
+              "mixed with sugar"
+            ],
+            "answer": 0,
+            "explanation": "This kills most harmful microbes without spoiling the milk."
+          },
+          {
+            "id": "q71",
+            "section": "General Science",
+            "chapter": "Microorganisms",
+            "topic": "Nitrogen fixation",
+            "difficulty": "MEDIUM",
+            "prompt": "Blue-green algae (cyanobacteria) in the soil help plants by",
+            "options": [
+              "killing insect pests",
+              "removing weeds",
+              "making the soil acidic",
+              "fixing nitrogen from the air into the soil"
+            ],
+            "answer": 3,
+            "explanation": "Fixed nitrogen becomes compounds that plants can take up through their roots."
+          },
+          {
+            "id": "q72",
+            "section": "General Science",
+            "chapter": "Coal and Petroleum",
+            "topic": "Products of coal",
+            "difficulty": "MEDIUM",
+            "prompt": "Coke, a tough, porous and almost pure form of carbon, is mainly used for",
+            "options": [
+              "lubricating machines",
+              "making candles",
+              "making steel and extracting metals",
+              "surfacing roads"
+            ],
+            "answer": 2,
+            "explanation": "Lubricating oil, paraffin wax and bitumen (for roads) come from petroleum, not coal."
+          },
+          {
+            "id": "q73",
+            "section": "General Science",
+            "chapter": "Coal and Petroleum",
+            "topic": "Natural gas",
+            "difficulty": "MEDIUM",
+            "prompt": "Natural gas, used as CNG in vehicles, is mainly",
+            "options": [
+              "carbon dioxide",
+              "oxygen",
+              "nitrogen",
+              "methane"
+            ],
+            "answer": 3,
+            "explanation": "CNG means compressed natural gas; it burns more cleanly than petrol and diesel."
+          },
+          {
+            "id": "q74",
+            "section": "General Science",
+            "chapter": "Combustion and Flame",
+            "topic": "Ignition temperature",
+            "difficulty": "HARD",
+            "prompt": "A paper cup full of water can be heated over a flame without the cup burning because",
+            "options": [
+              "paper cannot burn when it is cold",
+              "the flame is too weak",
+              "the water takes up the heat, so the paper stays below its ignition temperature",
+              "water makes paper fireproof for ever"
+            ],
+            "answer": 2,
+            "explanation": "Once the water boils away, the paper soon catches fire."
+          },
+          {
+            "id": "q75",
+            "section": "General Science",
+            "chapter": "Combustion and Flame",
+            "topic": "Good fuel",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these is a quality of a good fuel?",
+            "options": [
+              "It gives very little heat",
+              "It is very costly and hard to get",
+              "It burns at a moderate rate and leaves no harmful products",
+              "It gives off a lot of smoke"
+            ],
+            "answer": 2,
+            "explanation": "A good fuel is also cheap, easy to store and carry, and has a high calorific value."
+          },
+          {
+            "id": "q76",
+            "section": "General Science",
+            "chapter": "Combustion and Flame",
+            "topic": "Harmful products",
+            "difficulty": "MEDIUM",
+            "prompt": "More carbon dioxide in the air from burning fuels leads to",
+            "options": [
+              "night blindness",
+              "earthquakes",
+              "global warming",
+              "tides in the sea"
+            ],
+            "answer": 2,
+            "explanation": "Carbon dioxide traps heat, which raises the average temperature of the earth."
+          },
+          {
+            "id": "q77",
+            "section": "General Science",
+            "chapter": "Conservation of Plants and Animals",
+            "topic": "Saving trees",
+            "difficulty": "EASY",
+            "prompt": "Van Mahotsav, held in the first week of July, is a festival of",
+            "options": [
+              "planting trees",
+              "cutting crops",
+              "catching fish",
+              "flying kites"
+            ],
+            "answer": 0,
+            "explanation": "Planting and caring for trees helps to make up for those cut down."
+          },
+          {
+            "id": "q78",
+            "section": "General Science",
+            "chapter": "Conservation of Plants and Animals",
+            "topic": "Protected areas",
+            "difficulty": "HARD",
+            "prompt": "Large protected areas that conserve wildlife and plants together with the traditional life of the tribal people living there are called",
+            "options": [
+              "zoos",
+              "botanical gardens",
+              "biosphere reserves",
+              "farms"
+            ],
+            "answer": 2,
+            "explanation": "Pachmarhi Biosphere Reserve is an example given in NCERT."
+          },
+          {
+            "id": "q79",
+            "section": "General Science",
+            "chapter": "Conservation of Plants and Animals",
+            "topic": "Ecosystem",
+            "difficulty": "MEDIUM",
+            "prompt": "All the plants, animals and microorganisms of an area, together with the soil, water and air there, form an",
+            "options": [
+              "ecosystem",
+              "Red Data Book",
+              "orchard",
+              "animal shelter"
+            ],
+            "answer": 0,
+            "explanation": "Living and non-living parts of an ecosystem depend on each other."
+          },
+          {
+            "id": "q80",
+            "section": "General Science",
+            "chapter": "Reproduction in Animals",
+            "topic": "IVF",
+            "difficulty": "HARD",
+            "prompt": "A baby born through IVF (a \"test-tube baby\") is one whose",
+            "options": [
+              "egg was fertilised outside the mother's body, though it grew in her uterus",
+              "whole growth took place in a test tube",
+              "mother laid an egg",
+              "body was made in a laboratory without any egg"
+            ],
+            "answer": 0,
+            "explanation": "Only fertilisation happens in the laboratory; the embryo is then placed in the uterus."
+          },
+          {
+            "id": "q81",
+            "section": "General Science",
+            "chapter": "Reproduction in Animals",
+            "topic": "Development of embryo",
+            "difficulty": "MEDIUM",
+            "prompt": "Which order of development is correct?",
+            "options": [
+              "Zygote → embryo → foetus",
+              "Foetus → embryo → zygote",
+              "Embryo → zygote → foetus",
+              "Zygote → foetus → embryo"
+            ],
+            "answer": 0,
+            "explanation": "The zygote divides to form an embryo, which grows into a foetus whose body parts can be made out."
+          },
+          {
+            "id": "q82",
+            "section": "General Science",
+            "chapter": "Reproduction in Animals",
+            "topic": "Human reproduction",
+            "difficulty": "MEDIUM",
+            "prompt": "In humans, the embryo gets embedded in the wall of the",
+            "options": [
+              "ovary",
+              "oviduct",
+              "stomach",
+              "uterus"
+            ],
+            "answer": 3,
+            "explanation": "It then grows there into a foetus."
+          },
+          {
+            "id": "q83",
+            "section": "General Science",
+            "chapter": "Reaching the Age of Adolescence",
+            "topic": "Endocrine glands",
+            "difficulty": "MEDIUM",
+            "prompt": "Insulin is made by the",
+            "options": [
+              "thyroid",
+              "adrenal glands",
+              "pituitary",
+              "pancreas"
+            ],
+            "answer": 3,
+            "explanation": "Too little insulin causes diabetes."
+          },
+          {
+            "id": "q84",
+            "section": "General Science",
+            "chapter": "Reaching the Age of Adolescence",
+            "topic": "Sex determination",
+            "difficulty": "HARD",
+            "prompt": "Whether a baby will be a boy or a girl is decided by",
+            "options": [
+              "the mother's egg alone",
+              "the mother's diet",
+              "the sex chromosome in the father's sperm",
+              "the season of birth"
+            ],
+            "answer": 2,
+            "explanation": "A sperm with Y gives a boy (XY); a sperm with X gives a girl (XX). The egg always carries X."
+          },
+          {
+            "id": "q85",
+            "section": "General Science",
+            "chapter": "Force and Pressure",
+            "topic": "Effects of force",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these can a force NOT change?",
+            "options": [
+              "The speed of an object",
+              "The mass of an object",
+              "The direction of motion",
+              "The shape of an object"
+            ],
+            "answer": 1,
+            "explanation": "A push or pull can change speed, direction and shape, but the amount of matter stays the same."
+          },
+          {
+            "id": "q86",
+            "section": "General Science",
+            "chapter": "Force and Pressure",
+            "topic": "Pressure",
+            "difficulty": "MEDIUM",
+            "prompt": "A force of 50 N acts on an area of 2 m². What is the pressure?",
+            "options": [
+              "100 Pa",
+              "25 Pa",
+              "52 Pa",
+              "48 Pa"
+            ],
+            "answer": 1,
+            "explanation": "Pressure = force ÷ area = 50 ÷ 2 = 25 N/m², that is 25 Pa."
+          },
+          {
+            "id": "q87",
+            "section": "General Science",
+            "chapter": "Force and Pressure",
+            "topic": "Atmospheric pressure",
+            "difficulty": "MEDIUM",
+            "prompt": "A rubber sucker pressed on a smooth wall sticks to it because",
+            "options": [
+              "it has glue on it",
+              "air pressure outside pushes it against the wall",
+              "the wall is magnetic",
+              "gravity pulls it sideways"
+            ],
+            "answer": 1,
+            "explanation": "Pressing it pushes out the air behind it, so the air outside presses it to the wall."
+          },
+          {
+            "id": "q88",
+            "section": "General Science",
+            "chapter": "Friction",
+            "topic": "Reducing friction",
+            "difficulty": "EASY",
+            "prompt": "Ball bearings are put between moving parts of machines to",
+            "options": [
+              "increase friction",
+              "reduce friction",
+              "produce more heat",
+              "make the machine heavier"
+            ],
+            "answer": 1,
+            "explanation": "Rolling balls replace sliding, which reduces friction and wear."
+          },
+          {
+            "id": "q89",
+            "section": "General Science",
+            "chapter": "Friction",
+            "topic": "Friction",
+            "difficulty": "EASY",
+            "prompt": "Friction always",
+            "options": [
+              "opposes the relative motion of the surfaces in contact",
+              "helps the motion",
+              "acts in the direction of motion",
+              "disappears on rough surfaces"
+            ],
+            "answer": 0,
+            "explanation": "That is why a ball rolling on the ground slows down and stops."
+          },
+          {
+            "id": "q90",
+            "section": "General Science",
+            "chapter": "Friction",
+            "topic": "Streamlining",
+            "difficulty": "EASY",
+            "prompt": "Aeroplanes and boats are given special pointed shapes to",
+            "options": [
+              "increase fluid friction",
+              "reduce fluid friction",
+              "look attractive only",
+              "carry less fuel"
+            ],
+            "answer": 1,
+            "explanation": "Such shapes are called streamlined."
+          },
+          {
+            "id": "q91",
+            "section": "General Science",
+            "chapter": "Sound",
+            "topic": "Noise",
+            "difficulty": "HARD",
+            "prompt": "Noise above about how many decibels becomes physically painful?",
+            "options": [
+              "8 dB",
+              "20 dB",
+              "800 dB",
+              "80 dB"
+            ],
+            "answer": 3,
+            "explanation": "Normal talking is about 60 dB; long exposure to loud noise can damage hearing."
+          },
+          {
+            "id": "q92",
+            "section": "General Science",
+            "chapter": "Sound",
+            "topic": "Voice",
+            "difficulty": "HARD",
+            "prompt": "Women usually have a higher-pitched voice than men because their vocal cords are",
+            "options": [
+              "shorter",
+              "longer",
+              "thicker",
+              "absent"
+            ],
+            "answer": 0,
+            "explanation": "A man's vocal cords are about 20 mm long; a woman's are about 5 mm shorter."
+          },
+          {
+            "id": "q93",
+            "section": "General Science",
+            "chapter": "Chemical Effects of Electric Current",
+            "topic": "Electroplating",
+            "difficulty": "HARD",
+            "prompt": "An iron spoon is copper-plated in copper sulphate solution. What happens to the copper plate joined to the positive terminal?",
+            "options": [
+              "It gets thicker",
+              "It turns into iron",
+              "Nothing happens to it",
+              "It slowly gets thinner as its copper goes into the solution"
+            ],
+            "answer": 3,
+            "explanation": "Copper from this plate replaces the copper deposited on the spoon, so the solution stays the same strength."
+          },
+          {
+            "id": "q94",
+            "section": "General Science",
+            "chapter": "Chemical Effects of Electric Current",
+            "topic": "Testing conduction",
+            "difficulty": "MEDIUM",
+            "prompt": "An LED is used in a tester instead of a bulb because the LED",
+            "options": [
+              "glows even when a weak current flows",
+              "needs a stronger current",
+              "gives more heat",
+              "never needs a cell"
+            ],
+            "answer": 0,
+            "explanation": "A weak current through a liquid may not be enough to light a bulb."
+          },
+          {
+            "id": "q95",
+            "section": "General Science",
+            "chapter": "Chemical Effects of Electric Current",
+            "topic": "Electroplating",
+            "difficulty": "MEDIUM",
+            "prompt": "Electroplating factories must get rid of their used solutions carefully because",
+            "options": [
+              "the solutions are valuable gold",
+              "the solutions are polluting waste",
+              "the solutions catch fire in water",
+              "the law requires them to be drunk"
+            ],
+            "answer": 1,
+            "explanation": "There are special rules for disposing of them to protect the environment."
+          },
+          {
+            "id": "q96",
+            "section": "General Science",
+            "chapter": "Some Natural Phenomena",
+            "topic": "Charging",
+            "difficulty": "EASY",
+            "prompt": "Two balloons rubbed with the same woollen cloth push each other away. This shows that",
+            "options": [
+              "unlike charges repel",
+              "like charges repel",
+              "like charges attract",
+              "balloons are magnets"
+            ],
+            "answer": 1,
+            "explanation": "Both balloons get the same kind of charge, so they repel."
+          },
+          {
+            "id": "q97",
+            "section": "General Science",
+            "chapter": "Some Natural Phenomena",
+            "topic": "Earthquake safety",
+            "difficulty": "HARD",
+            "prompt": "In areas that have many earthquakes, it is better to build houses of",
+            "options": [
+              "heavy stone with very tall walls",
+              "mud or timber rather than heavy materials",
+              "glass only",
+              "loose bricks without cement"
+            ],
+            "answer": 1,
+            "explanation": "Light buildings cause less harm if they fall; cupboards and shelves should be fixed to the walls."
+          },
+          {
+            "id": "q98",
+            "section": "General Science",
+            "chapter": "Some Natural Phenomena",
+            "topic": "Lightning safety",
+            "difficulty": "HARD",
+            "prompt": "If you are caught in an open field during lightning, you should",
+            "options": [
+              "stand under a tall tree",
+              "hold up an umbrella with a metal rod",
+              "squat low on the ground, away from trees",
+              "lie flat on wet ground"
+            ],
+            "answer": 2,
+            "explanation": "Squatting keeps you low; tall trees and metal rods attract lightning."
+          },
+          {
+            "id": "q99",
+            "section": "General Science",
+            "chapter": "Light",
+            "topic": "Multiple reflection",
+            "difficulty": "MEDIUM",
+            "prompt": "A periscope, used in submarines and tanks, works with",
+            "options": [
+              "two plane mirrors",
+              "one convex lens",
+              "a prism that splits light",
+              "a single curved mirror"
+            ],
+            "answer": 0,
+            "explanation": "The two mirrors let you see objects that are not in the direct line of sight."
+          },
+          {
+            "id": "q100",
+            "section": "General Science",
+            "chapter": "Light",
+            "topic": "Human eye",
+            "difficulty": "HARD",
+            "prompt": "The point on the retina where the optic nerve leaves the eye, and where no image is seen, is called the",
+            "options": [
+              "pupil",
+              "blind spot",
+              "iris",
+              "cornea"
+            ],
+            "answer": 1,
+            "explanation": "It has no light-sensitive cells."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "jnv-class-9-mock-2",
+      "examSlug": "jnv-class-9",
+      "category": "ENTRANCE",
+      "kind": "MOCK",
+      "level": "Class VIII",
+      "title": "JNV Class IX lateral entry full mock test 2",
+      "description": "A full-length practice paper in the pattern of the NVS Class IX prospectus 2027-28: 100 objective questions, 1 mark each, in 2½ hours — English 1–15, Hindi 16–30, Mathematics 31–65 and General Science 66–100, on the Class VIII syllabus the prospectus lists. No marks are taken off for wrong answers. Mathematics and General Science are in English. Written by SchoolDhundo for practice; these are not official or previous-year questions.",
+      "durationMinutes": 150,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 22,
+      "published": true,
+      "reviewedOn": "2026-12-22",
+      "content": {
+        "passages": [
+          {
+            "id": "jnv9-lighthouse",
+            "title": "Lights on the Coast",
+            "text": "Long before ships carried satellite navigation, sailors depended on lighthouses to find their way along dangerous coasts at night. Each lighthouse flashes its light in its own pattern, for example two flashes every ten seconds, so that a sailor who counts the flashes can tell which lighthouse he is looking at. In the past, a keeper lived at every lighthouse. He climbed the tower every evening, filled the lamp with oil, trimmed the wick and polished the large glass lenses that made the light strong enough to be seen many kilometres away. In storms he stayed awake all night. Today most lighthouses switch on automatically, and keepers are fewer. Yet ships still watch for them, because electronic equipment can fail, and a light on the shore never needs a signal from space."
+          },
+          {
+            "id": "jnv9-pustakalay",
+            "title": "गाँव का पुस्तकालय",
+            "text": "मोहन के गाँव में कोई पुस्तकालय नहीं था। शहर से पढ़कर लौटने के बाद उसने अपने घर के बरामदे में एक अलमारी रखी और उसमें अपनी पुरानी किताबें सजा दीं। पहले-पहल केवल दो-तीन बच्चे आए। धीरे-धीरे बच्चों की संख्या बढ़ने लगी। कुछ लोगों ने अपनी किताबें दान कर दीं और पंचायत ने एक कमरा दे दिया। अब वहाँ हर शाम बच्चे कहानियाँ पढ़ते हैं और बड़े लोग अख़बार। मोहन का मानना है कि किताबें मनुष्य की सबसे अच्छी मित्र होती हैं, क्योंकि वे बिना कुछ माँगे हमेशा कुछ-न-कुछ सिखाती हैं।"
+          }
+        ],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "English",
+            "chapter": "Comprehension",
+            "topic": "Comprehension",
+            "difficulty": "EASY",
+            "prompt": "How can a sailor tell one lighthouse from another at night?",
+            "options": [
+              "Each lighthouse flashes in its own pattern",
+              "Each tower is painted a different colour",
+              "The keeper calls out its name",
+              "Each lighthouse is a different height"
+            ],
+            "answer": 0,
+            "explanation": "Counting the flashes tells the sailor which lighthouse it is.",
+            "passageId": "jnv9-lighthouse"
+          },
+          {
+            "id": "q2",
+            "section": "English",
+            "chapter": "Comprehension",
+            "topic": "Comprehension",
+            "difficulty": "MEDIUM",
+            "prompt": "What did the keeper polish every evening?",
+            "options": [
+              "The ships in the harbour",
+              "The large glass lenses",
+              "The walls of the tower",
+              "The oil can"
+            ],
+            "answer": 1,
+            "explanation": "The lenses made the light strong enough to be seen far away.",
+            "passageId": "jnv9-lighthouse"
+          },
+          {
+            "id": "q3",
+            "section": "English",
+            "chapter": "Comprehension",
+            "topic": "Comprehension",
+            "difficulty": "MEDIUM",
+            "prompt": "Why do ships still watch for lighthouses today?",
+            "options": [
+              "Keepers ask them to",
+              "Satellites do not work over the sea",
+              "Electronic equipment can fail",
+              "Lighthouses are beautiful"
+            ],
+            "answer": 2,
+            "explanation": "The last sentence gives this reason.",
+            "passageId": "jnv9-lighthouse"
+          },
+          {
+            "id": "q4",
+            "section": "English",
+            "chapter": "Comprehension",
+            "topic": "Vocabulary",
+            "difficulty": "MEDIUM",
+            "prompt": "Which word in the passage means \"cut neatly to make tidy\"?",
+            "options": [
+              "polished",
+              "trimmed",
+              "filled",
+              "climbed"
+            ],
+            "answer": 1,
+            "explanation": "The keeper trimmed the wick so that the lamp burned evenly.",
+            "passageId": "jnv9-lighthouse"
+          },
+          {
+            "id": "q5",
+            "section": "English",
+            "chapter": "Comprehension",
+            "topic": "Title",
+            "difficulty": "EASY",
+            "prompt": "Which is the best title for the passage?",
+            "options": [
+              "How to Build a Ship",
+              "Life on a Satellite",
+              "Lights That Guide Ships",
+              "Storms at Sea"
+            ],
+            "answer": 2,
+            "explanation": "The whole passage is about how lighthouses help sailors.",
+            "passageId": "jnv9-lighthouse"
+          },
+          {
+            "id": "q6",
+            "section": "English",
+            "chapter": "Passivation",
+            "topic": "Active and passive voice",
+            "difficulty": "MEDIUM",
+            "prompt": "Choose the passive form of: \"The workers are building a new bridge.\"",
+            "options": [
+              "A new bridge is built by the workers.",
+              "A new bridge was being built by the workers.",
+              "A new bridge is being build by the workers.",
+              "A new bridge is being built by the workers."
+            ],
+            "answer": 3,
+            "explanation": "Present continuous active becomes \"is/are being + past participle\"."
+          },
+          {
+            "id": "q7",
+            "section": "English",
+            "chapter": "Reported Speech",
+            "topic": "Direct and indirect speech",
+            "difficulty": "MEDIUM",
+            "prompt": "Choose the correct indirect form of: The teacher said to us, \"Do not make a noise.\"",
+            "options": [
+              "The teacher told us do not make a noise.",
+              "The teacher said us not to make a noise.",
+              "The teacher told us not to make a noise.",
+              "The teacher asked us that not make a noise."
+            ],
+            "answer": 2,
+            "explanation": "A negative command is reported with \"told/ordered + not to + verb\"."
+          },
+          {
+            "id": "q8",
+            "section": "English",
+            "chapter": "Degrees of Comparison",
+            "topic": "Changing the degree",
+            "difficulty": "HARD",
+            "prompt": "\"No other boy in the class is as tall as Arjun.\" Which sentence means the same?",
+            "options": [
+              "Arjun is tallest than any other boy in the class.",
+              "Arjun is as tall as any other boy in the class.",
+              "Arjun is taller than any other boy in the class.",
+              "Arjun is the taller boy of the class."
+            ],
+            "answer": 2,
+            "explanation": "The positive form \"no other … as tall as\" becomes the comparative \"taller than any other\"."
+          },
+          {
+            "id": "q9",
+            "section": "English",
+            "chapter": "Modal Auxiliaries",
+            "topic": "Modals",
+            "difficulty": "EASY",
+            "prompt": "___ I come in, sir?",
+            "options": [
+              "May",
+              "Must",
+              "Should",
+              "Need"
+            ],
+            "answer": 0,
+            "explanation": "\"May\" asks for permission politely."
+          },
+          {
+            "id": "q10",
+            "section": "English",
+            "chapter": "Prepositions",
+            "topic": "Prepositions",
+            "difficulty": "MEDIUM",
+            "prompt": "He has been ill ___ Monday.",
+            "options": [
+              "for",
+              "by",
+              "at",
+              "since"
+            ],
+            "answer": 3,
+            "explanation": "\"Since\" is used with a point of time; \"for\" is used with a length of time (for three days)."
+          },
+          {
+            "id": "q11",
+            "section": "English",
+            "chapter": "Tense Forms",
+            "topic": "Present continuous",
+            "difficulty": "EASY",
+            "prompt": "Look! The children ___ in the rain.",
+            "options": [
+              "play",
+              "are playing",
+              "played",
+              "have played"
+            ],
+            "answer": 1,
+            "explanation": "\"Look!\" shows an action happening now."
+          },
+          {
+            "id": "q12",
+            "section": "English",
+            "chapter": "Spelling",
+            "topic": "Spelling",
+            "difficulty": "HARD",
+            "prompt": "Choose the correctly spelt word.",
+            "options": [
+              "Perseverence",
+              "Perseveranse",
+              "Persevarance",
+              "Perseverance"
+            ],
+            "answer": 3,
+            "explanation": "It ends in \"-ance\", and the middle is \"-sever-\": per-se-ver-ance."
+          },
+          {
+            "id": "q13",
+            "section": "English",
+            "chapter": "Jumbled Words",
+            "topic": "Rearranging words",
+            "difficulty": "EASY",
+            "prompt": "Arrange the words to make a sentence: to school / walks / she / every day",
+            "options": [
+              "She every day walks school to.",
+              "She walks to school every day.",
+              "To school she walks day every.",
+              "Walks she to every school day."
+            ],
+            "answer": 1,
+            "explanation": "Subject + verb + place + time is the usual order."
+          },
+          {
+            "id": "q14",
+            "section": "English",
+            "chapter": "Word and Sentence Structure",
+            "topic": "Subject–verb agreement",
+            "difficulty": "MEDIUM",
+            "prompt": "Choose the correct sentence.",
+            "options": [
+              "Each of the students have a book.",
+              "Each of the student has a book.",
+              "Each of the students having a book.",
+              "Each of the students has a book."
+            ],
+            "answer": 3,
+            "explanation": "\"Each\" is singular, so it takes \"has\"; \"of the\" is followed by a plural noun."
+          },
+          {
+            "id": "q15",
+            "section": "English",
+            "chapter": "Word and Sentence Structure",
+            "topic": "Word formation",
+            "difficulty": "MEDIUM",
+            "prompt": "Choose the adjective form of \"courage\".",
+            "options": [
+              "courageous",
+              "courageously",
+              "encourage",
+              "courageousness"
+            ],
+            "answer": 0,
+            "explanation": "\"Courageously\" is an adverb, \"encourage\" a verb and \"courageousness\" a noun."
+          },
+          {
+            "id": "q16",
+            "section": "Hindi",
+            "chapter": "अपठित गद्यांश",
+            "topic": "अपठित गद्यांश",
+            "difficulty": "EASY",
+            "prompt": "मोहन ने किताबों की पहली अलमारी कहाँ रखी?",
+            "options": [
+              "पंचायत भवन में",
+              "विद्यालय में",
+              "शहर में",
+              "अपने घर के बरामदे में"
+            ],
+            "answer": 3,
+            "explanation": "पंचायत का कमरा बाद में मिला।",
+            "passageId": "jnv9-pustakalay"
+          },
+          {
+            "id": "q17",
+            "section": "Hindi",
+            "chapter": "अपठित गद्यांश",
+            "topic": "अपठित गद्यांश",
+            "difficulty": "EASY",
+            "prompt": "पंचायत ने पुस्तकालय के लिए क्या दिया?",
+            "options": [
+              "नई किताबें",
+              "एक कमरा",
+              "एक अलमारी",
+              "अख़बार"
+            ],
+            "answer": 1,
+            "explanation": "कुछ लोगों ने किताबें दान कीं और पंचायत ने कमरा दिया।",
+            "passageId": "jnv9-pustakalay"
+          },
+          {
+            "id": "q18",
+            "section": "Hindi",
+            "chapter": "अपठित गद्यांश",
+            "topic": "अपठित गद्यांश",
+            "difficulty": "MEDIUM",
+            "prompt": "मोहन किताबों को सबसे अच्छी मित्र क्यों मानता है?",
+            "options": [
+              "वे सस्ती होती हैं",
+              "वे सुंदर दिखती हैं",
+              "वे बिना कुछ माँगे हमेशा कुछ सिखाती हैं",
+              "वे जल्दी पढ़ी जाती हैं"
+            ],
+            "answer": 2,
+            "explanation": "गद्यांश का अंतिम वाक्य यही कारण बताता है।",
+            "passageId": "jnv9-pustakalay"
+          },
+          {
+            "id": "q19",
+            "section": "Hindi",
+            "chapter": "अपठित गद्यांश",
+            "topic": "शब्दार्थ",
+            "difficulty": "MEDIUM",
+            "prompt": "'दान' का अर्थ है —",
+            "options": [
+              "बदले में कुछ लिए बिना देना",
+              "उधार देना",
+              "बेचना",
+              "छिपाकर रखना"
+            ],
+            "answer": 0,
+            "explanation": "लोगों ने अपनी किताबें पुस्तकालय को मुफ़्त दे दीं।",
+            "passageId": "jnv9-pustakalay"
+          },
+          {
+            "id": "q20",
+            "section": "Hindi",
+            "chapter": "अपठित गद्यांश",
+            "topic": "शीर्षक",
+            "difficulty": "EASY",
+            "prompt": "गद्यांश का सबसे उपयुक्त शीर्षक है —",
+            "options": [
+              "शहर की पढ़ाई",
+              "पंचायत का चुनाव",
+              "गाँव का पुस्तकालय",
+              "अख़बार का महत्व"
+            ],
+            "answer": 2,
+            "explanation": "पूरा गद्यांश पुस्तकालय बनने की कहानी है।",
+            "passageId": "jnv9-pustakalay"
+          },
+          {
+            "id": "q21",
+            "section": "Hindi",
+            "chapter": "संधि",
+            "topic": "संधि-विच्छेद",
+            "difficulty": "HARD",
+            "prompt": "'सदाचार' का सही संधि-विच्छेद है —",
+            "options": [
+              "सदा + चार",
+              "स + दाचार",
+              "सदाच + आर",
+              "सत् + आचार"
+            ],
+            "answer": 3,
+            "explanation": "त् के बाद स्वर आने पर त् का द् हो जाता है (व्यंजन संधि): सत् + आचार = सदाचार।"
+          },
+          {
+            "id": "q22",
+            "section": "Hindi",
+            "chapter": "समास",
+            "topic": "समास के भेद",
+            "difficulty": "EASY",
+            "prompt": "'पाप-पुण्य' में कौन-सा समास है?",
+            "options": [
+              "द्विगु",
+              "कर्मधारय",
+              "अव्ययीभाव",
+              "द्वंद्व"
+            ],
+            "answer": 3,
+            "explanation": "पाप और पुण्य — दोनों पद प्रधान हैं और बीच में 'और' छिपा है।"
+          },
+          {
+            "id": "q23",
+            "section": "Hindi",
+            "chapter": "पर्यायवाची शब्द",
+            "topic": "पर्यायवाची",
+            "difficulty": "MEDIUM",
+            "prompt": "'भौंरा' का पर्यायवाची शब्द है —",
+            "options": [
+              "भ्रमर",
+              "मयूर",
+              "कपोत",
+              "शुक"
+            ],
+            "answer": 0,
+            "explanation": "भौंरा, भ्रमर, मधुप एक ही अर्थ के हैं; मयूर = मोर, कपोत = कबूतर, शुक = तोता।"
+          },
+          {
+            "id": "q24",
+            "section": "Hindi",
+            "chapter": "विलोम शब्द",
+            "topic": "विलोम",
+            "difficulty": "EASY",
+            "prompt": "'सुगंध' का विलोम शब्द है —",
+            "options": [
+              "सौगंध",
+              "गंधक",
+              "दुर्गंध",
+              "चंदन"
+            ],
+            "answer": 2,
+            "explanation": "सौगंध का अर्थ है शपथ; गंधक एक खनिज है।"
+          },
+          {
+            "id": "q25",
+            "section": "Hindi",
+            "chapter": "मुहावरे",
+            "topic": "मुहावरों के अर्थ",
+            "difficulty": "HARD",
+            "prompt": "'गागर में सागर भरना' मुहावरे का अर्थ है —",
+            "options": [
+              "घड़े में पानी भरना",
+              "थोड़े शब्दों में बहुत बड़ी बात कहना",
+              "असंभव काम करना",
+              "समुद्र की यात्रा करना"
+            ],
+            "answer": 1,
+            "explanation": "बिहारी के दोहों के लिए कहा जाता है कि उनमें गागर में सागर भरा है।"
+          },
+          {
+            "id": "q26",
+            "section": "Hindi",
+            "chapter": "वाक्यांश के लिए एक शब्द",
+            "topic": "एक शब्द",
+            "difficulty": "MEDIUM",
+            "prompt": "'जो किसी के गुण-दोष बताए' के लिए एक शब्द है —",
+            "options": [
+              "आलोचक",
+              "प्रशंसक",
+              "पाठक",
+              "लेखक"
+            ],
+            "answer": 0,
+            "explanation": "प्रशंसक केवल प्रशंसा करता है; आलोचक गुण और दोष दोनों परखता है।"
+          },
+          {
+            "id": "q27",
+            "section": "Hindi",
+            "chapter": "उपसर्ग",
+            "topic": "उपसर्ग",
+            "difficulty": "MEDIUM",
+            "prompt": "'प्रत्येक' शब्द में उपसर्ग है —",
+            "options": [
+              "प्र",
+              "प्रत्य",
+              "प्रति",
+              "एक"
+            ],
+            "answer": 2,
+            "explanation": "प्रति + एक = प्रत्येक (इ + ए = ये, यण संधि)।"
+          },
+          {
+            "id": "q28",
+            "section": "Hindi",
+            "chapter": "प्रत्यय",
+            "topic": "प्रत्यय",
+            "difficulty": "MEDIUM",
+            "prompt": "'घबराहट' शब्द में प्रत्यय है —",
+            "options": [
+              "हट",
+              "आहट",
+              "अट",
+              "घबरा"
+            ],
+            "answer": 1,
+            "explanation": "घबरा + आहट = घबराहट; इसी तरह चिकना + आहट = चिकनाहट।"
+          },
+          {
+            "id": "q29",
+            "section": "Hindi",
+            "chapter": "शुद्ध वर्तनी",
+            "topic": "वर्तनी",
+            "difficulty": "HARD",
+            "prompt": "शुद्ध वर्तनी वाला शब्द चुनिए —",
+            "options": [
+              "उत्कृष्ठ",
+              "उत्क्रष्ट",
+              "उत्कृष्ट",
+              "उतकृष्ट"
+            ],
+            "answer": 2,
+            "explanation": "'कृ' में ऋ की मात्रा और अंत में 'ष्ट' (ट) है, 'ष्ठ' नहीं।"
+          },
+          {
+            "id": "q30",
+            "section": "Hindi",
+            "chapter": "शब्द-भेद",
+            "topic": "विशेषण",
+            "difficulty": "EASY",
+            "prompt": "'मीठा आम' में 'मीठा' शब्द है —",
+            "options": [
+              "संज्ञा",
+              "विशेषण",
+              "क्रिया",
+              "क्रियाविशेषण"
+            ],
+            "answer": 1,
+            "explanation": "यह संज्ञा 'आम' की विशेषता बताता है।"
+          },
+          {
+            "id": "q31",
+            "section": "Mathematics",
+            "chapter": "Rational Numbers",
+            "topic": "Inverses",
+            "difficulty": "EASY",
+            "prompt": "What is the additive inverse of −7/3?",
+            "options": [
+              "−7/3",
+              "7/3",
+              "3/7",
+              "−3/7"
+            ],
+            "answer": 1,
+            "explanation": "The additive inverse gives a sum of 0: −7/3 + 7/3 = 0."
+          },
+          {
+            "id": "q32",
+            "section": "Mathematics",
+            "chapter": "Squares and Square Roots",
+            "topic": "Making a perfect square",
+            "difficulty": "HARD",
+            "prompt": "By what smallest number must 847 be multiplied to get a perfect square?",
+            "options": [
+              "2",
+              "3",
+              "5",
+              "7"
+            ],
+            "answer": 3,
+            "explanation": "847 = 7 × 11², so multiplying by 7 gives 7² × 11² = (77)² = 5,929."
+          },
+          {
+            "id": "q33",
+            "section": "Mathematics",
+            "chapter": "Cubes and Cube Roots",
+            "topic": "Cube roots",
+            "difficulty": "MEDIUM",
+            "prompt": "Find the cube root of 6,859.",
+            "options": [
+              "20",
+              "19",
+              "18",
+              "21"
+            ],
+            "answer": 1,
+            "explanation": "19 × 19 × 19 = 6,859, so ∛6,859 = 19."
+          },
+          {
+            "id": "q34",
+            "section": "Mathematics",
+            "chapter": "Exponents",
+            "topic": "Standard form",
+            "difficulty": "HARD",
+            "prompt": "Write 0.00079 in standard form.",
+            "options": [
+              "7.9 × 10^(−4)",
+              "7.9 × 10^(−5)",
+              "7.9 × 10^4",
+              "79 × 10^(−2)"
+            ],
+            "answer": 0,
+            "explanation": "Move the decimal point 4 places to the right to get 7.9, so 0.00079 = 7.9 × 10^(−4)."
+          },
+          {
+            "id": "q35",
+            "section": "Mathematics",
+            "chapter": "Direct and Inverse Proportion",
+            "topic": "Direct proportion",
+            "difficulty": "EASY",
+            "prompt": "4 kg of sugar costs ₹180. What will 24 kg cost?",
+            "options": [
+              "₹1,125",
+              "₹4,320",
+              "₹1,035",
+              "₹1,080"
+            ],
+            "answer": 3,
+            "explanation": "Cost of 1 kg = 180 ÷ 4 = ₹45; 24 kg = ₹1,080."
+          },
+          {
+            "id": "q36",
+            "section": "Mathematics",
+            "chapter": "Ratio",
+            "topic": "Dividing in a ratio",
+            "difficulty": "EASY",
+            "prompt": "Divide ₹4,800 between Asha and Bina in the ratio 3 : 7. How much does Asha get?",
+            "options": [
+              "₹3,360",
+              "₹2,400",
+              "₹1,920",
+              "₹1,440"
+            ],
+            "answer": 3,
+            "explanation": "10 parts = ₹4,800; 1 part = ₹480; Asha gets 3 × 480 = ₹1,440."
+          },
+          {
+            "id": "q37",
+            "section": "Mathematics",
+            "chapter": "Percentage",
+            "topic": "Percentage change",
+            "difficulty": "EASY",
+            "prompt": "The number of students in a school was 600. It increased by 20%. What is the new number?",
+            "options": [
+              "480",
+              "720",
+              "620",
+              "120"
+            ],
+            "answer": 1,
+            "explanation": "20% of 600 = 120; 600 + 120 = 720."
+          },
+          {
+            "id": "q38",
+            "section": "Mathematics",
+            "chapter": "Profit and Loss",
+            "topic": "Profit and loss per cent",
+            "difficulty": "MEDIUM",
+            "prompt": "A cycle bought for ₹625 is sold for ₹575. Find the profit or loss per cent.",
+            "options": [
+              "8% profit",
+              "13% loss",
+              "8.7% loss",
+              "8% loss"
+            ],
+            "answer": 3,
+            "explanation": "Loss = ₹50; per cent = 50 ÷ 625 × 100 = 8% (always on the cost price)."
+          },
+          {
+            "id": "q39",
+            "section": "Mathematics",
+            "chapter": "SI and CI",
+            "topic": "Simple interest",
+            "difficulty": "EASY",
+            "prompt": "Find the simple interest on ₹15,500 at 8% per annum for 3 years.",
+            "options": [
+              "₹4,960",
+              "₹1,240",
+              "₹3,720",
+              "₹7,440"
+            ],
+            "answer": 2,
+            "explanation": "SI = P × R × T ÷ 100 = 15500 × 8 × 3 ÷ 100 = ₹3,720."
+          },
+          {
+            "id": "q40",
+            "section": "Mathematics",
+            "chapter": "Algebraic Expressions and Identities",
+            "topic": "a² − b²",
+            "difficulty": "MEDIUM",
+            "prompt": "Find 96² − 4² without squaring each number.",
+            "options": [
+              "8,464",
+              "9,300",
+              "10,000",
+              "9,200"
+            ],
+            "answer": 3,
+            "explanation": "a² − b² = (a + b)(a − b) = 100 × 92 = 9,200."
+          },
+          {
+            "id": "q41",
+            "section": "Mathematics",
+            "chapter": "Factorisation",
+            "topic": "Factorising trinomials",
+            "difficulty": "HARD",
+            "prompt": "Factorise: x² + 4x − 5",
+            "options": [
+              "(x − 5)(x + 1)",
+              "(x + 5)(x + 1)",
+              "(x + 5)(x − 1)",
+              "(x − 5)(x − 1)"
+            ],
+            "answer": 2,
+            "explanation": "Find two numbers with product -5 and sum 4: 5 and -1. So x² + 4x − 5 = (x + 5)(x − 1)."
+          },
+          {
+            "id": "q42",
+            "section": "Mathematics",
+            "chapter": "Linear Equations",
+            "topic": "Word problems",
+            "difficulty": "MEDIUM",
+            "prompt": "The sum of 3 consecutive odd numbers is 63. What is the largest of them?",
+            "options": [
+              "19",
+              "23",
+              "21",
+              "25"
+            ],
+            "answer": 1,
+            "explanation": "Let them be x, x + 2, …; 3x + 6 = 63 → x = 19. The largest is 23."
+          },
+          {
+            "id": "q43",
+            "section": "Mathematics",
+            "chapter": "Quadrilaterals",
+            "topic": "Parallelograms",
+            "difficulty": "EASY",
+            "prompt": "One angle of a parallelogram is 68°. What is the angle next to it?",
+            "options": [
+              "68°",
+              "112°",
+              "292°",
+              "22°"
+            ],
+            "answer": 1,
+            "explanation": "Adjacent angles of a parallelogram add up to 180°: 180 − 68 = 112°."
+          },
+          {
+            "id": "q44",
+            "section": "Mathematics",
+            "chapter": "Mensuration",
+            "topic": "Area of a trapezium",
+            "difficulty": "MEDIUM",
+            "prompt": "The parallel sides of a trapezium are 17 cm and 19 cm, and the distance between them is 12 cm. Find its area.",
+            "options": [
+              "216 cm²",
+              "432 cm²",
+              "161.5 cm²",
+              "228 cm²"
+            ],
+            "answer": 0,
+            "explanation": "Area = ½ × (sum of parallel sides) × height = ½ × 36 × 12 = 216 cm²."
+          },
+          {
+            "id": "q45",
+            "section": "Mathematics",
+            "chapter": "Area/Volume",
+            "topic": "Volume of a cylinder",
+            "difficulty": "HARD",
+            "prompt": "Find the volume of a cylinder of radius 14 cm and height 11 cm. (Take π = 22/7.)",
+            "options": [
+              "6,776 cm³",
+              "968 cm³",
+              "3,388 cm³",
+              "484 cm³"
+            ],
+            "answer": 0,
+            "explanation": "Volume = πr²h = 22/7 × 14 × 14 × 11 = 6,776 cm³."
+          },
+          {
+            "id": "q46",
+            "section": "Mathematics",
+            "chapter": "Volume of Cube/Cuboid",
+            "topic": "Surface area of a cube",
+            "difficulty": "EASY",
+            "prompt": "Find the total surface area of a cube of edge 3 cm.",
+            "options": [
+              "27 cm²",
+              "54 cm²",
+              "36 cm²",
+              "18 cm²"
+            ],
+            "answer": 1,
+            "explanation": "TSA = 6a² = 6 × 9 = 54 cm²."
+          },
+          {
+            "id": "q47",
+            "section": "Mathematics",
+            "chapter": "Unit Conversion of Area/Volume",
+            "topic": "Units of area and volume",
+            "difficulty": "MEDIUM",
+            "prompt": "How many litres of water will a tank of 9 m³ hold?",
+            "options": [
+              "900 L",
+              "9000 L",
+              "90 L",
+              "90000 L"
+            ],
+            "answer": 1,
+            "explanation": "1 m³ = 1,000 L, so 9 m³ = 9,000 L."
+          },
+          {
+            "id": "q48",
+            "section": "Mathematics",
+            "chapter": "Data Handling",
+            "topic": "Class intervals",
+            "difficulty": "EASY",
+            "prompt": "What is the size of the class interval 50–70?",
+            "options": [
+              "50",
+              "20",
+              "70",
+              "40"
+            ],
+            "answer": 1,
+            "explanation": "Class size = upper limit − lower limit = 70 − 50 = 20."
+          },
+          {
+            "id": "q49",
+            "section": "Mathematics",
+            "chapter": "Probability",
+            "topic": "Probability of an event",
+            "difficulty": "MEDIUM",
+            "prompt": "A bag has 7 red, 4 blue and 3 green balls. One ball is drawn at random. What is the probability that it is red?",
+            "options": [
+              "1",
+              "1/2",
+              "2/7",
+              "7/15"
+            ],
+            "answer": 1,
+            "explanation": "P(red) = red balls ÷ all balls = 7/14 = 1/2."
+          },
+          {
+            "id": "q50",
+            "section": "Mathematics",
+            "chapter": "Rational Numbers",
+            "topic": "Adding rational numbers",
+            "difficulty": "MEDIUM",
+            "prompt": "Find (−1/3) + (2/4).",
+            "options": [
+              "1/7",
+              "5/6",
+              "-1/6",
+              "1/6"
+            ],
+            "answer": 3,
+            "explanation": "Use the common denominator 12: (−4 + 6)/12 = 2/12 = 1/6."
+          },
+          {
+            "id": "q51",
+            "section": "Mathematics",
+            "chapter": "Squares and Square Roots",
+            "topic": "Square roots",
+            "difficulty": "MEDIUM",
+            "prompt": "Find √9,216.",
+            "options": [
+              "97",
+              "95",
+              "96",
+              "106"
+            ],
+            "answer": 2,
+            "explanation": "96 × 96 = 9,216, so √9,216 = 96."
+          },
+          {
+            "id": "q52",
+            "section": "Mathematics",
+            "chapter": "Exponents",
+            "topic": "Standard form",
+            "difficulty": "HARD",
+            "prompt": "Write 0.0000007 in standard form.",
+            "options": [
+              "7 × 10^(−8)",
+              "7 × 10^(−7)",
+              "7 × 10^7",
+              "70 × 10^(−5)"
+            ],
+            "answer": 1,
+            "explanation": "Move the decimal point 7 places to the right to get 7, so 0.0000007 = 7 × 10^(−7)."
+          },
+          {
+            "id": "q53",
+            "section": "Mathematics",
+            "chapter": "Direct and Inverse Proportion",
+            "topic": "Direct proportion",
+            "difficulty": "EASY",
+            "prompt": "7 kg of sugar costs ₹168. What will 25 kg cost?",
+            "options": [
+              "₹624",
+              "₹4,200",
+              "₹576",
+              "₹600"
+            ],
+            "answer": 3,
+            "explanation": "Cost of 1 kg = 168 ÷ 7 = ₹24; 25 kg = ₹600."
+          },
+          {
+            "id": "q54",
+            "section": "Mathematics",
+            "chapter": "Ratio",
+            "topic": "Dividing in a ratio",
+            "difficulty": "EASY",
+            "prompt": "Divide ₹14,300 between Asha and Bina in the ratio 5 : 6. How much does Asha get?",
+            "options": [
+              "₹7,800",
+              "₹7,150",
+              "₹6,500",
+              "₹2,860"
+            ],
+            "answer": 2,
+            "explanation": "11 parts = ₹14,300; 1 part = ₹1,300; Asha gets 5 × 1300 = ₹6,500."
+          },
+          {
+            "id": "q55",
+            "section": "Mathematics",
+            "chapter": "Percentage",
+            "topic": "Percentage change",
+            "difficulty": "EASY",
+            "prompt": "The number of students in a school was 950. It increased by 40%. What is the new number?",
+            "options": [
+              "570",
+              "990",
+              "1,330",
+              "380"
+            ],
+            "answer": 2,
+            "explanation": "40% of 950 = 380; 950 + 380 = 1,330."
+          },
+          {
+            "id": "q56",
+            "section": "Mathematics",
+            "chapter": "Profit and Loss",
+            "topic": "Discount",
+            "difficulty": "EASY",
+            "prompt": "A school bag is marked ₹2,950. A discount of 10% is given. What is the selling price?",
+            "options": [
+              "₹2,940",
+              "₹295",
+              "₹2,655",
+              "₹2,605"
+            ],
+            "answer": 2,
+            "explanation": "Discount = 10% of 2950 = ₹295; selling price = 2950 − 295 = ₹2,655."
+          },
+          {
+            "id": "q57",
+            "section": "Mathematics",
+            "chapter": "SI and CI",
+            "topic": "Simple interest",
+            "difficulty": "EASY",
+            "prompt": "Find the simple interest on ₹2,500 at 6% per annum for 2 years.",
+            "options": [
+              "₹450",
+              "₹300",
+              "₹150",
+              "₹600"
+            ],
+            "answer": 1,
+            "explanation": "SI = P × R × T ÷ 100 = 2500 × 6 × 2 ÷ 100 = ₹300."
+          },
+          {
+            "id": "q58",
+            "section": "Mathematics",
+            "chapter": "Algebraic Expressions and Identities",
+            "topic": "a² − b²",
+            "difficulty": "MEDIUM",
+            "prompt": "Find 119² − 81² without squaring each number.",
+            "options": [
+              "7,600",
+              "1,444",
+              "7,700",
+              "40,000"
+            ],
+            "answer": 0,
+            "explanation": "a² − b² = (a + b)(a − b) = 200 × 38 = 7,600."
+          },
+          {
+            "id": "q59",
+            "section": "Mathematics",
+            "chapter": "Factorisation",
+            "topic": "Factorising trinomials",
+            "difficulty": "HARD",
+            "prompt": "Factorise: x² − 1x − 42",
+            "options": [
+              "(x − 6)(x + 7)",
+              "(x + 6)(x − 7)",
+              "(x + 6)(x + 7)",
+              "(x − 6)(x − 7)"
+            ],
+            "answer": 1,
+            "explanation": "Find two numbers with product -42 and sum -1: 6 and -7. So x² − 1x − 42 = (x + 6)(x − 7)."
+          },
+          {
+            "id": "q60",
+            "section": "Mathematics",
+            "chapter": "Linear Equations",
+            "topic": "Solving equations",
+            "difficulty": "MEDIUM",
+            "prompt": "Solve: 7x + 17 = 5x + 15",
+            "options": [
+              "0",
+              "-1",
+              "1",
+              "-3"
+            ],
+            "answer": 1,
+            "explanation": "7x − 5x = 15 − 17 → 2x = -2 → x = -1."
+          },
+          {
+            "id": "q61",
+            "section": "Mathematics",
+            "chapter": "Quadrilaterals",
+            "topic": "Parallelograms",
+            "difficulty": "EASY",
+            "prompt": "One angle of a parallelogram is 65°. What is the angle next to it?",
+            "options": [
+              "65°",
+              "295°",
+              "115°",
+              "25°"
+            ],
+            "answer": 2,
+            "explanation": "Adjacent angles of a parallelogram add up to 180°: 180 − 65 = 115°."
+          },
+          {
+            "id": "q62",
+            "section": "Mathematics",
+            "chapter": "Mensuration",
+            "topic": "Area of a trapezium",
+            "difficulty": "MEDIUM",
+            "prompt": "The parallel sides of a trapezium are 16 cm and 27 cm, and the distance between them is 14 cm. Find its area.",
+            "options": [
+              "602 cm²",
+              "216 cm²",
+              "301 cm²",
+              "315 cm²"
+            ],
+            "answer": 2,
+            "explanation": "Area = ½ × (sum of parallel sides) × height = ½ × 43 × 14 = 301 cm²."
+          },
+          {
+            "id": "q63",
+            "section": "Mathematics",
+            "chapter": "Area/Volume",
+            "topic": "Volume of a cylinder",
+            "difficulty": "HARD",
+            "prompt": "Find the volume of a cylinder of radius 7 cm and height 13 cm. (Take π = 22/7.)",
+            "options": [
+              "572 cm³",
+              "1,001 cm³",
+              "286 cm³",
+              "2,002 cm³"
+            ],
+            "answer": 3,
+            "explanation": "Volume = πr²h = 22/7 × 7 × 7 × 13 = 2,002 cm³."
+          },
+          {
+            "id": "q64",
+            "section": "Mathematics",
+            "chapter": "Volume of Cube/Cuboid",
+            "topic": "Volume of a cube",
+            "difficulty": "EASY",
+            "prompt": "Find the volume of a cube of edge 3 cm.",
+            "options": [
+              "54 cm³",
+              "9 cm³",
+              "30 cm³",
+              "27 cm³"
+            ],
+            "answer": 3,
+            "explanation": "Volume = a³ = 3³ = 27 cm³."
+          },
+          {
+            "id": "q65",
+            "section": "Mathematics",
+            "chapter": "Unit Conversion of Area/Volume",
+            "topic": "Units of area and volume",
+            "difficulty": "MEDIUM",
+            "prompt": "How many litres of water will a tank of 8 m³ hold?",
+            "options": [
+              "800 L",
+              "80 L",
+              "8000 L",
+              "80000 L"
+            ],
+            "answer": 2,
+            "explanation": "1 m³ = 1,000 L, so 8 m³ = 8,000 L."
+          },
+          {
+            "id": "q66",
+            "section": "General Science",
+            "chapter": "Crop Production and Management",
+            "topic": "Sowing",
+            "difficulty": "MEDIUM",
+            "prompt": "What is an advantage of sowing with a seed drill?",
+            "options": [
+              "Seeds are thrown farther by hand",
+              "More seeds are put in each spot",
+              "The field does not need ploughing",
+              "Seeds go in at the right depth and spacing and are covered with soil"
+            ],
+            "answer": 3,
+            "explanation": "Covered seeds are also safe from birds."
+          },
+          {
+            "id": "q67",
+            "section": "General Science",
+            "chapter": "Crop Production and Management",
+            "topic": "Sowing",
+            "difficulty": "EASY",
+            "prompt": "Moving young paddy plants from a nursery into the main field is called",
+            "options": [
+              "winnowing",
+              "threshing",
+              "transplanting",
+              "harvesting"
+            ],
+            "answer": 2,
+            "explanation": "Seedlings are first raised close together in a small nursery bed."
+          },
+          {
+            "id": "q68",
+            "section": "General Science",
+            "chapter": "Crop Production and Management",
+            "topic": "Storage",
+            "difficulty": "EASY",
+            "prompt": "At home, many farmers protect stored grain from insects by mixing in",
+            "options": [
+              "sugar",
+              "wet soil",
+              "dried neem leaves",
+              "milk"
+            ],
+            "answer": 2,
+            "explanation": "Large amounts of grain are kept in silos and granaries, safe from rats and insects."
+          },
+          {
+            "id": "q69",
+            "section": "General Science",
+            "chapter": "Microorganisms",
+            "topic": "Antibiotics",
+            "difficulty": "MEDIUM",
+            "prompt": "Antibiotics do not cure the common cold or flu because these illnesses are caused by",
+            "options": [
+              "bacteria",
+              "fungi",
+              "viruses",
+              "worms"
+            ],
+            "answer": 2,
+            "explanation": "Antibiotics act on bacteria; taking them without need can make them less effective later."
+          },
+          {
+            "id": "q70",
+            "section": "General Science",
+            "chapter": "Microorganisms",
+            "topic": "Food preservation",
+            "difficulty": "MEDIUM",
+            "prompt": "Vegetables kept in a refrigerator stay fresh longer because",
+            "options": [
+              "cold kills all microorganisms",
+              "low temperature slows the growth of microorganisms",
+              "the refrigerator adds salt to them",
+              "all their water is removed"
+            ],
+            "answer": 1,
+            "explanation": "Microbes grow slowly in the cold; they are not all killed."
+          },
+          {
+            "id": "q71",
+            "section": "General Science",
+            "chapter": "Coal and Petroleum",
+            "topic": "Coal",
+            "difficulty": "MEDIUM",
+            "prompt": "The slow change of dead plants buried deep under the earth, at high temperature and pressure, into coal is called",
+            "options": [
+              "carbonisation",
+              "fermentation",
+              "distillation",
+              "evaporation"
+            ],
+            "answer": 0,
+            "explanation": "Because coal is mainly carbon, the process is called carbonisation; it took millions of years."
+          },
+          {
+            "id": "q72",
+            "section": "General Science",
+            "chapter": "Coal and Petroleum",
+            "topic": "Products of petroleum",
+            "difficulty": "MEDIUM",
+            "prompt": "Which petroleum product is used for surfacing roads?",
+            "options": [
+              "Coke",
+              "Coal gas",
+              "Naphthalene",
+              "Bitumen"
+            ],
+            "answer": 3,
+            "explanation": "Coke, coal gas and naphthalene (from coal tar) are products of coal."
+          },
+          {
+            "id": "q73",
+            "section": "General Science",
+            "chapter": "Coal and Petroleum",
+            "topic": "Natural gas",
+            "difficulty": "MEDIUM",
+            "prompt": "CNG is called a cleaner fuel than petrol or diesel because it",
+            "options": [
+              "gives out less polluting smoke when burnt",
+              "does not burn at all",
+              "is a liquid",
+              "is made from coal tar"
+            ],
+            "answer": 0,
+            "explanation": "That is why many city buses and autos in India run on CNG."
+          },
+          {
+            "id": "q74",
+            "section": "General Science",
+            "chapter": "Combustion and Flame",
+            "topic": "Zones of a flame",
+            "difficulty": "HARD",
+            "prompt": "Goldsmiths blow through a metal pipe on to which zone of a flame to melt gold and silver?",
+            "options": [
+              "The outermost zone",
+              "The innermost dark zone",
+              "The middle yellow zone",
+              "The wick"
+            ],
+            "answer": 0,
+            "explanation": "The outer, blue zone burns completely and is the hottest part of the flame."
+          },
+          {
+            "id": "q75",
+            "section": "General Science",
+            "chapter": "Combustion and Flame",
+            "topic": "Harmful products",
+            "difficulty": "MEDIUM",
+            "prompt": "Burning coal or wood in a closed room is dangerous because it can give off",
+            "options": [
+              "carbon monoxide, a poisonous gas",
+              "oxygen",
+              "water vapour only",
+              "nitrogen"
+            ],
+            "answer": 0,
+            "explanation": "Incomplete burning in little air forms carbon monoxide, which can kill people asleep in the room."
+          },
+          {
+            "id": "q76",
+            "section": "General Science",
+            "chapter": "Combustion and Flame",
+            "topic": "Safety match",
+            "difficulty": "HARD",
+            "prompt": "In a safety match, the rubbing surface on the box has powdered glass and a little",
+            "options": [
+              "white phosphorus",
+              "red phosphorus",
+              "coal tar",
+              "charcoal"
+            ],
+            "answer": 1,
+            "explanation": "The match head has antimony trisulphide and potassium chlorate; white phosphorus is not used because it is dangerous."
+          },
+          {
+            "id": "q77",
+            "section": "General Science",
+            "chapter": "Conservation of Plants and Animals",
+            "topic": "Migration",
+            "difficulty": "EASY",
+            "prompt": "Many birds fly to India every winter mainly to escape",
+            "options": [
+              "the heat of their homes",
+              "hunters in India",
+              "the extreme cold of their homes",
+              "snowfall in India"
+            ],
+            "answer": 2,
+            "explanation": "They return home when the weather there improves."
+          },
+          {
+            "id": "q78",
+            "section": "General Science",
+            "chapter": "Conservation of Plants and Animals",
+            "topic": "Flora and fauna",
+            "difficulty": "EASY",
+            "prompt": "The tigers, deer and wild dogs of a forest are part of its",
+            "options": [
+              "flora",
+              "fauna",
+              "soil",
+              "climate"
+            ],
+            "answer": 1,
+            "explanation": "Fauna means the animals of an area; flora means its plants."
+          },
+          {
+            "id": "q79",
+            "section": "General Science",
+            "chapter": "Conservation of Plants and Animals",
+            "topic": "Extinction",
+            "difficulty": "EASY",
+            "prompt": "A species of which no living member is left anywhere on the earth is said to be",
+            "options": [
+              "extinct",
+              "endangered",
+              "endemic",
+              "migratory"
+            ],
+            "answer": 0,
+            "explanation": "The dinosaurs are a well-known example."
+          },
+          {
+            "id": "q80",
+            "section": "General Science",
+            "chapter": "Reproduction in Animals",
+            "topic": "Male gamete",
+            "difficulty": "MEDIUM",
+            "prompt": "A human sperm is a single cell with a head, a middle piece and a",
+            "options": [
+              "shell",
+              "wing",
+              "root",
+              "tail"
+            ],
+            "answer": 3,
+            "explanation": "The tail helps the sperm to move."
+          },
+          {
+            "id": "q81",
+            "section": "General Science",
+            "chapter": "Reproduction in Animals",
+            "topic": "Metamorphosis",
+            "difficulty": "EASY",
+            "prompt": "Which stage in the life of a frog lives only in water and has a tail?",
+            "options": [
+              "Adult frog",
+              "Tadpole",
+              "Egg",
+              "Froglet on land"
+            ],
+            "answer": 1,
+            "explanation": "The tadpole later loses its tail and grows legs."
+          },
+          {
+            "id": "q82",
+            "section": "General Science",
+            "chapter": "Reaching the Age of Adolescence",
+            "topic": "Adolescence",
+            "difficulty": "EASY",
+            "prompt": "Adolescence is also called the \"teenage\" years because",
+            "options": [
+              "it begins at age ten",
+              "it lasts ten years exactly",
+              "much of it falls between thirteen and nineteen, ages that end in \"teen\"",
+              "only boys go through it"
+            ],
+            "answer": 2,
+            "explanation": "In girls it may begin a year or two earlier than in boys."
+          },
+          {
+            "id": "q83",
+            "section": "General Science",
+            "chapter": "Reaching the Age of Adolescence",
+            "topic": "Changes at puberty",
+            "difficulty": "MEDIUM",
+            "prompt": "In boys at puberty, which organ grows and can be seen as the Adam's apple?",
+            "options": [
+              "The pharynx",
+              "The windpipe",
+              "The food pipe",
+              "The larynx (voice box)"
+            ],
+            "answer": 3,
+            "explanation": "A bigger larynx is why boys' voices become deeper."
+          },
+          {
+            "id": "q84",
+            "section": "General Science",
+            "chapter": "Reaching the Age of Adolescence",
+            "topic": "Balanced diet",
+            "difficulty": "MEDIUM",
+            "prompt": "Adolescent girls are advised to eat iron-rich food such as leafy vegetables, jaggery and amla because",
+            "options": [
+              "iron makes the bones hollow",
+              "iron builds blood and prevents anaemia",
+              "iron cures pimples at once",
+              "iron stops growth"
+            ],
+            "answer": 1,
+            "explanation": "The body grows fast in adolescence and needs a balanced diet."
+          },
+          {
+            "id": "q85",
+            "section": "General Science",
+            "chapter": "Force and Pressure",
+            "topic": "Pressure",
+            "difficulty": "EASY",
+            "prompt": "Pressure is the force acting on a unit",
+            "options": [
+              "area",
+              "volume",
+              "mass",
+              "time"
+            ],
+            "answer": 0,
+            "explanation": "Pressure = force ÷ area; its SI unit is the pascal (N/m²)."
+          },
+          {
+            "id": "q86",
+            "section": "General Science",
+            "chapter": "Force and Pressure",
+            "topic": "Atmospheric pressure",
+            "difficulty": "MEDIUM",
+            "prompt": "As we climb higher up a mountain, the pressure of the air",
+            "options": [
+              "increases",
+              "stays the same",
+              "decreases",
+              "becomes zero at once"
+            ],
+            "answer": 2,
+            "explanation": "There is less air above us the higher we go."
+          },
+          {
+            "id": "q87",
+            "section": "General Science",
+            "chapter": "Force and Pressure",
+            "topic": "Net force",
+            "difficulty": "HARD",
+            "prompt": "Two forces of 30 N and 20 N pull a box in opposite directions. What is the net force?",
+            "options": [
+              "50 N",
+              "10 N, in the direction of the 20 N force",
+              "Zero",
+              "10 N, in the direction of the 30 N force"
+            ],
+            "answer": 3,
+            "explanation": "Opposite forces subtract, and the box moves the way the larger force pulls."
+          },
+          {
+            "id": "q88",
+            "section": "General Science",
+            "chapter": "Friction",
+            "topic": "Fluid friction",
+            "difficulty": "MEDIUM",
+            "prompt": "The frictional force of air or water on an object moving through it is called",
+            "options": [
+              "static friction",
+              "drag",
+              "rolling friction",
+              "gravity"
+            ],
+            "answer": 1,
+            "explanation": "Fish, birds and boats have shapes that reduce drag."
+          },
+          {
+            "id": "q89",
+            "section": "General Science",
+            "chapter": "Friction",
+            "topic": "Harmful friction",
+            "difficulty": "MEDIUM",
+            "prompt": "Which of these is a harmful effect of friction?",
+            "options": [
+              "Being able to walk",
+              "Being able to write on paper",
+              "Brakes stopping a bicycle",
+              "Wearing out of shoe soles"
+            ],
+            "answer": 3,
+            "explanation": "The other three need friction to happen at all."
+          },
+          {
+            "id": "q90",
+            "section": "General Science",
+            "chapter": "Sound",
+            "topic": "Frequency",
+            "difficulty": "EASY",
+            "prompt": "The number of oscillations per second is called",
+            "options": [
+              "amplitude",
+              "time period",
+              "frequency",
+              "loudness"
+            ],
+            "answer": 2,
+            "explanation": "Frequency is measured in hertz (Hz)."
+          },
+          {
+            "id": "q91",
+            "section": "General Science",
+            "chapter": "Sound",
+            "topic": "Frequency",
+            "difficulty": "HARD",
+            "prompt": "A pendulum has a time period of 0.5 second. What is its frequency?",
+            "options": [
+              "0.5 Hz",
+              "2 Hz",
+              "5 Hz",
+              "50 Hz"
+            ],
+            "answer": 1,
+            "explanation": "Frequency = 1 ÷ time period = 1 ÷ 0.5 = 2 oscillations per second."
+          },
+          {
+            "id": "q92",
+            "section": "General Science",
+            "chapter": "Sound",
+            "topic": "Hearing",
+            "difficulty": "EASY",
+            "prompt": "Which part of the ear vibrates first when sound enters it?",
+            "options": [
+              "The ear lobe",
+              "The eardrum",
+              "The nose",
+              "The larynx"
+            ],
+            "answer": 1,
+            "explanation": "The eardrum is a thin membrane that passes the vibrations to the inner ear."
+          },
+          {
+            "id": "q93",
+            "section": "General Science",
+            "chapter": "Chemical Effects of Electric Current",
+            "topic": "Electroplating",
+            "difficulty": "MEDIUM",
+            "prompt": "Chromium is plated on taps and car parts because chromium",
+            "options": [
+              "is shiny, does not corrode and resists scratches",
+              "is the cheapest metal",
+              "is magnetic",
+              "is very soft"
+            ],
+            "answer": 0,
+            "explanation": "Chromium is costly, so only a thin layer is put on a cheaper metal."
+          },
+          {
+            "id": "q94",
+            "section": "General Science",
+            "chapter": "Chemical Effects of Electric Current",
+            "topic": "Good and poor conductors",
+            "difficulty": "MEDIUM",
+            "prompt": "Distilled water hardly conducts electricity, but it does when we dissolve some",
+            "options": [
+              "sugar in it",
+              "oil in it",
+              "common salt in it",
+              "more distilled water in it"
+            ],
+            "answer": 2,
+            "explanation": "Salt solution has charged particles that carry the current."
+          },
+          {
+            "id": "q95",
+            "section": "General Science",
+            "chapter": "Chemical Effects of Electric Current",
+            "topic": "Safety",
+            "difficulty": "EASY",
+            "prompt": "Why should we never touch an electrical switch with wet hands?",
+            "options": [
+              "Water makes the switch rust at once",
+              "Wet hands make the bulb fuse",
+              "Water stops the current",
+              "Tap water conducts electricity and can give a shock"
+            ],
+            "answer": 3,
+            "explanation": "Tap water has dissolved salts, so it conducts electricity."
+          },
+          {
+            "id": "q96",
+            "section": "General Science",
+            "chapter": "Some Natural Phenomena",
+            "topic": "Kinds of charge",
+            "difficulty": "HARD",
+            "prompt": "By convention, the charge on a glass rod rubbed with silk is called",
+            "options": [
+              "negative",
+              "positive",
+              "neutral",
+              "magnetic"
+            ],
+            "answer": 1,
+            "explanation": "The silk gets the opposite (negative) charge."
+          },
+          {
+            "id": "q97",
+            "section": "General Science",
+            "chapter": "Some Natural Phenomena",
+            "topic": "Lightning safety",
+            "difficulty": "MEDIUM",
+            "prompt": "During a thunderstorm you should avoid using a corded telephone because",
+            "options": [
+              "thunder breaks telephones",
+              "the call costs more",
+              "its wire can carry the electric charge of lightning",
+              "rain blocks the signal"
+            ],
+            "answer": 2,
+            "explanation": "Mobile phones and cordless phones are safer to use."
+          },
+          {
+            "id": "q98",
+            "section": "General Science",
+            "chapter": "Light",
+            "topic": "Laws of reflection",
+            "difficulty": "MEDIUM",
+            "prompt": "The incident ray, the reflected ray and the normal at the point of incidence all lie",
+            "options": [
+              "in the same plane",
+              "in different planes",
+              "on the mirror itself",
+              "only on one side of the mirror"
+            ],
+            "answer": 0,
+            "explanation": "This is the second law of reflection."
+          },
+          {
+            "id": "q99",
+            "section": "General Science",
+            "chapter": "Light",
+            "topic": "Laws of reflection",
+            "difficulty": "HARD",
+            "prompt": "A ray of light makes an angle of 30° with the surface of a plane mirror. What is the angle of reflection?",
+            "options": [
+              "30°",
+              "60°",
+              "90°",
+              "120°"
+            ],
+            "answer": 1,
+            "explanation": "Angles are measured from the normal: the angle of incidence is 90° − 30° = 60°, so the angle of reflection is also 60°."
+          },
+          {
+            "id": "q100",
+            "section": "General Science",
+            "chapter": "Light",
+            "topic": "Persistence of vision",
+            "difficulty": "HARD",
+            "prompt": "An image stays on the retina for about 1/16 of a second. Because of this,",
+            "options": [
+              "we cannot see in the dark",
+              "objects look upside down",
+              "a fast series of still pictures appears to move, as in a film",
+              "we see seven colours in a rainbow"
+            ],
+            "answer": 2,
+            "explanation": "If still pictures change faster than 16 per second, the eye sees smooth motion."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "jnv-class-9-mock-3",
+      "examSlug": "jnv-class-9",
+      "category": "ENTRANCE",
+      "kind": "MOCK",
+      "level": "Class VIII",
+      "title": "JNV Class IX lateral entry full mock test 3",
+      "description": "A full-length practice paper in the pattern of the NVS Class IX prospectus 2027-28: 100 objective questions, 1 mark each, in 2½ hours — English 1–15, Hindi 16–30, Mathematics 31–65 and General Science 66–100, on the Class VIII syllabus the prospectus lists. No marks are taken off for wrong answers. Mathematics and General Science are in English. Written by SchoolDhundo for practice; these are not official or previous-year questions.",
+      "durationMinutes": 150,
+      "marksPerQuestion": 1,
+      "negativeMarks": 0,
+      "displayOrder": 23,
+      "published": true,
+      "reviewedOn": "2026-12-22",
+      "content": {
+        "passages": [
+          {
+            "id": "jnv9-root-bridges",
+            "title": "Bridges That Grow",
+            "text": "In the wet hills of Meghalaya, streams swell so quickly during the monsoon that wooden bridges often rot or are washed away. The Khasi people found an answer that grows stronger with age. They guide the roots of the rubber fig tree across a stream, sometimes through hollow trunks of betel-nut palms laid across the water. Over many years the roots thicken, twist together and reach the other bank, where they take hold in the soil. Stones are placed between the roots to make a path. A bridge like this may take fifteen years or more to become strong enough to walk on, but it does not rot, because it is alive. Some living root bridges are believed to be more than a hundred years old, and one famous bridge has two levels, one above the other. Visitors now come from far away to see them, and villagers work to make sure that tourism does not damage the very roots that hold the bridges together."
+          },
+          {
+            "id": "jnv9-madhumakkhi",
+            "title": "नन्ही मधुमक्खियाँ",
+            "text": "मधुमक्खियाँ केवल शहद ही नहीं देतीं, वे खेती के लिए भी बहुत उपयोगी हैं। जब कोई मधुमक्खी फूल का रस लेने बैठती है, तो उसके शरीर पर परागकण चिपक जाते हैं। दूसरे फूल पर बैठने पर ये परागकण वहाँ पहुँच जाते हैं। इसी से फूलों में फल और बीज बनते हैं। एक छत्ते में हज़ारों मधुमक्खियाँ मिलकर काम करती हैं। कुछ भोजन जुटाती हैं, कुछ छत्ते की रक्षा करती हैं और कुछ बच्चों की देखभाल करती हैं। खेतों में ज़हरीले कीटनाशकों के अधिक प्रयोग से मधुमक्खियों की संख्या घट रही है। यदि मधुमक्खियाँ न रहें, तो अनेक फसलों की पैदावार कम हो जाएगी।"
+          }
+        ],
+        "questions": [
+          {
+            "id": "q1",
+            "section": "English",
+            "chapter": "Comprehension",
+            "topic": "Comprehension",
+            "difficulty": "EASY",
+            "prompt": "Why do wooden bridges not last long in these hills?",
+            "options": [
+              "They rot or are washed away in the monsoon",
+              "Termites eat them in winter",
+              "People take them away",
+              "The hills are too cold"
+            ],
+            "answer": 0,
+            "explanation": "The first sentence gives the reason.",
+            "passageId": "jnv9-root-bridges"
+          },
+          {
+            "id": "q2",
+            "section": "English",
+            "chapter": "Comprehension",
+            "topic": "Comprehension",
+            "difficulty": "MEDIUM",
+            "prompt": "The roots of which tree are used to make these bridges?",
+            "options": [
+              "The betel-nut palm",
+              "The banyan",
+              "Bamboo",
+              "The rubber fig"
+            ],
+            "answer": 3,
+            "explanation": "Betel-nut trunks only guide the rubber fig roots across the water.",
+            "passageId": "jnv9-root-bridges"
+          },
+          {
+            "id": "q3",
+            "section": "English",
+            "chapter": "Comprehension",
+            "topic": "Comprehension",
+            "difficulty": "MEDIUM",
+            "prompt": "Why does a living root bridge not rot?",
+            "options": [
+              "Because stones cover it",
+              "Because it is coated with oil",
+              "Because it never rains on it",
+              "Because it is alive"
+            ],
+            "answer": 3,
+            "explanation": "The passage says it \"does not rot, because it is alive\".",
+            "passageId": "jnv9-root-bridges"
+          },
+          {
+            "id": "q4",
+            "section": "English",
+            "chapter": "Comprehension",
+            "topic": "Vocabulary",
+            "difficulty": "MEDIUM",
+            "prompt": "In the passage, \"swell\" means",
+            "options": [
+              "dry up",
+              "freeze",
+              "become clean",
+              "rise and become bigger"
+            ],
+            "answer": 3,
+            "explanation": "In the monsoon the streams fill up quickly and grow bigger.",
+            "passageId": "jnv9-root-bridges"
+          },
+          {
+            "id": "q5",
+            "section": "English",
+            "chapter": "Comprehension",
+            "topic": "Inference",
+            "difficulty": "HARD",
+            "prompt": "What worry do the villagers have today?",
+            "options": [
+              "That the bridges are too old to use",
+              "That no visitors come",
+              "That tourism may damage the roots",
+              "That the roots have become too thick"
+            ],
+            "answer": 2,
+            "explanation": "They work to make sure tourism does not damage the roots.",
+            "passageId": "jnv9-root-bridges"
+          },
+          {
+            "id": "q6",
+            "section": "English",
+            "chapter": "Passivation",
+            "topic": "Active and passive voice",
+            "difficulty": "HARD",
+            "prompt": "Choose the passive form of: \"The teacher will check the answer sheets.\"",
+            "options": [
+              "The answer sheets will checked by the teacher.",
+              "The answer sheets will be checked by the teacher.",
+              "The answer sheets will be check by the teacher.",
+              "The answer sheets are being checked by the teacher."
+            ],
+            "answer": 1,
+            "explanation": "Simple future active becomes \"will be + past participle\"."
+          },
+          {
+            "id": "q7",
+            "section": "English",
+            "chapter": "Reported Speech",
+            "topic": "Direct and indirect speech",
+            "difficulty": "HARD",
+            "prompt": "Choose the correct indirect form of: He said to me, \"Can you help me?\"",
+            "options": [
+              "He asked me if I could help him.",
+              "He asked me can you help me.",
+              "He said to me if I can help him.",
+              "He asked me that could I help him."
+            ],
+            "answer": 0,
+            "explanation": "A yes/no question is reported with \"asked + if/whether\", statement word order, and \"can\" moves back to \"could\"."
+          },
+          {
+            "id": "q8",
+            "section": "English",
+            "chapter": "Degrees of Comparison",
+            "topic": "Comparative degree",
+            "difficulty": "EASY",
+            "prompt": "This box is ___ than that one.",
+            "options": [
+              "heaviest",
+              "heavier",
+              "more heavier",
+              "most heavy"
+            ],
+            "answer": 1,
+            "explanation": "Two things are compared with the comparative; \"more heavier\" uses two comparatives at once."
+          },
+          {
+            "id": "q9",
+            "section": "English",
+            "chapter": "Modal Auxiliaries",
+            "topic": "Modals",
+            "difficulty": "MEDIUM",
+            "prompt": "You ___ to respect your elders.",
+            "options": [
+              "must",
+              "should",
+              "can",
+              "ought"
+            ],
+            "answer": 3,
+            "explanation": "Only \"ought\" is followed by \"to\"; we say \"must respect\" or \"should respect\" without \"to\"."
+          },
+          {
+            "id": "q10",
+            "section": "English",
+            "chapter": "Prepositions",
+            "topic": "Prepositions",
+            "difficulty": "MEDIUM",
+            "prompt": "She is fond ___ music.",
+            "options": [
+              "with",
+              "for",
+              "at",
+              "of"
+            ],
+            "answer": 3,
+            "explanation": "\"Fond\" always takes \"of\"."
+          },
+          {
+            "id": "q11",
+            "section": "English",
+            "chapter": "Tense Forms",
+            "topic": "Simple present",
+            "difficulty": "MEDIUM",
+            "prompt": "Water ___ at 100 °C at sea level.",
+            "options": [
+              "is boiling",
+              "boils",
+              "boiled",
+              "has boiled"
+            ],
+            "answer": 1,
+            "explanation": "A fact that is always true takes the simple present."
+          },
+          {
+            "id": "q12",
+            "section": "English",
+            "chapter": "Spelling",
+            "topic": "Spelling",
+            "difficulty": "HARD",
+            "prompt": "Choose the correctly spelt word.",
+            "options": [
+              "Mischievious",
+              "Mischievous",
+              "Mischevous",
+              "Mischivous"
+            ],
+            "answer": 1,
+            "explanation": "There is no \"i\" before \"-ous\": mis-chie-vous."
+          },
+          {
+            "id": "q13",
+            "section": "English",
+            "chapter": "Jumbled Words",
+            "topic": "Rearranging words",
+            "difficulty": "MEDIUM",
+            "prompt": "Arrange the words to make a sentence: policy / is / honesty / the best",
+            "options": [
+              "The best honesty is policy.",
+              "Policy is honesty the best.",
+              "Honesty the best is policy.",
+              "Honesty is the best policy."
+            ],
+            "answer": 3,
+            "explanation": "This well-known proverb means that being honest is always wisest."
+          },
+          {
+            "id": "q14",
+            "section": "English",
+            "chapter": "Word and Sentence Structure",
+            "topic": "Parts of speech",
+            "difficulty": "MEDIUM",
+            "prompt": "In \"Her kindness won every heart\", which word is a noun?",
+            "options": [
+              "won",
+              "every",
+              "her",
+              "kindness"
+            ],
+            "answer": 3,
+            "explanation": "\"Kindness\" names a quality; \"won\" is a verb and \"every\" and \"her\" describe nouns."
+          },
+          {
+            "id": "q15",
+            "section": "English",
+            "chapter": "Word and Sentence Structure",
+            "topic": "Verb forms",
+            "difficulty": "MEDIUM",
+            "prompt": "Choose the correct sentence.",
+            "options": [
+              "She do not like tea.",
+              "She does not like tea.",
+              "She does not likes tea.",
+              "She not like tea."
+            ],
+            "answer": 1,
+            "explanation": "With \"does not\", the main verb stays in its base form (like)."
+          },
+          {
+            "id": "q16",
+            "section": "Hindi",
+            "chapter": "अपठित गद्यांश",
+            "topic": "अपठित गद्यांश",
+            "difficulty": "MEDIUM",
+            "prompt": "गद्यांश के अनुसार मधुमक्खी एक फूल के परागकण दूसरे फूल तक कैसे पहुँचाती है?",
+            "options": [
+              "अपने शरीर पर चिपके परागकणों से",
+              "शहद में मिलाकर",
+              "छत्ते में रखकर",
+              "पानी में घोलकर"
+            ],
+            "answer": 0,
+            "explanation": "रस लेते समय परागकण उसके शरीर पर चिपक जाते हैं।",
+            "passageId": "jnv9-madhumakkhi"
+          },
+          {
+            "id": "q17",
+            "section": "Hindi",
+            "chapter": "अपठित गद्यांश",
+            "topic": "अपठित गद्यांश",
+            "difficulty": "EASY",
+            "prompt": "मधुमक्खियों की संख्या क्यों घट रही है?",
+            "options": [
+              "फूल अधिक होने से",
+              "शहद कम बनने से",
+              "छत्ते बड़े होने से",
+              "ज़हरीले कीटनाशकों के अधिक प्रयोग से"
+            ],
+            "answer": 3,
+            "explanation": "गद्यांश में यही कारण दिया गया है।",
+            "passageId": "jnv9-madhumakkhi"
+          },
+          {
+            "id": "q18",
+            "section": "Hindi",
+            "chapter": "अपठित गद्यांश",
+            "topic": "अपठित गद्यांश",
+            "difficulty": "MEDIUM",
+            "prompt": "छत्ते की मधुमक्खियों के बारे में कौन-सी बात सही है?",
+            "options": [
+              "वे अकेले रहती हैं",
+              "सभी एक ही काम करती हैं",
+              "वे मिलकर अलग-अलग काम करती हैं",
+              "वे केवल शहद खाती हैं"
+            ],
+            "answer": 2,
+            "explanation": "कुछ भोजन जुटाती हैं, कुछ रक्षा करती हैं और कुछ बच्चों की देखभाल।",
+            "passageId": "jnv9-madhumakkhi"
+          },
+          {
+            "id": "q19",
+            "section": "Hindi",
+            "chapter": "अपठित गद्यांश",
+            "topic": "शब्दार्थ",
+            "difficulty": "EASY",
+            "prompt": "'पैदावार' शब्द का अर्थ है —",
+            "options": [
+              "उपज",
+              "बीमारी",
+              "खाद",
+              "वर्षा"
+            ],
+            "answer": 0,
+            "explanation": "खेत में जितनी फसल पैदा होती है, उसे पैदावार या उपज कहते हैं।",
+            "passageId": "jnv9-madhumakkhi"
+          },
+          {
+            "id": "q20",
+            "section": "Hindi",
+            "chapter": "अपठित गद्यांश",
+            "topic": "प्रत्यय",
+            "difficulty": "HARD",
+            "prompt": "'ज़हरीले' शब्द में मूल शब्द 'ज़हर' के साथ कौन-सा प्रत्यय जुड़ा है?",
+            "options": [
+              "ईला (ईले)",
+              "ज़",
+              "हर",
+              "रीले"
+            ],
+            "answer": 0,
+            "explanation": "ज़हर + ईला = ज़हरीला; बहुवचन में ज़हरीले।",
+            "passageId": "jnv9-madhumakkhi"
+          },
+          {
+            "id": "q21",
+            "section": "Hindi",
+            "chapter": "संधि",
+            "topic": "संधि-विच्छेद",
+            "difficulty": "HARD",
+            "prompt": "'निश्चल' का सही संधि-विच्छेद है —",
+            "options": [
+              "निः + चल",
+              "नि + श्चल",
+              "निश + चल",
+              "निश्च + ल"
+            ],
+            "answer": 0,
+            "explanation": "विसर्ग के बाद च आने पर विसर्ग श् हो जाता है (विसर्ग संधि)।"
+          },
+          {
+            "id": "q22",
+            "section": "Hindi",
+            "chapter": "समास",
+            "topic": "समास के भेद",
+            "difficulty": "MEDIUM",
+            "prompt": "'आजन्म' में कौन-सा समास है?",
+            "options": [
+              "अव्ययीभाव",
+              "तत्पुरुष",
+              "द्वंद्व",
+              "द्विगु"
+            ],
+            "answer": 0,
+            "explanation": "पहला पद 'आ' अव्यय है: जन्म से लेकर।"
+          },
+          {
+            "id": "q23",
+            "section": "Hindi",
+            "chapter": "पर्यायवाची शब्द",
+            "topic": "पर्यायवाची",
+            "difficulty": "EASY",
+            "prompt": "'कोयल' का पर्यायवाची शब्द है —",
+            "options": [
+              "काक",
+              "उलूक",
+              "कोकिला",
+              "बक"
+            ],
+            "answer": 2,
+            "explanation": "कोयल को पिक और कोकिला भी कहते हैं; काक = कौआ, उलूक = उल्लू, बक = बगुला।"
+          },
+          {
+            "id": "q24",
+            "section": "Hindi",
+            "chapter": "विलोम शब्द",
+            "topic": "विलोम",
+            "difficulty": "HARD",
+            "prompt": "'मितव्ययी' का विलोम शब्द है —",
+            "options": [
+              "मितभाषी",
+              "सदाचारी",
+              "अपव्ययी",
+              "परिश्रमी"
+            ],
+            "answer": 2,
+            "explanation": "सोच-समझकर कम ख़र्च करने वाला मितव्ययी; व्यर्थ ख़र्च करने वाला अपव्ययी।"
+          },
+          {
+            "id": "q25",
+            "section": "Hindi",
+            "chapter": "मुहावरे",
+            "topic": "मुहावरों के अर्थ",
+            "difficulty": "HARD",
+            "prompt": "'आस्तीन का साँप' किसे कहते हैं?",
+            "options": [
+              "साथ रहकर धोखा देने वाले व्यक्ति को",
+              "कपड़ों में छिपे साँप को",
+              "बहुत डरपोक व्यक्ति को",
+              "सपेरे को"
+            ],
+            "answer": 0,
+            "explanation": "जो मित्र बनकर साथ रहे और समय आने पर नुक़सान पहुँचाए, वह आस्तीन का साँप है।"
+          },
+          {
+            "id": "q26",
+            "section": "Hindi",
+            "chapter": "वाक्यांश के लिए एक शब्द",
+            "topic": "एक शब्द",
+            "difficulty": "MEDIUM",
+            "prompt": "'जो दूसरों पर निर्भर हो' के लिए एक शब्द है —",
+            "options": [
+              "स्वावलंबी",
+              "पराश्रित",
+              "आत्मनिर्भर",
+              "स्वतंत्र"
+            ],
+            "answer": 1,
+            "explanation": "स्वावलंबी और आत्मनिर्भर का अर्थ इसका उल्टा है।"
+          },
+          {
+            "id": "q27",
+            "section": "Hindi",
+            "chapter": "उपसर्ग",
+            "topic": "उपसर्ग",
+            "difficulty": "MEDIUM",
+            "prompt": "'निर्दोष' शब्द में उपसर्ग है —",
+            "options": [
+              "नि",
+              "निर्",
+              "दोष",
+              "निर्द"
+            ],
+            "answer": 1,
+            "explanation": "निर् + दोष = निर्दोष; 'निर्' का अर्थ है बिना।"
+          },
+          {
+            "id": "q28",
+            "section": "Hindi",
+            "chapter": "प्रत्यय",
+            "topic": "प्रत्यय",
+            "difficulty": "EASY",
+            "prompt": "'मानवता' शब्द में प्रत्यय है —",
+            "options": [
+              "ता",
+              "आ",
+              "मानव",
+              "वता"
+            ],
+            "answer": 0,
+            "explanation": "मानव + ता = मानवता; इसी तरह सुंदर + ता = सुंदरता।"
+          },
+          {
+            "id": "q29",
+            "section": "Hindi",
+            "chapter": "शुद्ध वर्तनी",
+            "topic": "वर्तनी",
+            "difficulty": "HARD",
+            "prompt": "शुद्ध वर्तनी वाला शब्द चुनिए —",
+            "options": [
+              "प्रमाणिक",
+              "प्रामाणीक",
+              "परामाणिक",
+              "प्रामाणिक"
+            ],
+            "answer": 3,
+            "explanation": "प्रमाण + इक = प्रामाणिक; इक जुड़ने पर पहला स्वर 'प्र' से 'प्रा' हो जाता है।"
+          },
+          {
+            "id": "q30",
+            "section": "Hindi",
+            "chapter": "शब्द-भेद",
+            "topic": "संज्ञा के भेद",
+            "difficulty": "MEDIUM",
+            "prompt": "'झुंड' कौन-सी संज्ञा है?",
+            "options": [
+              "भाववाचक",
+              "व्यक्तिवाचक",
+              "द्रव्यवाचक",
+              "समूहवाचक"
+            ],
+            "answer": 3,
+            "explanation": "झुंड किसी समूह का नाम है; इसी तरह कक्षा, भीड़, सेना।"
+          },
+          {
+            "id": "q31",
+            "section": "Mathematics",
+            "chapter": "Rational Numbers",
+            "topic": "Adding rational numbers",
+            "difficulty": "MEDIUM",
+            "prompt": "Find (−6/8) + (5/6).",
+            "options": [
+              "-1/14",
+              "1/12",
+              "19/12",
+              "-1/12"
+            ],
+            "answer": 1,
+            "explanation": "Use the common denominator 48: (−36 + 40)/48 = 4/48 = 1/12."
+          },
+          {
+            "id": "q32",
+            "section": "Mathematics",
+            "chapter": "Squares and Square Roots",
+            "topic": "Square roots",
+            "difficulty": "MEDIUM",
+            "prompt": "Find √484.",
+            "options": [
+              "22",
+              "23",
+              "21",
+              "32"
+            ],
+            "answer": 0,
+            "explanation": "22 × 22 = 484, so √484 = 22."
+          },
+          {
+            "id": "q33",
+            "section": "Mathematics",
+            "chapter": "Exponents",
+            "topic": "Standard form",
+            "difficulty": "HARD",
+            "prompt": "Write 0.000008 in standard form.",
+            "options": [
+              "8 × 10^(−6)",
+              "8 × 10^(−7)",
+              "8 × 10^6",
+              "80 × 10^(−4)"
+            ],
+            "answer": 0,
+            "explanation": "Move the decimal point 6 places to the right to get 8, so 0.000008 = 8 × 10^(−6)."
+          },
+          {
+            "id": "q34",
+            "section": "Mathematics",
+            "chapter": "Direct and Inverse Proportion",
+            "topic": "Direct proportion",
+            "difficulty": "EASY",
+            "prompt": "9 kg of sugar costs ₹324. What will 13 kg cost?",
+            "options": [
+              "₹468",
+              "₹504",
+              "₹4,212",
+              "₹432"
+            ],
+            "answer": 0,
+            "explanation": "Cost of 1 kg = 324 ÷ 9 = ₹36; 13 kg = ₹468."
+          },
+          {
+            "id": "q35",
+            "section": "Mathematics",
+            "chapter": "Ratio",
+            "topic": "Dividing in a ratio",
+            "difficulty": "EASY",
+            "prompt": "Divide ₹7,210 between Asha and Bina in the ratio 2 : 5. How much does Asha get?",
+            "options": [
+              "₹2,060",
+              "₹5,150",
+              "₹3,605",
+              "₹3,090"
+            ],
+            "answer": 0,
+            "explanation": "7 parts = ₹7,210; 1 part = ₹1,030; Asha gets 2 × 1030 = ₹2,060."
+          },
+          {
+            "id": "q36",
+            "section": "Mathematics",
+            "chapter": "Percentage",
+            "topic": "Percentage change",
+            "difficulty": "EASY",
+            "prompt": "The number of students in a school was 900. It increased by 25%. What is the new number?",
+            "options": [
+              "675",
+              "1,125",
+              "925",
+              "225"
+            ],
+            "answer": 1,
+            "explanation": "25% of 900 = 225; 900 + 225 = 1,125."
+          },
+          {
+            "id": "q37",
+            "section": "Mathematics",
+            "chapter": "Profit and Loss",
+            "topic": "Discount",
+            "difficulty": "EASY",
+            "prompt": "A school bag is marked ₹1,200. A discount of 10% is given. What is the selling price?",
+            "options": [
+              "₹1,080",
+              "₹1,190",
+              "₹120",
+              "₹1,030"
+            ],
+            "answer": 0,
+            "explanation": "Discount = 10% of 1200 = ₹120; selling price = 1200 − 120 = ₹1,080."
+          },
+          {
+            "id": "q38",
+            "section": "Mathematics",
+            "chapter": "SI and CI",
+            "topic": "Simple interest",
+            "difficulty": "EASY",
+            "prompt": "Find the simple interest on ₹18,000 at 5% per annum for 5 years.",
+            "options": [
+              "₹5,400",
+              "₹4,500",
+              "₹900",
+              "₹9,000"
+            ],
+            "answer": 1,
+            "explanation": "SI = P × R × T ÷ 100 = 18000 × 5 × 5 ÷ 100 = ₹4,500."
+          },
+          {
+            "id": "q39",
+            "section": "Mathematics",
+            "chapter": "Algebraic Expressions and Identities",
+            "topic": "Value of an expression",
+            "difficulty": "EASY",
+            "prompt": "Find the value of 5x² − 9x + 2 when x = 4.",
+            "options": [
+              "46",
+              "118",
+              "-14",
+              "366"
+            ],
+            "answer": 0,
+            "explanation": "5(4)² − 9(4) + 2 = 80 − 36 + 2 = 46."
+          },
+          {
+            "id": "q40",
+            "section": "Mathematics",
+            "chapter": "Factorisation",
+            "topic": "Factorising trinomials",
+            "difficulty": "HARD",
+            "prompt": "Factorise: x² + 3x − 54",
+            "options": [
+              "(x − 9)(x + 6)",
+              "(x + 9)(x − 6)",
+              "(x + 9)(x + 6)",
+              "(x − 9)(x − 6)"
+            ],
+            "answer": 1,
+            "explanation": "Find two numbers with product -54 and sum 3: 9 and -6. So x² + 3x − 54 = (x + 9)(x − 6)."
+          },
+          {
+            "id": "q41",
+            "section": "Mathematics",
+            "chapter": "Linear Equations",
+            "topic": "Solving equations",
+            "difficulty": "MEDIUM",
+            "prompt": "Solve: 8x + 16 = 5x + 19",
+            "options": [
+              "1",
+              "2",
+              "-1",
+              "4"
+            ],
+            "answer": 0,
+            "explanation": "8x − 5x = 19 − 16 → 3x = 3 → x = 1."
+          },
+          {
+            "id": "q42",
+            "section": "Mathematics",
+            "chapter": "Quadrilaterals",
+            "topic": "Parallelograms",
+            "difficulty": "EASY",
+            "prompt": "One angle of a parallelogram is 62°. What is the angle next to it?",
+            "options": [
+              "62°",
+              "118°",
+              "298°",
+              "28°"
+            ],
+            "answer": 1,
+            "explanation": "Adjacent angles of a parallelogram add up to 180°: 180 − 62 = 118°."
+          },
+          {
+            "id": "q43",
+            "section": "Mathematics",
+            "chapter": "Mensuration",
+            "topic": "Area of a trapezium",
+            "difficulty": "MEDIUM",
+            "prompt": "The parallel sides of a trapezium are 12 cm and 16 cm, and the distance between them is 9 cm. Find its area.",
+            "options": [
+              "252 cm²",
+              "96 cm²",
+              "126 cm²",
+              "135 cm²"
+            ],
+            "answer": 2,
+            "explanation": "Area = ½ × (sum of parallel sides) × height = ½ × 28 × 9 = 126 cm²."
+          },
+          {
+            "id": "q44",
+            "section": "Mathematics",
+            "chapter": "Area/Volume",
+            "topic": "Volume of a cylinder",
+            "difficulty": "HARD",
+            "prompt": "Find the volume of a cylinder of radius 14 cm and height 5 cm. (Take π = 22/7.)",
+            "options": [
+              "440 cm³",
+              "1,540 cm³",
+              "220 cm³",
+              "3,080 cm³"
+            ],
+            "answer": 3,
+            "explanation": "Volume = πr²h = 22/7 × 14 × 14 × 5 = 3,080 cm³."
+          },
+          {
+            "id": "q45",
+            "section": "Mathematics",
+            "chapter": "Volume of Cube/Cuboid",
+            "topic": "Surface area of a cuboid",
+            "difficulty": "MEDIUM",
+            "prompt": "Find the total surface area of a cuboid 11 cm long, 9 cm wide and 6 cm high.",
+            "options": [
+              "594 cm²",
+              "219 cm²",
+              "438 cm²",
+              "460 cm²"
+            ],
+            "answer": 2,
+            "explanation": "TSA = 2(lb + bh + hl) = 2(99 + 54 + 66) = 438 cm²."
+          },
+          {
+            "id": "q46",
+            "section": "Mathematics",
+            "chapter": "Unit Conversion of Area/Volume",
+            "topic": "Units of area and volume",
+            "difficulty": "MEDIUM",
+            "prompt": "How many litres of water will a tank of 4 m³ hold?",
+            "options": [
+              "400 L",
+              "4000 L",
+              "40 L",
+              "40000 L"
+            ],
+            "answer": 1,
+            "explanation": "1 m³ = 1,000 L, so 4 m³ = 4,000 L."
+          },
+          {
+            "id": "q47",
+            "section": "Mathematics",
+            "chapter": "Data Handling",
+            "topic": "Class intervals",
+            "difficulty": "EASY",
+            "prompt": "What is the size of the class interval 80–85?",
+            "options": [
+              "80",
+              "85",
+              "5",
+              "10"
+            ],
+            "answer": 2,
+            "explanation": "Class size = upper limit − lower limit = 85 − 80 = 5."
+          },
+          {
+            "id": "q48",
+            "section": "Mathematics",
+            "chapter": "Probability",
+            "topic": "Probability of an event",
+            "difficulty": "MEDIUM",
+            "prompt": "A bag has 6 red, 7 blue and 4 green balls. One ball is drawn at random. What is the probability that it is red?",
+            "options": [
+              "6/11",
+              "6/17",
+              "7/17",
+              "6/18"
+            ],
+            "answer": 1,
+            "explanation": "P(red) = red balls ÷ all balls = 6/17."
+          },
+          {
+            "id": "q49",
+            "section": "Mathematics",
+            "chapter": "Rational Numbers",
+            "topic": "Inverses",
+            "difficulty": "EASY",
+            "prompt": "What is the additive inverse of −4/9?",
+            "options": [
+              "−4/9",
+              "9/4",
+              "−9/4",
+              "4/9"
+            ],
+            "answer": 3,
+            "explanation": "The additive inverse gives a sum of 0: −4/9 + 4/9 = 0."
+          },
+          {
+            "id": "q50",
+            "section": "Mathematics",
+            "chapter": "Squares and Square Roots",
+            "topic": "Making a perfect square",
+            "difficulty": "HARD",
+            "prompt": "By what smallest number must 63 be multiplied to get a perfect square?",
+            "options": [
+              "2",
+              "7",
+              "3",
+              "5"
+            ],
+            "answer": 1,
+            "explanation": "63 = 7 × 3², so multiplying by 7 gives 7² × 3² = (21)² = 441."
+          },
+          {
+            "id": "q51",
+            "section": "Mathematics",
+            "chapter": "Exponents",
+            "topic": "Laws of exponents",
+            "difficulty": "MEDIUM",
+            "prompt": "Simplify: 2^4 × 2^5 ÷ 2^8",
+            "options": [
+              "4",
+              "2",
+              "1",
+              "4,096"
+            ],
+            "answer": 1,
+            "explanation": "Add the powers when multiplying and subtract when dividing: 2^(4 + 5 − 8) = 2^1 = 2."
+          },
+          {
+            "id": "q52",
+            "section": "Mathematics",
+            "chapter": "Direct and Inverse Proportion",
+            "topic": "Direct proportion",
+            "difficulty": "EASY",
+            "prompt": "4 kg of sugar costs ₹216. What will 20 kg cost?",
+            "options": [
+              "₹1,134",
+              "₹4,320",
+              "₹1,080",
+              "₹1,026"
+            ],
+            "answer": 2,
+            "explanation": "Cost of 1 kg = 216 ÷ 4 = ₹54; 20 kg = ₹1,080."
+          },
+          {
+            "id": "q53",
+            "section": "Mathematics",
+            "chapter": "Ratio",
+            "topic": "Dividing in a ratio",
+            "difficulty": "EASY",
+            "prompt": "Divide ₹9,090 between Asha and Bina in the ratio 2 : 7. How much does Asha get?",
+            "options": [
+              "₹7,070",
+              "₹4,545",
+              "₹3,030",
+              "₹2,020"
+            ],
+            "answer": 3,
+            "explanation": "9 parts = ₹9,090; 1 part = ₹1,010; Asha gets 2 × 1010 = ₹2,020."
+          },
+          {
+            "id": "q54",
+            "section": "Mathematics",
+            "chapter": "Percentage",
+            "topic": "Percentage change",
+            "difficulty": "EASY",
+            "prompt": "The number of students in a school was 550. It increased by 25%. What is the new number?",
+            "options": [
+              "412.5",
+              "575",
+              "687.5",
+              "137.5"
+            ],
+            "answer": 2,
+            "explanation": "25% of 550 = 137.5; 550 + 137.5 = 687.5."
+          },
+          {
+            "id": "q55",
+            "section": "Mathematics",
+            "chapter": "Profit and Loss",
+            "topic": "Profit and loss per cent",
+            "difficulty": "MEDIUM",
+            "prompt": "A cycle bought for ₹650 is sold for ₹780. Find the profit or loss per cent.",
+            "options": [
+              "20% loss",
+              "20% profit",
+              "25% profit",
+              "16.7% profit"
+            ],
+            "answer": 1,
+            "explanation": "Profit = ₹130; per cent = 130 ÷ 650 × 100 = 20% (always on the cost price)."
+          },
+          {
+            "id": "q56",
+            "section": "Mathematics",
+            "chapter": "SI and CI",
+            "topic": "Simple interest",
+            "difficulty": "EASY",
+            "prompt": "Find the simple interest on ₹10,000 at 4% per annum for 2 years.",
+            "options": [
+              "₹800",
+              "₹1,200",
+              "₹400",
+              "₹1,600"
+            ],
+            "answer": 0,
+            "explanation": "SI = P × R × T ÷ 100 = 10000 × 4 × 2 ÷ 100 = ₹800."
+          },
+          {
+            "id": "q57",
+            "section": "Mathematics",
+            "chapter": "Algebraic Expressions and Identities",
+            "topic": "Value of an expression",
+            "difficulty": "EASY",
+            "prompt": "Find the value of 3x² − 9x + 9 when x = 4.",
+            "options": [
+              "21",
+              "93",
+              "-15",
+              "117"
+            ],
+            "answer": 0,
+            "explanation": "3(4)² − 9(4) + 9 = 48 − 36 + 9 = 21."
+          },
+          {
+            "id": "q58",
+            "section": "Mathematics",
+            "chapter": "Factorisation",
+            "topic": "Factorising trinomials",
+            "difficulty": "HARD",
+            "prompt": "Factorise: x² − 6x − 27",
+            "options": [
+              "(x − 3)(x + 9)",
+              "(x + 3)(x + 9)",
+              "(x + 3)(x − 9)",
+              "(x − 3)(x − 9)"
+            ],
+            "answer": 2,
+            "explanation": "Find two numbers with product -27 and sum -6: 3 and -9. So x² − 6x − 27 = (x + 3)(x − 9)."
+          },
+          {
+            "id": "q59",
+            "section": "Mathematics",
+            "chapter": "Linear Equations",
+            "topic": "Word problems",
+            "difficulty": "MEDIUM",
+            "prompt": "The sum of 3 consecutive even numbers is 150. What is the largest of them?",
+            "options": [
+              "52",
+              "48",
+              "50",
+              "54"
+            ],
+            "answer": 0,
+            "explanation": "Let them be x, x + 2, …; 3x + 6 = 150 → x = 48. The largest is 52."
+          },
+          {
+            "id": "q60",
+            "section": "Mathematics",
+            "chapter": "Quadrilaterals",
+            "topic": "Parallelograms",
+            "difficulty": "EASY",
+            "prompt": "One angle of a parallelogram is 52°. What is the angle next to it?",
+            "options": [
+              "52°",
+              "308°",
+              "128°",
+              "38°"
+            ],
+            "answer": 2,
+            "explanation": "Adjacent angles of a parallelogram add up to 180°: 180 − 52 = 128°."
+          },
+          {
+            "id": "q61",
+            "section": "Mathematics",
+            "chapter": "Mensuration",
+            "topic": "Area of a trapezium",
+            "difficulty": "MEDIUM",
+            "prompt": "The parallel sides of a trapezium are 13 cm and 25 cm, and the distance between them is 5 cm. Find its area.",
+            "options": [
+              "190 cm²",
+              "162.5 cm²",
+              "100 cm²",
+              "95 cm²"
+            ],
+            "answer": 3,
+            "explanation": "Area = ½ × (sum of parallel sides) × height = ½ × 38 × 5 = 95 cm²."
+          },
+          {
+            "id": "q62",
+            "section": "Mathematics",
+            "chapter": "Area/Volume",
+            "topic": "Volume of a cylinder",
+            "difficulty": "HARD",
+            "prompt": "Find the volume of a cylinder of radius 14 cm and height 10 cm. (Take π = 22/7.)",
+            "options": [
+              "880 cm³",
+              "3,080 cm³",
+              "6,160 cm³",
+              "440 cm³"
+            ],
+            "answer": 2,
+            "explanation": "Volume = πr²h = 22/7 × 14 × 14 × 10 = 6,160 cm³."
+          },
+          {
+            "id": "q63",
+            "section": "Mathematics",
+            "chapter": "Volume of Cube/Cuboid",
+            "topic": "Surface area of a cuboid",
+            "difficulty": "MEDIUM",
+            "prompt": "Find the total surface area of a cuboid 10 cm long, 5 cm wide and 3 cm high.",
+            "options": [
+              "150 cm²",
+              "95 cm²",
+              "190 cm²",
+              "300 cm²"
+            ],
+            "answer": 2,
+            "explanation": "TSA = 2(lb + bh + hl) = 2(50 + 15 + 30) = 190 cm²."
+          },
+          {
+            "id": "q64",
+            "section": "Mathematics",
+            "chapter": "Data Handling",
+            "topic": "Class intervals",
+            "difficulty": "EASY",
+            "prompt": "What is the size of the class interval 20–25?",
+            "options": [
+              "5",
+              "20",
+              "25",
+              "10"
+            ],
+            "answer": 0,
+            "explanation": "Class size = upper limit − lower limit = 25 − 20 = 5."
+          },
+          {
+            "id": "q65",
+            "section": "Mathematics",
+            "chapter": "Probability",
+            "topic": "Probability of an event",
+            "difficulty": "MEDIUM",
+            "prompt": "A bag has 5 red, 5 blue and 5 green balls. One ball is drawn at random. What is the probability that it is red?",
+            "options": [
+              "1/3",
+              "1/2",
+              "5/16",
+              "2/5"
+            ],
+            "answer": 0,
+            "explanation": "P(red) = red balls ÷ all balls = 5/15 = 1/3."
+          },
+          {
+            "id": "q66",
+            "section": "General Science",
+            "chapter": "Crop Production and Management",
+            "topic": "Manure and fertilisers",
+            "difficulty": "MEDIUM",
+            "prompt": "Rhizobium bacteria that fix nitrogen from the air live in the root nodules of",
+            "options": [
+              "wheat",
+              "maize",
+              "sugarcane",
+              "leguminous plants such as gram and peas"
+            ],
+            "answer": 3,
+            "explanation": "This is why growing pulses between cereal crops puts nitrogen back into the soil."
+          },
+          {
+            "id": "q67",
+            "section": "General Science",
+            "chapter": "Crop Production and Management",
+            "topic": "Replenishing the soil",
+            "difficulty": "HARD",
+            "prompt": "Leaving a field without a crop for a season so that the soil can regain its nutrients is called",
+            "options": [
+              "irrigating it",
+              "leaving it fallow",
+              "weeding it",
+              "threshing it"
+            ],
+            "answer": 1,
+            "explanation": "Crop rotation and manure are other ways to restore the soil."
+          },
+          {
+            "id": "q68",
+            "section": "General Science",
+            "chapter": "Microorganisms",
+            "topic": "Useful microorganisms",
+            "difficulty": "MEDIUM",
+            "prompt": "Yeast makes bread dough rise because, as it respires, it gives out",
+            "options": [
+              "carbon dioxide gas",
+              "oxygen gas",
+              "nitrogen gas",
+              "hydrogen gas"
+            ],
+            "answer": 0,
+            "explanation": "Bubbles of carbon dioxide fill the dough and make it soft and spongy."
+          },
+          {
+            "id": "q69",
+            "section": "General Science",
+            "chapter": "Microorganisms",
+            "topic": "Diseases in humans",
+            "difficulty": "MEDIUM",
+            "prompt": "Which mosquito carries the dengue virus?",
+            "options": [
+              "Female Anopheles",
+              "Aedes",
+              "Culex",
+              "Tsetse fly"
+            ],
+            "answer": 1,
+            "explanation": "Female Anopheles carries the malaria parasite; Aedes breeds in clean water stored in coolers and pots."
+          },
+          {
+            "id": "q70",
+            "section": "General Science",
+            "chapter": "Microorganisms",
+            "topic": "Food preservation",
+            "difficulty": "MEDIUM",
+            "prompt": "Sodium benzoate and sodium metabisulphite are added to pickles and jams as",
+            "options": [
+              "preservatives",
+              "fertilisers",
+              "antibiotics",
+              "vaccines"
+            ],
+            "answer": 0,
+            "explanation": "Preservatives stop the growth of microorganisms that spoil food."
+          },
+          {
+            "id": "q71",
+            "section": "General Science",
+            "chapter": "Coal and Petroleum",
+            "topic": "Products of coal",
+            "difficulty": "HARD",
+            "prompt": "Naphthalene balls, used to keep moths and insects away, are obtained from",
+            "options": [
+              "coal tar",
+              "coke",
+              "paraffin wax",
+              "natural gas"
+            ],
+            "answer": 0,
+            "explanation": "Coal tar is a black, thick liquid with about 200 substances, used for dyes, drugs, paints and naphthalene."
+          },
+          {
+            "id": "q72",
+            "section": "General Science",
+            "chapter": "Coal and Petroleum",
+            "topic": "Products of coal",
+            "difficulty": "HARD",
+            "prompt": "Coal gas was first used for street lighting in 1810 in which city?",
+            "options": [
+              "Paris",
+              "Kolkata",
+              "London",
+              "Tokyo"
+            ],
+            "answer": 2,
+            "explanation": "New York followed in about 1820; today coal gas is used mainly in industries near coal plants."
+          },
+          {
+            "id": "q73",
+            "section": "General Science",
+            "chapter": "Coal and Petroleum",
+            "topic": "Saving fuel",
+            "difficulty": "EASY",
+            "prompt": "Which of these habits saves petrol or diesel?",
+            "options": [
+              "Driving very fast",
+              "Keeping tyre pressure low",
+              "Switching off the engine at a long red light",
+              "Skipping regular servicing"
+            ],
+            "answer": 2,
+            "explanation": "PCRA (Petroleum Conservation Research Association) advises a steady moderate speed, correct tyre pressure and regular servicing."
+          },
+          {
+            "id": "q74",
+            "section": "General Science",
+            "chapter": "Combustion and Flame",
+            "topic": "Fighting fire",
+            "difficulty": "MEDIUM",
+            "prompt": "Why is water not used on a fire in electrical equipment?",
+            "options": [
+              "Water is too heavy to throw",
+              "Water conducts electricity and can give the fire-fighter a shock",
+              "Water catches fire itself",
+              "Water makes the wires too cold"
+            ],
+            "answer": 1,
+            "explanation": "For electrical and oil fires, carbon dioxide is the best extinguisher."
+          },
+          {
+            "id": "q75",
+            "section": "General Science",
+            "chapter": "Combustion and Flame",
+            "topic": "Harmful products",
+            "difficulty": "MEDIUM",
+            "prompt": "Acid rain is caused mainly by oxides of",
+            "options": [
+              "helium and neon",
+              "sodium and potassium",
+              "oxygen and hydrogen",
+              "sulphur and nitrogen"
+            ],
+            "answer": 3,
+            "explanation": "These oxides dissolve in rainwater to form acids that harm crops, buildings and water bodies."
+          },
+          {
+            "id": "q76",
+            "section": "General Science",
+            "chapter": "Conservation of Plants and Animals",
+            "topic": "Protected areas",
+            "difficulty": "HARD",
+            "prompt": "Pachmarhi Biosphere Reserve in Madhya Pradesh includes which national park?",
+            "options": [
+              "Kaziranga National Park",
+              "Satpura National Park",
+              "Jim Corbett National Park",
+              "Sundarbans National Park"
+            ],
+            "answer": 1,
+            "explanation": "It also has two wildlife sanctuaries, Bori and Pachmarhi."
+          },
+          {
+            "id": "q77",
+            "section": "General Science",
+            "chapter": "Conservation of Plants and Animals",
+            "topic": "Saving paper",
+            "difficulty": "EASY",
+            "prompt": "About 17 full-grown trees are cut to make one tonne of paper. Which habit saves trees?",
+            "options": [
+              "Throwing used notebooks away",
+              "Burning old newspapers",
+              "Using both sides of paper and recycling it",
+              "Using a fresh sheet for every rough note"
+            ],
+            "answer": 2,
+            "explanation": "Paper can be recycled five to seven times before it is too weak to use."
+          },
+          {
+            "id": "q78",
+            "section": "General Science",
+            "chapter": "Conservation of Plants and Animals",
+            "topic": "Extinction",
+            "difficulty": "HARD",
+            "prompt": "Which wild cat was declared extinct in India in 1952 and brought back from Africa to Kuno National Park in 2022?",
+            "options": [
+              "Lion",
+              "Tiger",
+              "Cheetah",
+              "Snow leopard"
+            ],
+            "answer": 2,
+            "explanation": "Asiatic lions still live in the wild in Gir, Gujarat."
+          },
+          {
+            "id": "q79",
+            "section": "General Science",
+            "chapter": "Reproduction in Animals",
+            "topic": "External fertilisation",
+            "difficulty": "HARD",
+            "prompt": "Frogs and fish lay hundreds of eggs at a time because",
+            "options": [
+              "their eggs never get fertilised",
+              "many eggs and sperms are washed away or eaten in the water",
+              "only one egg can hatch",
+              "they cannot lay eggs again"
+            ],
+            "answer": 1,
+            "explanation": "Fertilisation happens outside the body, in water, so many eggs are lost."
+          },
+          {
+            "id": "q80",
+            "section": "General Science",
+            "chapter": "Reproduction in Animals",
+            "topic": "Internal fertilisation",
+            "difficulty": "HARD",
+            "prompt": "In a hen, the hard shell forms around the egg",
+            "options": [
+              "before fertilisation",
+              "after the egg is laid",
+              "only when the chick hatches",
+              "after fertilisation, as the egg moves down the oviduct"
+            ],
+            "answer": 3,
+            "explanation": "The hen then lays the egg and sits on it to keep it warm."
+          },
+          {
+            "id": "q81",
+            "section": "General Science",
+            "chapter": "Reproduction in Animals",
+            "topic": "Asexual reproduction",
+            "difficulty": "MEDIUM",
+            "prompt": "Young ones produced by asexual reproduction are",
+            "options": [
+              "different from both their parents",
+              "always larger than the parent",
+              "exact copies of their single parent",
+              "formed from a zygote"
+            ],
+            "answer": 2,
+            "explanation": "Only one parent is involved, as in budding in hydra and fission in amoeba."
+          },
+          {
+            "id": "q82",
+            "section": "General Science",
+            "chapter": "Reaching the Age of Adolescence",
+            "topic": "Hormones",
+            "difficulty": "MEDIUM",
+            "prompt": "Oestrogen, which brings changes such as the growth of mammary glands in girls, is made by the",
+            "options": [
+              "testes",
+              "thyroid",
+              "ovaries",
+              "pancreas"
+            ],
+            "answer": 2,
+            "explanation": "Testosterone, made by the testes, brings changes in boys."
+          },
+          {
+            "id": "q83",
+            "section": "General Science",
+            "chapter": "Reaching the Age of Adolescence",
+            "topic": "Hormones",
+            "difficulty": "MEDIUM",
+            "prompt": "Hormones made by endocrine glands reach the organs they act on through the",
+            "options": [
+              "bloodstream",
+              "food pipe",
+              "air we breathe",
+              "skin"
+            ],
+            "answer": 0,
+            "explanation": "Endocrine glands have no ducts; they release hormones directly into the blood."
+          },
+          {
+            "id": "q84",
+            "section": "General Science",
+            "chapter": "Reaching the Age of Adolescence",
+            "topic": "Endocrine glands",
+            "difficulty": "MEDIUM",
+            "prompt": "Adrenaline, which prepares the body to face anger, fear or stress, is made by the",
+            "options": [
+              "pituitary",
+              "thyroid",
+              "adrenal glands",
+              "pancreas"
+            ],
+            "answer": 2,
+            "explanation": "The adrenal glands sit on top of the kidneys."
+          },
+          {
+            "id": "q85",
+            "section": "General Science",
+            "chapter": "Force and Pressure",
+            "topic": "Pressure",
+            "difficulty": "MEDIUM",
+            "prompt": "Why are the straps of a school bag made wide?",
+            "options": [
+              "To increase the pressure on the shoulders",
+              "To make the bag lighter",
+              "To make the bag look bigger",
+              "To spread the weight over more area, so less pressure acts on the shoulders"
+            ],
+            "answer": 3,
+            "explanation": "The same force over a larger area gives less pressure."
+          },
+          {
+            "id": "q86",
+            "section": "General Science",
+            "chapter": "Force and Pressure",
+            "topic": "Liquid pressure",
+            "difficulty": "HARD",
+            "prompt": "Water fills a bottle with three holes at different heights. Water spurts out farthest from",
+            "options": [
+              "the highest hole",
+              "the middle hole",
+              "all holes equally",
+              "the lowest hole, because pressure increases with depth"
+            ],
+            "answer": 3,
+            "explanation": "Deeper water has more water above it pressing down."
+          },
+          {
+            "id": "q87",
+            "section": "General Science",
+            "chapter": "Friction",
+            "topic": "Friction and heat",
+            "difficulty": "EASY",
+            "prompt": "Rubbing your palms together quickly makes them warm because",
+            "options": [
+              "blood stops flowing",
+              "friction produces heat",
+              "the air becomes cold",
+              "the skin becomes wet"
+            ],
+            "answer": 1,
+            "explanation": "The same heat is why a matchstick lights when struck."
+          },
+          {
+            "id": "q88",
+            "section": "General Science",
+            "chapter": "Friction",
+            "topic": "Increasing friction",
+            "difficulty": "EASY",
+            "prompt": "Why do gymnasts rub a coarse powder on their hands?",
+            "options": [
+              "To reduce friction",
+              "To keep their hands warm",
+              "To make their hands shine",
+              "To increase friction for a better grip"
+            ],
+            "answer": 3,
+            "explanation": "More friction stops their hands from slipping."
+          },
+          {
+            "id": "q89",
+            "section": "General Science",
+            "chapter": "Friction",
+            "topic": "Factors",
+            "difficulty": "MEDIUM",
+            "prompt": "Friction between two surfaces depends on",
+            "options": [
+              "the nature of the surfaces and how hard they press together",
+              "the colour of the surfaces",
+              "the time of day",
+              "the shape of their shadows"
+            ],
+            "answer": 0,
+            "explanation": "Rougher surfaces and a bigger push give more friction."
+          },
+          {
+            "id": "q90",
+            "section": "General Science",
+            "chapter": "Sound",
+            "topic": "Medium for sound",
+            "difficulty": "MEDIUM",
+            "prompt": "An electric bell rings inside a glass jar. As the air is pumped out of the jar, the sound",
+            "options": [
+              "becomes louder",
+              "stays the same",
+              "becomes fainter",
+              "becomes shriller"
+            ],
+            "answer": 2,
+            "explanation": "Sound needs a medium to travel; with less air there is less to carry it."
+          },
+          {
+            "id": "q91",
+            "section": "General Science",
+            "chapter": "Sound",
+            "topic": "Ultrasound",
+            "difficulty": "MEDIUM",
+            "prompt": "Sounds of frequency higher than 20,000 Hz are called",
+            "options": [
+              "infrasonic",
+              "audible",
+              "musical",
+              "ultrasonic"
+            ],
+            "answer": 3,
+            "explanation": "Dogs and bats can hear some of them; doctors use ultrasound to see inside the body."
+          },
+          {
+            "id": "q92",
+            "section": "General Science",
+            "chapter": "Sound",
+            "topic": "Noise pollution",
+            "difficulty": "EASY",
+            "prompt": "Planting trees along roads and around buildings helps to reduce",
+            "options": [
+              "the speed of sound in air",
+              "noise pollution",
+              "the frequency of all sounds",
+              "the size of the eardrum"
+            ],
+            "answer": 1,
+            "explanation": "Trees absorb and block some of the sound from traffic."
+          },
+          {
+            "id": "q93",
+            "section": "General Science",
+            "chapter": "Chemical Effects of Electric Current",
+            "topic": "Electroplating",
+            "difficulty": "HARD",
+            "prompt": "Tin cans for storing food are made by electroplating tin on to",
+            "options": [
+              "copper",
+              "silver",
+              "gold",
+              "iron"
+            ],
+            "answer": 3,
+            "explanation": "Tin reacts less with food than iron does."
+          },
+          {
+            "id": "q94",
+            "section": "General Science",
+            "chapter": "Chemical Effects of Electric Current",
+            "topic": "Electrolysis",
+            "difficulty": "HARD",
+            "prompt": "When electricity passes through water with a little acid, bubbles form at the two electrodes. The gases are",
+            "options": [
+              "nitrogen and oxygen",
+              "carbon dioxide only",
+              "chlorine and helium",
+              "hydrogen and oxygen"
+            ],
+            "answer": 3,
+            "explanation": "The current breaks water into hydrogen and oxygen."
+          },
+          {
+            "id": "q95",
+            "section": "General Science",
+            "chapter": "Some Natural Phenomena",
+            "topic": "Lightning safety",
+            "difficulty": "MEDIUM",
+            "prompt": "A lightning conductor is a metal rod fixed",
+            "options": [
+              "inside the walls and not joined to anything",
+              "on the ground beside a tree",
+              "on the roof and painted to block charge",
+              "higher than the building and joined to the earth"
+            ],
+            "answer": 3,
+            "explanation": "It carries the charge of lightning safely into the ground."
+          },
+          {
+            "id": "q96",
+            "section": "General Science",
+            "chapter": "Some Natural Phenomena",
+            "topic": "Electroscope",
+            "difficulty": "MEDIUM",
+            "prompt": "A simple device that shows whether an object is charged is the",
+            "options": [
+              "barometer",
+              "thermometer",
+              "electroscope",
+              "seismograph"
+            ],
+            "answer": 2,
+            "explanation": "Its metal strips spread apart when charge reaches them."
+          },
+          {
+            "id": "q97",
+            "section": "General Science",
+            "chapter": "Some Natural Phenomena",
+            "topic": "Earthquakes",
+            "difficulty": "MEDIUM",
+            "prompt": "Earthquakes are caused mainly by",
+            "options": [
+              "changes in the phases of the moon",
+              "very heavy rain",
+              "movement of the plates of the earth's crust",
+              "strong winds"
+            ],
+            "answer": 2,
+            "explanation": "Zones where plates meet, such as Kashmir and the north-east, have more earthquakes."
+          },
+          {
+            "id": "q98",
+            "section": "General Science",
+            "chapter": "Light",
+            "topic": "Multiple reflection",
+            "difficulty": "MEDIUM",
+            "prompt": "In a kaleidoscope, the beautiful patterns are formed by",
+            "options": [
+              "dispersion by a prism",
+              "multiple reflection between mirrors",
+              "a lens that enlarges beads",
+              "light given out by the beads"
+            ],
+            "answer": 1,
+            "explanation": "Three mirror strips inside the tube reflect the beads many times."
+          },
+          {
+            "id": "q99",
+            "section": "General Science",
+            "chapter": "Light",
+            "topic": "Human eye",
+            "difficulty": "EASY",
+            "prompt": "The opening in the iris that controls how much light enters the eye is the",
+            "options": [
+              "retina",
+              "pupil",
+              "cornea",
+              "optic nerve"
+            ],
+            "answer": 1,
+            "explanation": "In dim light the pupil grows larger."
+          },
+          {
+            "id": "q100",
+            "section": "General Science",
+            "chapter": "Light",
+            "topic": "Plane mirror",
+            "difficulty": "MEDIUM",
+            "prompt": "You stand 2 m in front of a plane mirror. How far from you is your image?",
+            "options": [
+              "2 m",
+              "4 m",
+              "1 m",
+              "0 m"
+            ],
+            "answer": 1,
+            "explanation": "The image is as far behind the mirror (2 m) as you are in front of it, so it is 2 + 2 = 4 m from you."
+          }
+        ]
+      }
+    },
+    {
       "slug": "aissee-class9-maths-1",
       "examSlug": "aissee",
       "title": "AISSEE Class IX: Mathematics quiz 1",

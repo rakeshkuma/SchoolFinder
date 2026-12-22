@@ -206,6 +206,12 @@ class SeoSnippetTest {
                 .isEqualTo("RIMC 2026");
         assertThat(SeoHeadService.examName(exam("JNVST", ExamKind.ENTRANCE_TEST, NAME, "CURRENT", BODY, ExamStatus.AWAITING_NOTIFICATION, null)))
                 .isEqualTo("JNVST");
+        // The Class IX lateral entry test is titled as parents search for it ("navodaya class 9th …"), with its mocks.
+        ExamSummaryDto class9 = new ExamSummaryDto("jnv-class-9", "JNV Class IX", NAME, ExamKind.ENTRANCE_TEST, BODY, ExamScope.NATIONAL,
+                List.of(), List.of(), List.of(9), null, null, true, null, "Class IX LEST 2027", "2027-28", null,
+                ExamStatus.AWAITING_NOTIFICATION, null, null, null, List.of(), 0, null, null, null);
+        assertThat(SeoHeadService.examGuideTitle(class9)).isEqualTo("Navodaya Class 9 2027: exam date, syllabus, mock tests")
+                .hasSizeLessThanOrEqualTo(SeoHeadService.TITLE_MAX);
     }
 
     @Test
