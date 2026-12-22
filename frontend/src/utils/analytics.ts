@@ -65,6 +65,12 @@ export type AnalyticsEvent =
   | 'ranking_school_click'
   // The practice leaderboard: opened, a filter changed (its name only, never a value typed by a student); a result that
   // beats the student's best earlier score on the same test.
+  // A school profile's way to reach the school: an enquiry form opened (which button: hero, sticky bar or admissions
+  // tab) and a published phone, e-mail, website or admission-portal link followed (the method only, never the number or
+  // address). With generate_lead they show what a profile visit led to: 22 Dec 2026, about 2,900 profile visits in 14
+  // days gave 5 enquiries, and nothing showed how many parents called or wrote to the school directly.
+  | 'enquiry_open'
+  | 'school_contact_click'
   | 'leaderboard_view'
   | 'leaderboard_filter_use'
   | 'personal_best';

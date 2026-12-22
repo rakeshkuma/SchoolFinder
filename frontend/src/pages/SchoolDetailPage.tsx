@@ -140,7 +140,7 @@ export function SchoolDetailPage() {
         action={!heroVisible && (
           <span className="flex items-center gap-3">
             <span className="max-w-[16rem] truncate font-display text-sm font-bold text-navy">{s.name}</span>
-            <EnquiryButton school={s} className="btn-primary whitespace-nowrap rounded-full px-4 py-1.5 text-sm" />
+            <EnquiryButton school={s} place="sticky" className="btn-primary whitespace-nowrap rounded-full px-4 py-1.5 text-sm" />
           </span>
         )} />
       <div id="school-sections" className="container-page scroll-mt-[120px] py-6 lg:py-8">
@@ -282,9 +282,10 @@ function ProfileHero({ heroRef, school: s, photo, photoCount, imagesLoading, onP
               )}
             </ul>
             <div className="mt-5 flex flex-wrap items-center gap-2">
-              <EnquiryButton school={s} className="btn-primary whitespace-nowrap rounded-full bg-flame-700 px-5 py-2 hover:bg-flame-800 active:bg-flame-800" />
+              <EnquiryButton school={s} place="hero" className="btn-primary whitespace-nowrap rounded-full bg-flame-700 px-5 py-2 hover:bg-flame-800 active:bg-flame-800" />
               {s.websiteUrl && (
-                <a href={s.websiteUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary whitespace-nowrap rounded-full px-4 py-2">
+                <a href={s.websiteUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary whitespace-nowrap rounded-full px-4 py-2"
+                  onClick={() => contactClick(s, 'website')}>
                   <Icon name="globe" className="h-4 w-4" /> Official website <span className="sr-only">(opens in a new tab)</span>
                 </a>
               )}
@@ -510,14 +511,19 @@ function Overview({ school: s, onTab }: { school: SchoolDetail; onTab: (id: stri
   );
 }
 
+/** A published way to reach the school was followed: the method only, never the number or address (analytics.ts). */
+function contactClick(s: Pick<SchoolDetail, 'slug'>, method: 'phone' | 'email' | 'website' | 'admission_portal') {
+  track('school_contact_click', { school_slug: s.slug, method });
+}
+
 /** Published contact details only; when none is published, it says so once and offers the enquiry instead. */
 function ContactCard({ school: s, onTab }: { school: SchoolDetail; onTab: (id: string) => void }) {
   const address = fullAddress(s);
   const rows = [
-    s.phone && { label: 'Phone', icon: 'phone' as IconName, node: <a className="link" href={`tel:${s.phone.split(',')[0].replace(/[^\d+]/g, '')}`}>{s.phone}</a> },
-    s.email && { label: 'Email', icon: 'mail' as IconName, node: <a className="link break-all" href={`mailto:${s.email}`}>{s.email}</a> },
-    s.websiteUrl && { label: 'Website', icon: 'globe' as IconName, node: <a className="link break-all" href={s.websiteUrl} target="_blank" rel="noopener noreferrer">{s.websiteUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} ↗</a> },
-    s.admissionPortalUrl && { label: 'Admission portal', icon: 'external' as IconName, node: <a className="link" href={s.admissionPortalUrl} target="_blank" rel="noopener noreferrer">Open portal ↗</a> },
+    s.phone && { label: 'Phone', icon: 'phone' as IconName, node: <a className="link" href={`tel:${s.phone.split(',')[0].replace(/[^\d+]/g, '')}`} onClick={() => contactClick(s, 'phone')}>{s.phone}</a> },
+    s.email && { label: 'Email', icon: 'mail' as IconName, node: <a className="link break-all" href={`mailto:${s.email}`} onClick={() => contactClick(s, 'email')}>{s.email}</a> },
+    s.websiteUrl && { label: 'Website', icon: 'globe' as IconName, node: <a className="link break-all" href={s.websiteUrl} target="_blank" rel="noopener noreferrer" onClick={() => contactClick(s, 'website')}>{s.websiteUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} ↗</a> },
+    s.admissionPortalUrl && { label: 'Admission portal', icon: 'external' as IconName, node: <a className="link" href={s.admissionPortalUrl} target="_blank" rel="noopener noreferrer" onClick={() => contactClick(s, 'admission_portal')}>Open portal ↗</a> },
   ].filter((r): r is { label: string; icon: IconName; node: JSX.Element } => !!r);
   return (
     <section className="card p-5" aria-labelledby="contact-h">
@@ -608,7 +614,7 @@ function EnquiryCard({ school: s }: { school: SchoolDetail }) {
         <h3 className="font-display font-bold text-navy">Have a question about admission?</h3>
         <p className="mt-1 text-sm text-slate-600">Send your query about seats, eligibility, fees or hostel. We pass it to the school with your consent.</p>
       </div>
-      <EnquiryButton school={s} className="btn-primary shrink-0 rounded-full bg-flame-700 hover:bg-flame-800 active:bg-flame-800" />
+      <EnquiryButton school={s} place="admissions" className="btn-primary shrink-0 rounded-full bg-flame-700 hover:bg-flame-800 active:bg-flame-800" />
     </section>
   );
 }

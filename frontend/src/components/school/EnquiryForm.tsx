@@ -29,13 +29,15 @@ interface Form { parentName: string; phone: string; email: string; classCode: st
  * parent must agree to the details being shared with this school. SchoolDhundo staff pass it on; nothing is sold or
  * shared with anyone else.
  */
-export function EnquiryButton({ school, className = 'btn-primary whitespace-nowrap rounded-full px-4 py-1.5 text-sm' }: {
+export function EnquiryButton({ school, className = 'btn-primary whitespace-nowrap rounded-full px-4 py-1.5 text-sm', place }: {
   school: Pick<SchoolDetail, 'id' | 'name' | 'classesOffered'>; className?: string;
+  /** Which of the page's enquiry buttons this is, reported with enquiry_open. */
+  place?: 'hero' | 'sticky' | 'admissions';
 }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className={className} onClick={() => setOpen(true)} aria-haspopup="dialog">
+      <button type="button" className={className} onClick={() => { setOpen(true); track('enquiry_open', { school_id: school.id, place }); }} aria-haspopup="dialog">
         <Icon name="mail" className="h-4 w-4" /> Enquire about admission
       </button>
       {open && <EnquiryDialog school={school} onClose={() => setOpen(false)} />}
