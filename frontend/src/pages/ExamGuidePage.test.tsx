@@ -28,7 +28,7 @@ vi.mock('../hooks/useMember', () => ({ useMember: () => ({ status: 'signedOut' }
 vi.mock('../services/publicApi', () => ({
   examService: { get: (slug: string) => Promise.resolve(detail(slug, slug === 'rms-cet' ? 'RMS CET' : 'JNVST')) },
   locationService: { states: () => Promise.resolve([]) },
-  practiceService: { list: () => Promise.resolve([]) },
+  practiceService: { list: () => Promise.resolve([]), counts: () => Promise.resolve([]) },
 }));
 
 let root: Root;

@@ -11,7 +11,7 @@ import { blogService } from '../services/blogApi';
 import {
   directoryService, practiceService, rankingService, referenceService, schoolService, updateService,
 } from '../services/publicApi';
-import type { PracticeSetSummary } from '../types/api';
+import type { PracticeSetCount } from '../types/api';
 
 /**
  * The updates feed is read again from our own server every 15 minutes while the page is open and visible. This never
@@ -26,7 +26,7 @@ const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 
  * Practice sets per exam, and Olympiad questions per class, kept small for the browser's remembered copy (the full list
  * is about 50 KB). Every number on the home page's practice section comes from here, so none is ever typed in.
  */
-export function countPractice(sets: PracticeSetSummary[]): PracticeCounts {
+export function countPractice(sets: PracticeSetCount[]): PracticeCounts {
   const byExam: PracticeCounts['byExam'] = {};
   const olympiad: NonNullable<PracticeCounts['olympiad']> = { sets: 0, questions: 0, byClass: {} };
   let questions = 0;
@@ -63,7 +63,7 @@ export function HomePage() {
   const feed = useApi(() => updateService.list({ size: 12 }), [tick], true, 'home.updates');
   const prep = useApi(() => updateService.list({ category: 'PREP', size: 20 }), [tick], true, 'home.prep');
   const sync = useApi(() => updateService.syncStatus(), [tick], true, 'home.sync');
-  const practice = useApi(() => practiceService.list().then(countPractice), [], true, 'home.practice');
+  const practice = useApi(() => practiceService.counts().then(countPractice), [], true, 'home.practice');
   const iirf = useApi(() => rankingService.external({ publisher: 'IIRF', size: 3 }), [], true, 'home.iirf');
   const directory = useApi(() => directoryService.summary(), [], true, 'home.directory');
   const places = useApi(() => rankingService.bestPlaces(), [], true, 'home.places');

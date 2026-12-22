@@ -79,7 +79,7 @@ export function ExamsPage() {
   const list = useApi(() => examService.list(query), [params.toString()]);
   const all = useApi(() => examService.all(), []);
   const notices = useApi(() => examService.notices(50), []);
-  const practice = useApi(() => practiceService.list(), []);
+  const practice = useApi(() => practiceService.counts(), []);
   const resources = useApi(() => examService.resources(), []);
 
   const set = (patch: Record<string, string | undefined>) => {

@@ -31,6 +31,7 @@ import type {
   PracticeMode,
   PracticeSession,
   PracticeSet,
+  PracticeSetCount,
   PracticeSetSummary,
   BoardingStats,
   ExternalRankingFacets,
@@ -477,6 +478,8 @@ export const examService = {
 export const practiceService = {
   list: (exam?: string) =>
     http.get<PracticeSetSummary[]>('/practice-sets', { params: cleanParams({ exam }) }).then((r) => r.data),
+  /** Every published set, with only exam, category, level and question count: for pages that only count sets. */
+  counts: () => http.get<PracticeSetCount[]>('/practice-sets/counts').then((r) => r.data),
   get: (slug: string) => http.get<PracticeSet>(`/practice-sets/${encodeURIComponent(slug)}`).then((r) => r.data),
   /** Answers are checked on the server; nothing about the attempt is stored. */
   score: (slug: string, answers: Record<string, number>) =>

@@ -1097,6 +1097,9 @@ export interface PracticeSetSummary {
   sectionMarks?: Record<string, number> | null;
 }
 
+/** A published set with only what pages count (GET /practice-sets/counts): about 6% of the full list's size. */
+export type PracticeSetCount = Pick<PracticeSetSummary, 'examSlug' | 'category' | 'level' | 'questionCount'>;
+
 export type PracticeCategory = 'SCHOOL' | 'ENTRANCE' | 'OLYMPIAD' | 'COMPETITIVE';
 export type PracticeLanguage = 'en' | 'hi';
 

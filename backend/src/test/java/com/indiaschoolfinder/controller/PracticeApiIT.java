@@ -73,6 +73,12 @@ class PracticeApiIT extends AbstractIntegrationTest {
 
         importJson(Map.of("sets", List.of(set("added", "QUIZ", 5, List.of(q("a1", "Maths", 0)))))).andExpect(status().isOk());
         mockMvc.perform(get("/api/v1/practice-sets")).andExpect(jsonPath("$.length()").value(2));
+        // The counting list: the same sets, with only what is counted (no titles, descriptions or chapters).
+        mockMvc.perform(get("/api/v1/practice-sets/counts")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[?(@.questionCount == 2)].examSlug").value("jnvst"))
+                .andExpect(jsonPath("$[0].title").doesNotExist())
+                .andExpect(jsonPath("$[0].chapters").doesNotExist());
 
         edited.put("published", false);
         importJson(Map.of("sets", List.of(edited))).andExpect(status().isOk());

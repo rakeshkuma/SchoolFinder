@@ -4,6 +4,7 @@ import com.indiaschoolfinder.dto.practice.BankScoreRequest;
 import com.indiaschoolfinder.dto.practice.PracticeBankDto;
 import com.indiaschoolfinder.dto.practice.PracticeMode;
 import com.indiaschoolfinder.dto.practice.PracticeSessionDto;
+import com.indiaschoolfinder.dto.practice.PracticeSetCountDto;
 import com.indiaschoolfinder.dto.practice.PracticeSetDto;
 import com.indiaschoolfinder.dto.practice.PracticeSetSummaryDto;
 import com.indiaschoolfinder.dto.practice.ScoreRequest;
@@ -46,6 +47,12 @@ public class PracticeController {
     public List<PracticeSetSummaryDto> list(@RequestParam(required = false) @Size(max = 80) String exam,
                                             @RequestParam(required = false) PracticeSet.Category category) {
         return practiceService.list(exam, category);
+    }
+
+    @Operation(summary = "Every published set, with only its exam, category, level and question count (for counting)")
+    @GetMapping("/api/v1/practice-sets/counts")
+    public List<PracticeSetCountDto> counts() {
+        return practiceService.list(null, null).stream().map(PracticeSetCountDto::of).toList();
     }
 
     @Operation(summary = "A set to attempt: questions and options without answers")
